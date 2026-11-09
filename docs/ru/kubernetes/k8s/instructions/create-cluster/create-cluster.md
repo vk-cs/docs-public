@@ -12,7 +12,7 @@
 Чтобы создать кластер через личный кабинет:
 
 1. {linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#project-view-quotas)[text=Убедитесь]}, что квот достаточно для создания кластера.
+1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=Убедитесь]}, что квот достаточно для создания кластера.
 1. Перейдите в раздел **Кластеры Kubernetes** → **Кластеры Kubernetes**.
 1. Нажмите кнопку **Добавить**.
 

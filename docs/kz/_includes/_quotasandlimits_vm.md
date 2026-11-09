@@ -47,7 +47,7 @@
 | ![](../../../../assets/no.svg "inline") 
 |===
 
-Сәйкес квотаны {linkto(/kz/tools-for-using-services/account/instructions/project-settings/manage#project-increase-quota)[text=арттырсаңыз]}, жобадағы инстанстар санының шегінен асуға болады.
+Сәйкес квотаны {linkto(/kz/tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=арттырсаңыз]}, жобадағы инстанстар санының шегінен асуға болады.
 
 {note:info}
 Жеке кабинетте 1000-нан аспайтын виртуалды машина көрсетілуі мүмкін.
@@ -135,7 +135,7 @@
 
 Low Latency NVMe дискілерінің жалпы көлемі квотаға жатпайды және шектермен шектелмейді.
 
-Жобадағы дискілердің жалпы көлемі бойынша квоталар барлық түрдегі дискілерді, оның ішінде High-IOPS SSD дискілерін де ескереді. High-IOPS SSD дискілерінің жалпы көлемі бойынша квоталар екі қолжетімділік аймағында да жасалған дискілерді ескереді. Егер сіз басқа квотаға кіретін квотаны арттыруды {linkto(/kz/tools-for-using-services/account/instructions/project-settings/manage#project-increase-quota)[text=сұрасаңыз]}, жоғары деңгейдегі квота пропорционалды түрде арттырылады.
+Жобадағы дискілердің жалпы көлемі бойынша квоталар барлық түрдегі дискілерді, оның ішінде High-IOPS SSD дискілерін де ескереді. High-IOPS SSD дискілерінің жалпы көлемі бойынша квоталар екі қолжетімділік аймағында да жасалған дискілерді ескереді. Егер сіз басқа квотаға кіретін квотаны арттыруды {linkto(/kz/tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=сұрасаңыз]}, жоғары деңгейдегі квота пропорционалды түрде арттырылады.
 
 ### {heading(Дискілер саны)[id=include-quotasandlimits-iv-number]}
 
@@ -186,7 +186,7 @@ Low Latency NVMe дискілерінің жалпы көлемі квотаға
 
 Low Latency NVMe дискілерінің саны квотаға жатпайды және шектермен шектелмейді.
 
-Жобадағы дискілердің жалпы саны бойынша квоталар барлық түрдегі дискілерді, оның ішінде High-IOPS SSD дискілерін де ескереді. High-IOPS SSD дискілерінің жалпы саны бойынша квоталар екі қолжетімділік аймағында да жасалған дискілерді ескереді. Егер сіз басқа квотаға кіретін квотаны арттыруды {linkto(/kz/tools-for-using-services/account/instructions/project-settings/manage#project-increase-quota)[text=сұрасаңыз]}, жоғары деңгейдегі квота пропорционалды түрде арттырылады.
+Жобадағы дискілердің жалпы саны бойынша квоталар барлық түрдегі дискілерді, оның ішінде High-IOPS SSD дискілерін де ескереді. High-IOPS SSD дискілерінің жалпы саны бойынша квоталар екі қолжетімділік аймағында да жасалған дискілерді ескереді. Егер сіз басқа квотаға кіретін квотаны арттыруды {linkto(/kz/tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=сұрасаңыз]}, жоғары деңгейдегі квота пропорционалды түрде арттырылады.
 
 ### {heading(Квотасыз шектер)[id=include-quotasandlimits-iv-no-quotas-limits]}
 

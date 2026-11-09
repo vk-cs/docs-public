@@ -26,4 +26,4 @@
     1. [Тексеріңіз](/kz/kubernetes/k8s/connect/kubectl#k8s-kubectl-check-connection) кластерге қосылуды.
     2. Жаңа кластерде орналастырылған қосымшаларыңыздың жұмыс істеп тұрғанына көз жеткізіңіз.
 
-1. [Жойыңыз](kz/kubernetes/k8s/instructions/manage-cluster#k8s-manage-cluster-delete) бастапқы кластерді, егер ол сізге енді қажет болмаса.
+1. [Жойыңыз](/kz/kubernetes/k8s/instructions/manage-cluster#k8s-manage-cluster-delete) бастапқы кластерді, егер ол сізге енді қажет болмаса.

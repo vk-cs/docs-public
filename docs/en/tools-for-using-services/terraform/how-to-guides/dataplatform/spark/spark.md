@@ -21,7 +21,7 @@ For a full description of the parameters, see the [Terraform provider documentat
 
 1. Check the {linkto(../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=quotas]}. Make sure that the selected {linkto(../../../../account/concepts/regions#tools-account-concepts-regions)[text=region]} has enough resources to create a CDN resource. Different quotas may be configured for different regions.
 
-   If necessary, {linkto(../../../../account/instructions/project-settings/manage#project-increase-quota)[text=increase]} the quotas.
+   If necessary, {linkto(../../../../account/instructions/project-settings/quotas#project-increase-quota)[text=increase]} the quotas.
 
 1. {linkto(../../../quick-start#terraform-quick-start)[text=Install Terraform and configure the environment]}, if this has not been done yet.
 1. Make sure that the `vkcs_provider.tf` file specifies provider version 0.7.0 or higher. If the provider version is lower, {linkto(../../../quick-start#terraform-quick-start-update)[text=update the provider]}.

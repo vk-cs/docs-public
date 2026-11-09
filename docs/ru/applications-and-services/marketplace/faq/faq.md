@@ -26,7 +26,7 @@ Marketplace — подсистема {var(cloud)}, которая предост
 
 {cut(Что делать, если сервис не запустился при подключении?)}
 
-1. {linkto(../../../tools-for-using-services/account/instructions/project-settings/manage#project-view-quotas)[text=Проверьте]}, достаточно ли в проекте квот для развертывания сервиса. Освободите ресурсы или {linkto(../../../tools-for-using-services/account/instructions/project-settings/manage#project-increase-quota)[text=увеличьте]} квоты.
+1. {linkto(../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=Проверьте]}, достаточно ли в проекте квот для развертывания сервиса. Освободите ресурсы или {linkto(../../../tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=увеличьте]} квоты.
 1. При {linkto(../../../applications-and-services/marketplace/tariffication#marketplace-tariffication)[text=предоплатной системе оплаты]}: проверьте, достаточно ли средств на счете проекта.
 1. {linkto(../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-service)[text=Обновите]} инстанс сервиса.
 

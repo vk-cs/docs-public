@@ -8,7 +8,7 @@
 
 1. {linkto(../../../../../tools-for-using-services/terraform/install#terraform-install)[text=Установите и настройте Terraform]}, если этого еще не сделано.
 
-1. Убедитесь, что {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#project-view-quotas)[text=квот]} достаточно для создания ВМ.
+1. Убедитесь, что {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=квот]} достаточно для создания ВМ.
 
 ## {heading({counter(tf-vm-private)}. Создание конфигурации)[id=iaas_vm_create_terraform_create_configuration]}
 

@@ -14,7 +14,7 @@ Kubernetes кластерін жеке кабинет арқылы ғана ем
 
 1. Кластерді құру жоспарланып отырған {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймақ]} үшін қолжетімді ресурстармен және {linkto(../../../../../tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-k8s)[text=квоталармен]} танысыңыз. Әртүрлі аймақтар үшін әртүрлі квоталар бапталған болуы мүмкін.
 
-   Қажет болса, квоталарды {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#project-increase-quota)[text=ұлғайтыңыз]}.
+   Қажет болса, квоталарды {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=ұлғайтыңыз]}.
 
 1. Кластер құру шеберін іске қосыңыз:
 

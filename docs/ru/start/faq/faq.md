@@ -146,7 +146,7 @@
 
 {cut(У меня не хватает квот)}
 
-{linkto(../../tools-for-using-services/account/instructions/project-settings/manage#project-increase-quota)[text=Запросите]} увеличение квот в личном кабинете.
+{linkto(../../tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=Запросите]} увеличение квот в личном кабинете.
 
 {/cut}
 

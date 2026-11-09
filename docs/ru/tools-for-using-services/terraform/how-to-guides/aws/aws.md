@@ -16,7 +16,7 @@
 
 1. Ознакомьтесь с доступными ресурсами и {linkto(../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=квотами]} для {linkto(../../../account/concepts/regions#tools-account-concepts-regions)[text=региона]}, в котором планируется создать инстанс. Для разных регионов могут быть настроены разные квоты.
 
-   При необходимости {linkto(../../../account/instructions/project-settings/manage#project-increase-quota)[text=увеличьте]} квоты.
+   При необходимости {linkto(../../../account/instructions/project-settings/quotas#project-increase-quota)[text=увеличьте]} квоты.
 
 1. {linkto(../../quick-start#terraform-quick-start)[text=Установите Terraform]}, если это еще не сделано.
 1. (Опционально) {linkto(../../../../storage/s3/instructions/access-management/bucket-policy#s3-instructions-bucket-policy-enable-and-disable)[text=Включите]} политики доступа, чтобы настраивать правила доступа через Terraform.

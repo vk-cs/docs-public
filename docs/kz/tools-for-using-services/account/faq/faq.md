@@ -82,7 +82,7 @@
 
 {cut(Бос ресурстар жеткіліксіз болса, {var(cloud)} жобасының квоталарын қалай ұлғайтуға болады?)}
 
-{linkto(../instructions/project-settings/manage#project-increase-quota)[text=Жоба квоталарын ұлғайту бойынша нұсқаулықты]} пайдаланыңыз.
+{linkto(../instructions/project-settings/quotas#project-increase-quota)[text=Жоба квоталарын ұлғайту бойынша нұсқаулықты]} пайдаланыңыз.
 
 {/cut}
 

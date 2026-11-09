@@ -201,7 +201,7 @@
 
 1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
 {ifndef(public)}
-1. Убедитесь, что {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#project-view-quotas)[text=квот]} достаточно для создания инстанса БД.
+1. Убедитесь, что {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=квот]} достаточно для создания инстанса БД.
 {/ifndef}
 1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где нужно создать кластер.
 1. Перейдите в раздел **Базы данных → Инстансы баз данных**.
@@ -642,7 +642,7 @@
 
 1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
 {ifndef(public)}
-1. Убедитесь, что {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#project-view-quotas)[text=квот]} достаточно для создания инстанса БД.
+1. Убедитесь, что {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=квот]} достаточно для создания инстанса БД.
 {/ifndef}
 1. Убедитесь, что для выбранного {linkto(../../../concepts/work-configs#dbaas-work-configs-available-configs)[text=типа СУБД]} доступна конфигурация **Кластер**.
 1. Выберите проект, где нужно создать кластер.

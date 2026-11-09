@@ -10,7 +10,7 @@
 
 1. S3 шлюзі үшін есептік жазба мен ұйым тенантын құру, сондай-ақ тенантқа серіктес сақтау орындарын қосу мүмкіндігін алу үшін [техникалық қолдауға](/kz/contacts) хабарласыңыз.
 1. VK Cloud [жеке кабинетіне өтіңіз](https://kz.cloud.vk.kz/app).
-1. Үш ВМ-ден және әрқайсысы 1 ТБ болатын үш дискіден тұратын сақтау кластерін құруға жобада қажетті {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#project-view-quotas)[text=квоталардың]} жеткілікті екеніне, ал лимиттердің мұны істеуге мүмкіндік беретініне {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#project-view-quotas)[text=көз жеткізіңіз]}.
+1. Үш ВМ-ден және әрқайсысы 1 ТБ болатын үш дискіден тұратын сақтау кластерін құруға жобада қажетті {linkto(../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=квоталардың]} жеткілікті екеніне, ал лимиттердің мұны істеуге мүмкіндік беретініне {linkto(../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=көз жеткізіңіз]}.
 1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
 1. ВМ-ге SSH арқылы қосылу үшін кілт жұбын {linkto(../../../../tools-for-using-services/vk-cloud-account/instructions/account-manage/keypairs#vk-cloud-account-manage-keypairs-create)[text=құрыңыз]}. Мысалы, `vk-ssh` атымен.
 

@@ -10,7 +10,7 @@ Terraform көмегімен виртуалды машиналарды құру�
 
 1. {linkto(../../../../../tools-for-using-services/terraform/install#terraform-install)[text=Terraform орнатыңыз және баптаңыз]}, егер бұрын жасалмаса.
 
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#project-view-quotas)[text=Квоталар]} ВМ құруға жеткілікті екеніне көз жеткізіңіз.
+1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=Квоталар]} ВМ құруға жеткілікті екеніне көз жеткізіңіз.
 
 ## {heading({counter(tf-vm-private)}. Конфигурацияны құру)[id=iaas_vm_create_terraform_create_configuration]}
 

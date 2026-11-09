@@ -1,0 +1,14 @@
+{
+  "title": "Project quota management",
+  "shortDescription": "Viewing and increasing quotas of a {var(cloud)} project",
+  "metaDescription": "Viewing and increasing project quotas in VK Cloud.",
+  "sectionTitle": "Project quota management",
+  "icon": "",
+  "weight": 2,
+  "uuid": "",
+  "build": {
+    "for": [
+      "public"
+    ]
+  }
+}

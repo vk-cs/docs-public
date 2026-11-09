@@ -18,7 +18,7 @@
 
 1. Инстанс жасау жоспарланған {linkto(../../../account/concepts/regions#tools-account-concepts-regions)[text=өңір]} үшін қолжетімді ресурстармен және {linkto(../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=квоталармен]} танысыңыз. Әртүрлі өңірлер үшін әртүрлі квоталар бапталуы мүмкін.
 
-   Қажет болған жағдайда квоталарды {linkto(../../../account/instructions/project-settings/manage#project-increase-quota)[text=ұлғайтыңыз]}.
+   Қажет болған жағдайда квоталарды {linkto(../../../account/instructions/project-settings/quotas#project-increase-quota)[text=ұлғайтыңыз]}.
 
 1. Егер бұрын жасалмаса, {linkto(../../quick-start#terraform-quick-start)[text=Terraform орнатыңыз]}.
 1. (Қалауыңыз бойынша) Қолжетімділік ережелерін Terraform арқылы баптау үшін қолжетімділік саясаттарын {linkto(../../../../storage/s3/instructions/access-management/bucket-policy#s3-instructions-bucket-policy-enable-and-disable)[text=қосыңыз]}.

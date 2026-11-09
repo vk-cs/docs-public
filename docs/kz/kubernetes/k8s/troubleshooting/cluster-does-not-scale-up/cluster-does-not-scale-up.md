@@ -97,7 +97,7 @@
 1. Егер квоталар таусылып, жобаға қосымша квоталар қажет болса, нұсқалардың бірін таңдаңыз:
 
    - Квоталарды босату үшін пайдаланылмайтын ресурстарды жойыңыз.
-   - {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#project-increase-quota)[text=Квоталарды ұлғайтыңыз]}.
+   - {linkto(../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=Квоталарды ұлғайтыңыз]}.
 
 Квоталар туралы толығырақ {linkto(../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Квоталар мен лимиттер]} мақаласында.
 

@@ -12,7 +12,7 @@
 
 1. {linkto(../../concepts/scale#k8s-scale)[text=Тік масштабтау механизмі қалай жұмыс істейтінін оқып шығыңыз]}.
 
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#project-view-quotas)[text=Масштабтау үшін квоталардың жеткілікті екеніне көз жеткізіңіз]}.
+1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=Масштабтау үшін квоталардың жеткілікті екеніне көз жеткізіңіз]}.
 
 1. Масштабтауды орындаңыз.
 
@@ -112,7 +112,7 @@
 
 1. Масштабтауға дайындалыңыз:
 
-   1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#project-view-quotas)[text=Масштабтау үшін квоталардың жеткілікті екеніне көз жеткізіңіз]}.
+   1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=Масштабтау үшін квоталардың жеткілікті екеніне көз жеткізіңіз]}.
    1. Егер есептеу ресурстарының көлемін азайтуды жоспарласаңыз, worker-түйіндер тобындағы ресурстардың қорытынды көлемі жұмыс жүктемесін орналастыру үшін жеткілікті болатынына көз жеткізіңіз.
    1. Жұмыс жүктемесі үшін репликация бапталғанына және репликалар түйіндер тобындағы бірнеше worker-түйінге бөлінгеніне көз жеткізіңіз.
 
@@ -221,7 +221,7 @@
 
 1. {linkto(../../concepts/scale#k8s-scale)[text=Көлденең масштабтау механизмі қалай жұмыс істейтінін оқып шығыңыз]}.
 
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#project-view-quotas)[text=Масштабтау үшін квоталардың жеткілікті екеніне көз жеткізіңіз]}.
+1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=Масштабтау үшін квоталардың жеткілікті екеніне көз жеткізіңіз]}.
 
 1. Масштабтауды орындаңыз:
 
@@ -297,7 +297,7 @@
 
 1. {linkto(../../concepts/scale#k8s-scale)[text=Көлденең масштабтау механизмі қалай жұмыс істейтінін оқып шығыңыз]}.
 
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#project-view-quotas)[text=Масштабтау үшін квоталардың жеткілікті екеніне көз жеткізіңіз]}.
+1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=Масштабтау үшін квоталардың жеткілікті екеніне көз жеткізіңіз]}.
 
 1. Автоматты масштабтауды баптаңыз:
 

@@ -10,7 +10,7 @@ As a configuration example, an S3 gateway will be created for the Cyber Backup C
 
 1. Contact [technical support](/en/contacts) to create an account and an organization tenant for the S3 gateway, and to get the ability to connect partner storages to the tenant.
 1. [Go to](https://msk.cloud.vk.com/app) the VK Cloud management console.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#project-view-quotas)[text=Make sure]} that the project has enough {linkto(../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=quotas]} to create a storage cluster of three VMs and three disks of 1 TB each, and that the limits allow this.
+1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=Make sure]} that the project has enough {linkto(../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=quotas]} to create a storage cluster of three VMs and three disks of 1 TB each, and that the limits allow this.
 1. Make sure that the OpenStack client is {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]}, and {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authenticate]} in the project.
 1. {linkto(../../../../tools-for-using-services/vk-cloud-account/instructions/account-manage/keypairs#vk-cloud-account-manage-keypairs-create)[text=Create]} a key pair for connecting to the VM over SSH. For example, name it `vk-ssh`.
 

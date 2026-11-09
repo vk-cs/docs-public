@@ -17,7 +17,7 @@
 
 1. {linkto(/kz/tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Квоталарды]} тексеріңіз. Таңдалған {linkto(/kz/tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймақта]} желілерді жасауға жеткілікті ресурс бар екеніне көз жеткізіңіз. Әр түрлі аймақтарда әр түрлі квоталар қолданылуы мүмкін.
 
-   Қажет болған жағдайда квоталарды {linkto(/kz/tools-for-using-services/account/instructions/project-settings/manage#project-increase-quota)[text=арттырыңыз]}.
+   Қажет болған жағдайда квоталарды {linkto(/kz/tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=арттырыңыз]}.
 
 1. Егер бұрын жасалмаса, {linkto(../../../quick-start#terraform-quick-start)[text=Terraform орнатыңыз және провайдерді баптаңыз]}.
 1. Провайдер баптаулары бар файлды жобамен жұмыс жасайтын каталогқа орналастырыңыз және осы каталогтан команда орындаңыз:

@@ -10,7 +10,7 @@ For a full description of parameters, see the [Terraform provider documentation]
 
 1. {linkto(../../../../../tools-for-using-services/terraform/install#terraform-install)[text=Install and configure Terraform]}, if not done yet.
 
-1. Make sure that the {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#project-view-quotas)[text=quotas]} are sufficient for creating a VM.
+1. Make sure that the {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=quotas]} are sufficient for creating a VM.
 
 ## {heading({counter(tf-vm-private)}. Creating a configuration)[id=iaas_vm_create_terraform_create_configuration]}
 

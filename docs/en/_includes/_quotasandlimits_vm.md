@@ -47,7 +47,7 @@
 | ![](../../../../assets/no.svg "inline") 
 |===
 
-The limit on the number of instances in the project can be exceeded if you {linkto(/ru/tools-for-using-services/account/instructions/project-settings/manage#project-increase-quota)[text=increase]} the corresponding quota.
+The limit on the number of instances in the project can be exceeded if you {linkto(/ru/tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=increase]} the corresponding quota.
 
 {note:info}
 No more than 1000 virtual machines can be displayed in the management console.
@@ -135,7 +135,7 @@ The GPU limit per instance is related to the limitation of KVM technology, which
 
 The total volume of Low Latency NVMe disks is not quota-controlled and is not restricted by limits.
 
-Quotas on the total disk volume in the project take into account disks of all types, including High-IOPS SSD. Quotas on the total volume of High-IOPS SSD disks take into account disks created in both availability zones. If you {linkto(/ru/tools-for-using-services/account/instructions/project-settings/manage#project-increase-quota)[text=request]} an increase of a quota that is included in another quota, the higher-level quota will be increased proportionally.
+Quotas on the total disk volume in the project take into account disks of all types, including High-IOPS SSD. Quotas on the total volume of High-IOPS SSD disks take into account disks created in both availability zones. If you {linkto(/ru/tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=request]} an increase of a quota that is included in another quota, the higher-level quota will be increased proportionally.
 
 ### {heading(Number of disks)[id=include-quotasandlimits-iv-number]}
 
@@ -186,7 +186,7 @@ Quotas on the total disk volume in the project take into account disks of all ty
 
 The number of Low Latency NVMe disks is not quota-controlled and is not restricted by limits.
 
-Quotas on the total number of disks in the project take into account disks of all types, including High-IOPS SSD. Quotas on the total number of High-IOPS SSD disks take into account disks created in both availability zones. If you {linkto(/ru/tools-for-using-services/account/instructions/project-settings/manage#project-increase-quota)[text=request]} an increase of a quota that is included in another quota, the higher-level quota will be increased proportionally.
+Quotas on the total number of disks in the project take into account disks of all types, including High-IOPS SSD. Quotas on the total number of High-IOPS SSD disks take into account disks created in both availability zones. If you {linkto(/ru/tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=request]} an increase of a quota that is included in another quota, the higher-level quota will be increased proportionally.
 
 ### {heading(Limits without quotas)[id=include-quotasandlimits-iv-no-quotas-limits]}
 

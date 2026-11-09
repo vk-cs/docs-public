@@ -42,7 +42,7 @@
 
 {cut(Не хватает квот при создании ВМ)}
 
-Освободите ресурсы на проекте или {linkto(../../../tools-for-using-services/account/instructions/project-settings/manage#project-increase-quota)[text=увеличьте]} квоты.
+Освободите ресурсы на проекте или {linkto(../../../tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=увеличьте]} квоты.
 
 {/cut}
 

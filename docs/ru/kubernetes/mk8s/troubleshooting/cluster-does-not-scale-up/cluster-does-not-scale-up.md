@@ -95,7 +95,7 @@
 1. Если квоты исчерпаны и проекту требуются дополнительные, выберите один из вариантов:
 
    - Удалите неиспользуемые ресурсы, чтобы освободить квоты.
-   - {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#project-increase-quota)[text=Увеличьте]} квоты. 
+   - {linkto(../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=Увеличьте]} квоты. 
 
 Подробнее о квотах в статье {linkto(../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Квоты и лимиты]}.
 

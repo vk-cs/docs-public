@@ -26,7 +26,7 @@
 
 1. {linkto(../../concepts/scale#k8s-scale)[text=Изучите, как работает механизм вертикального масштабирования]}.
 
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#project-view-quotas)[text=Убедитесь]}, что хватает квот для масштабирования.
+1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=Убедитесь]}, что хватает квот для масштабирования.
 
 1. Выполните масштабирование.
 
@@ -123,7 +123,7 @@
 
 1. Подготовьтесь к масштабированию:
 
-   1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#project-view-quotas)[text=Убедитесь]}, что хватает квот для масштабирования.
+   1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=Убедитесь]}, что хватает квот для масштабирования.
    1. Если вы планируете сократить объем вычислительных ресурсов, то убедитесь, что итогового объема ресурсов в группе worker-узлов будет достаточно для размещения рабочей нагрузки.
    1. Убедитесь, что для рабочей нагрузки настроена репликация и реплики распределены по нескольким worker-узлам из группы узлов.
 
@@ -253,7 +253,7 @@
 
 1. {linkto(../../concepts/scale#k8s-scale)[text=Изучите, как работает механизм горизонтального масштабирования]}.
 
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#project-view-quotas)[text=Убедитесь]}, что хватает квот для масштабирования.
+1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=Убедитесь]}, что хватает квот для масштабирования.
 
 1. Выполните масштабирование:
 
@@ -329,7 +329,7 @@
 
 1. {linkto(../../concepts/scale#k8s-scale)[text=Изучите, как работает механизм горизонтального масштабирования]}.
 
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#project-view-quotas)[text=Убедитесь]}, что хватает квот для масштабирования.
+1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=Убедитесь]}, что хватает квот для масштабирования.
 
 1. Настройте автоматическое масштабирование:
 

@@ -1,7 +1,7 @@
 {
   "title": "Project management",
-  "shortDescription": "Change of owner, increase of quotas, transfer of objects and other operations",
-  "metaDescription": "Change of owner, increase of quotas, transfer of objects and other operations",
+  "shortDescription": "Getting project ID, change of owner, conservation and other operations",
+  "metaDescription": "Change of owner, conservation, deletion and other operations with projects.",
   "sectionTitle": "Project management",
   "icon": "",
   "weight": 1,

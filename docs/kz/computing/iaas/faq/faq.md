@@ -44,7 +44,7 @@ CPU мен RAM арақатынасы `1:1` немесе одан төмен к�
 
 {cut(ВМ құру кезінде квоталар жетіспейді)}
 
-Жобадағы ресурстарды босатыңыз немесе квоталарды {linkto(../../../tools-for-using-services/account/instructions/project-settings/manage#project-increase-quota)[text=арттырыңыз]}.
+Жобадағы ресурстарды босатыңыз немесе квоталарды {linkto(../../../tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=арттырыңыз]}.
 
 {/cut}
 

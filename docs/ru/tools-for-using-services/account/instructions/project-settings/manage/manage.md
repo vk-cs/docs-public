@@ -71,9 +71,15 @@
 
 У проекта может быть только один владелец. После назначения владельцем другого пользователя вы поменяетесь с ним {linkto(../../../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions)[text=ролями]}.
 
+Перед сменой владельца убедитесь, что новый владелец {linkto(../../../../../access/iam/instructions/access-manage#iam-access-manage)[text=добавлен в список участников проекта]} и принял приглашение: в списке у него должен отображаться статус активации **Да**.
+
+При необходимости отвяжите от проекта карту оплаты, обратившись в [техническую поддержку](/ru/contacts).
+
 {note:info}
 Смена владельца возможна при любом состоянии баланса проекта.
 {/note}
+
+Чтобы сменить владельца проекта:
 
 {tabs}
 
@@ -81,37 +87,18 @@
 
 1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
 
-1. Выполните подготовительные шаги:
-
-   1. При необходимости отвяжите от проекта карту оплаты, обратившись в [техническую поддержку](/ru/contacts).
-   1. Убедитесь, что пользователь, которого вы хотите сделать владельцем:
-
-      - Добавлен в {linkto(../../../../../access/iam/instructions/access-manage#iam-access-manage)[text=список участников]} и принял приглашение в проект.
-
-        В этом случае он отображается в списке со статусом активации **Да**.
-
-      - (Опционально) Имеет в проекте роль суперадминистратора, администратора проекта или администратора пользователей (IAM).
-
-        Это позволит проконтролировать смену ролей после того, как вы перестанете быть владельцем.
-
-      - Согласен принять проект.
-
-        Передача проекта возможна только с согласия нового владельца.
-
-1. Обратитесь в [техническую поддержку](/ru/contacts) от имени текущего владельца, сообщите следующие данные:
+1. Обратитесь в [техническую поддержку](/ru/contacts) от имени текущего владельца проекта и укажите:
 
    - {linkto(#project-pid-view)[text=идентификатор]} проекта (PID);
    - почту нового владельца.
 
-1. (Опционально) Проверьте смену ролей в {linkto(../../../../../access/iam/instructions/access-manage#iam-access-manage)[text=списке участников]} проекта.
-
-{note:info}
-Новому владельцу может потребоваться {linkto(../../../../../intro/billing/instructions/add-card#billing-add-card-bind)[text=привязать карту оплаты]}, если у проекта нет привязанной карты, и {linkto(../../../../../intro/onboarding/account/create-account#onboarding-create-account-confirm-phone)[text=подтвердить номер телефона]}.
-{/note}
+1. Убедитесь, что владелец проекта изменился. Для этого {linkto(../../../../../access/iam/instructions/access-manage#iam-access-manage-view-user)[text=откройте]} список участников проекта и проверьте, что роль **Владелец проекта** назначена новому владельцу. Если у нового владельца роль суперадминистратора, администратора проекта или администратора пользователей (IAM), он сможет проверить свою и вашу роли по тому же принципу.
 
 {/tab}
 
 {/tabs}
+
+Новому владельцу может потребоваться {linkto(../../../../../intro/billing/instructions/add-card#billing-add-card-bind)[text=привязать карту оплаты]}, если у проекта нет привязанной карты, и {linkto(../../../../../intro/onboarding/account/create-account#onboarding-create-account-confirm-phone)[text=подтвердить номер телефона]}.
 
 {/ifdef}
 
@@ -154,241 +141,7 @@
 
 Вы сможете расконсервировать проект спустя любой период времени, загрузив в него сохраненные данные и восстановив инфраструктуру.
 
-## {heading(Просмотр квот проекта)[id=project-view-quotas]}
-
 {ifdef(public)}
-{tabs}
-
-{tab(Личный кабинет)}
-{/ifdef}
-
-Квоты на наиболее часто используемые ресурсы отображаются на главной странице {ifdef(public)}[личного кабинета](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../lk-entry#tools-account-lk-entry)[text=личного кабинета]}{/ifndef}.
-
-{ifndef(public)}
-{note:info}
-Для LLD-дисков (тип диска `ef-nvme`) действуют отдельные квоты — на количество таких дисков и их суммарный объем. Создание и увеличение размера LLD-дисков проверяется по этим квотам и одновременно по общим квотам дисков (количество всех дисков проекта и их суммарный объем).
-{/note}
-{/ifndef}
-
-Чтобы увидеть более полный список квот и узнать подробную информацию о каждой квоте из списка:
-
-{ifdef(public)}
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-{/ifdef}
-
-{include(../../../../../_includes/_project_quotas.md)[tags=manage]}
-
-{ifdef(public)}
-Расширенный список квот для проекта можно получить через OpenStack CLI. Информация обо всех квотах и возможностях их увеличения в разделе {linkto(../../../concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Квоты и лимиты]}.
-
-{/tab}
-
-{tab(OpenStack CLI)}
-
-Чтобы получить расширенный список квот для проекта:
-
-1. Убедитесь, что клиент OpenStack {linkto(../../../../cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
-1. Введите в консоли команду:
-
-   ```console
-   openstack quota show
-   ```
-
-   {cut(Пример вывода команды для региона Москва)}
-
-   ```console
-   +----------------------------+--------------------------------------------------+
-   | Field                      | Value                                            |
-   +----------------------------+--------------------------------------------------+
-   | backup-gigabytes           | -1                                               |
-   | backups                    | 400                                              |
-   | cores                      | 9                                                |
-   | fixed-ips                  | -1                                               |
-   | floating-ips               | 6                                                |
-   | gigabytes                  | 200                                              |
-   | gigabytes_ceph             | -1                                               |
-   | gigabytes_ceph-hdd         | -1                                               |
-   | gigabytes_ceph-ssd         | -1                                               |
-   | gigabytes_dev-ceph         | -1                                               |
-   | gigabytes_dp1              | -1                                               |
-   | gigabytes_dp1-high-iops    | 200                                              |
-   | gigabytes_dp1-local-ssd    | -1                                               |
-   | gigabytes_dp1-ssd          | -1                                               |
-   | gigabytes_ef-nvme          | -1                                               |
-   | gigabytes_high-iops        | 200                                              |
-   | gigabytes_ko1-high-iops    | 200                                              |
-   | gigabytes_ko1-local-ssd    | -1                                               |
-   | gigabytes_ko1-local-ssd-g2 | -1                                               |
-   | gigabytes_ko1-ssd          | -1                                               |
-   | gigabytes_local-ssd        | -1                                               |
-   | gigabytes_manila           | -1                                               |
-   | gigabytes_ms1              | -1                                               |
-   | gigabytes_octavia-hdd      | -1                                               |
-   | gigabytes_octavia-ssd      | -1                                               |
-   | gigabytes_perf-test        | -1                                               |
-   | gigabytes_ssd              | -1                                               |
-   | health_monitors            | -1                                               |
-   | injected-file-size         | 10240                                            |
-   | injected-files             | 5                                                |
-   | injected-path-size         | 255                                              |
-   | instances                  | 6                                                |
-   | key-pairs                  | 100                                              |
-   | l7_policies                | -1                                               |
-   | listeners                  | -1                                               |
-   | load_balancers             | 12                                               |
-   | location                   | ...                                              |
-   | networks                   | 10                                               |
-   | per-volume-gigabytes       | -1                                               |
-   | pools                      | 30                                               |
-   | ports                      | 120                                              |
-   | project                    | b5b7ffd4ef0547e5b222f44555dfXXXX                 |
-   | project_name               | mcsXXXXXXXXXX                                    |
-   | properties                 | 128                                              |
-   | ram                        | 10240                                            |
-   | rbac_policies              | 10                                               |
-   | routers                    | 12                                               |
-   | secgroup-rules             | 200                                              |
-   | secgroups                  | 12                                               |
-   | server-group-members       | 100                                              |
-   | server-groups              | 50                                               |
-   | snapshots                  | 200                                              |
-   | snapshots_ceph             | -1                                               |
-   | snapshots_ceph-hdd         | -1                                               |
-   | snapshots_ceph-ssd         | -1                                               |
-   | snapshots_dev-ceph         | -1                                               |
-   | snapshots_dp1              | -1                                               |
-   | snapshots_dp1-high-iops    | -1                                               |
-   | snapshots_dp1-local-ssd    | -1                                               |
-   | snapshots_dp1-ssd          | -1                                               |
-   | snapshots_ef-nvme          | -1                                               |
-   | snapshots_high-iops        | -1                                               |
-   | snapshots_ko1-high-iops    | -1                                               |
-   | snapshots_ko1-local-ssd    | -1                                               |
-   | snapshots_ko1-local-ssd-g2 | -1                                               |
-   | snapshots_ko1-ssd          | -1                                               |
-   | snapshots_local-ssd        | -1                                               |
-   | snapshots_manila           | -1                                               |
-   | snapshots_ms1              | -1                                               |
-   | snapshots_octavia-hdd      | -1                                               |
-   | snapshots_octavia-ssd      | -1                                               |
-   | snapshots_perf-test        | -1                                               |
-   | snapshots_ssd              | -1                                               |
-   | subnet_pools               | -1                                               |
-   | subnets                    | 10                                               |
-   | volumes                    | 10                                               |
-   | volumes_ceph               | -1                                               |
-   | volumes_ceph-hdd           | -1                                               |
-   | volumes_ceph-ssd           | -1                                               |
-   | volumes_dev-ceph           | -1                                               |
-   | volumes_dp1                | -1                                               |
-   | volumes_dp1-high-iops      | 10                                               |
-   | volumes_dp1-local-ssd      | -1                                               |
-   | volumes_dp1-ssd            | -1                                               |
-   | volumes_ef-nvme            | -1                                               |
-   | volumes_high-iops          | 10                                               |
-   | volumes_ko1-high-iops      | 10                                               |
-   | volumes_ko1-local-ssd      | -1                                               |
-   | volumes_ko1-local-ssd-g2   | -1                                               |
-   | volumes_ko1-ssd            | -1                                               |
-   | volumes_local-ssd          | -1                                               |
-   | volumes_manila             | -1                                               |
-   | volumes_ms1                | -1                                               |
-   | volumes_octavia-hdd        | -1                                               |
-   | volumes_octavia-ssd        | -1                                               |
-   | volumes_perf-test          | -1                                               |
-   | volumes_ssd                | -1                                               |
-   +----------------------------+--------------------------------------------------+
-   ```
-   {/cut}
-
-   Значение `-1` для квоты означает «не ограничено». О том, каким ресурсам соответствуют квоты из списка, читайте в разделе {linkto(../../../concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Квоты и лимиты]}.
-
-   Вы можете вывести квоты отдельно для компонентов `nova` и `cinder`:
-
-   {tabs}
-    
-   {tab(nova)}
-        
-   ```console
-   nova quota-show
-   ```
-
-   {/tab}
-    
-   {tab(cinder)}
-    
-   ```console
-   cinder quota-show <project_id>
-   ```
-
-   {/tab}
-    
-   {/tabs}
-
-   Чтобы посмотреть квоты по другим компонентам OpenStack, {linkto(../../../../cli/openstack-cli#openstack-install-package)[text=установите]} соответствующие пакеты клиента OpenStack (`manila`, `neutron` и другие) и используйте команду, специфичную для пакета. Чтобы узнать синтаксис команды, установите соответствующий пакет и выполните `<component> help quota-show`, например, `manila help quota-show`.
-
-{/tab}
-
-{/tabs}
-{/ifdef}
-
-{ifdef(private,private-pg,private-pdf,private-pg-pdf)}
-{note:info}
-Чтобы изменить квоты, обратитесь к администратору {var(cloud)}.
-{/note}
-{/ifdef}
-
-{ifdef(public)}
-## {heading(Увеличение квот проекта)[id=project-increase-quota]}
-
-Увеличение квот выполняется через специальную форму от имени пользователя с {linkto(../../../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions)[text=ролью]} владельца проекта:
-
-{tabs}
-
-{tab(Личный кабинет)}
-
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. В шапке личного кабинета нажмите на имя проекта и выберите пункт **Управление квотами**.
-1. Нажмите кнопку **Добавить квоты**. Откроется форма для увеличения квот.
-1. Если для проекта разрешено быстрое или автоматическое увеличение квот, будет доступен выбор типа запроса. Выберите один из них:
-
-   - **Быстрое увеличение квот** — увеличение квот в один клик, без согласования с менеджером.
-
-     {cut(Условия для быстрого увеличения квот)}
-
-     {include(/ru/_includes/_quotas.md)[tags=fastquota-conditions]}
-
-     {/cut}
-
-   - **Автоматическое увеличение квот** — квоты будут расширены автоматически, без согласования с менеджером. Значение каждой квоты можно увеличить не более, чем на 30% от текущего значения.
-
-     {cut(Условия для автоматического увеличения квот)}
-
-     {include(/ru/_includes/_quotas.md)[tags=autoquota-conditions]}
-
-     {/cut}
-
-   - **Дополнительные ресурсы** — запрос согласовывается с менеджером. Используйте, если автоматического увеличения квот недостаточно.
-
-   Если выбор типа запроса отсутствует, запрос на увеличение квот будет согласован с менеджером.
-
-1. Выберите ресурс, для которого необходимо увеличить квоты. Для увеличения квот на несколько типов ресурсов нажмите кнопку **Добавить еще**.
-
-   Чтобы удалить ресурс из запроса увеличения квот, нажмите на значок ![delete-icon](../../../../../assets/delete-icon.svg "inline").
-
-1. Подтвердите выбор одним из доступных способов:
-
-   - Нажмите кнопку **Отправить**. Сформируется запрос менеджеру.
-   - Нажмите кнопку **Увеличить**. Квоты будут увеличены автоматически. Доступно только для проектов с разрешенным быстрым или автоматическим увеличением квот.
-
-{/tab}
-
-{/tabs}
-
-{note:info}
-Информация об увеличении квот для участников программы GeekBrains приведена в {linkto(../../../faq#tools-account-faq)[text=Вопросах и ответах]}.
-{/note}
-
 ## {heading(Просмотр цен на услуги проекта)[id=project-prices-view]}
 
 {include(/ru/_includes/_project_prices.md)[tags=prices]}

@@ -15,7 +15,7 @@ LLD-диски и шаблоны конфигурации ВМ с поддерж
 * Если у LLD-диска есть снимки, увеличить его размер нельзя (подробнее — в разделе {linkto(../../../instructions/volumes/volumes-manage#iaas-volumes-manage-disk-size)[text=%text]}).
 * Максимальный размер диска при создании в личном кабинете — 5 ТБ (значение по умолчанию).
 * Для LLD-дисков действуют отдельные квоты — на количество таких дисков и их суммарный объем.
-  Создание и увеличение размера LLD-дисков проверяется по этим квотам и одновременно по общим квотам дисков (подробнее — в разделе {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#project-view-quotas)[text=%text]}).
+  Создание и увеличение размера LLD-дисков проверяется по этим квотам и одновременно по общим квотам дисков (подробнее — в разделе {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=%text]}).
 {ifndef(private-cert)}
 * Тип диска не поддерживается в сервисах {var(kube)} и Cloud Databases.
 {/ifndef}
