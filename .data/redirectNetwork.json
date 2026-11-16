@@ -6517,7 +6517,7 @@
   },
   {
     "source": "/en/base/iaas/vm-volumes/volume-sla",
-    "destination": "/en/computing/iaas/concepts/volume-sla",
+    "destination": "/en/computing/iaas/concepts/data-storage/volume-sla",
     "permanent": false,
     "locale": false
   },
@@ -24985,7 +24985,7 @@
   },
   {
     "source": "/en/base/iaas/concepts/new-volume-sla",
-    "destination": "/en/computing/iaas/concepts/volume-sla",
+    "destination": "/en/computing/iaas/concepts/data-storage/volume-sla",
     "permanent": false,
     "locale": false
   },
@@ -24997,7 +24997,7 @@
   },
   {
     "source": "/en/base/iaas/concepts/volume-sla",
-    "destination": "/en/computing/iaas/concepts/volume-sla",
+    "destination": "/en/computing/iaas/concepts/data-storage/volume-sla",
     "permanent": false,
     "locale": false
   },
@@ -27379,7 +27379,7 @@
   },
   {
     "source": "/en/computing/iaas/concepts/new-volume-sla",
-    "destination": "/en/computing/iaas/concepts/volume-sla",
+    "destination": "/en/computing/iaas/concepts/data-storage/volume-sla",
     "permanent": false,
     "locale": false
   },

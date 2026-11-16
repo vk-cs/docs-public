@@ -23,7 +23,7 @@ Backups are not deleted in case of hardware or service failures.
 The time it takes to create a VM backup depends on the following factors:
 
 - the amount of information on the disks connected to the VM that are backed up;
-- the [performance](/en/computing/iaas/concepts/volume-sla) of these disks.
+- the [performance](/en/computing/iaas/concepts/data-storage/volume-sla) of these disks.
 
 The time it takes to back up a database depends on its size.
 

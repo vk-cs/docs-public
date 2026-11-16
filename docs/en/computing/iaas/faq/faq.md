@@ -250,7 +250,7 @@ If these factors are missing, collect disk performance statistics using one of t
 - `disk utilization` — using [utility](https://www.cyberciti.biz/tips/linux-disk-performance-monitoring-howto.html) `iostat`;
 - `load average` — using [utility](https://www.digitalocean.com/community/tutorials/load-average-in-linux) `top`.
 
-Compare the obtained indicators with the [expected disk performance](../concepts/volume-sla) provided by the VK Cloud platform. If there are significant deviations, contact [technical support](mailto:support@mcs.mail.ru).
+Compare the obtained indicators with the [expected disk performance](../concepts/data-storage/volume-sla) provided by the VK Cloud platform. If there are significant deviations, contact [technical support](mailto:support@mcs.mail.ru).
 
 {note:info}
 
