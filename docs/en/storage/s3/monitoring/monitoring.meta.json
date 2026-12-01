@@ -1,0 +1,14 @@
+{
+  "title": "Monitoring",
+  "shortDescription": "Monitoring VK Object Storage events through Cloud Audit",
+  "metaDescription": "Monitoring VK Object Storage on the VK Cloud platform: viewing and analyzing service events in Cloud Audit, tools for searching and exporting events via the management console and API, event severity levels, and response recommendations.",
+  "sectionTitle": "Monitoring",
+  "icon": "",
+  "weight": 6,
+  "uuid": "",
+  "build": {
+    "for": [
+      "public"
+    ]
+  }
+}

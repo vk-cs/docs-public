@@ -1,0 +1,14 @@
+{
+  "title": "Мониторинг",
+  "shortDescription": "Мониторинг событий VK Object Storage через Cloud Audit",
+  "metaDescription": "Мониторинг VK Object Storage на платформе VK Cloud: просмотр и анализ событий сервиса в Cloud Audit, инструменты для поиска и выгрузки событий через личный кабинет и API, уровни важности событий и рекомендации по реагированию на них.",
+  "sectionTitle": "Мониторинг",
+  "icon": "",
+  "weight": 6,
+  "uuid": "",
+  "build": {
+    "for": [
+      "public"
+    ]
+  }
+}

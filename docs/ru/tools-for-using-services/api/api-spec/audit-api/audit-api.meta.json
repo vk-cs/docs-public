@@ -1,0 +1,14 @@
+{
+  "title": "Cloud Audit",
+  "shortDescription": "OpenAPI-спецификация сервиса Cloud Audit",
+  "metaDescription": "OpenAPI-спецификация сервиса Cloud Audit VK Cloud: методы для получения событий аудита за период, фильтрации по проекту, источнику, ресурсу и уровню важности, а также выгрузки событий в формате TSV — с описанием всех параметров запроса и полей ответа.",
+  "sectionTitle": "Cloud Audit",
+  "icon": "",
+  "weight": 10,
+  "uuid": "",
+  "build": {
+    "for": [
+      "public"
+    ]
+  }
+}
