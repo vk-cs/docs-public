@@ -1,0 +1,14 @@
+{
+  "title": "Using Argo CD",
+  "shortDescription": "How to use Argo CD with a Git repository in GitLab CE to automatically deliver an application to a cluster",
+  "metaDescription": "Learn how the GitOps approach works in a cluster with the Argo CD add-on and GitLab CE from Marketplace: connect a repository, create an Application, and verify the automatic synchronization of the cluster with Git",
+  "sectionTitle": "Using Argo CD",
+  "icon": "",
+  "weight": 10,
+  "build": {
+    "for": [
+      "public"
+    ]
+  },
+  "uuid": ""
+}

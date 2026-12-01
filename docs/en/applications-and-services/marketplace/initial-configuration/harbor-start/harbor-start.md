@@ -39,7 +39,7 @@ To deploy the Harbor service in a VK Cloud project:
 1. At the **Server parameters** step, specify the following:
 
    - **Availability zone**: select the {linkto(../../../../start/concepts/architecture#architecture-az)[text=availability zone]} where the VM will run.
-   - **Virtual machine type**: select a {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=preconfigured VM flavor]}. For testing and a small team, choose a template with 4 CPU cores and 16 GB of RAM. If you have many images or upload and scan them often, choose a template with 8 CPU cores and 32 GB of RAM.
+   - **Type of virtual machine**: select a {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=preconfigured VM flavor]}. For testing and a small team, choose a template with 4 CPU cores and 16 GB of RAM. If you have many images or upload and scan them often, choose a template with 8 CPU cores and 32 GB of RAM.
    - **Network**: select the previously created network with Internet access and a subnet with **Private DNS** disabled.
    - **Data disk size**: specify the required VM disk size in gigabytes. For testing, keep the value `100`. For a production workload, specify the total volume of images you plan to store and add spare capacity.
    - **System disk type**, **System disk size**, and **Data disk type**: keep the default values.

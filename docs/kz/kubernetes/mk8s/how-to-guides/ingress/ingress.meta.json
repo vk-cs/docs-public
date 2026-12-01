@@ -4,7 +4,7 @@
   "metaDescription": "Кластерде жайылған Kubernetes сервистеріне Ingress-контроллері немесе Canary Deployment Ingress көмегімен қолжетімділікті қалай баптау керегін біліңіз",
   "sectionTitle": "Ingress пайдалану",
   "icon": "",
-  "weight": 11,
+  "weight": 12,
   "build": {
     "for": [
       "public"

@@ -45,7 +45,7 @@ By using Monitoring for Arenadata DB, you agree to the license agreements of [Ma
 1. Specify the parameters of the VM on which the service will be deployed:
 
    - **Availability zone**: select the {linkto(../../../../start/concepts/architecture#architecture-az)[text=availability zone]} where the VM will run.
-   - **Virtual machine type**: select a {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=preconfigured VM flavor]} from the list, from `2-8` to `16-64`, where the first number is the number of CPU cores and the second is the RAM size in gigabytes.
+   - **Type of virtual machine**: select a {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=preconfigured VM flavor]} from the list, from `2-8` to `16-64`, where the first number is the number of CPU cores and the second is the RAM size in gigabytes.
    - **Network**: select the previously created network with Internet access and a subnet with **Private DNS** disabled.
 
 1. Specify the system disk and data disk parameters:

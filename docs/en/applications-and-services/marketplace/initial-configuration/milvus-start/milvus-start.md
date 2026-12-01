@@ -43,7 +43,7 @@ To deploy the Milvus service in your {var(cloud)} project:
 
       - **Network**: select the network where the VM with the deployed service will be located. If you selected the `external` placement type, choose a network with Internet access and a subnet for which the **Private DNS** option is disabled.
       - **Availability zone**: select the {linkto(../../../../start/concepts/architecture#architecture-az)[text=availability zone]} where the VM will be launched.
-      - **Virtual machine type**: select a {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=preset VM configuration]}.
+      - **Type of virtual machine**: select a {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=preset VM configuration]}.
 
    1. Specify the parameters of the system disk and the data disk.
 

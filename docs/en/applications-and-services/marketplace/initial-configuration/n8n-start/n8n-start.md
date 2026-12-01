@@ -38,7 +38,7 @@ By using n8n, you agree to the [Marketplace](../../../../start/legal/offer/priva
 
       - **Network**: create a new network or select an existing network with internet access and a subnet with **Private DNS** disabled.
       - **Availability zone**: select the {linkto(../../../../start/concepts/architecture#architecture-az)[text=availability zone]} where the VM will run.
-      - **Virtual machine type**: select a {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=pre-installed VM configuration]}. For pilot scenarios, the default configuration template is sufficient. As the number of processes and launch frequency grows, you can increase resources by {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-edit)[text=editing the plan]}.
+      - **Type of virtual machine**: select a {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=pre-installed VM configuration]}. For pilot scenarios, the default configuration template is sufficient. As the number of processes and launch frequency grows, you can increase resources by {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-edit)[text=editing the plan]}.
 
    1. Specify the parameters of the system disk and the data disk:
 

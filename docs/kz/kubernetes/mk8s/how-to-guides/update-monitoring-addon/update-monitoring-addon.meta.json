@@ -4,7 +4,7 @@
   "metaDescription": "Нұсқалары арасында үлкен айырмашылық болғанда аддонды қолмен қалай жаңартуға болады.",
   "sectionTitle": "Kube Prometheus Stack аддонын жаңарту",
   "icon": "",
-  "weight": 14,
+  "weight": 15,
   "build": {
     "for": [
       "public"

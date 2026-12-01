@@ -61,7 +61,7 @@ To deploy the VK Security Gate service in a VK Cloud project:
    1. Specify the parameters of the virtual machine on which the service will be deployed:
 
       - **Availability zone**: select the {linkto(../../../../start/concepts/architecture#architecture-az)[text=availability zone]} where the VM will run.
-      - **Virtual machine type**: select a {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=preconfigured VM flavor]}. For **VK Security Gate 200** and **VK Security Gate 500** plans, keep `STD3-16-64`: these plans require at least 16 CPU cores and 64 GB of RAM.
+      - **Type of virtual machine**: select a {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=preconfigured VM flavor]}. For **VK Security Gate 200** and **VK Security Gate 500** plans, keep `STD3-16-64`: these plans require at least 16 CPU cores and 64 GB of RAM.
       - **Network**: select the previously created network with Internet access and a subnet with **Private DNS** disabled.
 
    1. Specify the system disk and data disk parameters.

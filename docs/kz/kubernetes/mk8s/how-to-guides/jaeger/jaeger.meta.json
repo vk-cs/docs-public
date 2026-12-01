@@ -4,7 +4,7 @@
   "metaDescription": "Jaeger және HotROD демо-қосымшасының көмегімен кластерде үлестірілген трассировкалау қалай жұмыс істейтінін біліңіз.",
   "sectionTitle": "Jaeger пайдалану",
   "icon": "",
-  "weight": 12,
+  "weight": 13,
   "build": {
     "for": [
       "public"
