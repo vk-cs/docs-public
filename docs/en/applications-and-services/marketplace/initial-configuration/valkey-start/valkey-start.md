@@ -54,21 +54,21 @@ By using the Valkey service, you agree to the license agreements of [Marketplace
    {tabs}
    {tab(Single)}
 
-   - **Virtual machine type**: select a VM configuration from the list, from `2-8` to `16-64`, where the first number is the number of CPU cores and the second is the RAM size in gigabytes. For development and testing, choose `2-8`; for production workloads, choose `4-16` or higher.
+   - **Type of virtual machine**: select a VM configuration from the list, from `2-8` to `16-64`, where the first number is the number of CPU cores and the second is the RAM size in gigabytes. For development and testing, choose `2-8`; for production workloads, choose `4-16` or higher.
    - **Network**: select the previously created network with Internet access and a subnet with **Private DNS** disabled.
 
    {/tab}
    {tab(Sentinel)}
 
    - **Number of nodes**: specify how many virtual machines the system creates for your cluster. One node becomes the primary node, and the others become replicas. Nodes are distributed across the `MS1`, `ME1`, and `PA2` zones. The Sentinel monitoring service runs on each node. Specify at least `3`. To ensure fault tolerance if two nodes fail at once, specify `5`.
-   - **Virtual machine type**: select a VM configuration from the list, from `2-8` to `16-64`, where the first number is the number of CPU cores and the second is the RAM size in gigabytes. For development and testing, choose `2-8`; for production workloads, choose `4-16` or higher.
+   - **Type of virtual machine**: select a VM configuration from the list, from `2-8` to `16-64`, where the first number is the number of CPU cores and the second is the RAM size in gigabytes. For development and testing, choose `2-8`; for production workloads, choose `4-16` or higher.
    - **Network**: select the previously created network with Internet access and a subnet with **Private DNS** disabled.
 
    {/tab}
    {tab(Cluster)}
 
    - **Number of nodes**: specify how many virtual machines the system creates for your cluster. One node becomes the primary node, and the others become replicas. Nodes are distributed across the `MS1`, `ME1`, and `PA2` zones. The Sentinel monitoring service runs on each node. Specify at least `6`. To ensure fault tolerance if two shards fail at once, specify `9`.
-   - **Virtual machine type**: select a VM configuration from the list, from `2-8` to `16-64`, where the first number is the number of CPU cores and the second is the RAM size in gigabytes. For development and testing, choose `2-8`; for production workloads, choose `4-16` or higher.
+   - **Type of virtual machine**: select a VM configuration from the list, from `2-8` to `16-64`, where the first number is the number of CPU cores and the second is the RAM size in gigabytes. For development and testing, choose `2-8`; for production workloads, choose `4-16` or higher.
    - **Network**: select the previously created network with Internet access and a subnet with **Private DNS** disabled.
 
    {/tab}

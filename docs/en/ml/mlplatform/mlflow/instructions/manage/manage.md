@@ -5,7 +5,7 @@ MLflow instance management is available through your VK Cloud management console
 1. [Go to](https://cloud.vk.com/app/en) your VK Cloud management console.
 1. Go to **ML Platform** → **Instances** section.
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the instance you need and select **Change virtual machine type**.
-1. In the window that opens, select a virtual machine category to filter the list of VM flavors. More details in the [review of the Cloud Servers service](/en/computing/iaas/concepts/about#flavors).
+1. In the window that opens, select a virtual machine [category](/en/computing/iaas/concepts/vm/flavor) to filter the list of VM flavors.
 1. Select a VM flavor (CPU and RAM) in the **Type of virtual machine** box.
 1. Click the **Save** button.
 

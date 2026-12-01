@@ -4,7 +4,7 @@
   "metaDescription": "Как настроить аддон Kgateway в Managed Containers: создание Gateway и HTTPRoute, маршрутизация трафика и проверка сервиса httpbin",
   "sectionTitle": "Использование Kgateway",
   "icon": "",
-  "weight": 14,
+  "weight": 15,
   "uuid": "0ea3dbe1-5beb-4518-b898-87bfec6aab0a",
   "build": {
     "for": [

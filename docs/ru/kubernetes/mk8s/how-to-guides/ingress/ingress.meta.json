@@ -4,7 +4,7 @@
   "metaDescription": "Узнайте, как настроить доступ к развернутым в кластере Kubernetes сервисам с помощью Ingress-контроллера или Canary Deployment Ingress",
   "sectionTitle": "Использование Ingress",
   "icon": "",
-  "weight": 12,
+  "weight": 13,
   "uuid": "31930b48-58d6-4adb-8750-5b1d2f07ddfc",
   "build": {
     "for": [

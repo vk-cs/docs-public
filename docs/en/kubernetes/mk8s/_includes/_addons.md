@@ -58,6 +58,8 @@ The availability of specific add-ons depends on the [region](/en/tools-for-using
 
 For Argo CD to work correctly, it needs stable access to Git repositories that contain cluster configurations. The add-on must also have the rights to create applications in clusters that you specify through the Kubernetes [Role-Based Access Control (RBAC)](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) model. Otherwise, it might result in errors when attempting to synchronize the state of the cluster with its repository. 
 
+For more details on working with the add-on, refer to the [Using Argo CD](/en/kubernetes/mk8s/how-to-guides/argo-cd) section.
+
 {/tab}
 
 {tab(System requirements)}

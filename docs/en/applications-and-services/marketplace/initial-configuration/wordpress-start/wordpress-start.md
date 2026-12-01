@@ -37,7 +37,7 @@ After completing all the steps of this guide, you will:
 
       - **Network**: select the network where the VM with the deployed service will reside. If the `external` type is specified for WordPress, select a network with internet access and a subnet for which the **Private DNS** option is disabled.
       - **Availability zone**: select the data center where the VM will run.
-      - **Virtual machine type**: select a predefined {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=VM configuration]}.
+      - **Type of virtual machine**: select a predefined {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=VM configuration]}.
 
    1. Specify the parameters of the system disk and the data disk.
 

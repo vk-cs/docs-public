@@ -3,3 +3,4 @@
     - access the Argo CD web interface 
     - connect the Git repository that contains the configuration of the cluster
     - start manual or automatic synchronization of the cluster state with its Git repository
+1. (Optional) Read the [practical guide to using Argo CD](/en/kubernetes/mk8s/how-to-guides/argo-cd).

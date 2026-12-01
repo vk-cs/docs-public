@@ -4,7 +4,7 @@
   "metaDescription": "Руководство о том, как вручную обновить аддон Kube Prometheus Stack при большой разнице между его версиями: подготовка к обновлению, проверка работоспособности после",
   "sectionTitle": "Обновление Kube Prometheus Stack",
   "icon": "",
-  "weight": 15,
+  "weight": 16,
   "uuid": "b4ec1133-c911-43b1-a3c4-f682cb217dc4",
   "build": {
     "for": [
