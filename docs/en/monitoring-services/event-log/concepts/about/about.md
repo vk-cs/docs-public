@@ -1,3 +1,5 @@
+# {heading(About service)[id=event-log-about]}
+
 The Cloud Audit service is designed to integrate your security information and event management system (SIEM) with the VK Cloud platform. The purpose of the integration is to organize centralized collection, storage, and transmission of messages about security events that come from cloud services and VK Cloud virtual machines.
 
 The Cloud Audit service helps:

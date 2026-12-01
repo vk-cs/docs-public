@@ -1,0 +1,14 @@
+{
+  "title": "VK Object Storage оқиғалары",
+  "shortDescription": "VK Object Storage Cloud Audit сервисіне жіберетін оқиғалар",
+  "metaDescription": "VK Object Storage сервисінің Cloud Audit сервисіне жіберетін оқиғаларының толық тізімі: бакеттермен, объектілермен, қолжетімділік кілттерімен, саясаттармен, өмірлік циклмен, нұсқалармен және құрама жүктеумен жасалатын операциялар — әрбір оқиға үшін сұрау әдісі көрсетілген.",
+  "sectionTitle": "VK Object Storage оқиғалары",
+  "icon": "",
+  "weight": 6,
+  "uuid": "",
+  "build": {
+    "for": [
+      "public"
+    ]
+  }
+}

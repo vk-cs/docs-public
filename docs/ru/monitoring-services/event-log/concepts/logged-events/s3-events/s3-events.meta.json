@@ -1,0 +1,14 @@
+{
+  "title": "События VK Object Storage",
+  "shortDescription": "События, которые VK Object Storage передает в Cloud Audit",
+  "metaDescription": "Полный список событий VK Object Storage, которые передаются в сервис Cloud Audit: операции с бакетами, объектами, ключами доступа, политиками, жизненным циклом, версиями и составной загрузкой — с указанием метода запроса для каждого события.",
+  "sectionTitle": "События VK Object Storage",
+  "icon": "",
+  "weight": 6,
+  "uuid": "",
+  "build": {
+    "for": [
+      "public"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "title": "VK Object Storage events",
+  "shortDescription": "Events that VK Object Storage sends to Cloud Audit",
+  "metaDescription": "Full list of VK Object Storage events sent to the Cloud Audit service: operations with buckets, objects, access keys, policies, lifecycle, versions, and multipart upload — with the request method specified for each event.",
+  "sectionTitle": "VK Object Storage events",
+  "icon": "",
+  "weight": 6,
+  "uuid": "",
+  "build": {
+    "for": [
+      "public"
+    ]
+  }
+}
