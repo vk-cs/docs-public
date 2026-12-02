@@ -5,7 +5,7 @@
   "sectionTitle": "Мониторинг",
   "icon": "",
   "weight": 6,
-  "uuid": "",
+  "uuid": "eb557c7d-c441-4cdd-938b-c2f39a4561c0",
   "build": {
     "for": [
       "public"

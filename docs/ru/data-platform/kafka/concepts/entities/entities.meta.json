@@ -5,7 +5,7 @@
   "sectionTitle": "Принцип работы сервиса",
   "icon": "",
   "weight": 2,
-  "uuid": "",
+  "uuid": "a984fa5d-50a0-4506-bcff-e9cf12cd1a91",
   "build": {
     "for": [
       "public",

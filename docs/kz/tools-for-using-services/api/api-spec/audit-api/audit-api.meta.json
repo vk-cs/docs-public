@@ -5,7 +5,7 @@
   "sectionTitle": "Cloud Audit",
   "icon": "",
   "weight": 21,
-  "uuid": "",
+  "uuid": "05c41a63-e81f-47ba-8a52-a44f21a982f8",
   "build": {
     "for": [
       "public"

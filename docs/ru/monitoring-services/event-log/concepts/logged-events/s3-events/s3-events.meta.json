@@ -5,7 +5,7 @@
   "sectionTitle": "События VK Object Storage",
   "icon": "",
   "weight": 6,
-  "uuid": "",
+  "uuid": "5f5b3b62-5637-4b74-875b-3aac8213e20a",
   "build": {
     "for": [
       "public"

@@ -5,7 +5,7 @@
   "sectionTitle": "VK Object Storage events",
   "icon": "",
   "weight": 6,
-  "uuid": "",
+  "uuid": "5ed659bd-f7a1-4ed6-b7b6-5cbf62ffbb57",
   "build": {
     "for": [
       "public"
