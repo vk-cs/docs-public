@@ -12,9 +12,10 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 
 Кестеде Kubernetes кластерлерінің әртүрлі нұсқалары үшін компоненттердің қолдау көрсетілетін нұсқалары берілген.
 
-[cols="2,1,1,1,1,1,1", options="header"]
+[cols="2,1,1,1,1,1,1,1", options="header"]
 |===
 .^|Компонент
+.^|1.36.x
 .^|1.35.x
 .^|1.34.x, 1.33.x
 .^|1.32.x
@@ -24,6 +25,7 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 
 |[Calico](https://github.com/projectcalico/calico)
 |3.29.1
+|3.29.1
 |3.30.2
 |3.29.1
 |3.28.0
@@ -31,6 +33,7 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 |3.28.0
 
 |[CoreDNS](https://github.com/coredns/coredns)
+|1.14.6-mcs.2
 |1.14.6-mcs.2
 |1.12.3
 |1.11.3
@@ -40,6 +43,7 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 
 |[Gatekeeper](https://github.com/open-policy-agent/gatekeeper)
 |3.18.2-mcs.1
+|3.18.2-mcs.1
 |3.18.2
 |3.18.2
 |3.18.2
@@ -47,6 +51,7 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 |3.14.0
 
 |[Helm](https://github.com/helm/helm)
+|3.21.3-mcs.2
 |3.21.3-mcs.2
 |3.18.4
 |3.14.2
@@ -56,6 +61,7 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 
 |[Metrics Server](https://github.com/kubernetes-sigs/metrics-server)
 |0.9.0-mcs.2
+|0.9.0-mcs.2
 |0.7.1
 |0.7.1
 |0.7.1
@@ -63,6 +69,7 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 |0.7.1
 
 |[Shell-operator](https://github.com/flant/shell-operator)
+|![](../../../../../assets/no.svg "inline")
 |![](../../../../../assets/no.svg "inline")
 |1.0.9
 |1.0.9
@@ -124,9 +131,10 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 
 Қажетті аддондар кластерге бөлек {linkto(../../../instructions/addons/manage-addons#mk8s-manage-addons-install)[text=орнатылуы]} мүмкін. Кестеде Kubernetes кластерлерінің әртүрлі нұсқалары үшін аддондардың қолдау көрсетілетін нұсқалары берілген.
 
-[cols="2,1,1,1,1,1,1,1", options="header"]
+[cols="2,1,1,1,1,1,1,1,1", options="header"]
 |===
 .^|Аддон
+.^|1.36.x
 .^|1.35.x
 .^|1.34.x
 .^|1.33.x
@@ -141,6 +149,7 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 |9.5.0
 |9.5.0
 |9.5.0
+|9.5.0
 |![](../../../../../assets/no.svg "inline")
 |![](../../../../../assets/no.svg "inline")
 
@@ -150,10 +159,12 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 |1.16.3
 |1.16.3
 |1.16.3
+|1.16.3
 |1.12.2/1.14.2
 |1.12.2/1.14.2
 
 |cert-operator
+|1.0.0
 |1.0.0
 |1.0.0
 |1.0.0
@@ -170,8 +181,10 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 |2.2.2
 |2.2.2
 |2.2.2
+|2.2.2
 
 |[DRA Driver for NVIDIA GPUs](https://github.com/kubernetes-sigs/dra-driver-nvidia-gpu)
+|0.5.0
 |0.5.0
 |0.5.0
 |![](../../../../../assets/no.svg "inline")
@@ -186,10 +199,12 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 |2.5.0
 |2.5.0
 |2.5.0
+|2.5.0
 |![](../../../../../assets/no.svg "inline")
 |![](../../../../../assets/no.svg "inline")
 
 |[Fluent Bit](https://github.com/fluent/fluent-bit)
+|0.48.5
 |0.48.5
 |0.48.5
 |0.48.5
@@ -206,8 +221,10 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 |0.34.2
 |0.34.2
 |0.34.2
+|0.34.2
 
 |[GPU Operator](https://github.com/NVIDIA/gpu-operator)
+|24.9.0/25.10.1
 |24.9.0/25.10.1
 |24.9.0/25.10.1
 |24.9.0
@@ -217,6 +234,7 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 |24.9.0
 
 |[HAMi](https://github.com/Project-HAMi/HAMi)
+|2.10.0
 |2.10.0
 |2.10.0
 |2.10.0
@@ -233,8 +251,10 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 |4.12.1
 |4.12.1
 |4.12.1
+|4.12.1
 
 |[Istio](https://github.com/istio/istio)
+|1.29.2
 |1.29.2
 |1.29.2
 |1.29.2
@@ -249,10 +269,12 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 |3.4.0
 |3.4.0
 |3.4.0
+|3.4.0
 |0.71.4
 |0.71.4
 
 |[Kgateway](https://github.com/kgateway-dev/kgateway)
+|2.2.2
 |2.2.2
 |2.2.2
 |2.2.2
@@ -267,6 +289,7 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 |68.3.3
 |68.3.3
 |68.3.3
+|68.3.3
 |54.2.2
 |54.2.2
 
@@ -276,10 +299,12 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 |0.43.6
 |0.43.6
 |0.43.6
+|0.43.6
 |![](../../../../../assets/no.svg "inline")
 |![](../../../../../assets/no.svg "inline")
 
 |[Velero](https://github.com/vmware-tanzu/velero)
+|1.18.1
 |1.18.1
 |1.18.1
 |1.18.1

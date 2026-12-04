@@ -13,7 +13,7 @@
 {include(/kz/kubernetes/_includes/_system_comp_status.md)}
 
 {note:warn}
-Жүйелік компоненттерді басқару {linkto(../versions/version-support#mk8s-version-support)[text=1.33 нұсқасындағы]} және одан жоғары кластерлер үшін қолжетімді. Қолданыстағы кластерлер үшін бұл функционалдылық кластер нұсқасын {linkto(../../instructions/update#mk8s-update)[text=жаңартқаннан]} кейін ғана пайда болады.
+Жүйелік компоненттерді басқару {linkto(../versions/version-support#mk8s-version-support)[text=1.33 нұсқасындағы]} және одан жоғары кластерлер үшін қолжетімді.
 {/note}
 
 ## {heading(Қолжетімді жүйелік компоненттер)[id=mk8s-system-components-available]}

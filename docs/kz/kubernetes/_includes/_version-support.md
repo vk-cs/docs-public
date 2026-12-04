@@ -2,6 +2,7 @@
 
 Қазіргі уақытта VK Cloud жүйесіндегі Kubernetes aaS сервисінде Kubernetes-тің келесі нұсқалары қолжетімді:
 
+- 1.36.5
 - 1.35.6
 - 1.34.2
 - 1.33.3
@@ -26,6 +27,11 @@ Kubernetes нұсқасын қолдау тоқтатылғанға дейін 3
 |Ресми релиз күні
 |VK релизіндегі Kubernetes aaS
 |VK релизіндегі Kubernetes aaS қолдауының аяқталуы
+
+|1.36.5
+|22.04.2026
+|22.12.2026
+|22.02.2028
 
 |1.35.6
 |17.12.2025
@@ -144,7 +150,7 @@ Kubernetes нұсқасын қолдау тоқтатылғанға дейін 3
 [cols="2,1,1,1,1", options="header"]
 |===
 |Атауы
-|1.35.х–1.27.x
+|1.36.х–1.27.x
 |1.26.x–1.24.x
 |1.23.x–1.21.4
 |1.20.x–1.17.x
@@ -219,6 +225,10 @@ Kubernetes нұсқасын қолдау тоқтатылғанға дейін 3
 |Kubernetes нұсқасы
 |Kubernetes-тегі өзгерістер
 |Kubernetes aaS сервисіндегі өзгерістер
+
+|1.36.5
+|[Kubernetes v1.36: ハル (Haru)](https://kubernetes.io/blog/2026/04/22/kubernetes-v1-36-release/)
+|![](../../../../../assets/no.svg "inline")
 
 |1.35.6
 |[Kubernetes v1.35: Timbernetes](https://kubernetes.io/blog/2025/12/17/kubernetes-v1-35-release/)

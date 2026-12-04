@@ -2,6 +2,7 @@
 
 В данный момент в Kubernetes aaS от {var(cloud)} доступны следующие версии Kubernetes:
 
+- 1.36.5
 - 1.35.6
 - 1.34.2
 - 1.33.3
@@ -26,6 +27,11 @@
 |Официальная дата релиза
 |Kubernetes aaS от VK релиз
 |Kubernetes aaS от VK завершение поддержки
+
+|1.36.5
+|22.04.2026
+|22.12.2026
+|22.02.2028
 
 |1.35.6
 |17.12.2025
@@ -144,7 +150,7 @@
 [cols="2,1,1,1,1", options="header"]
 |===
 |Название
-|1.35.х–1.27.x
+|1.36.х–1.27.x
 |1.26.x–1.24.x
 |1.23.x–1.21.4
 |1.20.x–1.17.x
@@ -219,6 +225,10 @@
 |Версия Kubernetes
 |Изменения в Kubernetes
 |Изменения в сервисе Kubernetes aaS
+
+|1.36.5
+|[Kubernetes v1.36: ハル (Haru)](https://kubernetes.io/blog/2026/04/22/kubernetes-v1-36-release/)
+|![](../../../../../assets/no.svg "inline")
 
 |1.35.6
 |[Kubernetes v1.35: Timbernetes](https://kubernetes.io/blog/2025/12/17/kubernetes-v1-35-release/)

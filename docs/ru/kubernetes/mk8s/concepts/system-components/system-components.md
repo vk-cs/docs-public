@@ -9,7 +9,7 @@
 {include(/ru/kubernetes/_includes/_system_comp_status.md)}
 
 {note:warn}
-Управление системными компонентами доступно для кластеров {linkto(../versions/version-support#mk8s-version-support)[text=версии 1.33]} и выше. Для уже существующих кластеров функциональность появится только после {linkto(../../instructions/update#mk8s-update)[text=обновления]} версии кластера.
+Управление системными компонентами доступно для кластеров {linkto(../versions/version-support#mk8s-version-support)[text=версии 1.33]} и выше.
 {/note}
 
 ## {heading(Доступные системные компоненты)[id=mk8s-system-components-available]}
