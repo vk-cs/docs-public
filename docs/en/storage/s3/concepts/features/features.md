@@ -313,3 +313,32 @@ The AWS S3 API methods implemented in {var(s3)} are listed in {linkto(#tab_aws_s
 {ifdef(s3-pdf)}
 {/caption}
 {/ifdef}
+
+{ifdef(s3-pdf)}
+The API methods unique to {var(s3)} are listed in {linkto(#tab_s3_api)[text=table %number]}.
+
+{caption(Table {counter(table)[id=numb_tab_s3_api]} — API methods unique to {var(s3)})[align=right;position=above;id=tab_s3_api;number={const(numb_tab_s3_api)}]}
+{/ifdef}
+{ifndef(s3-pdf)}
+{cut(API methods unique to {var(s3)})}
+{/ifndef}
+[cols="1,2",options="header"]
+|===
+|Method
+|Description
+
+|`CreatePrefixKey`
+|Creates a user with prefix access keys for accessing objects with the specified prefix
+
+|`ListPrefixKeys`
+|Returns a list of users with prefix access keys
+
+|`DeletePrefixKey`
+|Deletes prefix access keys together with the user
+|===
+{ifndef(s3-pdf)}
+{/cut}
+{/ifndef}
+{ifdef(s3-pdf)}
+{/caption}
+{/ifdef}

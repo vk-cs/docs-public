@@ -23,4 +23,11 @@ A bucket access key is a pair consisting of a public key identifier (Access Key 
 
 When adding an access key to a bucket, you can specify {linkto(../../../concepts/about#s3-concepts-about-object-key)[text=a prefix to the object name]} as a parameter, which {var(s3)} interprets as a directory name in the bucket. Such a key is called a prefix access key. A prefix key provides access only to objects in the bucket directory specified by the prefix. A key created without a prefix provides access to all objects in the bucket.
 
-Like keys tied to an account, bucket access keys allow working with objects in the bucket via CLI, API or file managers. You can manage bucket access keys {linkto(../../../instructions/access-management/bucket-keys#s3-instructions-bucket-keys)[text=via the management console]}{ifdef(s3,s3-pdf)} IAM Only{/ifdef} or {ifdef(public)}{linkto(../../../api/pak#s3-api-pak)[text=using the API]}{/ifdef}{ifdef(s3,s3-pdf)}using the API{/ifdef}.
+The following limitations apply when working with prefix access keys:
+
+- The user will only get access to the objects in their bucket and to buckets whose path starts with that user's prefix.
+- The secret key (Secret Key) is available only at creation. Save it: it cannot be retrieved again.
+- A user created with prefix access keys can be linked to only one bucket.
+- A user can have only one pair of prefix access keys.
+
+To simplify the use of prefix access keys, it is recommended to give users names related to the prefix they are granted access by. For example: `username = user/folder1/file1`, `prefix = folder1/file1`.

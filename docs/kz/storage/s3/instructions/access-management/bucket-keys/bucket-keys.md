@@ -44,6 +44,46 @@
 
 {/tab}
 
+{tab(API)}
+
+Сервистің {linkto(../../../api/pak#api-spec-s3-pak-create)[text=REST API-нің]} `CreatePrefixKey` әдісін пайдаланыңыз.
+
+{/tab}
+
+{/tabs}
+
+## {heading(Қол жеткізу кілттерін көру)[id=s3-instructions-bucket-keys-view]}
+
+{tabs}
+
+{tab(Жеке кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
+
+{ifdef(public)}
+
+1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+
+{/ifdef}
+
+{ifdef(s3,s3-pdf)}
+
+1. IAM Only жеке кабинетіне {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=кіріңіз]}.
+
+{/ifdef}
+
+1. Қажетті бакет орналасқан жобаны таңдаңыз.
+1. **Object Storage** → **Бакеттер** бөліміне өтіңіз.
+1. Қажетті бакеттің атауын басып, **Кілттер** қойындысына өтіңіз.
+
+**Кілттер** қойындысында бакетке қосылған қол жеткізу кілттерінің тізімі көрсетіледі.
+
+{/tab}
+
+{tab(API)}
+
+Сервистің {linkto(../../../api/pak#api-spec-s3-pak-list)[text=REST API-нің]} `ListPrefixKeys` әдісін пайдаланыңыз.
+
+{/tab}
+
 {/tabs}
 
 ## {heading(Қол жеткізу кілттерін жою)[id=s3-instructions-bucket-keys-delete]}
@@ -75,6 +115,12 @@
    - Кілтті құсбелгі арқылы таңдап, содан кейін ![trash-icon](../../../assets/trash-icon.svg "inline") **Жою** түймесін басыңыз.
 
 1. Жоюды растаңыз.
+
+{/tab}
+
+{tab(API)}
+
+Сервистің {linkto(../../../api/pak#api-spec-s3-pak-delete)[text=REST API-нің]} `DeletePrefixKey` әдісін пайдаланыңыз.
 
 {/tab}
 

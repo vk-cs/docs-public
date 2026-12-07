@@ -42,6 +42,46 @@
 
 {/tab}
 
+{tab(API)}
+
+Воспользуйтесь методом `CreatePrefixKey` {linkto(../../../api/pak#api-spec-s3-pak-create)[text=REST API сервиса]}.
+
+{/tab}
+
+{/tabs}
+
+## {heading(Просмотр ключей доступа)[id=s3-instructions-bucket-keys-view]}
+
+{tabs}
+
+{tab(Личный кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
+
+{ifdef(public)}
+
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
+
+{/ifdef}
+
+{ifdef(s3,s3-pdf)}
+
+1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Войдите]} в личный кабинет IAM Only.
+
+{/ifdef}
+
+1. Выберите проект, в котором находится нужный бакет.
+1. Перейдите в раздел **Object Storage** → **Бакеты**.
+1. Нажмите на имя нужного бакета и перейдите на вкладку **Ключи**.
+
+На вкладке **Ключи** отображается список ключей доступа, добавленных в бакет.
+
+{/tab}
+
+{tab(API)}
+
+Воспользуйтесь методом `ListPrefixKeys` {linkto(../../../api/pak#api-spec-s3-pak-list)[text=REST API сервиса]}.
+
+{/tab}
+
 {/tabs}
 
 ## {heading(Удаление ключей доступа)[id=s3-instructions-bucket-keys-delete]}
@@ -73,6 +113,12 @@
    - Выберите ключ с помощью флажка, затем нажмите кнопку ![trash-icon](../../../assets/trash-icon.svg "inline") **Удалить**.
 
 1. Подтвердите удаление.
+
+{/tab}
+
+{tab(API)}
+
+Воспользуйтесь методом `DeletePrefixKey` {linkto(../../../api/pak#api-spec-s3-pak-delete)[text=REST API сервиса]}.
 
 {/tab}
 

@@ -1,27 +1,18 @@
-## {heading(Общая информация)[id=api-spec-s3-pak-general]}
+Доступные методы для работы с префиксными ключами:
 
-Префиксные ключи (prefix access keys) позволяют создать пользователей, для которых доступ ограничен по определенному пути. Данные пользователи привязываются к бакетам, относительно которых работает их префикс. При работе с префиксными ключами существуют следующие ограничения:
+- {linkto(#api-spec-s3-pak-create)[text=%text]} — создать префиксные ключи;
+- {linkto(#api-spec-s3-pak-list)[text=%text]} — получить список префиксных ключей;
+- {linkto(#api-spec-s3-pak-delete)[text=%text]} — удалить префиксные ключи.
 
-- пользователь может быть привязан только к 1 бакету (при создании);
-- пользователь не будет иметь доступ к другим бакетам и содержанию своего бакета, для которого путь не будет начинаться с префикса данного пользователя;
-- ключи доступа можно получить только при создании;
-- у пользователя может быть только 1 пара ключей;
-- для упрощения использования рекомендуется называть пользователей связанно с префиксом, по которому они имеют доступ. Например username = user/folder1/file1; prefix = folder1/file1.
+Ограничения по работе с префиксными ключами описаны в разделе {ifdef(public)}{linkto(../../../../../storage/s3/concepts/access/account-and-keys#s3-concepts-account-and-keys-bucket-access-keys)[text=Ключи доступа к бакету]}{/ifdef}{ifdef(s3,s3-pdf)}{linkto(../../concepts/access/account-and-keys#s3-concepts-account-and-keys-bucket-access-keys)[text=Ключи доступа к бакету]}{/ifdef}.
 
-## {heading(Создание префиксных ключей)[id=api-spec-s3-pak-create]}
+## {heading(CreatePrefixKey)[id=api-spec-s3-pak-create]}
 
-**Поддерживаемые методы PAK**
+Операция `PUT` создает пользователя с префиксными ключами для доступа по определенному пути. У одного пользователя может быть только одна пара префиксных ключей.
 
-- `CreatePrefixKey`;
-- `ListPrefixKeys`;
-- `DeletePrefixKey`.
+Пример запроса:
 
-**Описание**
-
-Создание пользователя `examplename` с префиксными ключами для доступа по пути `exampleprefix`. У одного такого пользователя может быть только одна пара префиксных ключей
-
-**Запрос**
-
+{ifdef(public)}
 ```curl
 PUT /?pak&username=examplename&prefix=exampleprefix HTTP/1.1
 Host: bucketName.hb.ru-msk.vkcloud-storage.ru
@@ -29,13 +20,25 @@ Date: Wed, 14 Feb 2018 11:21:57 GMT
 Authorization: authorization string
 Connection: close
 ```
+{/ifdef}
+{ifdef(s3,s3-pdf)}
+```curl
+PUT /?pak&username=examplename&prefix=exampleprefix HTTP/1.1
+Host: bucketName.<ENDPOINT_HOSTNAME>
+Date: Wed, 14 Feb 2018 11:21:57 GMT
+Authorization: authorization string
+Connection: close
+```
 
-**Параметры запроса**
+Здесь `<ENDPOINT_HOSTNAME>` — имя хоста, которое используется в вашей инсталляции {var(s3)}.
+{/ifdef}
+
+Параметры запроса:
 
 - `username` — пользователь, которому будут принадлежать ключи;
-- `prefix` — префикс пути, который будет доступен по данным ключам.
+- `prefix` — префикс пути, который будет доступен по этим ключам.
 
-**Ответ**
+Пример ответа:
 
 ```curl
 HTTP/1.1 200 OK
@@ -56,18 +59,25 @@ X-req-id: 2NrqrYuki
 </CreatePrefixKeyResult>
 ```
 
-**Описание XML-элементов**
+Описание XML-элементов:
 
 - `BucketName` — имя бакета.
-- `Prefix` — префикс пути, который будет доступен по данным ключам.
+- `Prefix` — префикс пути, который будет доступен по этим ключам.
 - `UserName` — пользователь, которому принадлежат ключи.
 - `SecretKey` — секретный ключ, возвращается только при создании, получить ключ впоследствии невозможно.
 - `AccessKey` — публичный ключ.
 
-## {heading(Список префиксных пользователей)[id=api-spec-s3-pak-list]}
+{ifdef(s3,s3-pdf)}
+Описание типа данных `CreatePrefixKeyResult` приведено в разделе {linkto(../../concepts/xml-specs#s3-concepts-xml-specs-create-prefix-key-result)[text=Описание типов данных]}.
+{/ifdef}
 
-**Запросы**
+## {heading(ListPrefixKeys)[id=api-spec-s3-pak-list]}
 
+Операция `GET` возвращает список пользователей с префиксными ключами бакета.
+
+Пример запроса:
+
+{ifdef(public)}
 ```curl
 GET /?pak&marker=prefix&max-keys=2&name-prefix=prefix HTTP/1.1
 Authorization: authorization string
@@ -75,14 +85,26 @@ Connection: close
 Date: Wed, 14 Feb 2018 12:28:10 GMT
 Host: bucketName.hb.ru-msk.vkcloud-storage.ru
 ```
+{/ifdef}
+{ifdef(s3,s3-pdf)}
+```curl
+GET /?pak&marker=prefix&max-keys=2&name-prefix=prefix HTTP/1.1
+Authorization: authorization string
+Connection: close
+Date: Wed, 14 Feb 2018 12:28:10 GMT
+Host: bucketName.<ENDPOINT_HOSTNAME>
+```
 
-**Параметры запроса**
+Здесь `<ENDPOINT_HOSTNAME>` — имя хоста, которое используется в вашей инсталляции {var(s3)}.
+{/ifdef}
 
-- `max-keys` — максимальное количество элементов в листинге optional.
-- `name-prefix` — префикс по именам пользователей optional.
-- `marker` — имя или часть имени пользователя с которого начнется листинг optional.
+Параметры запроса:
 
-**Ответ**
+- `max-keys` — максимальное количество элементов в листинге (опционально);
+- `name-prefix` — префикс по именам пользователей (опционально);
+- `marker` — имя или часть имени пользователя, с которого начнется листинг (опционально).
+
+Пример ответа:
 
 ```curl
 HTTP/1.1 200 OK
@@ -104,43 +126,68 @@ X-req-id: 35RBZWzAX
     <Contents>
           <UserName>prefixusers/prefix/for1</UserName>
           <Prefix>prefix/for1</Prefix>
+          <AccessKey>6hGka6NefpEoNse4xJOEx3</AccessKey>
+          <Enabled>true</Enabled>
     </Contents>
     <Contents>
           <UserName>prefixusers/prefix/for2</UserName>
           <Prefix>prefix/for2</Prefix>
+          <AccessKey>2aDbqz8LjgqPttf5yKPFz1</AccessKey>
+          <Enabled>true</Enabled>
      </Contents>
 </ListPrefixKeysResult>
 ```
 
-**Описание XML-элементов**
+Описание XML-элементов:
 
 - `BucketName` — имя бакета.
 - `IsTruncated` — `true`, если выведена только часть префиксных пользователей.
-- `Marker` — имя или часть имени пользователя с которого начнется листинг.
+- `Marker` — имя или часть имени пользователя, с которого начнется листинг.
 - `NamePrefix` — префикс по именам пользователей.
 - `MaxKeys` — максимальное количество элементов в листинге.
 - `Contents` — блок, содержащий пользователя.
 - `UserName` — имя пользователя.
 - `Prefix` — префикс, по которому доступны данные для этого пользователя.
+- `AccessKey` — публичный ключ. Секретный ключ не возвращается.
+- `Enabled` — статус ключа доступа: `true` — включен, `false` — отключен.
 
-## {heading(Удаление префиксного ключа у пользователя)[id=api-spec-s3-pak-delete]}
+{ifdef(s3,s3-pdf)}
+Описание типа данных `ListPrefixKeysResult` приведено в разделе {linkto(../../concepts/xml-specs#s3-concepts-xml-specs-list-prefix-keys-result)[text=Описание типов данных]}.
+{/ifdef}
 
-**Запрос**
+## {heading(DeletePrefixKey)[id=api-spec-s3-pak-delete]}
 
+Операция `DELETE` удаляет префиксные ключи вместе с пользователем.
+
+Пример запроса:
+
+{ifdef(public)}
 ```curl
 DELETE /?pak&prefix=prefix/for1&username=prefixusers/prefix/for1 HTTP/1.1
 Authorization: authorization string
 Connection: close
 Date: Wed, 14 Feb 2018 13:05:31 GMT
-Host:  bucketName.hb.ru-msk.vkcloud-storage.ru
+Host: bucketName.hb.ru-msk.vkcloud-storage.ru
+```
+{/ifdef}
+{ifdef(s3,s3-pdf)}
+```curl
+DELETE /?pak&prefix=prefix/for1&username=prefixusers/prefix/for1 HTTP/1.1
+Authorization: authorization string
+Connection: close
+Date: Wed, 14 Feb 2018 13:05:31 GMT
+Host: bucketName.<ENDPOINT_HOSTNAME>
 ```
 
-**Параметры запроса**
+Здесь `<ENDPOINT_HOSTNAME>` — имя хоста, которое используется в вашей инсталляции {var(s3)}.
+{/ifdef}
 
-- `username` — имя пользователя.
-- `prefix` — путь, по которому доступны объекты для данного пользователя optional.
+Параметры запроса:
 
-**Ответ**
+- `username` — имя пользователя;
+- `prefix` — путь, по которому доступны объекты для этого пользователя (опционально).
+
+Пример ответа:
 
 ```curl
 HTTP/1.1 200 OK
@@ -159,7 +206,11 @@ X-req-id: 33yVonNmQ
 </DeletePrefixKeyResult>
 ```
 
-**Описание XML-элементов**
+Описание XML-элементов:
 
-- `Prefix` — префикс пути, который будет доступен по данным ключам.
+- `Prefix` — префикс пути, который будет доступен по этим ключам.
 - `UserName` — пользователь, которому принадлежат ключи.
+
+{ifdef(s3,s3-pdf)}
+Описание типа данных `DeletePrefixKeyResult` приведено в разделе {linkto(../../concepts/xml-specs#s3-concepts-xml-specs-delete-prefix-key-result)[text=Описание типов данных]}.
+{/ifdef}

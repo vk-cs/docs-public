@@ -938,6 +938,16 @@ ListPrefixKeysResult деректер түрлерінің сипаттамас�
 |Осы пайдаланушы үшін деректер қолжетімді префикс
 |String
 | ![](../../assets/no.svg "inline")
+
+|AccessKey
+|Жария кілт. Құпия кілт қайтарылмайды
+|Array of String
+| ![](../../assets/no.svg "inline")
+
+|Enabled
+|Кілт күйі: `true` — қосылған, `false` — өшірілген
+|Array of Boolean
+| ![](../../assets/no.svg "inline")
 |===
 {ifdef(s3-pdf)}
 {/caption}

@@ -1,28 +1,19 @@
-## {heading(Жалпы ақпарат)[id=api-spec-s3-pak-general]}
+Префикстік кілттермен жұмыс істеуге арналған қолжетімді әдістер:
+
+- {linkto(#api-spec-s3-pak-create)[text=%text]} — префикстік кілттерді жасау;
+- {linkto(#api-spec-s3-pak-list)[text=%text]} — префикстік кілттер тізімін алу;
+- {linkto(#api-spec-s3-pak-delete)[text=%text]} — префикстік кілттерді жою.
+
+Префикстік кілттермен жұмыс істеудегі шектеулер {ifdef(public)}{linkto(/kz/storage/s3/concepts/access/account-and-keys#s3-concepts-account-and-keys-bucket-access-keys)[text=Бакетке қол жеткізу кілттері]}{/ifdef}{ifdef(s3,s3-pdf)}{linkto(../../concepts/access/account-and-keys#s3-concepts-account-and-keys-bucket-access-keys)[text=Бакетке қол жеткізу кілттері]}{/ifdef} бөлімінде сипатталған.
+
+## {heading(CreatePrefixKey)[id=api-spec-s3-pak-create]}
 
 {include(/kz/_includes/_translated_by_ai_kz.md)}
-Префикстік кілттер (prefix access keys) белгілі бір жол бойынша қол жеткізуі шектелген пайдаланушыларды жасауға мүмкіндік береді. Бұл пайдаланушылар өз префиксі жұмыс істейтін бакеттерге байланыстырылған. Префикстік кілттермен жұмыс істегенде келесі шектеулер бар:
+`PUT` операциясы белгілі бір жол бойынша қолжетімділік үшін префикстік кілттері бар пайдаланушыны жасайды. Бір пайдаланушыда префикстік кілттердің тек бір жұбы ғана болуы мүмкін.
 
-- пайдаланушы тек 1 бакетке ғана байланыстырылуы мүмкін (жасау кезінде);
-- пайдаланушы басқа бакеттерге және өз бакетінің мазмұнына (егер жол осы пайдаланушының префиксінен басталмаса) қол жеткізе алмайды;
-- қол жеткізу кілттерін тек жасау кезінде ғана алуға болады;
-- пайдаланушыда тек 1 жұп кілт болуы мүмкін;
-- пайдалануды жеңілдету үшін пайдаланушыларды олардың қол жеткізетін префиксімен байланыстырып атау ұсынылады. Мысалы username = user/folder1/file1; prefix = folder1/file1.
+Сұрау мысалы:
 
-## {heading(Префикстік кілттерді жасау)[id=api-spec-s3-pak-create]}
-
-**PAK қолдайтын әдістер**
-
-- `CreatePrefixKey`;
-- `ListPrefixKeys`;
-- `DeletePrefixKey`.
-
-**Сипаттама**
-
-`exampleprefix` жолы бойынша қол жеткізу үшін префикстік кілттері бар `examplename` пайдаланушысын жасау. Мұндай пайдаланушыда префикстік кілттердің тек бір жұбы ғана болуы мүмкін
-
-**Сұрау**
-
+{ifdef(public)}
 ```curl
 PUT /?pak&username=examplename&prefix=exampleprefix HTTP/1.1
 Host: bucketName.hb.ru-msk.vkcloud-storage.ru
@@ -30,13 +21,25 @@ Date: Wed, 14 Feb 2018 11:21:57 GMT
 Authorization: authorization string
 Connection: close
 ```
+{/ifdef}
+{ifdef(s3,s3-pdf)}
+```curl
+PUT /?pak&username=examplename&prefix=exampleprefix HTTP/1.1
+Host: bucketName.<ENDPOINT_HOSTNAME>
+Date: Wed, 14 Feb 2018 11:21:57 GMT
+Authorization: authorization string
+Connection: close
+```
 
-**Сұрау параметрлері**
+Мұнда `<ENDPOINT_HOSTNAME>` — сіздің {var(s3)} инсталляцияңызда қолданылатын хост атауы.
+{/ifdef}
+
+Сұрау параметрлері:
 
 - `username` — кілттер тиесілі болатын пайдаланушы;
 - `prefix` — осы кілттер арқылы қолжетімді болатын жол префиксі.
 
-**Жауап**
+Жауап мысалы:
 
 ```curl
 HTTP/1.1 200 OK
@@ -57,7 +60,7 @@ X-req-id: 2NrqrYuki
 </CreatePrefixKeyResult>
 ```
 
-**XML элементтерінің сипаттамасы**
+XML элементтерінің сипаттамасы:
 
 - `BucketName` — бакет атауы.
 - `Prefix` — осы кілттер арқылы қолжетімді болатын жол префиксі.
@@ -65,10 +68,17 @@ X-req-id: 2NrqrYuki
 - `SecretKey` — құпия кілт, тек жасау кезінде ғана қайтарылады, кейін кілтті алу мүмкін емес.
 - `AccessKey` — жария кілт.
 
-## {heading(Префикстік пайдаланушылар тізімі)[id=api-spec-s3-pak-list]}
+{ifdef(s3,s3-pdf)}
+`CreatePrefixKeyResult` деректер түрінің сипаттамасы {linkto(../../concepts/xml-specs#s3-concepts-xml-specs-create-prefix-key-result)[text=Деректер түрлерінің сипаттамасы]} бөлімінде келтірілген.
+{/ifdef}
 
-**Сұраулар**
+## {heading(ListPrefixKeys)[id=api-spec-s3-pak-list]}
 
+`GET` операциясы бакеттің префикстік кілттері бар пайдаланушылар тізімін қайтарады.
+
+Сұрау мысалы:
+
+{ifdef(public)}
 ```curl
 GET /?pak&marker=prefix&max-keys=2&name-prefix=prefix HTTP/1.1
 Authorization: authorization string
@@ -76,14 +86,26 @@ Connection: close
 Date: Wed, 14 Feb 2018 12:28:10 GMT
 Host: bucketName.hb.ru-msk.vkcloud-storage.ru
 ```
+{/ifdef}
+{ifdef(s3,s3-pdf)}
+```curl
+GET /?pak&marker=prefix&max-keys=2&name-prefix=prefix HTTP/1.1
+Authorization: authorization string
+Connection: close
+Date: Wed, 14 Feb 2018 12:28:10 GMT
+Host: bucketName.<ENDPOINT_HOSTNAME>
+```
 
-**Сұрау параметрлері**
+Мұнда `<ENDPOINT_HOSTNAME>` — сіздің {var(s3)} инсталляцияңызда қолданылатын хост атауы.
+{/ifdef}
 
-- `max-keys` — листингтегі элементтердің ең көп саны optional.
-- `name-prefix` — пайдаланушы аттары бойынша префикс optional.
-- `marker` — листинг басталатын пайдаланушы аты немесе оның бір бөлігі optional.
+Сұрау параметрлері:
 
-**Жауап**
+- `max-keys` — листингтегі элементтердің ең көп саны (міндетті емес);
+- `name-prefix` — пайдаланушы аттары бойынша префикс (міндетті емес);
+- `marker` — листинг басталатын пайдаланушы аты немесе оның бір бөлігі (міндетті емес).
+
+Жауап мысалы:
 
 ```curl
 HTTP/1.1 200 OK
@@ -105,15 +127,19 @@ X-req-id: 35RBZWzAX
     <Contents>
           <UserName>prefixusers/prefix/for1</UserName>
           <Prefix>prefix/for1</Prefix>
+          <AccessKey>6hGka6NefpEoNse4xJOEx3</AccessKey>
+          <Enabled>true</Enabled>
     </Contents>
     <Contents>
           <UserName>prefixusers/prefix/for2</UserName>
           <Prefix>prefix/for2</Prefix>
+          <AccessKey>2aDbqz8LjgqPttf5yKPFz1</AccessKey>
+          <Enabled>true</Enabled>
      </Contents>
 </ListPrefixKeysResult>
 ```
 
-**XML элементтерінің сипаттамасы**
+XML элементтерінің сипаттамасы:
 
 - `BucketName` — бакет атауы.
 - `IsTruncated` — `true`, егер префикстік пайдаланушылардың тек бір бөлігі ғана шығарылса.
@@ -123,25 +149,46 @@ X-req-id: 35RBZWzAX
 - `Contents` — пайдаланушыны қамтитын блок.
 - `UserName` — пайдаланушы аты.
 - `Prefix` — осы пайдаланушы үшін деректер қолжетімді болатын префикс.
+- `AccessKey` — жария кілт. Құпия кілт қайтарылмайды.
+- `Enabled` — кілт күйі: `true` — қосылған, `false` — өшірілген.
 
-## {heading(Пайдаланушыдағы префикстік кілтті жою)[id=api-spec-s3-pak-delete]}
+{ifdef(s3,s3-pdf)}
+`ListPrefixKeysResult` деректер түрінің сипаттамасы {linkto(../../concepts/xml-specs#s3-concepts-xml-specs-list-prefix-keys-result)[text=Деректер түрлерінің сипаттамасы]} бөлімінде келтірілген.
+{/ifdef}
 
-**Сұрау**
+## {heading(DeletePrefixKey)[id=api-spec-s3-pak-delete]}
 
+`DELETE` операциясы префикстік кілттерді пайдаланушымен бірге жояды.
+
+Сұрау мысалы:
+
+{ifdef(public)}
 ```curl
 DELETE /?pak&prefix=prefix/for1&username=prefixusers/prefix/for1 HTTP/1.1
 Authorization: authorization string
 Connection: close
 Date: Wed, 14 Feb 2018 13:05:31 GMT
-Host:  bucketName.hb.ru-msk.vkcloud-storage.ru
+Host: bucketName.hb.ru-msk.vkcloud-storage.ru
+```
+{/ifdef}
+{ifdef(s3,s3-pdf)}
+```curl
+DELETE /?pak&prefix=prefix/for1&username=prefixusers/prefix/for1 HTTP/1.1
+Authorization: authorization string
+Connection: close
+Date: Wed, 14 Feb 2018 13:05:31 GMT
+Host: bucketName.<ENDPOINT_HOSTNAME>
 ```
 
-**Сұрау параметрлері**
+Мұнда `<ENDPOINT_HOSTNAME>` — сіздің {var(s3)} инсталляцияңызда қолданылатын хост атауы.
+{/ifdef}
 
-- `username` — пайдаланушы аты.
-- `prefix` — осы пайдаланушы үшін объектілер қолжетімді болатын жол optional.
+Сұрау параметрлері:
 
-**Жауап**
+- `username` — пайдаланушы аты;
+- `prefix` — осы пайдаланушы үшін объектілер қолжетімді болатын жол (міндетті емес).
+
+Жауап мысалы:
 
 ```curl
 HTTP/1.1 200 OK
@@ -160,7 +207,11 @@ X-req-id: 33yVonNmQ
 </DeletePrefixKeyResult>
 ```
 
-**XML элементтерінің сипаттамасы**
+XML элементтерінің сипаттамасы:
 
 - `Prefix` — осы кілттер арқылы қолжетімді болатын жол префиксі.
 - `UserName` — кілттер тиесілі болатын пайдаланушы.
+
+{ifdef(s3,s3-pdf)}
+`DeletePrefixKeyResult` деректер түрінің сипаттамасы {linkto(../../concepts/xml-specs#s3-concepts-xml-specs-delete-prefix-key-result)[text=Деректер түрлерінің сипаттамасы]} бөлімінде келтірілген.
+{/ifdef}
