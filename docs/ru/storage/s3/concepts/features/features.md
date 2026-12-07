@@ -138,12 +138,12 @@
 Некоторые методы AWS S3 API в сервисе {var(s3)} не реализованы. Запросы для таких методов возвращают S3-совместимый ответ об ошибке `NotImplemented` в формате XML.
 
 {ifdef(s3-pdf)}
-Реализованные в {var(s3)} методы AWS S3 API приведены в {linkto(#tab_aws_s3_api)[text=таблице %number]}.
+Методы AWS S3 API, реализованные в {var(s3)}, приведены в {linkto(#tab_aws_s3_api)[text=таблице %number]}.
 
-{caption(Таблица {counter(table)[id=numb_tab_aws_s3_api]} — Методы AWS S3 API)[align=right;position=above;id=tab_aws_s3_api;number={const(numb_tab_aws_s3_api)}]}
+{caption(Таблица {counter(table)[id=numb_tab_aws_s3_api]} — Методы AWS S3 API, реализованные в {var(s3)})[align=right;position=above;id=tab_aws_s3_api;number={const(numb_tab_aws_s3_api)}]}
 {/ifdef}
 {ifndef(s3-pdf)}
-{cut(Реализованные в {var(s3)} методы AWS S3 API)}
+{cut(Методы AWS S3 API, реализованные в {var(s3)})}
 {/ifndef}
 [cols="1,2",options="header"]
 |===
@@ -304,6 +304,35 @@
 
 |`DeleteBucketNotificationConfiguration`
 |Удаляет конфигурацию уведомлений у бакета
+|===
+{ifndef(s3-pdf)}
+{/cut}
+{/ifndef}
+{ifdef(s3-pdf)}
+{/caption}
+{/ifdef}
+
+{ifdef(s3-pdf)}
+Методы API, уникальные для {var(s3)}, приведены в {linkto(#tab_s3_api)[text=таблице %number]}.
+
+{caption(Таблица {counter(table)[id=numb_tab_s3_api]} — Методы API, уникальные для {var(s3)})[align=right;position=above;id=tab_s3_api;number={const(numb_tab_s3_api)}]}
+{/ifdef}
+{ifndef(s3-pdf)}
+{cut(Методы API, уникальные для {var(s3)})}
+{/ifndef}
+[cols="1,2",options="header"]
+|===
+|Метод
+|Описание
+
+|`CreatePrefixKey`
+|Создает пользователя с префиксными ключами для доступа к объектам по указанному префиксу
+
+|`ListPrefixKeys`
+|Возвращает список пользователей с префиксными ключами
+
+|`DeletePrefixKey`
+|Удаляет префиксные ключи вместе с пользователем
 |===
 {ifndef(s3-pdf)}
 {/cut}

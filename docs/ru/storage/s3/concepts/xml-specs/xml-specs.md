@@ -310,7 +310,7 @@
 | ![](../../assets/no.svg "inline")
 
 |Prefix
-|Префикс пути, который будет доступен по данным ключам
+|Префикс пути, который будет доступен по этим ключам
 |String
 | ![](../../assets/no.svg "inline")
 
@@ -394,7 +394,7 @@
 |Обязательное
 
 |Prefix
-|Префикс пути, который будет доступен по данным ключам
+|Префикс пути, который будет доступен по этим ключам
 |String
 | ![](../../assets/no.svg "inline")
 
@@ -935,6 +935,16 @@ Array of {linkto(#s3-concepts-xml-specs-xml-tag)[text=%text]}
 |Prefix
 |Префикс, по которому доступны данные для этого пользователя
 |String
+| ![](../../assets/no.svg "inline")
+
+|AccessKey
+|Публичный ключ. Секретный ключ не возвращается
+|Array of String
+| ![](../../assets/no.svg "inline")
+
+|Enabled
+|Статус ключа: `true` — включен, `false` — отключен
+|Array of Boolean
 | ![](../../assets/no.svg "inline")
 |===
 {ifdef(s3-pdf)}

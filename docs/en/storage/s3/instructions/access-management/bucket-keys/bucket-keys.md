@@ -44,6 +44,46 @@ After the window is closed, the secret key cannot be restored. If the key is los
 
 {/tab}
 
+{tab(API)}
+
+Use the `CreatePrefixKey` method of the {linkto(../../../api/pak#api-spec-s3-pak-create)[text=service REST API]}.
+
+{/tab}
+
+{/tabs}
+
+## {heading(Viewing access keys)[id=s3-instructions-bucket-keys-view]}
+
+{tabs}
+
+{tab(Management console{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
+
+{ifdef(public)}
+
+1. [Navigate](https://msk.cloud.vk.ru/app) to the {var(cloud)} management console.
+
+{/ifdef}
+
+{ifdef(s3,s3-pdf)}
+
+1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Log in]} to the IAM Only management console.
+
+{/ifdef}
+
+1. Select the project that contains the desired bucket.
+1. Go to the **Object Storage** → **Buckets** section.
+1. Click the name of the desired bucket and go to the **Keys** tab.
+
+The **Keys** tab displays a list of the access keys added to the bucket.
+
+{/tab}
+
+{tab(API)}
+
+Use the `ListPrefixKeys` method of the {linkto(../../../api/pak#api-spec-s3-pak-list)[text=service REST API]}.
+
+{/tab}
+
 {/tabs}
 
 ## {heading(Deleting access keys)[id=s3-instructions-bucket-keys-delete]}
@@ -75,6 +115,12 @@ This is a group operation: if necessary, you can delete multiple keys at once by
    - Select the key using a checkbox, then click the ![trash-icon](../../../assets/trash-icon.svg "inline") **Delete** button.
 
 1. Confirm the deletion.
+
+{/tab}
+
+{tab(API)}
+
+Use the `DeletePrefixKey` method of the {linkto(../../../api/pak#api-spec-s3-pak-delete)[text=service REST API]}.
 
 {/tab}
 

@@ -938,6 +938,16 @@ The ListPrefixKeysResult data types are described in {linkto(#tab_list-prefix-ke
 |Prefix under which data is available for this user
 |String
 | ![](../../assets/no.svg "inline")
+
+|AccessKey
+|Public key. The secret key is not returned
+|Array of String
+| ![](../../assets/no.svg "inline")
+
+|Enabled
+|Key status: `true` — enabled, `false` — disabled
+|Array of Boolean
+| ![](../../assets/no.svg "inline")
 |===
 {ifdef(s3-pdf)}
 {/caption}

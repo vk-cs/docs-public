@@ -1,14 +1,16 @@
 {
   "title": "Prefix access keys",
-  "shortDescription": "Создание пользователей с гибкими настройками доступа по префиксным ключам (prefix access keys) ",
-  "metaDescription": "Все доступные методы для работы с префиксными ключами для доступа к VK Object Storage: создание пользователя с префиксными ключами для доступа (CreatePrefixKey), получить список префиксных пользователей (ListPrefixKeys), удалить префиксный ключ у пользователя (DeletePrefixKey)",
+  "shortDescription": "Создание пользователей с доступом по префиксным ключам (prefix access keys) ",
+  "metaDescription": "Изучите доступные методы для работы с префиксными ключами доступа к VK Object Storage: создание пользователя с префиксными ключами, получение списка и удаление префиксных ключей.",
   "sectionTitle": "Prefix access keys",
   "icon": "",
   "weight": 9,
   "uuid": "35db6075-5589-4d32-b2fb-f725d73e3103",
   "build": {
     "for": [
-      "public"
+      "public",
+      "s3",
+      "s3-pdf"
     ]
   }
 }

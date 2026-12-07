@@ -313,3 +313,32 @@ AWS S3 API-ның кейбір әдістері {var(s3)} сервисінде �
 {ifdef(s3-pdf)}
 {/caption}
 {/ifdef}
+
+{ifdef(s3-pdf)}
+{var(s3)} үшін бірегей API әдістері {linkto(#tab_s3_api)[text=%number кестеде]} келтірілген.
+
+{caption({counter(table)[id=numb_tab_s3_api]} кесте — {var(s3)} үшін бірегей API әдістері)[align=right;position=above;id=tab_s3_api;number={const(numb_tab_s3_api)}]}
+{/ifdef}
+{ifndef(s3-pdf)}
+{cut({var(s3)} үшін бірегей API әдістері)}
+{/ifndef}
+[cols="1,2",options="header"]
+|===
+|Әдіс
+|Сипаттамасы
+
+|`CreatePrefixKey`
+|Көрсетілген префикс бойынша объектілерге қолжетімділік үшін префикстік кілттері бар пайдаланушыны жасайды
+
+|`ListPrefixKeys`
+|Префикстік кілттері бар пайдаланушылар тізімін қайтарады
+
+|`DeletePrefixKey`
+|Префикстік кілттерді пайдаланушымен бірге жояды
+|===
+{ifndef(s3-pdf)}
+{/cut}
+{/ifndef}
+{ifdef(s3-pdf)}
+{/caption}
+{/ifdef}
