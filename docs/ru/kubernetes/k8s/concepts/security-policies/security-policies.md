@@ -16,8 +16,9 @@
 
 В кластерах Kubernetes в сервисе Managed Containers действуют политики безопасности по умолчанию, которые обеспечивают базовую защиту кластера от нескольких распространенных уязвимостей:
 
-[cols="2a", options="header"]
+[cols="1,1", options="header"]
 |===
+
 |Политика безопасности по умолчанию
 |Соответствующие ресурсы Gatekeeper
 
@@ -26,9 +27,10 @@
 
 |{linkto(#k8s-security-policies-host-namespaces)[text=Ограничение host-namespaces]}
 |Ограничение и шаблон ограничения: `k8spsphostnamespace`
+
 |===
 
-Эти политики реализуются с помощью {linkto(../../concepts/addons-and-settings/settings#k8s-settings-templates-and-limitations)[text=преднастроенных шаблонов и ограничений Gatekeeper]}. Политики безопасности по умолчанию по умолчанию включены во всех кластерах, но вы можете {linkto(#k8s-security-policies-management-console)[text=изменить или выключить их через личный кабинет]}.
+Эти политики реализуются с помощью {linkto(../../concepts/addons-and-settings/settings#k8s-settings-templates-and-limitations)[text=преднастроенных шаблонов и ограничений Gatekeeper]}. Политики безопасности по умолчанию включены во всех кластерах, но вы можете {linkto(#k8s-security-policies-management-console)[text=изменить или выключить их через личный кабинет]}.
 
 ## {heading(Работа с политиками безопасности через личный кабинет)[id=k8s-security-policies-management-console]}
 

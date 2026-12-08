@@ -1,0 +1,19 @@
+{
+  "title": "Ресурсы",
+  "shortDescription": "Что такое ресурс в {var(cloud)}",
+  "metaDescription": "Ресурсы в VK Cloud: что это такое, как они связаны с проектами, квотами и балансом и как управлять доступом к ним.",
+  "sectionTitle": "Ресурсы",
+  "icon": "",
+  "weight": 0,
+  "uuid": "",
+  "build": {
+    "for": [
+      "public",
+      "private",
+      "private-pg",
+      "private-pdf",
+      "private-pg-pdf",
+      "private-cert"
+    ]
+  }
+}

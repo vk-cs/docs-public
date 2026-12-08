@@ -1,0 +1,14 @@
+{
+  "title": "Resources",
+  "shortDescription": "What is a resource in {var(cloud)}",
+  "metaDescription": "Resources in VK Cloud: what they are, how they relate to projects, quotas, balance and how to manage access to them.",
+  "sectionTitle": "Resources",
+  "icon": "",
+  "weight": 0,
+  "uuid": "",
+  "build": {
+    "for": [
+      "public"
+    ]
+  }
+}

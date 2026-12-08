@@ -2,12 +2,11 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-The load balancer distributes incoming traffic across multiple virtual backend servers, thereby providing high availability for the services provided by these servers. If one or more servers fail, traffic will be redirected to the remaining servers. {ifdef(public)}A {linkto(#balancing-load-balancer-types)[text=separate type]} of balancer is also used to ensure the operation of other {var(cloud)} services.
+The load balancer in the Load Balancing service distributes incoming traffic across multiple virtual backend servers, thereby providing high availability for the services provided by these servers. If one or more servers fail, traffic will be redirected to the remaining servers. A {linkto(#balancing-load-balancer-types)[text=separate type]} of balancer is also used to ensure the operation of other {var(cloud)} services.
 
 {note:warn}
 It is recommended to use load balancers from {var(cloud)} in projects. The operability of third-party solutions is not guaranteed. In particular, Windows Server Network Load Balancer (NLB) and Software Load Balancer (SLB) are not supported.
 {/note}
-{/ifdef}
 
 The {var(cloud)} load balancer is built on top of [OpenStack Octavia](https://docs.openstack.org/octavia/latest/), which is based on [HAProxy](http://www.haproxy.org/). OpenStack Octavia provides the balancer with the following capabilities:
 
@@ -21,7 +20,6 @@ The {var(cloud)} load balancer is built on top of [OpenStack Octavia](https://do
 - Various balancing methods.
 - Setting weights for backends.
 
-{ifdef(public)}
 For fault tolerance, two balancer instances are supported, one of which operates in `active` mode and the other in `standby` mode. State synchronization and traffic switching between these balancers occur using the VRRP protocol. From the user's point of view, such a fault-tolerant configuration looks like a single balancer.
 
 To ensure maximum balancer performance:
@@ -61,20 +59,7 @@ Such a balancer is created automatically to ensure the operation of services and
 {/tab}
 
 {/tabs}
-{/ifdef}
 
 ## {heading(Balancing methods)[id=balancing-load-balancer-methods]}
 
 {include(../../../../_includes/_load_balancer.md)[tags=concepts]}
-
-{ifndef(public)}
-
-## {heading(Instance weight in the balancer)[id=balancing-load-balancer-instance-weight]}
-
-The instance weight determines what portion of the total traffic will be directed to that instance. All instance weights specified in the balancing rule are summed up and then recalculated into percentages so that their sum equals 100%.
-
-Examples:
-
-- If weights of `20` and `30` are specified for two instances, traffic will be split 40% and 60% respectively.
-- If a weight of `5` is specified for each of the five instances, traffic will be split 20% per instance.
-{/ifndef}

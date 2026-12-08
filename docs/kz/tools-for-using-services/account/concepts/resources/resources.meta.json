@@ -1,0 +1,14 @@
+{
+  "title": "Ресурстар",
+  "shortDescription": "{var(cloud)} ішінде ресурс деген не",
+  "metaDescription": "VK Cloud ресурслары: олар не екені, жобалар, квоталар, баланс және қолжетімділікті басқарумен байланысы.",
+  "sectionTitle": "Ресурстар",
+  "icon": "",
+  "weight": 0,
+  "uuid": "",
+  "build": {
+    "for": [
+      "public"
+    ]
+  }
+}
