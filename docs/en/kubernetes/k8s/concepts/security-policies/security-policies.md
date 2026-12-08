@@ -18,8 +18,9 @@ Kubernetes cluster capabilities for working with security policies:
 
 Kubernetes clusters in the Managed Containers service have default security policies that provide basic cluster protection against several common vulnerabilities:
 
-[cols="2a", options="header"]
+[cols="1,1", options="header"]
 |===
+
 |Default security policy
 |Corresponding Gatekeeper resources
 
@@ -28,6 +29,7 @@ Kubernetes clusters in the Managed Containers service have default security poli
 
 |{linkto(#k8s-security-policies-host-namespaces)[text=host-namespaces constraint]}
 |Constraint and constraint template: `k8spsphostnamespace`
+
 |===
 
 These policies are implemented using {linkto(../../concepts/addons-and-settings/settings#k8s-settings-templates-and-limitations)[text=preconfigured Gatekeeper templates and constraints]}. Default security policies are enabled by default in all clusters, but you can {linkto(#k8s-security-policies-management-console)[text=change or disable them via the management console]}.

@@ -1,7 +1,7 @@
-A project is a structural unit within the cloud that owns resources: virtual machines, databases, Kubernetes clusters and others. Grouping by projects is convenient when there are several different tasks, each of which requires its own service infrastructure with its own individual settings. In addition, the project organization of work helps:
+A project is a structural unit within the cloud that owns [resources](/en/tools-for-using-services/account/concepts/resources): virtual machines, databases, Kubernetes clusters, and others. Grouping by projects is convenient when there are several different tasks, each of which requires its own service infrastructure with its own individual settings. In addition, the project organization of work helps:
 
-- delimit user access to resources and data;
-- track resource consumption separately for each of the tasks.
+- Delimit user access to resources and data.
+- Track resource consumption separately for each of the tasks.
 
 When registering a new user account in VK Cloud, a project is automatically created in which the current user is registered as the owner. The project owner can create new projects and invite users to all his projects by assigning them [roles](/en/access/iam/concepts/rolesandpermissions). The same user can be a participant in several projects and have different roles in them.
 
