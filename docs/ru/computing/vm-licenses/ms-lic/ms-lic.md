@@ -3,7 +3,7 @@
 Платформа {var(cloud)} позволяет создавать виртуальные машины с предустановленными лицензионными копиями операционных систем Microsoft Windows Server, а также использовать дополнительные программные продукты Microsoft — полный перечень доступен в [прайс-листе](https://cloud.vk.ru/pricelist).
 
 {note:warn}
-{var(cloud)} предоставляет ПО Microsoft по лицензионному соглашению Service Provider License Agreement (SPLA). В рамках этого соглашения ПО Microsoft можно эксплуатировать только на виртуальных машинах в облаке {var(cloud)}.
+{var(cloud)} предоставляет ПО Microsoft по лицензионному соглашению Service Provider License Agreement (SPLA). В рамках этого соглашения ПО Microsoft можно эксплуатировать только на виртуальных машинах в облаке {var(cloud)}. Использование собственных лицензий (BYOL) не поддерживается.
 {/note}
 
 ## {heading(Условия использования)[id=vm-licenses-microsoft-use-conditions]}
