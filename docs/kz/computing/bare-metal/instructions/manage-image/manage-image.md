@@ -27,4 +27,54 @@ Bare Metal-ға ISO-образдарды жүктеу мыналарға мүм�
 
 {/tab}
 
+{tab(OpenStack CLI)}
+
+1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
+1. ISO-образды жүктеңіз:
+
+   ```console
+   openstack image create "<ОБРАЗ_АТАУЫ>" \
+     --file <ФАЙЛҒА_ДЕЙІНГІ_ЖОЛ> \
+     --disk-format iso \
+     --container-format bare \
+     --property store=s3 \
+     --private
+   ```
+
+   Мұнда:
+
+   - `<ОБРАЗ_АТАУЫ>` — образдар тізімінде көрсетілетін образ атауы.
+   - `<ФАЙЛҒА_ДЕЙІНГІ_ЖОЛ>` — құрылғыдағы ISO-файлға дейінгі толық жол, файл атауын қоса алғанда. Мысалы, үй директориясындағы файл үшін: `~/ubuntu-24.04-live-server-amd64.iso` немесе `/home/<ПАЙДАЛАНУШЫ_АТЫ>/ubuntu-24.04-live-server-amd64.iso`.
+
+   {cut(ISO-образды жүктеу пәрменінің мысалы)}
+
+   Ағымдағы директориядан `ubuntu-24.04-live-server-amd64.iso` образын жүктеу:
+
+   ```console
+   openstack image create "ubuntu-24.04-iso" \
+     --file ubuntu-24.04-live-server-amd64.iso \
+     --disk-format iso \
+     --container-format bare \
+     --property store=s3 \
+     --private
+   ```
+
+   {/cut}
+
+1. Образдың жүктелуі аяқталғанша күтіңіз.
+
+   Пәрмен сәтті орындалса, терминалда жүктелген образдың параметрлері пайда болады.
+
+1. Образдар тізімін сұратыңыз:
+
+   ```console
+   openstack image list
+   ```
+
+1. Жүктелген образдың тізімде `active` күйінде екеніне көз жеткізіңіз.
+
+   Жүктелген образды `openstack image create` пәрмені шығысындағы `id` идентификаторы бойынша немесе жүктеу кезінде `<ОБРАЗ_АТАУЫ>` орнына көрсетілген атау бойынша анықтауға болады.
+
+{/tab}
+
 {/tabs}
