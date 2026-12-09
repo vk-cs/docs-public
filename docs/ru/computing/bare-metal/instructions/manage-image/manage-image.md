@@ -25,4 +25,54 @@
 
 {/tab}
 
+{tab(OpenStack CLI)}
+
+1. Убедитесь, что клиент OpenStack {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
+1. Загрузите ISO-образ:
+
+   ```console
+   openstack image create "<НАЗВАНИЕ_ОБРАЗА>" \
+     --file <ПУТЬ_К_ФАЙЛУ> \
+     --disk-format iso \
+     --container-format bare \
+     --property store=s3 \
+     --private
+   ```
+
+   Здесь:
+
+   - `<НАЗВАНИЕ_ОБРАЗА>` — название, под которым образ будет отображаться в списке образов.
+   - `<ПУТЬ_К_ФАЙЛУ>` — полный путь к ISO-файлу на устройстве, включая имя файла. Например, для файла в домашней директории: `~/ubuntu-24.04-live-server-amd64.iso` или `/home/<ИМЯ_ПОЛЬЗОВАТЕЛЯ>/ubuntu-24.04-live-server-amd64.iso`.
+
+   {cut(Пример команды загрузки ISO-образа)}
+
+   Загрузка образа `ubuntu-24.04-live-server-amd64.iso` из текущей директории:
+
+   ```console
+   openstack image create "ubuntu-24.04-iso" \
+     --file ubuntu-24.04-live-server-amd64.iso \
+     --disk-format iso \
+     --container-format bare \
+     --property store=s3 \
+     --private
+   ```
+
+   {/cut}
+
+1. Дождитесь завершения загрузки образа.
+
+   При успешном выполнении команды в терминале появятся параметры загруженного образа.
+
+1. Запросите список образов:
+
+   ```console
+   openstack image list
+   ```
+
+1. Убедитесь, что загруженный образ есть в списке в статусе `active`.
+
+   Загруженный образ можно определить по идентификатору `id` из вывода команды `openstack image create` или по имени, указанному при загрузке вместо `<НАЗВАНИЕ_ОБРАЗА>`.
+
+{/tab}
+
 {/tabs}
