@@ -17,7 +17,7 @@ Cloud Servers қызметінде виртуалды машиналарды ж�
 {tab(Жеке кабинет)}
 
 1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
-1. Шоттың балансы оң екенін және қалаған конфигурациядағы виртуалды машинаны құруға {ifdef(public)}{linkto(../../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=квоталар]}{/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#project-view-quotas)[text=квоталар]}{/ifdef} жеткілікті екенін тексеріңіз.
+1. Шоттың балансы оң екенін және қалаған конфигурациядағы виртуалды машинаны құруға {ifdef(public)}{linkto(../../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=квоталар]}{/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=квоталар]}{/ifdef} жеткілікті екенін тексеріңіз.
 1. **Облачные вычисления** → **Виртуальные машины** бөліміне өтіңіз.
 1. **Создать инстанс** немесе **Добавить** түймесін басыңыз.
 

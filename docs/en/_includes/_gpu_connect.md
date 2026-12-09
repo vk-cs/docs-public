@@ -24,7 +24,7 @@ Write to [technical support](mailto:support@mcs.mail.ru). In your message specif
 
     {/cut}
 
-- (Optional) Whether [quotas](/en/tools-for-using-services/account/instructions/project-settings/manage#project-view-quotas) should be increased on the project along with adding a GPU flavor.
+- (Optional) Whether [quotas](/en/tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas) should be increased on the project along with adding a GPU flavor.
 
 {/tab}
 {tab(VK Cloud website)}

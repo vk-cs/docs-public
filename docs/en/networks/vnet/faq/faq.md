@@ -82,7 +82,7 @@ Selecting a specific range or subnet for a public IP (Floating IP) is not provid
 
 By default, a project has no available external IP address quotas, and they cannot be increased via [technical support](mailto:support@mcs.mail.ru).
 
-To remove this restriction, contact your manager at [sales-team@mcs.mail.ru](mailto:sales-team@mcs.mail.ru). Once the details are agreed upon, the manager will create a request to increase the external IP address quota. Later you will be able to {linkto(../../../tools-for-using-services/account/instructions/project-settings/manage#project-increase-quota)[text=increase]} quotas on your own.
+To remove this restriction, contact your manager at [sales-team@mcs.mail.ru](mailto:sales-team@mcs.mail.ru). Once the details are agreed upon, the manager will create a request to increase the external IP address quota. Later you will be able to {linkto(../../../tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=increase]} quotas on your own.
 
 {/cut}
 

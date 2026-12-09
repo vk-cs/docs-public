@@ -15,7 +15,7 @@ For a complete description of the parameters, see the [Terraform provider docume
 
 1. Check the [quotas](/ru/tools-for-using-services/account/concepts/quotasandlimits). Make sure that the selected [region](/ru/tools-for-using-services/account/concepts/regions) has enough resources to create networks. Different regions may have different quotas.
 
-   If necessary, [increase](/ru/tools-for-using-services/account/instructions/project-settings/manage#project-increase-quota) the quotas.
+   If necessary, [increase](/ru/tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota) the quotas.
 
 1. {linkto(../../../quick-start#terraform-quick-start)[text=Install Terraform and configure the provider]}, if you have not already done so.
 1. Place the provider settings file in the directory from which you will work with the project, and from that directory run the command:

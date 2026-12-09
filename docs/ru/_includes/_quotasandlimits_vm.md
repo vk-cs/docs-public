@@ -47,7 +47,7 @@
 | ![](../../../../assets/no.svg "inline")
 |===
 
-Лимит на количество инстансов в проекте можно превысить, если {linkto(/ru/tools-for-using-services/account/instructions/project-settings/manage#project-increase-quota)[text=увеличить]} соответствующую квоту.
+Лимит на количество инстансов в проекте можно превысить, если {linkto(/ru/tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=увеличить]} соответствующую квоту.
 
 {note:info}
 В личном кабинете может отображаться не более 1000 виртуальных машин.
@@ -135,7 +135,7 @@
 
 Общий объем дисков Low Latency NVMe не квотируется и не ограничивается лимитами.
 
-Квоты на общий объем дисков в проекте учитывают диски всех типов, в том числе High-IOPS SSD. Квоты на общий объем дисков High-IOPS SSD учитывают диски, созданные в обеих зонах доступности. Если вы {linkto(/ru/tools-for-using-services/account/instructions/project-settings/manage#project-increase-quota)[text=запрашиваете]} увеличение квоты, включенной в другую квоту, квота более высокого уровня будет увеличена пропорционально.
+Квоты на общий объем дисков в проекте учитывают диски всех типов, в том числе High-IOPS SSD. Квоты на общий объем дисков High-IOPS SSD учитывают диски, созданные в обеих зонах доступности. Если вы {linkto(/ru/tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=запрашиваете]} увеличение квоты, включенной в другую квоту, квота более высокого уровня будет увеличена пропорционально.
 
 ### {heading(Количество дисков)[id=include-quotasandlimits-iv-number]}
 
@@ -186,7 +186,7 @@
 
 Количество дисков Low Latency NVMe не квотируется и не ограничивается лимитами.
 
-Квоты на общее количество дисков в проекте учитывают диски всех типов, в том числе High-IOPS SSD. Квоты на общее количество дисков High-IOPS SSD учитывают диски, созданные в обеих зонах доступности. Если вы {linkto(/ru/tools-for-using-services/account/instructions/project-settings/manage#project-increase-quota)[text=запрашиваете]} увеличение квоты, включенной в другую квоту, квота более высокого уровня будет увеличена пропорционально.
+Квоты на общее количество дисков в проекте учитывают диски всех типов, в том числе High-IOPS SSD. Квоты на общее количество дисков High-IOPS SSD учитывают диски, созданные в обеих зонах доступности. Если вы {linkto(/ru/tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=запрашиваете]} увеличение квоты, включенной в другую квоту, квота более высокого уровня будет увеличена пропорционально.
 
 ### {heading(Лимиты без квот)[id=include-quotasandlimits-iv-no-quotas-limits]}
 

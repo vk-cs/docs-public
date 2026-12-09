@@ -15,7 +15,7 @@
 
 1. Проверьте {linkto(/ru/tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=квоты]}. Убедитесь, что в выбранном {linkto(/ru/tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=регионе]} достаточно ресурсов для создания сетей. В разных регионах могут действовать разные квоты.
 
-   При необходимости {linkto(/ru/tools-for-using-services/account/instructions/project-settings/manage#project-increase-quota)[text=увеличьте]} квоты.
+   При необходимости {linkto(/ru/tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=увеличьте]} квоты.
 
 1. {linkto(../../../quick-start#terraform-quick-start)[text=Установите Terraform и настройте провайдер]}, если этого еще не сделано.
 1. Поместите файл с настройками провайдера в директорию, из которой вы будете работать с проектом, и из этой директории выполните команду:

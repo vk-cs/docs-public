@@ -148,7 +148,7 @@
 
 {cut(Квоталарым жетіспейді)}
 
-Жеке кабинетте квоталарды ұлғайтуды {linkto(../../tools-for-using-services/account/instructions/project-settings/manage#project-increase-quota)[text=сұраңыз]}.
+Жеке кабинетте квоталарды ұлғайтуды {linkto(../../tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=сұраңыз]}.
 
 {/cut}
 

@@ -21,7 +21,7 @@
 
 1. {linkto(../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Квоталарды]} тексеріңіз. Таңдалған {linkto(../../../../account/concepts/regions#tools-account-concepts-regions)[text=өңірде]} CDN-ресурсын жасауға жеткілікті ресурс бар екеніне көз жеткізіңіз. Әр түрлі өңірлер үшін әр түрлі квоталар орнатылуы мүмкін.
 
-   Қажет болған жағдайда квоталарды {linkto(../../../../account/instructions/project-settings/manage#project-increase-quota)[text=арттырыңыз]}.
+   Қажет болған жағдайда квоталарды {linkto(../../../../account/instructions/project-settings/quotas#project-increase-quota)[text=арттырыңыз]}.
 
 1. {linkto(../../../quick-start#terraform-quick-start)[text=Terraform орнатыңыз және ортаны баптаңыз]}, егер бұл әлі жасалмаған болса.
 1. `vkcs_provider.tf` файлында провайдердің 0.7.0 немесе одан жоғары нұсқасы көрсетілгеніне көз жеткізіңіз. Егер провайдердің нұсқасы төмен болса, оны {linkto(../../../quick-start#terraform-quick-start-update)[text=жаңартыңыз]}.

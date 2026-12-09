@@ -1,0 +1,19 @@
+{
+  "title": "Жоба квоталарын басқару",
+  "shortDescription": "{var(cloud)} жобасының квоталарын көру және арттыру",
+  "metaDescription": "VK Cloud жүйесінде жоба квоталарын көру және арттыру.",
+  "sectionTitle": "Жоба квоталарын басқару",
+  "icon": "",
+  "weight": 2,
+  "uuid": "",
+  "build": {
+    "for": [
+      "public",
+      "private",
+      "private-pg",
+      "private-pdf",
+      "private-pg-pdf",
+      "private-cert"
+    ]
+  }
+}

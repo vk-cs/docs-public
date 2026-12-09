@@ -8,7 +8,7 @@
 
 1. Обратитесь в [техническую поддержку](/ru/contacts), чтобы создать учетную запись и тенант организации для шлюза S3, а также получить возможность подключать партнерские хранилища к тенанту.
 1. [Перейдите](https://msk.cloud.vk.com/app) в личный кабинет VK Cloud.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#project-view-quotas)[text=Убедитесь]}, что в проекте достаточно необходимых {linkto(../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=квот]} для создания кластера хранения из трех ВМ и трех дисков по 1 ТБ каждый, а лимиты позволяют это сделать.
+1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=Убедитесь]}, что в проекте достаточно необходимых {linkto(../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=квот]} для создания кластера хранения из трех ВМ и трех дисков по 1 ТБ каждый, а лимиты позволяют это сделать.
 1. Убедитесь, что клиент OpenStack {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
 1. {linkto(../../../../tools-for-using-services/vk-cloud-account/instructions/account-manage/keypairs#vk-cloud-account-manage-keypairs-create)[text=Создайте]} ключевую пару для подключения к ВМ по SSH. Например, с названием `vk-ssh`.
 

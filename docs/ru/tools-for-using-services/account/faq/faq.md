@@ -80,7 +80,7 @@
 
 {cut(Как увеличить квоты проекта {var(cloud)}, если недостаточно свободных ресурсов?)}
 
-Воспользуйтесь {linkto(../instructions/project-settings/manage#project-increase-quota)[text=инструкцией по увеличению квот проекта]}.
+Воспользуйтесь {linkto(../instructions/project-settings/quotas#project-increase-quota)[text=инструкцией по увеличению квот проекта]}.
 
 {/cut}
 

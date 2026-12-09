@@ -14,7 +14,7 @@
 
 1. Ознакомьтесь с доступными ресурсами и {linkto(../../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=квотами]} для {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региона]}, в котором планируется создать кластер. Для разных регионов могут быть настроены разные квоты.
 
-   При необходимости {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#project-increase-quota)[text=увеличьте]} квоты.
+   При необходимости {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=увеличьте]} квоты.
 
 1. Ознакомьтесь с {linkto(../../helpers/terraform-howto#k8s-terraform-howto)[text=особенностями использования Terraform]} в сервисе Managed Containers.
 

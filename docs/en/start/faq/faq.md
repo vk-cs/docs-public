@@ -148,7 +148,7 @@ Bonus points are granted when creating the first project in {var(cloud)}; subseq
 
 {cut(I do not have enough quotas)}
 
-{linkto(../../tools-for-using-services/account/instructions/project-settings/manage#project-increase-quota)[text=Request]} a quota increase in your management console.
+{linkto(../../tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=Request]} a quota increase in your management console.
 
 {/cut}
 

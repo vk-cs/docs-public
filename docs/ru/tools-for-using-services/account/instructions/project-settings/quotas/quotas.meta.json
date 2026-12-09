@@ -1,0 +1,19 @@
+{
+  "title": "Управление квотами проекта",
+  "shortDescription": "Просмотр и увеличение квот проекта {var(cloud)}",
+  "metaDescription": "Просмотр и увеличение квот проекта в VK Cloud.",
+  "sectionTitle": "Управление квотами проекта",
+  "icon": "",
+  "weight": 2,
+  "uuid": "27548aa9-9242-4c61-9397-062fa2661e3d",
+  "build": {
+    "for": [
+      "public",
+      "private",
+      "private-pg",
+      "private-pdf",
+      "private-pg-pdf",
+      "private-cert"
+    ]
+  }
+}
