@@ -216,7 +216,21 @@
 
 ## {heading(ДҚ данасын жаңарту)[id=dbaas-postgresql-update-instance]}
 
-Операция {linkto(../../../instructions/postgre-update#dbaas-postgre-update)[text=PostgreSQL нұсқасын жаңарту]} бөлімінде толық сипатталған.
+PostgreSQL жаңа нұсқасына жаңарту үшін Cloud Backup резервтік көшірмесінен жаңа ДҚ данасын жасаңыз.
+
+{note:warn}
+[Репликация](https://www.postgresql.org/docs/current/runtime-config-replication.html) тетігі қолдау көрсетілмейді. Жаңартуды бастамас бұрын резервтік көшірме жасалғаннан кейін қосылған деректердің жоғалуын болдырмау үшін дана дерекқорларына жазуды тоқтату ұсынылады.
+{/note}
+
+1. Резервтік көшірме {linkto(../../../../../storage/backups/instructions/create-backup-copy#backup-copy-create)[text=жасаңыз]}.
+1. Бұрын жасалған Cloud Backup резервтік көшірмесінен {linkto(../../db-instance-rebuild#dbaas-db-instance-rebuild)[text=қалпына келтіру]} арқылы жаңартылатын нұсқасы бар жаңа ДҚ данасын дайындаңыз.
+1. Бастапқы ДҚ данасындағыдай кеңейтімдерді {linkto(../../managing-extensions#dbaas-managing-extensions-install)[text=орнатыңыз]}.
+1. Қызметтер мен қолданбаларды жаңа ДҚ данасымен жұмыс істеуге ауыстырыңыз. Бұрынғы ДҚ данасы енді пайдаланылмайтынына көз жеткізіңіз.
+1. Бұрынғы данаға сынақ ажыратуды орындаңыз. Ол үшін бұрынғы ДҚ данасынан сыртқы Floating IP мекенжайын {linkto(#dbaas-postgresql-ip-management)[text=ажыратыңыз]}.
+
+   Сынақ ажырату сәтсіз аяқталса, дәл сол Floating IP мекенжайын қайтадан {linkto(#dbaas-postgresql-ip-management)[text=тағайындаңыз]} және барлық қажетті қызметтер мен қолданбалар жаңа ДҚ данасымен жұмыс істейтінін қайта тексеріңіз.
+
+1. Бұрынғы ДҚ данасын {linkto(#dbaas-postgresql-disk-delete)[text=жойыңыз]}.
 
 ## {heading(Репликаны мастерге түрлендіру)[id=dbaas-postgresql-replica-to-master]}
 
