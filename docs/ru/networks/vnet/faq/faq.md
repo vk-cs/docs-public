@@ -58,6 +58,12 @@
 
 {/cut}
 
+{cut(Поддерживается ли IPv6?)}
+
+Нет, в виртуальных сетях {var(cloud)} адресация IPv6 не поддерживается. Подсети, порты и Floating IP-адреса используют только IPv4.
+
+{/cut}
+
 {cut(Как сменить Floating IP-адрес ВМ?)}
 
 1. {linkto(../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-disassociate)[text=Отвяжите]} текущий Floating IP-адрес от порта.
