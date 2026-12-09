@@ -2,6 +2,14 @@
 
 ## {heading(Сетевая адресация)[id=vnet-ips-and-inet-network-addressing]}
 
+{ifdef(public)}
+
+{note:info}
+В виртуальных сетях {var(cloud)} адресация IPv6 не поддерживается. Подсети, порты и Floating IP-адреса используют только IPv4.
+{/note}
+
+{/ifdef}
+
 При создании подсети задаются:
 
 - имя подсети;

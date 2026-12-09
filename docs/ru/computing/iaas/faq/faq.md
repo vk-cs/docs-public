@@ -182,6 +182,12 @@ VNC-консоль доступна на странице виртуальной
 
 {/cut}
 
+{cut(Можно ли настроить IPv6 для ВМ?)}
+
+Нет, IPv6-адресация не поддерживается виртуальными машинами {var(cloud)}.
+
+{/cut}
+
 {cut(Как мигрировать ВМ из {var(cloud)} на локальный гипервизор?)}
 
 1. {linkto(../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-create)[text=Создайте]} образ ВМ.
