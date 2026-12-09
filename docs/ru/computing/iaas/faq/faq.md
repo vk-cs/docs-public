@@ -517,6 +517,12 @@ openstack image list --name <ИМЯ_ОБРАЗА>
 
 {/cut}
 
+{cut(Можно ли использовать собственную лицензию Windows (BYOL)?)}
+
+Нет, для ВМ на Windows Server можно использовать только лицензии, которые {linkto(../../../computing/vm-licenses/ms-lic#vm-licenses-microsoft)[text=предоставляет {var(cloud)}]}.
+
+{/cut}
+
 {cut(Какие лицензии я могу получить?)}
 
 Перечень предоставляемых стандартных лицензий ограничен, вы можете посмотреть список доступных в [прайс-листе](https://cloud.vk.ru/pricelist).
