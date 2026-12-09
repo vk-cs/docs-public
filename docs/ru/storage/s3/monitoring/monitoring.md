@@ -10,6 +10,6 @@
 
 Полный список событий {var(s3)} и методов, которыми они регистрируются, приведен на странице {linkto(../../../monitoring-services/event-log/concepts/logged-events/s3-events#event-log-s3)[text=%text]}.
 
-{linkto(../../../monitoring-services/event-log/instructions/view-event-log#event-log-manage)[text=Просматривать и искать]} события {var(s3)} можно через API Cloud Audit. Чтобы отобразить в журнале только события {var(s3)}, используйте `source_id=s3`. Хранятся записи событий за последние 90 дней.
+{linkto(../../../monitoring-services/event-log/instructions/view-event-log#event-log-manage)[text=Просматривать и искать]} события {var(s3)} можно через API Cloud Audit. Чтобы отобразить в журнале только события {var(s3)}, используйте `source_id=s3`. Хранятся записи событий за последние 7 дней.
 
 Полный список параметров API приведен в {linkto(../../../tools-for-using-services/api/api-spec/audit-api#api-spec-audit)[text=спецификации API]} Cloud Audit.

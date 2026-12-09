@@ -236,45 +236,15 @@ You can change the virtual machine type used by the hosts of a DB instance:
 
 ## {heading(Updating a DB instance)[id=dbaas-postgresql-update-instance]}
 
-To update a DB instance, create its backup in the Cloud Backup service and restore it to an instance with a newer PostgreSQL version.
+To update a DB instance to a newer PostgreSQL version, create a new instance from a Cloud Backup backup.
+
+{note:warn}
+The [replication](https://www.postgresql.org/docs/current/runtime-config-replication.html) mechanism is not supported. Before starting the update, it is recommended to stop writing to the databases of the instance to avoid losing data added after the backup was created.
+{/note}
 
 1. {linkto(../../../../../storage/backups/instructions/create-backup-copy#backup-copy-create)[text=Create]} a backup.
 1. Prepare a new DB instance with the version you need to upgrade to using {linkto(../../instructions/db-instance-rebuild#dbaas-db-instance-rebuild)[text=restoration]} from the previously created Cloud Backup backup.
 1. {linkto(../../instructions/managing-extensions#dbaas-managing-extensions-install)[text=Install]} the same extensions as on the original DB instance.
-1. If the DB instance is used in real time by applications or services, configure [logical replication](https://www.postgresql.org/docs/current/logical-replication.html) and wait for the source and subscriber to synchronize.
-
-   1. Make sure that all tables in the subscription have the `replicating` state. To check this on the subscriber, run the query:
-
-      ```sql
-      SELECT * FROM pg_subscription_rel;
-      ```
-
-   1. Make sure that the time of the last received and applied change differs by no more than fractions of a second. To check this on the subscriber, run the query:
-
-      ```sql
-      SELECT * FROM pg_stat_subscription;
-      ```
-
-   1. If possible, pause writing to the DB instance used by your application or service.
-
-      {note:warn}
-      If writing cannot be stopped, switching to the new instance may result in data loss within the current replication lag (LSN difference).
-      {/note}
-
-   1. Determine the current lag by LSN. To do this, run the query on the source:
-
-      ```sql
-      SELECT
-      slot_name,
-      pg_wal_lsn_diff(pg_current_wal_lsn(), confirmed_flush_lsn) AS bytes_lag
-      FROM pg_replication_slots;
-      ```
-
-      Repeat the operation several times with a short time interval. Evaluate the obtained values.
-      
-      - If writing was paused in the previous step: make sure that the LSN difference has stopped decreasing or has become equal to `0`.
-      - If writing was not paused in the previous step and new writes continue to arrive: make sure that the LSN difference is not growing and does not exceed the acceptable threshold (usually no more than 10–50 MB, depending on the load and requirements).
-
 1. Switch services and applications to the new DB instance. Make sure that the former DB instance is no longer used.
 1. Perform a test shutdown of the former instance. To do this, {linkto(#dbaas-postgresql-ip-management)[text=unbind]} the external Floating IP address from the former DB instance.
 

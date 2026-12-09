@@ -12,6 +12,6 @@
 
 {var(s3)} оқиғаларының және олар тіркелетін әдістердің толық тізімі {linkto(../../../monitoring-services/event-log/concepts/logged-events/s3-events#event-log-s3)[text=%text]} бетінде келтірілген.
 
-{var(s3)} оқиғаларын Cloud Audit API арқылы {linkto(../../../monitoring-services/event-log/instructions/view-event-log#event-log-manage)[text=қарауға және іздеуге]} болады. Журналда тек {var(s3)} оқиғаларын көрсету үшін `source_id=s3` пайдаланыңыз.
+{var(s3)} оқиғаларын Cloud Audit API арқылы {linkto(../../../monitoring-services/event-log/instructions/view-event-log#event-log-manage)[text=қарауға және іздеуге]} болады. Журналда тек {var(s3)} оқиғаларын көрсету үшін `source_id=s3` пайдаланыңыз. Оқиғалар жазбалары соңғы 7 күн бойы сақталады.
 
 API параметрлерінің толық тізімі Cloud Audit {linkto(../../../tools-for-using-services/api/api-spec/audit-api#api-spec-audit)[text=API спецификациясында]} келтірілген.
