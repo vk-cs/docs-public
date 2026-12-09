@@ -87,7 +87,44 @@ Examples of search expressions:
 
 {/tabs}
 
+## {heading(Table column settings)[id=logging-columns]}
+
+{note:info}
+This setting is only available in the `Table` view.
+{/note}
+
+{tabs}
+
+{tab(Management console)}
+
+1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+1. Go to the **Monitoring → Logging** section.
+1. Select the `Table` view.
+1. In the table header, click the ![settings-icon](../../../../assets/settings-icon.svg "inline") icon. If needed, scroll the table horizontally or change the page zoom level so that the icon is displayed.
+1. In the window that opens, configure the column display:
+
+   - Select the columns to display in the table.
+   - Drag columns to change their display order.
+   - Pin the required columns so they stay visible while scrolling the table.
+
+1. (Optional) Click **Reset** to restore the table to its default settings.
+1. Apply the changes.
+
+The column settings are saved and applied automatically the next time you visit the **Logging** section.
+
+{/tab}
+
+{/tabs}
+
 ## {heading(Using filters and search queries)[id=logging-filter]}
+
+When working with filters and search queries, you can:
+
+- {linkto(#logging-query-filter)[text=Apply filters or a query]} to find the records you need.
+- {linkto(#logging-query-history)[text=Use the query history]} to save or reuse a previously used query.
+- {linkto(#logging-share-query)[text=Share a query]} with another user.
+
+### {heading(Applying filters or a query)[id=logging-query-filter]}
 
 {tabs}
 
@@ -103,7 +140,7 @@ Examples of search expressions:
        - **Period**: the period for which logs will be displayed.
        - **Level**: the severity level of the event. All levels are selected by default.
        - **Product**: the {var(cloud)} service the logs are collected from. All services for which logging is configured are selected by default.
-   - Formulate and enter a query using the {linkto(../../concepts/search-tools#logging-search-tools)[text=search query language]}, or select a previously entered query from the **Saved queries** list.
+   - Formulate and enter a query using the {linkto(../../concepts/search-tools#logging-search-tools)[text=search query language]}, or select a previously entered query from the {linkto(#logging-query-history)[text=query history]} or the **Saved queries** list.
 
    {cut(Examples of search expressions)}
 
@@ -125,7 +162,81 @@ Examples of search expressions:
 
 {/tabs}
 
-## {heading(Copying the full log entry)[id=logging-copy]}
+### {heading(Using the query history)[id=logging-query-history]}
+
+The service remembers the queries you have run in the current project, keeping the query history between page reloads. You can rerun a query from the history or save it to the quick access list.
+
+{tabs}
+
+{tab(Management console)}
+
+1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+1. Go to the **Monitoring → Logging** section.
+1. Above the **Query** field, click the ![more-icon](../../../../assets/more-icon.svg "inline") icon and select **Query history**.
+
+   A list of the most recently run queries with their execution date and time will open.
+
+1. (Optional) Use search to find the required query.
+1. Choose an action for the query:
+
+   {tabs}
+   {tab(Use the query)}
+   Click the required query in the list.
+
+   The query and filter values will be substituted into the **Query** field and applied.
+   {/tab}
+
+   {tab(Save the query)}
+   1. Click the ![more-icon](../../../../assets/more-icon.svg "inline") icon for the query and select **Save query**.
+   1. In the window that opens, enter a name for the query.
+   1. (Optional) Edit the query.
+   1. (Optional) Enable the **Add to favorites** option. Favorite queries are displayed at the top of the **Saved queries** list.
+   1. Confirm saving.
+
+      The query will appear in the **Saved queries** list in the **Query** field.
+   {/tab}
+   {/tabs}
+
+{/tab}
+
+{/tabs}
+
+### {heading(Sharing a query)[id=logging-share-query]}
+
+To send another user a link with the current search query, period, and filters:
+
+{tabs}
+
+{tab(Management console)}
+
+1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+1. Go to the **Monitoring → Logging** section.
+1. Formulate a query, set the period, and, if needed, {linkto(#logging-filter)[text=filters]}.
+1. Above the **Query** field, click the ![more-icon](../../../../assets/more-icon.svg "inline") icon and select **Share**.
+
+   A link to the query will be copied to the clipboard.
+
+1. Send the link to the required user.
+
+The link contains the query text, the selected period, and the active **Level** and **Product** filters. If the period was specified relative to the current moment, it is recalculated when the link is opened. Following the link runs the query automatically.
+
+The link alone does not grant access to the project and logs: the recipient will see the results only if they have the required {linkto(../../concepts/iam-access#logging-concepts-iam)[text=permissions in the service]}.
+
+{/tab}
+
+{/tabs}
+
+## {heading(Working with a log entry)[id=logging-record]}
+
+When working with a log entry, you can:
+
+- {linkto(#logging-copy-record)[text=Copy the full entry]} in JSON format to save it separately, for example, for a report.
+- {linkto(#logging-copy-fields)[text=Copy the value of one of the entry's fields]}, for example, to search for the same value in other services.
+- {linkto(#logging-share-log)[text=Share the entry]} with another user.
+
+### {heading(Copying the full entry)[id=logging-copy-record]}
+
+To copy the full entry in JSON format:
 
 {tabs}
 
@@ -135,13 +246,54 @@ Examples of search expressions:
 1. Go to the **Monitoring → Logging** section.
 
    The list of logs and a histogram of log distribution over time will be displayed. It lets you quickly spot spikes in errors or activity.
-1. Find the required log. If needed, {linkto(#logging-filter)[text=use]} the search tools.
+1. Find the required entry. If needed, {linkto(#logging-filter)[text=use]} the search tools.
 1. Copy the entry using one of the following methods:
 
-    -  In the `Stream` view, click ![more-icon](../../../../assets/more-icon.svg "inline") for the required log and select **Copy log details**.
-    - In the `Table` view, click the required log, then click the **Copy log details** button on the panel that opens.
+    - In the `Stream` view, click ![more-icon](../../../../assets/more-icon.svg "inline") for the required entry and select **Copy log details**.
+    - In the `Table` view, click the required entry, then click the **Copy log details** button on the panel that opens.
 
-   The full log entry will be copied in JSON format.
+   The full entry will be copied to the clipboard in JSON format.
+
+{/tab}
+
+{/tabs}
+
+### {heading(Copying a field value)[id=logging-copy-fields]}
+
+To copy the value of one of the entry's fields:
+
+{tabs}
+
+{tab(Management console)}
+
+1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+1. Go to the **Monitoring → Logging** section.
+1. Find the required entry. If needed, {linkto(#logging-filter)[text=use]} the search tools.
+1. Click the required entry. In the detailed information that opens, copy the required field using the ![copy-icon](../../../../assets/copy-icon.svg "inline") icon.
+
+   Only the required value, without JSON markup, will be copied to the clipboard.
+
+{/tab}
+
+{/tabs}
+
+### {heading(Sharing a log entry)[id=logging-share-log]}
+
+To send another user a link to a specific entry:
+
+{tabs}
+
+{tab(Management console)}
+
+1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+1. Go to the **Monitoring → Logging** section.
+1. Find the required entry. If needed, {linkto(#logging-filter)[text=use]} the search tools.
+1. Click the ![more-icon](../../../../assets/more-icon.svg "inline") icon for the entry and select **Share**.
+
+   The link will be copied to the clipboard.
+1. Send the link to the required user.
+
+Using the link, a recipient with {linkto(../../concepts/iam-access#logging-concepts-iam)[text=permissions]} to view logs will see the same entry open.
 
 {/tab}
 

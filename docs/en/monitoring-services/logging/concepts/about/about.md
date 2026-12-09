@@ -6,7 +6,7 @@ The service centralizes logs from the entire product system into a single dashbo
 
 Cloud Logging records events triggered via the management console or API. For example, you can identify who disabled a specific server.
 
-The service maintains an event log for:
+The service logs events for the following resources:
 
 - Kubernetes clusters with the Fluent Bit addon installed.
 - Virtual machines for which logging is enabled at [creation](../../../../computing/iaas/instructions/vm/vm-create) or on which the Fluent Bit agent is later [installed](../../instructions/connect-plugin).
