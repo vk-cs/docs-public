@@ -5,7 +5,7 @@
   "sectionTitle": "Project quota management",
   "icon": "",
   "weight": 2,
-  "uuid": "",
+  "uuid": "c13d62ce-1b31-42c2-8857-7ec262548ad1",
   "build": {
     "for": [
       "public"
