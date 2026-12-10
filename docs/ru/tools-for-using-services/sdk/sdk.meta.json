@@ -1,0 +1,14 @@
+{
+  "title": "SDK",
+  "shortDescription": "Управление ресурсами платформы {var(cloud)} через официальный SDK для Go",
+  "metaDescription": "VK Cloud SDK для языка Go: официальный инструмент для управления ресурсами платформы через API.",
+  "sectionTitle": "SDK",
+  "weight": 7,
+  "uuid": "",
+  "isBeta": true,
+  "build": {
+    "for": [
+      "public"
+    ]
+  }
+}
