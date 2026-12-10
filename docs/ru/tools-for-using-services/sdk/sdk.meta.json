@@ -4,7 +4,7 @@
   "metaDescription": "VK Cloud SDK для языка Go: официальный инструмент для управления ресурсами платформы через API.",
   "sectionTitle": "SDK",
   "weight": 7,
-  "uuid": "",
+  "uuid": "3a862a8c-286c-4a17-a011-e4300cbefbe5",
   "isBeta": true,
   "build": {
     "for": [
