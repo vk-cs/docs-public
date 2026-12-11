@@ -107,6 +107,29 @@ The operations to get these props are described in detail in [Connecting](/en/ku
 
 This operation is described in detail in [Cluster node scaling](/en/kubernetes/mk8s/instructions/scale). You can only perform it when the cluster is running.
 
+{ifdef(public)}
+## {heading(Set billing labels)[id=mk8s-manage-cluster-labels]}
+
+{include(/en/_includes/_billing-labels.md)[tags=description]}
+
+{tabs}
+{tab(Management console)}
+
+1. [Go to](https://msk.cloud.vk.com/app/) your {var(cloud)} management console.
+1. Select the project that contains the required cluster.
+1. Go to **Kubernetes Clusters → Kubernetes Clusters**.
+1. Click ![ ](/en/assets/more-icon.svg "inline") for the required cluster and select **Add billing labels**.
+1. Assign a billing label to the cluster in one of the following ways:
+
+   {include(/en/_includes/_billing-labels.md)[tags=steps]}
+
+1. Enable the **Add labels to all related services of the resource** option so that this label is inherited by all resources related to this cluster (for example, node VMs and disks). This way, the label will be displayed in the granular report not only in the row with this cluster, but also in the rows with all resources related to it.
+1. Click the **Add** button.
+
+{/tab}
+{/tabs}
+{/ifdef}
+
 ## {heading(Delete cluster)[id=k8s-manage-cluster-delete]}
 
 {tabs}

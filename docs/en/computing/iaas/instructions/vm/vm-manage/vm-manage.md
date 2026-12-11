@@ -315,6 +315,31 @@ If the VM type changes, the VM will be rebooted.
 
 {/tabs}
 
+{ifdef(public)}
+## {heading(Setting billing labels)[id=iaas-vm-manage-labels]}
+
+{include(/en/_includes/_billing-labels.md)[tags=description]}
+
+{tabs}
+{tab(Management console)}
+
+1. [Go to](https://msk.cloud.vk.com/app/) your {var(cloud)} management console.
+1. Go to **Cloud Computing → Virtual machines**.
+1. Click ![ ](/en/assets/more-icon.svg "inline") for the required VM and select **Add billing labels**.
+1. Assign a billing label to the VM in one of the following ways:
+
+   {include(/en/_includes/_billing-labels.md)[tags=steps]}
+
+1. Enable the **Add labels to all related services of the resource** option so that this label is inherited by all resources related to this VM (networks, disks, and other infrastructure components). This way, the label will be displayed in the granular report not only in the row with this VM, but also in the rows with all resources related to it.
+1. Click the **Add** button.
+
+   The added label will be displayed in the **Billing labels** column in the VM row.
+
+{/tab}
+{/tabs}
+
+{/ifdef}
+
 ## {heading(Assigning tags)[id=iaas-vm-manage-tags]}
 
 Tags allow you to filter the list of virtual machines and find the right VM faster. Use existing tags or create a new one. The tag name and color must match the [requirements](../../../concepts/vm/tags).
@@ -325,9 +350,10 @@ Tags allow you to filter the list of virtual machines and find the right VM fast
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 2. Go to **Cloud Servers → Virtual machines**.
-3. Click ![ ](/en/assets/more-icon.svg "inline") for the required VM.
-4. Check the tags or click **Create a new tag**.
+3. Click ![ ](/en/assets/more-icon.svg "inline") for the required VM and select **Manage tags**.
+4. Check the tags or click **Create tag**.
 5. To add a new tag, enter its name, select a color, and click **Add tag**.
+6. Save the changes.
 
 {/tab}
 

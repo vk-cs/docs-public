@@ -24,6 +24,6 @@
 
 ## {heading(Преднастроенные шаблоны и ограничения Gatekeeper)[id=mk8s-settings-templates-and-limitations]}
 
-В сервисе Managed Containers в кластерах Kubernetes действуют {linkto(../../security-policies#mk8s-security-policies-default)[text=политики безопасности по умолчанию]}, которые обеспечивают базовую защиту кластеров от нескольких распространенных уязвимостей. Удалить или изменить политики по умолчанию нельзя.
+В сервисе Managed Containers в кластерах Kubernetes действуют {linkto(../../security-policies#mk8s-security-policies-default)[text=политики безопасности по умолчанию]}, которые обеспечивают базовую защиту кластеров от нескольких распространенных уязвимостей. Политики по умолчанию можно {linkto(../../security-policies#mk8s-security-policies-management-console)[text=изменить или выключить через личный кабинет]}.
 
 Подробнее об политиках и рекомендациях по работе с ними читайте в разделе {linkto(../../security-policies#mk8s-security-policies)[text=Политики безопасности]}.

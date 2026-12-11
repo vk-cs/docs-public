@@ -413,6 +413,29 @@
 
 {/tabs}
 
+{ifdef(public)}
+## {heading(Биллингке арналған белгілерді орнату)[id=iaas-volumes-manage-labels]}
+
+{include(/kz/_includes/_billing-labels.md)[tags=description]}
+
+{tabs}
+{tab(Жеке кабинет)}
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. **Бұлттық есептеулер** → **Дискілер** бөліміне өтіңіз.
+1. Қажетті диск үшін ![ ](/kz/assets/more-icon.svg "inline") басып, **Биллинг белгілерін қосу** тармағын таңдаңыз.
+1. Дискіге биллингке арналған белгіні мына тәсілдердің бірімен тағайындаңыз:
+
+   {include(/kz/_includes/_billing-labels.md)[tags=steps]}
+
+1. **Қосу** түймесін басыңыз.
+
+   Қосылған белгі диск жолындағы **Биллинг белгілері** бағанында көрсетіледі.
+
+{/tab}
+{/tabs}
+{/ifdef}
+
 ## {heading(Дискіні жою)[id=iaas-volumes-manage-delete]}
 
 {note:err}

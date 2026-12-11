@@ -25,7 +25,7 @@ The same principle applies when {linkto(../../concepts/report#billing-report)[te
 
    {/includetag}
    {includetag(file-billing-detail)}
-1. Go to the **Details** tab.
+1. Go to the **Transaction history** tab.
    {/includetag}
    {includetag(detail-all)}
    {note:warn}
@@ -34,7 +34,7 @@ The same principle applies when {linkto(../../concepts/report#billing-report)[te
 
 1. If necessary, set filters on the displayed records:
 
-   - Set the date, using detailing by period if necessary.
+   - Specify the period and, if necessary, select data grouping, for example, by month.
    - Specify the type of fund movement: debits or credits.
      {/includetag}
      {includetag(file-billing-detail)}
@@ -58,11 +58,10 @@ The same principle applies when {linkto(../../concepts/report#billing-report)[te
 
 {include(/en/_includes/_balance_page.md)}
 
-1. Go to the **Service expenses** tab.
+1. Go to the **Consumption** tab.
 1. If necessary, set filters on the displayed records:
 
-   - Set the date, using detailing by period if necessary.
-   - Specify the type of fund movement: debits or credits.
+   - Specify the period and, if necessary, select data grouping, for example, by month.
      {/includetag}
      {includetag(file-billing-detail)}
    - Configure the displayed projects by clicking the ![Filter](../../../../assets/filter_icon.svg "inline") icon and selecting projects from the list.
@@ -88,12 +87,12 @@ The same principle applies when {linkto(../../concepts/report#billing-report)[te
 
    {/includetag}
    {includetag(file-billing-detail)}
+1. Go to the **Consumption** tab.
 1. If necessary, set filters on the displayed records.
-1. Go to the **Details** tab.
 1. Click the ![Download](../../../../assets/download_icon.svg "inline") icon.
    {/includetag}
    {includetag(file-account-detail)}
-1. If necessary, set filters on the displayed records on the **Details** tab.
+1. If necessary, set filters on the displayed records on the **Consumption** tab.
 1. Click the ![Download](../../../../../assets/download_icon.svg "inline") icon.
    {/includetag}
    {includetag(detail-all)}
@@ -113,7 +112,7 @@ The same principle applies when {linkto(../../concepts/report#billing-report)[te
    - **Detail level**: the level of data detail in the report (day, week, month, or year).
      {/includetag}
      {includetag(detail-all)}
-   - **Report type**: the type of report to download — `docx`, `xlsx`, `For accounting`.
+   - **Report format**: the format of the report to download — `docx`, `xlsx`, `xlsx for Accounting`.
    - **[Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)s for which you want to get reports**: one or more projects.
 
      The list displays projects in which your role is owner or super administrator. By default, the data is filtered by the current project.
@@ -128,7 +127,6 @@ The same principle applies when {linkto(../../concepts/report#billing-report)[te
    Fill in the report parameters:
 
    - **Period**: the time period for which you want to export the report.
-   - **File format**: the format of the report to download — `CSV`, `xlsx`.
    - **[Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)s for which you want to get reports**: one or more projects.
 
      The list displays projects in which your role is owner or super administrator. By default, the data is filtered by the current project.

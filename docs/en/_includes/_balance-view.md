@@ -7,5 +7,5 @@ To view the breakdown and expenses for services:
 {include(/en/_includes/_balance_page.md)}
 
 {note:info}
-{ifdef(public)}{linkto(../detail#billing-detail)[text=Breakdown]}{/ifdef}{ifndef(public)}{linkto(../detail#account-detail)[text=Breakdown]}{/ifndef} is available for all projects in which your {ifdef(public)}{linkto(../../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions)[text=role]}{/ifdef}{ifndef(public)}role{/ifndef} is owner, super administrator, or billing administrator. On the **Breakdown** and **Service expenses** tabs, data is filtered by the current project by default.
+{ifdef(public)}{linkto(../detail#billing-detail)[text=Breakdown]}{/ifdef}{ifndef(public)}{linkto(../detail#account-detail)[text=Breakdown]}{/ifndef} is available for all projects in which your {ifdef(public)}{linkto(../../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions)[text=role]}{/ifdef}{ifndef(public)}role{/ifndef} is owner, super administrator, or billing administrator. On the **Consumption** and **Transaction history** tabs, data is filtered by the current project by default.
 {/note}

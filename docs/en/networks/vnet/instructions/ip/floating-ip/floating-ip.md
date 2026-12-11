@@ -94,6 +94,31 @@ A floating IP address is randomly assigned from a shared pool.
 
 {/tabs}
 
+{ifdef(public)}
+## {heading(Setting billing labels)[id=vnet-floating-ip-labels]}
+
+{include(/en/_includes/_billing-labels.md)[tags=description]}
+
+{tabs}
+{tab(Management console)}
+
+1. [Go to](https://msk.cloud.vk.com/app/) your {var(cloud)} management console.
+1. Select the project where the required IP address is located.
+1. Go to **Virtual networks** → **IP addresses**.
+1. Go to the **Floating IP** tab.
+1. Click ![ ](/en/assets/more-icon.svg "inline") for the required floating IP address and select **Add billing labels**.
+1. Assign a billing label to the floating IP address in one of the following ways:
+
+   {include(/en/_includes/_billing-labels.md)[tags=steps]}
+
+1. Click the **Add** button.
+
+   The added label will be displayed in the **Billing labels** column in the floating IP address row.
+
+{/tab}
+{/tabs}
+{/ifdef}
+
 ## {heading(Bindind a floating IP address)[id=vnet-floating-ip-associate]}
 
 {note:warn}

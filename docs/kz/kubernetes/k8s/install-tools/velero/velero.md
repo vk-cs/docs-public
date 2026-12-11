@@ -127,7 +127,7 @@ Velero — Kubernetes кластері ресурстарының резервт
    ```console
    velero install \
    --plugins \
-     velero/velero-plugin-for-aws:v1.8.2,registry.infra.mail.ru:5010/velero/velero-plugin-mcs:v1.13.1 \
+     velero/velero-plugin-for-aws:v<AWS_НҰСҚАСЫ>,registry.infra.mail.ru:5010/velero/velero-plugin-mcs:v1.2.5 \
    --provider aws \
    --bucket <VELERO_БАКЕТІНІҢ_АТАУЫ> \
    --secret-file <S3_CREDS_ФАЙЛЫНА_ЖОЛ> \
@@ -160,7 +160,7 @@ Velero — Kubernetes кластері ресурстарының резервт
    ```console
    velero install `
    --plugins `
-     velero/velero-plugin-for-aws:v1.8.2,registry.infra.mail.ru:5010/velero/velero-plugin-mcs:v1.13.1 `
+     velero/velero-plugin-for-aws:v<AWS_НҰСҚАСЫ>,registry.infra.mail.ru:5010/velero/velero-plugin-mcs:v1.2.5 `
    --provider aws `
    --bucket <VELERO_БАКЕТІНІҢ_АТАУЫ> `
    --secret-file <S3_CREDS_ФАЙЛЫНА_ЖОЛ> `
