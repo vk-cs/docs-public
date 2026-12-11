@@ -1,42 +1,97 @@
-## Quotas
+# {heading(Quotas and limits)[id=tools-account-concepts-quotasandlimits]}
+
+{ifdef(public)}
+Two types of restrictions may apply in {var(cloud)} services:
+
+- Quotas — organizational restrictions used to control consumption.
+
+- Technical limits — restrictions related to the architectural features of a service.
+{/ifdef}
+
+## {heading(Quotas)[id=account-quotasandlimits-quotas]}
 
 Quotas are the restrictions applied to the project:
 
 - for the use of virtual computing resources of the platform;
-- to create objects in specific services.
+- to create {linkto(../resources#tools-account-concepts-resources)[text=resources]} in specific services.
 
-For example, the available quotas are checked when a new virtual machine is created. If the quotas allow you to create another virtual machine, and there are enough resources (vCPU, memory and disk space) to create it, the virtual machine is successfully created.
+For example, the available quotas are checked when a new virtual machine is created. If the quotas allow you to create another virtual machine, and there are enough computing resources (vCPU, memory and disk space) to create it, the virtual machine is successfully created.
 
-Quotas are not shared between several projects of the same owner and are not inherited by one project from another. The list of quotas varies for different [regions](../regions).
+Quotas are not shared between several projects of the same owner and are not inherited by one project from another.
 
-After activating the services, basic quotas become available to the project. They have default values that apply to all new projects in the region.
+{ifdef(public)}
+The list of quotas varies for different {linkto(../regions#tools-account-concepts-regions)[text=regions]}.
 
-Quotas can be [viewed](../../instructions/project-settings/quotas#project-view-quotas):
+After activating the services, _basic quotas_ become available to the project. They have default values that apply to all new projects in the region. These quotas can be {linkto(#account-quotasandlimits-increase)[text=increased]} once a certain level of consumption is reached.
 
-- short list — [in the management console](../../instructions/project-settings/quotas#project-view-quotas)
-- extended list — via the OpenStack CLI
+Quotas can be {linkto(../../instructions/project-settings/quotas#project-view-quotas)[text=viewed]}:
 
-There are implicit quotas that cannot be seen in any way, they manifest themselves as error messages when trying to create a new object. An example of an implicit quota is [quota for the number of projects](#quotasandlimits-general), which can be created by a single user.
+- short list — in the management console;
+- extended list — via the OpenStack CLI.
 
-Quotas are closely related to [technical limits](#quotasandlimits-general).
+There are implicit quotas that cannot be seen in any way, they manifest themselves as error messages when trying to create a new object. An example of an implicit quota is {linkto(#quotasandlimits-general)[text=quota for the number of projects]}, which can be created by a single user.
 
-## Quotas and technical limits
+Quotas are closely related to {linkto(#account-quotasandlimits-tech-limits)[text=technical limits]}.
 
-Technical limits are restrictions related to the specifics of the VK Cloud architecture. These limits cannot be exceeded.
+## {heading(Technical limits)[id=account-quotasandlimits-tech-limits]}
 
-Other limits are not related to physical limitations and are based on the operational requirements of the services. For example, [network restrictions](#nets) are introduced to ensure optimal network performance and stable operation.
+Technical limits are maximum parameter values set at the platform and {var(cloud)} service level. A limit defines the upper boundary to which a quota can be increased. There are two types of limits:
 
-There are no corresponding quotas for some technical limits.
+- Hard — determined by the architectural features of {var(cloud)}. They cannot be exceeded either independently or upon request.
+- Non-hard — not related to physical limitations and based on the operational requirements of the services. For example, {linkto(#nets)[text=network limits]} are imposed to ensure optimal network performance and stable operation. Such limits can be exceeded, but this may negatively affect service stability.
 
-Quotas can be [increased](/en/tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota) within the technical limits. By default, confirmation for increasing quotas is requested from technical support, but you can automatically add up to 30% of the current quota value if the following conditions are met:
+For some technical limits, there are no corresponding quotas, meaning resource parameters are limited only by the limit. An example of such a limitation is {linkto(#limits_without_quotas)[text=limits on the number of computing resources]} for a single instance.
 
-{include(/en/_includes/_quotas.md)[tags=autoquota-conditions]}
+The type of limit is indicated in the quota and limit tables.
 
-Non-rigid limits can be exceeded — either also through [technical support](mailto:support@mcs.mail.ru), or independently. However, exceeding these limits can negatively affect the stability of work.
+## {heading(Increasing quotas and limits)[id=account-quotasandlimits-increase]}
 
-The following is a list of quotas and limits for the Moscow region.
+Quotas can be {linkto(../../instructions/project-settings/quotas#project-increase-quota)[text=increased]} within the technical limits. By default, increasing quotas requires approval from a manager via email at [sales-team@mcs.mail.ru](mailto:sales-team@mcs.mail.ru), but you can raise the basic quota for a new project or automatically add up to 30% of the current quota value if all of the following conditions are met:
 
-### {heading(Common)[id=quotasandlimits-general]}
+- Conditions for a fast increase:
+
+   {include(/en/_includes/_quotas.md)[tags=fastquota-conditions]}
+
+- Conditions for an automatic increase:
+
+   {include(/en/_includes/_quotas.md)[tags=autoquota-conditions]}
+
+### {heading(Which restrictions can be changed)[id=account-quotasandlimits-increase-what]}
+
+Whether a restriction can be changed depends on what exactly limits the parameter:
+
+[cols="2,2,2", options="header"]
+|===
+| Type of restriction
+| Can it be increased
+| How to increase
+
+| A quota whose value is lower than the limit
+| Yes, up to the limit value
+| Via the management console or a manager. From the basic level — once certain consumption values are reached
+
+| A quota whose value is already equal to a hard limit
+| No
+| The quota cannot be increased
+
+| Implicit quota
+| Depends on the parameter
+| The quota is not visible in the management console or CLI. If an error occurs when creating an object, contact technical support
+
+| Non-hard limit
+| Yes, but not recommended
+| Via a manager or independently, if the service allows it. Stable operation is not guaranteed
+
+| Hard limit
+| No
+| The value cannot be exceeded
+
+| A parameter with no quota, only a limit
+| No if the limit is hard. Yes if the limit is non-hard
+| As for the corresponding type of limit
+|===
+
+## {heading(Common quotas and limits)[id=quotasandlimits-general]}
 
 [cols="2,1,1,1,1", options="header"]
 |===
@@ -66,9 +121,9 @@ The following is a list of quotas and limits for the Moscow region.
 
 |===
 
-### Virtual machines
+## Virtual machines
 
-#### Total number of VMs and vCPUs
+### Total number of VMs and vCPUs
 [cols="2,1,1,1,1,1", options="header"]
 |===
 | Parameter
@@ -109,7 +164,7 @@ No more than 1000 virtual machines can be displayed in the management console.
 
 {/note}
 
-#### {heading(Limits without quotas)[id=limits_without_quotas]}
+### {heading(Limits without quotas)[id=limits_without_quotas]}
 
 [cols="3,1,1", options="header"]
 |===
@@ -141,9 +196,9 @@ Limits on the number of processors (vCPU and High-Freq vCPU) and RAM are associa
 
 The GPU limit for a single instance is a limitation of KVM technology, which does not allow connecting more than one video card to a single virtual machine.
 
-### {heading(Managed Containers)[id=k8s]}
+## {heading(Managed Containers)[id=k8s]}
 
-#### Container resources for one project
+### Container resources for one project
 
 [cols="2,2,1,1", options="header"]
 |===
@@ -189,7 +244,7 @@ The GPU limit for a single instance is a limitation of KVM technology, which doe
 
 |===
 
-#### Limits without quotas
+### Limits without quotas
 
 Aside from the quotas listed above, Managed Containers has specific technical limits.
 
@@ -250,9 +305,9 @@ Aside from the quotas listed above, Managed Containers has specific technical li
 
 Non-rigid limits can be exceeded without contacting technical support. Recommendations for these and other parameters in [official Kubernetes documentation](https://kubernetes.io/docs/setup/best-practices/cluster-large/). The limit on the number of nodes in a node group is not due to the requirements of Kubernetes, the limit is introduced at the VK Cloud level.
 
-### {heading(Disks and images)[id=images-volumes]}
+## {heading(Disks and images)[id=images-volumes]}
 
-#### Disk capacity
+### Disk capacity
 
 [cols="3,2,2,1,1,1", options="header"]
 |===
@@ -303,7 +358,7 @@ For Low Latency NVMe disks, there are no quotas or limits on the total disk size
 
 Quotas for the total volume of disks in the project take into account all types of disks, including High-IOPS SSDs. Quotas for the total volume of High-IOPS SSD disks take into account disks created in both availability zones. If you [increase](/en/tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota) the quota included in another quota, the higher-level quota will be increased proportionally.
 
-#### Number of disks
+### Number of disks
 
 [cols="3,2,2,1,1", options="header"]
 |===
@@ -349,7 +404,7 @@ For Low Latency NVMe disks, there are no quotas or limits on the total number of
 
 Quotas for the total number of disks in the project take into account all types of disks, including High-IOPS SSDs. Quotas for the total number of High-IOPS SSD disks take into account disks created in both availability zones. If you [increase](/en/tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota) the quota included in another quota, the higher-level quota will be increased proportionally.
 
-#### Limits without quotas
+### Limits without quotas
 
 [cols="2,2,3,1", options="header"]
 |===
@@ -446,7 +501,7 @@ If you need to download a larger image, use the [instruction](/en/storage/s3/how
 |![](/en/assets/no.svg "inline")
 |===
 
-### File storage
+## File storage
 
 [cols="3,2,1,1,1", options="header"]
 |===
@@ -490,11 +545,11 @@ If you need to download a larger image, use the [instruction](/en/storage/s3/how
 
 Quota for the number of file storage networks (**NFS / CIFS file storage networks**) is a quota for internal use.
 
-### {heading(Cloud networks)[id=nets]}
+## {heading(Cloud networks)[id=nets]}
 
 The limits in this section are determined by the requirements of operation, they are used to ensure the stable operation of networks. It is not recommended to [increase](/en/tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota) quotas exceeding the corresponding limits.
 
-#### Networks, subnets and IP addresses
+### Networks, subnets and IP addresses
 
 {tabs}
 
@@ -574,7 +629,7 @@ The limits in this section are determined by the requirements of operation, they
 
 Even if the quota for the total number of subnets in the project has been [increased](/en/tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota), it is not recommended to create more than 20 subnets in one network.
 
-#### Other parameters
+### {heading(Other parameters)[id=quotasandlimits-nets-other]}
 
 {tabs}
 
@@ -734,7 +789,7 @@ You can exceed the limit on the number of balancing rules per load balancer (10 
 
 The quota **Neutron balancers**, which is displayed in the VK Cloud management console, is not used.
 
-### Cloud Backup
+## Cloud Backup
 
 | Parameter                                     | Quota in CLI | Basic quota  | Limit | Hard |
 |-----------------------------------------------|---------------------------------|--------------------|--|--|
@@ -745,7 +800,11 @@ The quota **Neutron balancers**, which is displayed in the VK Cloud management c
 
 The limit on the backup size (320 TB) is due to the limit on the file size in the VK Object Storage service (S3), this service is used to store backups. This limit can be increased by contacting [technical support](mailto:support@mcs.mail.ru).
 
-### VK Object Storage
+{/ifdef}
+
+{ifndef(private, private-pdf, private-pg, private-pg-pdf, private-cert)}
+## VK Object Storage
+{/ifndef}
 
 There are no quotas for the VK Object Storage service. The use of these services is limited only by technical limits.
 

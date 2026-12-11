@@ -2,8 +2,6 @@
 
 ## {heading(Viewing logs)[id=logging-view]}
 
-To view the logs, use any convenient method:
-
 {tabs}
 
 {tab(Management console)}
@@ -16,7 +14,7 @@ To view the logs, use any convenient method:
 1. Use the buttons above the log list to select a display mode:
 
    - `Stream` — the list shows fewer details, but you can expand detailed information without leaving the list.
-   - `Table` — a more detailed view that lets you copy brief log data. Detailed information is shown on a separate panel.
+   - `Table` — a more detailed view that lets you copy individual entry fields. Detailed information is shown on a separate panel.
 
 1. (Optional) {linkto(#logging-filter)[text=Use]} the search tools.
 1. Click the required log in the list. Detailed information about it will be displayed.
