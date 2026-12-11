@@ -351,7 +351,7 @@ The sources of the logs are [kubelet services](https://kubernetes.io/docs/concep
 
 {tab(System requirements)}
 
-The add-on does not have its own system requirements. The add-on subs use [limit settings](/en/kubernetes/mk8s/concepts/addons-and-settings/settings#limits_settings_for_pods) by default.
+The add-on does not have its own system requirements. The add-on subs use [limit settings](/en/kubernetes/mk8s/concepts/addons-and-settings/settings#mk8s-settings-requests-and-limits) by default.
 
 {/tab}
 
@@ -375,7 +375,7 @@ The sources of the logs are [kubelet services](https://kubernetes.io/docs/concep
 
 {tab(System requirements)}
 
-The add-on does not have its own system requirements. The add-on subs use [limit settings](/en/kubernetes/k8s/concepts/addons-and-settings/settings#limits_settings_for_pods) by default.
+The add-on does not have its own system requirements. The add-on subs use [limit settings](/en/kubernetes/k8s/concepts/addons-and-settings/settings#k8s-settings-requests-and-limits) by default.
 
 {/tab}
 
@@ -399,7 +399,7 @@ The sources of the logs are [kubelet services](https://kubernetes.io/docs/concep
 
 {tab(System requirements)}
 
-The add-on does not have its own system requirements. The add-on subs use [limit settings](/en/kubernetes/mk8s/concepts/addons-and-settings/settings#limits_settings_for_pods) by default.
+The add-on does not have its own system requirements. The add-on subs use [limit settings](/en/kubernetes/mk8s/concepts/addons-and-settings/settings#mk8s-settings-requests-and-limits) by default.
 
 {/tab}
 

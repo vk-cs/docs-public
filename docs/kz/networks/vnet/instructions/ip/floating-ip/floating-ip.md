@@ -99,6 +99,31 @@ Floating IP-адрес ортақ пулдан кездейсоқ түрде т�
 
 {/tabs}
 
+{ifdef(public)}
+## {heading(Биллингке арналған белгілерді орнату)[id=vnet-floating-ip-labels]}
+
+{include(/kz/_includes/_billing-labels.md)[tags=description]}
+
+{tabs}
+{tab(Жеке кабинет)}
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. Қажетті IP-адрес орналасқан жобаны таңдаңыз.
+1. **Виртуалды желілер** → **IP-адрестер** бөліміне өтіңіз.
+1. **Floating IP** қойындысына өтіңіз.
+1. Қажетті Floating IP-адрес үшін ![ ](/kz/assets/more-icon.svg "inline") басып, **Биллинг белгілерін қосу** тармағын таңдаңыз.
+1. Floating IP-адреске биллингке арналған белгіні мына тәсілдердің бірімен тағайындаңыз:
+
+   {include(/kz/_includes/_billing-labels.md)[tags=steps]}
+
+1. **Қосу** түймесін басыңыз.
+
+   Қосылған белгі Floating IP-адрес жолындағы **Биллинг белгілері** бағанында көрсетіледі.
+
+{/tab}
+{/tabs}
+{/ifdef}
+
 ## {heading(Floating IP-мекенжайын байланыстыру)[id=vnet-floating-ip-associate]}
 
 {note:warn}

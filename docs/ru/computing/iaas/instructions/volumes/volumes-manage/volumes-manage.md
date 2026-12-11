@@ -420,6 +420,29 @@
 
 {/tabs}
 
+{ifdef(public)}
+## {heading(Установка меток для биллинга)[id=iaas-volumes-manage-labels]}
+
+{include(/ru/_includes/_billing-labels.md)[tags=description]}
+
+{tabs}
+{tab(Личный кабинет)}
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. Перейдите в раздел **Облачные вычисления** → **Диски**.
+1. Нажмите ![ ](/ru/assets/more-icon.svg "inline") для нужного диска и выберите пункт **Добавить метки биллинга**.
+1. Назначьте диску метку для биллинга одним из способов:
+
+   {include(/ru/_includes/_billing-labels.md)[tags=steps]}
+
+1. Нажмите кнопку **Добавить**.
+
+   Добавленная метка отобразится в столбце **Метки биллинга** в строке с диском.
+
+{/tab}
+{/tabs}
+{/ifdef}
+
 ## {heading(Удаление диска)[id=iaas-volumes-manage-delete]}
 
 {note:err}

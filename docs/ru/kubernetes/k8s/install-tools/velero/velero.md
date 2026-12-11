@@ -136,7 +136,7 @@ Velero — это клиент-серверная утилита для резе
    ```console
    velero install \
    --plugins \
-     velero/velero-plugin-for-aws:v1.8.2,registry.infra.mail.ru:5010/velero/velero-plugin-mcs:v1.13.1 \
+     velero/velero-plugin-for-aws:v<ВЕРСИЯ_AWS>,registry.infra.mail.ru:5010/velero/velero-plugin-mcs:v1.2.5 \
    --provider aws \
    --bucket <ИМЯ_БАКЕТА_VELERO> \
    --secret-file <ПУТЬ_К_ФАЙЛУ_S3_CREDS> \
@@ -169,7 +169,7 @@ Velero — это клиент-серверная утилита для резе
    ```console
    velero install `
    --plugins `
-     velero/velero-plugin-for-aws:v1.8.2,registry.infra.mail.ru:5010/velero/velero-plugin-mcs:v1.13.1 `
+     velero/velero-plugin-for-aws:v<ВЕРСИЯ_AWS>,registry.infra.mail.ru:5010/velero/velero-plugin-mcs:v1.2.5 `
    --provider aws `
    --bucket <ИМЯ_БАКЕТА_VELERO> `
    --secret-file <ПУТЬ_К_ФАЙЛУ_S3_CREDS> `

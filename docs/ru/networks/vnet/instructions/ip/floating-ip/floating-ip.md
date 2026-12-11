@@ -97,6 +97,31 @@ Floating IP-адрес назначается из общего пула слу�
 
 {/tabs}
 
+{ifdef(public)}
+## {heading(Установка меток для биллинга)[id=vnet-floating-ip-labels]}
+
+{include(/ru/_includes/_billing-labels.md)[tags=description]}
+
+{tabs}
+{tab(Личный кабинет)}
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. Выберите проект, где находится нужный IP-адрес.
+1. Перейдите в раздел **Виртуальные сети** → **IP-адреса**.
+1. Перейдите на вкладку **Floating IP**.
+1. Нажмите ![ ](/ru/assets/more-icon.svg "inline") для нужного Floating IP-адреса и выберите пункт **Добавить метки биллинга**.
+1. Назначьте Floating IP-адресу метку для биллинга одним из способов:
+
+   {include(/ru/_includes/_billing-labels.md)[tags=steps]}
+
+1. Нажмите кнопку **Добавить**.
+
+   Добавленная метка отобразится в столбце **Метки биллинга** в строке с Floating IP-адресом.
+
+{/tab}
+{/tabs}
+{/ifdef}
+
 ## {heading(Привязка Floating IP-адреса)[id=vnet-floating-ip-associate]}
 
 {note:warn}

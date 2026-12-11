@@ -69,11 +69,28 @@ In VK Cloud, you can [download](/en/intro/billing/instructions/detail#download-r
 
 - A general report that shows the total amount of expenses for the specified period.
 
-- A granular report. It shows the amount of expenses for each parameter of cloud resources that are consumed by VK Cloud services (for example, RAM, CPU, HDDs, load balancers). For these parameters, the **Resource ID** column displays the resource IDs to which the specified expenses relate.
-
-  The granular report also shows custom labels set for the resources. These labels are displayed in the strings with a resource itself and any related services that inherit this label from the resource. For example, a VM's label might be inherited by its disks. You configure whether it can be inherited when setting the label.
+- A granular report. It shows the amount of expenses for each parameter of cloud resources that are consumed by VK Cloud services (for example, RAM, CPU, HDDs, load balancers). For these parameters, the **Resource ID** column displays the resource IDs to which the specified expenses relate. It also shows {linkto(#billing-details-labels)[text=billing labels]}.
 
   The data in the report is grouped by day.
+
+### {heading(Billing labels)[id=billing-details-labels]}
+
+A billing label helps you analyze expenses by resources and split them into logical groups: labels in the report show which part of the expenses belongs to a project, department, customer, or environment.
+
+A label consists of a key — a category by which you group expenses, and a value — a specific indicator within this category. For example, in the `env: dev` label, the `env` key denotes an environment, and the `dev` value denotes a development environment. Using this label, you can view separately the expenses for the resources of this environment in the report.
+
+Resources for which you can set labels:
+
+- {linkto(/en/computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-labels)[text=virtual machines]},
+- {linkto(/en/computing/iaas/instructions/volumes/volumes-manage#iaas-volumes-manage-labels)[text=disks]},
+- {linkto(/en/networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-labels)[text=Floating IP addresses]},
+- {linkto(/en/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-labels)[text=Kubernetes clusters]}.
+
+For each key, a separate column with its name is created in the report, and the label values are specified in the rows of the corresponding resources.
+
+The label value is displayed in the rows with the resource itself. Labels of VMs and Kubernetes clusters can also be inherited by related resources, for example, VM disks, and then the value is displayed in their rows too. So, for a VM with the `env: dev` label, the report will have the `env` column with the `dev` value in the rows of this VM and its disks.
+
+### {heading(Parameters available in the report)[id=billing-details-params]}
 
 {cut(Parameters available in the report starting Oct 1, 2025)}
 

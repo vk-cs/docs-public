@@ -417,6 +417,29 @@ A {linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-di
 
 {/tabs}
 
+{ifdef(public)}
+## {heading(Setting billing labels)[id=iaas-volumes-manage-labels]}
+
+{include(/en/_includes/_billing-labels.md)[tags=description]}
+
+{tabs}
+{tab(Management console)}
+
+1. [Go to](https://msk.cloud.vk.com/app/) your {var(cloud)} management console.
+1. Go to **Cloud Computing** → **Volumes**.
+1. Click ![ ](/en/assets/more-icon.svg "inline") for the required volume and select **Add billing labels**.
+1. Assign a billing label to the volume in one of the following ways:
+
+   {include(/en/_includes/_billing-labels.md)[tags=steps]}
+
+1. Click the **Add** button.
+
+   The added label will be displayed in the **Billing labels** column in the volume row.
+
+{/tab}
+{/tabs}
+{/ifdef}
+
 ## {heading(Deleting a volume)[id=iaas-volumes-manage-delete]}
 
 {note:err}

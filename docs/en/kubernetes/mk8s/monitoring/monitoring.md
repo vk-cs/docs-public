@@ -27,7 +27,7 @@ The dashboard indicators fall into three groups:
 
 - Resource consumers and risks — containers that use the most resources or are close to running out:
 
-   - Containers with the highest resource consumption. For such containers, [check](/en/kubernetes/mk8s/concepts/addons-and-settings/settings#limits_settings_for_pods) that resource requests and limits match the actual load. If you do not set them, the cluster uses default values.
+   - Containers with the highest resource consumption. For such containers, [check](/en/kubernetes/mk8s/concepts/addons-and-settings/settings#mk8s-settings-requests-and-limits) that resource requests and limits match the actual load. If you do not set them, the cluster uses default values.
    - Containers close to the memory limit. If a container exceeds the limit, the Linux kernel stops its process because of lack of memory, and the container may restart. The list does not include containers without a limit.
 
 ## {heading(Using Grafana)[id=using_grafana]}

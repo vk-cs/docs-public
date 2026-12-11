@@ -37,7 +37,7 @@ Velero is a client-server utility for backing up and restoring Kubernetes cluste
    ```console
    velero install \
    --plugins \
-     velero/velero-plugin-for-aws:v1.8.2,registry.infra.mail.ru:5010/velero/velero-plugin-mcs:v1.13.1 \
+     velero/velero-plugin-for-aws:v<AWS_VERSION>,registry.infra.mail.ru:5010/velero/velero-plugin-mcs:v1.2.5 \
    --provider aws \
    --bucket <VELERO_BUCKET_NAME> \
    --secret-file <PATH_TO_S3_CREDS_FILE> \
@@ -54,7 +54,7 @@ Velero is a client-server utility for backing up and restoring Kubernetes cluste
    ```console
    velero install `
    --plugins `
-     velero/velero-plugin-for-aws:v1.8.2,registry.infra.mail.ru:5010/velero/velero-plugin-mcs:v1.13.1 `
+     velero/velero-plugin-for-aws:v<AWS_VERSION>,registry.infra.mail.ru:5010/velero/velero-plugin-mcs:v1.2.5 `
    --provider aws `
    --bucket <VELERO_BUCKET_NAME> `
    --secret-file <PATH_TO_S3_CREDS_FILE> `

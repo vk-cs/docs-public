@@ -26,6 +26,6 @@ Kubernetes желілік проксиі әрбір торапта орында�
 
 ## {heading(Gatekeeper алдын ала бапталған үлгілері мен шектеулері)[id=mk8s-settings-templates-and-limitations]}
 
-Managed Containers сервисінде Kubernetes кластерлерінде бірнеше кең таралған осалдықтан кластерлерді негізгі қорғауды қамтамасыз ететін {linkto(../../security-policies#mk8s-security-policies-default)[text=әдепкі қауіпсіздік саясаттары]} қолданылады. Әдепкі саясаттарды жою немесе өзгерту мүмкін емес.
+Managed Containers сервисінде Kubernetes кластерлерінде бірнеше кең таралған осалдықтан кластерлерді негізгі қорғауды қамтамасыз ететін {linkto(../../security-policies#mk8s-security-policies-default)[text=әдепкі қауіпсіздік саясаттары]} қолданылады. Әдепкі саясаттарды {linkto(../../security-policies#mk8s-security-policies-management-console)[text=жеке кабинет арқылы өзгертуге немесе өшіруге]} болады.
 
 Саясаттар және олармен жұмыс істеу жөніндегі ұсынымдар туралы толығырақ {linkto(../../security-policies#mk8s-security-policies)[text=Қауіпсіздік саясаттары]} бөлімінен оқыңыз.
