@@ -68,7 +68,7 @@
 
 Образды импорттаудың ұсынылатын тәсілі — CLI пайдалану.
 
-Жүктелетін файлдың өлшемі [шектеулі](/kz/tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-images-volumes).
+Жүктелетін файлдың өлшемі [шектеулі](/kz/tools-for-using-services/account/concepts/quotasandlimits#include-quotasandlimits-images-volumes).
 
 {tabs}
 

@@ -44,7 +44,7 @@ Low Latency NVMe түріндегі дискіні жасау үшін [техн
    openstack volume create --type <ID_ТИПА_ДИСКА> --size <РАЗМЕР> --availability-zone <ЗОНА_ДОСТУПНОСТИ> <НАЗВАНИЕ>
    ```
 
-   Ең үлкен өлшем шектеулі. Толығырақ ақпаратты [Квоталар мен лимиттер](/kz/tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-images-volumes-no-quotas-limits) бөлімінен қараңыз.
+   Ең үлкен өлшем шектеулі. Толығырақ ақпаратты [Квоталар мен лимиттер](/kz/tools-for-using-services/account/concepts/quotasandlimits#include-quotasandlimits-images-volumes-size) бөлімінен қараңыз.
 
    Команданың қосымша параметрлері:
 
