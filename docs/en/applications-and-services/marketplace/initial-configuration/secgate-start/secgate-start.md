@@ -95,9 +95,9 @@ To deploy the VK Security Gate service in a VK Cloud project:
 
    - **AI triage of findings**: enable this option if you want to analyze findings with a language model. Any model with an API compatible with OpenAI will work. The model analyzes detected secrets automatically, while other findings are analyzed by clicking a button in the finding card. The model receives code fragments from findings, so choose it with regard to where the code is sent.
 
-      - **Model address**: enter the base address without `/v1`, for example `https://llm.example.com`.
+      - **Model address**: enter the full address of the model, for example `https://llm.example.com/chat/completions`.
       - **Model name**: enter the name exactly as the API accepts it, for example `gpt-4o-mini`.
-      - **LLM project ID**: enter the project identifier in which access keys for the language model were created. The product automatically passes this ID to the gateway with each request for proper authentication. If you use a gateway not tied to a specific project, such as DeepSeek, keep the value `none`.
+      - **LLM project ID**: for models from the {linkto(../../../../ai-products/ai-space#ai-space)[text=VK AI Space]} service, enter the project identifier in which access keys for the language model were created. For other models (for example, DeepSeek), keep the value `none`.
       - **Model API key**: enter the access key for the model. If the model does not require a key, keep the default value.
       - **Automatically analyze all SAST findings**: keep this option disabled. Enable it if you want the model to analyze every new SAST finding automatically: model request usage grows with the number of findings.
 

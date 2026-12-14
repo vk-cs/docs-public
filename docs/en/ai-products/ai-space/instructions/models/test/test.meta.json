@@ -1,0 +1,14 @@
+{
+  "title": "Testing a model",
+  "shortDescription": "How to test a model on the Testing tab: parameters, prompt, and test request",
+  "metaDescription": "Learn how to test a VK AI Space model in VK Cloud: select it on the Testing tab, set parameters and a system prompt, and send a request.",
+  "sectionTitle": "Testing a model",
+  "icon": "",
+  "weight": 2,
+  "uuid": "",
+  "build": {
+    "for": [
+      "public"
+    ]
+  }
+}

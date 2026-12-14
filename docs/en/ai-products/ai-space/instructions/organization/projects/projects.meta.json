@@ -1,0 +1,14 @@
+{
+  "title": "Managing a project",
+  "shortDescription": "How to create a project, edit its information, and disable and enable a project",
+  "metaDescription": "Learn how to create a VK AI Space project in VK Cloud, change its name and description, disable or enable a project, and switch between projects.",
+  "sectionTitle": "Managing a project",
+  "icon": "",
+  "weight": 2,
+  "uuid": "",
+  "build": {
+    "for": [
+      "public"
+    ]
+  }
+}

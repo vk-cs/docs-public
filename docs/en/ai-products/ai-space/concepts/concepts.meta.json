@@ -1,0 +1,14 @@
+{
+  "title": "Concepts",
+  "shortDescription": "How the VK AI Space service works and is structured",
+  "metaDescription": "Learn the VK AI Space concepts in VK Cloud: service tasks, model types, access, API keys, paying for models, and spending control.",
+  "sectionTitle": "Concepts",
+  "icon": "",
+  "weight": 2,
+  "uuid": "",
+  "build": {
+    "for": [
+      "public"
+    ]
+  }
+}
