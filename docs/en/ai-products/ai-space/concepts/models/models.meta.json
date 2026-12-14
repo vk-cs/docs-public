@@ -1,0 +1,14 @@
+{
+  "title": "Models",
+  "shortDescription": "Model types and their characteristics, generation parameters, and cost",
+  "metaDescription": "Learn about VK AI Space models in VK Cloud: text and multimodal models, additional capabilities, characteristics, generation parameters, and cost.",
+  "sectionTitle": "Models",
+  "icon": "",
+  "weight": 4,
+  "uuid": "",
+  "build": {
+    "for": [
+      "public"
+    ]
+  }
+}

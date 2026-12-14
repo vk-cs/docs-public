@@ -1,0 +1,14 @@
+{
+  "title": "API keys",
+  "shortDescription": "How a personal key differs from a virtual user key",
+  "metaDescription": "Learn how VK AI Space API keys differ in VK Cloud: personal keys and virtual user keys, validity period, disabling, and reissue.",
+  "sectionTitle": "API keys",
+  "icon": "",
+  "weight": 5,
+  "uuid": "",
+  "build": {
+    "for": [
+      "public"
+    ]
+  }
+}

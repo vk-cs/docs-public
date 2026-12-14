@@ -1,0 +1,14 @@
+{
+  "title": "Comparing model performance",
+  "shortDescription": "How to compare different models or one model with different settings",
+  "metaDescription": "Learn how to compare VK AI Space models in VK Cloud on the Testing tab: open several models side by side or one model with different settings.",
+  "sectionTitle": "Comparing model performance",
+  "icon": "",
+  "weight": 3,
+  "uuid": "",
+  "build": {
+    "for": [
+      "public"
+    ]
+  }
+}
