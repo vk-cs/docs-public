@@ -11,7 +11,7 @@
 - резервное копирование;
 - масштабирование дисков по мере роста объемов данных.
 
-В {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=регионе]} Москва для {linkto(../types/postgresql#dbaas-concepts-postgresql)[text=PostgreSQL]} версии 16 вы можете создать геораспределенные конфигурации с хостами в разных {linkto(../../../../start/concepts/architecture#architecture-az)[text=зонах доступности]}, чтобы дополнительно повысить отказоустойчивость.
+В {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=регионе]} Москва для {linkto(../types/postgresql#dbaas-concepts-postgresql)[text=PostgreSQL]} версий 16 и 18 вы можете создать геораспределенные конфигурации с хостами в разных {linkto(../../../../start/concepts/architecture#architecture-az)[text=зонах доступности]}, чтобы дополнительно повысить отказоустойчивость.
 {/ifdef}
 
 После развертывания инстанса БД останется создать на нем необходимые базы данных, наполнить их содержимым, подключить к ним свои приложения, настроить доступы.

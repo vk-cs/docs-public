@@ -13,7 +13,7 @@ PostgreSQL — это объектно-реляционная СУБД с отк
 Список версий PostgreSQL, которые поддерживаются в {var(cloud)}, доступен при {linkto(../../../instructions/create#dbaas-create)[text=создании]} инстанса этой базы данных.
 
 {ifdef(public)}
-В {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=регионе]} Москва для PostgreSQL версии 16 вы можете создать геораспределенные конфигурации с хостами в разных {linkto(../../../../../start/concepts/architecture#architecture-az)[text=зонах доступности]}, чтобы дополнительно повысить отказоустойчивость.
+В {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=регионе]} Москва для PostgreSQL версий 16 и 18 вы можете создать геораспределенные конфигурации с хостами в разных {linkto(../../../../../start/concepts/architecture#architecture-az)[text=зонах доступности]}, чтобы дополнительно повысить отказоустойчивость.
 {/ifdef}
 
 {ifdef(public)}

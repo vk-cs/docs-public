@@ -10,7 +10,7 @@ For more information, see the [official PostgreSQL documentation](https://www.po
 
 The list of PostgreSQL versions supported in VK Cloud is available when [creating](../../../instructions/create) an instance of this database.
 
-In the [Moscow region](/ru/tools-for-using-services/account/concepts/regions), for [PostgreSQL](/ru/dbs/dbaas/concepts/types/postgresql) version 16, you can create geographically distributed configurations with hosts in different [availability zones](/ru/start/concepts/architecture#architecture-az) to further increase fault tolerance.
+In the [Moscow region](/ru/tools-for-using-services/account/concepts/regions), for [PostgreSQL](/ru/dbs/dbaas/concepts/types/postgresql) versions 16 and 18, you can create geographically distributed configurations with hosts in different [availability zones](/ru/start/concepts/architecture#architecture-az) to further increase fault tolerance.
 
 ## What's next?
 

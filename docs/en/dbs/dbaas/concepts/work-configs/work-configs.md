@@ -36,7 +36,7 @@ An instance of this configuration cannot be started, restarted, or stopped.
 
 {note:info}
 
-The multizone cluster configuration is only available for PostgreSQL version 16 instances.
+The multizone cluster configuration is only available for PostgreSQL versions 16 and 18 instances.
 
 {/note}
 
