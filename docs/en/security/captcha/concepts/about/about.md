@@ -82,11 +82,13 @@ This is a scenario for services where the frontend starts verification: the link
 
 ## {heading(Captcha types)[id=captcha-about-types]}
 
-The VK Капча service offers visible and invisible captchas.
+The VK Капча service offers _visible_ and _invisible_ captchas.
 
-The invisible captcha is available only in web applications and works in the {linkto(#captcha-about-frontend-first)[text=frontend-initiated captcha]} scenario. In this case, verification takes place in the background. If the service considers the user suspicious, the invisible captcha will be automatically replaced with a visible one.
+_The invisible captcha_ allows verifying the user in the background. If the service considers the user suspicious, the invisible captcha will be automatically replaced with a visible one.
 
-The visible captcha works both in the {linkto(#captcha-about-frontend-first)[text=frontend-initiated captcha]} scenario and in the {linkto(#captcha-about-backend-first)[text=backend-initiated captcha]} scenario. Three types of visible captcha are available:
+The invisible captcha is available only on iOS and in web applications in the {linkto(#captcha-about-frontend-first)[text=frontend-initiated captcha]} scenario.
+
+_The visible captcha_ works both in the {linkto(#captcha-about-frontend-first)[text=frontend-initiated captcha]} scenario and in the {linkto(#captcha-about-backend-first)[text=backend-initiated captcha]} scenario. Three types of visible captcha are available:
 
 - Checkbox — one-click confirmation. Minimal interaction, suitable for most scenarios.
 - Slider — a visual task on an image grid that requires human perception and logic.

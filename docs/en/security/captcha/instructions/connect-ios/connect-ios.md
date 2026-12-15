@@ -8,18 +8,14 @@
 
    {tab(Swift Package Manager)}
 
-   1. Add the library to the dependencies in the `Package.swift` file:
+   Add the library to the dependencies in the `Package.swift` file:
 
-      ```swift
-      dependencies: \[ 
-        .package(url: "https://github.com/VKCOM/vkid-captcha-ios-sdk", .upToNextMajor(from: "<VERSION>"))
-      \]
-      ```
-      Here, `<VERSION>` is the version of the VK Капча SDK for iOS Swift Package Manager (`0.1.0`)
-
-   1. [Download](https://artifactory-external.vkpartner.ru/artifactory/vk-id-captcha/ios/VKCaptchaSDK-0.1.0.zip) the ZIP archive and unpack it.
-
-   1. Add the `VKCaptchaSDKResources.bundle` file from the archive to your project.
+   ```swift
+   dependencies: [
+     .package(url: "https://github.com/VKCOM/vkid-captcha-ios-sdk", .upToNextMajor(from: "<VERSION>"))
+   ]
+   ```
+   Here, `<VERSION>` is the version of the VK Капча SDK for iOS Swift Package Manager (`1.0.0`).
 
    {/tab}
 
@@ -28,10 +24,9 @@
    1. Add the library to the `Podfile` file:
 
       ```ruby
-      `source 'https://github.com/VKCOM/vkid-captcha-ios-sdk.git' `
-      `pod 'VKCaptchaSDK', '~> <VERSION>'`
+      pod 'VKCaptchaSDK', '~> <VERSION>', :source => 'https://github.com/VKCOM/vkid-captcha-ios-sdk.git'
       ```
-      Here, `<VERSION>` is the version of the VK Капча SDK for iOS CocoaPods (`0.1.1`).
+      Here, `<VERSION>` is the version of the VK Капча SDK for iOS CocoaPods (`1.0.0`).
 
    1. Run the command in the directory containing the `Podfile`:
 
@@ -45,54 +40,147 @@
 
 1. Get the captcha widget launch link from the {linkto(../connect-backend#captcha-connect-backend)[text=backend]}.
 
-1. Create the captcha configuration. Use the configuration object {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-init)[text=VKCaptchaConfiguration(url:)]}.
+1. Create the captcha configuration. Use the {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-init)[text=VKCaptchaConfiguration(url:theme:language:)]} configuration object.
 
-1. Display the captcha to the user. Use the SDK method {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-show)[text=VKCaptcha.getCaptchaViewController(completion:)]}.
+1. Run the user verification with one of the SDK methods:
 
-1. Handle the captcha completion result:
+   - Displaying a visible captcha with UIKit: get the view controller with the {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-show)[text=VKCaptcha.getCaptchaViewController(completion:)]} method and display it with UIKit.
+   - Displaying a visible captcha with the SDK: call the {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-open)[text=VKCaptcha.openCaptcha(presenter:completion:)]} method and pass a presenter object to it.
+   - Invisible captcha: call the {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-invisible)[text=VKCaptcha.openInvisibleCaptcha(presenter:completion:)]} method. The verification runs in the background. If the service considers the user suspicious, the VK Капча SDK automatically displays a visible captcha.
+
+1. {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-result)[text=Handle]} the captcha completion result:
 
    - If the method returned a successful captcha completion token, send it to the backend for validation.
    - If the user closed the captcha, nothing is sent to the backend. Determine what will happen in the frontend in this case.
 
-Swift code example:
+Swift code examples:
+
+{tabs}
+
+{tab(Visible captcha: UIKit)}
 
 ```swift
+import UIKit
 import VKCaptchaSDK
 
-struct APIResponse: Decodable {
-   let captchaUrl: String?
-}
+final class ExampleViewController: UIViewController {
+    private var activeCaptcha: VKCaptcha?
 
-func handleCaptcha(captchaUrl: URL) {
-   let config = VKCaptchaConfiguration(url: captchaUrl) // The captcha widget launch link received from the backend contains a session token
-   let captcha = VKCaptcha(configuration: config)
+    func startCaptcha(url: URL) {
+        guard activeCaptcha == nil else { return }
 
-   let vc = captcha.getCaptchaViewController { [weak self] result in
-      switch result {
-         case .success(let token):
-            self?.repeatRequest(with: token)
-         case .failure:
-                 // Handling captcha closure
-                 break
-      }
-   }
+        let captcha = VKCaptcha(configuration: VKCaptchaConfiguration(url: url))
+        activeCaptcha = captcha
 
-   present(vc, animated: true)
-}
+        let controller = captcha.getCaptchaViewController { [weak self] result in
+            self?.handleCaptchaResult(result)
+        }
+        present(controller, animated: true)
+    }
 
-func performAction() {
-   URLSession.shared.dataTask(with: url) { data, _, _ in
-   guard let data = data,
-           let response = try? JSONDecoder().decode(APIResponse.self, from: data),
-      let captchaUrlString = response.captchaUrl,
-              let captchaUrl = URL(string: captchaUrlString) else {
-         // Handling a successful response without captcha
-         return
-      }
+    private func handleCaptchaResult(_ result: Result<String, Error>) {
+        activeCaptcha = nil
 
-      DispatchQueue.main.async { [weak self] in
-         self?.handleCaptcha(captchaUrl: captchaUrl)
-      }
-   }.resume()
+        switch result {
+        case .success(let token):
+            repeatRequest(withCaptchaToken: token)
+        case .failure(VKCaptchaResultError.cancel):
+            break
+        case .failure(let error):
+            print(error.localizedDescription)
+        }
+    }
+
+    private func repeatRequest(withCaptchaToken token: String) {
+        // Repeat the original request to the backend, passing the token
+    }
 }
 ```
+
+{/tab}
+
+{tab(Visible captcha: SDK)}
+
+```swift
+import UIKit
+import VKCaptchaSDK
+
+final class ExampleViewController: UIViewController {
+    private var activeCaptcha: VKCaptcha?
+
+    func startCaptcha(url: URL) {
+        guard activeCaptcha == nil else { return }
+
+        let captcha = VKCaptcha(configuration: VKCaptchaConfiguration(url: url))
+        activeCaptcha = captcha
+
+        let presenter = VKCaptchaPresenterDefault(presentingViewController: self)
+        captcha.openCaptcha(presenter: presenter) { [weak self] result in
+            self?.handleCaptchaResult(result)
+        }
+    }
+
+    private func handleCaptchaResult(_ result: Result<String, Error>) {
+        activeCaptcha = nil
+
+        switch result {
+        case .success(let token):
+            repeatRequest(withCaptchaToken: token)
+        case .failure(VKCaptchaResultError.cancel):
+            break
+        case .failure(let error):
+            print(error.localizedDescription)
+        }
+    }
+
+    private func repeatRequest(withCaptchaToken token: String) {
+        // Repeat the original request to the backend, passing the token
+    }
+}
+```
+
+{/tab}
+
+{tab(Invisible captcha)}
+
+```swift
+import UIKit
+import VKCaptchaSDK
+
+final class ExampleViewController: UIViewController {
+    private var activeCaptcha: VKCaptcha?
+
+    func startCaptcha(url: URL) {
+        guard activeCaptcha == nil else { return }
+
+        let captcha = VKCaptcha(configuration: VKCaptchaConfiguration(url: url))
+        activeCaptcha = captcha
+
+        let presenter = VKCaptchaPresenterDefault(presentingViewController: self)
+        captcha.openInvisibleCaptcha(presenter: presenter) { [weak self] result in
+            self?.handleCaptchaResult(result)
+        }
+    }
+
+    private func handleCaptchaResult(_ result: Result<String, Error>) {
+        activeCaptcha = nil
+
+        switch result {
+        case .success(let token):
+            repeatRequest(withCaptchaToken: token)
+        case .failure(VKCaptchaResultError.cancel):
+            break
+        case .failure(let error):
+            print(error.localizedDescription)
+        }
+    }
+
+    private func repeatRequest(withCaptchaToken token: String) {
+        // Repeat the original request to the backend, passing the token
+    }
+}
+```
+
+{/tab}
+
+{/tabs}

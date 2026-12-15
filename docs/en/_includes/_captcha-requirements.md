@@ -13,10 +13,10 @@ Internet Explorer browser is not supported.
 {/note}
 {/includetag}
 {includetag(captcha-req-ios)}
-- iOS version 12 and above;
+- iOS version 15 and above;
 - Xcode version 16.2 and above;
 - Swift Package Manager version 5.9 and above;
-- CocoaPods version 1.13 and above.
+- CocoaPods version 1.9 and above.
 {/includetag}
 {includetag(captcha-req-android)}
 - Android version 5.0 (API 21) and above;
