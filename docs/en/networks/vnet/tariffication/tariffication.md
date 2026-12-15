@@ -14,7 +14,7 @@ Charged:
   - The public IP address assigned to the port if the port is connected to the `ext-net` or `internet` network.
   - Existing floating public IP addresses (even if not assigned to any port).
 
-- [Standard and service](../../balancing/concepts/load-balancer#types_of_load_balancers) load balancers.
+- [Standard and service](../../balancing/concepts/about#balancing-load-balancer-types) load balancers.
 
 ## {heading(What is not charged)[id=vnet-tariffication-not-charged]}
 

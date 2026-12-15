@@ -62,7 +62,7 @@ As a result of applying the manifest, the `httpbin` test application is launched
 ## {heading({counter(kgateway)}. Create a Gateway object)[id=mk8s-kgateway-gateway]}
 
 {note:warn}
-For the Gateway object, a [standard load balancer](/en/networks/balancing/concepts/load-balancer#types_of_load_balancers) and a [Floating IP address](/en/networks/vnet/concepts/ips-and-inet#floating-ip) are created. You get [charged](/en/networks/vnet/tariffication) for using them.
+For the Gateway object, a [standard load balancer](/en/networks/balancing/concepts/about#balancing-load-balancer-types) and a [Floating IP address](/en/networks/vnet/concepts/ips-and-inet#floating-ip) are created. You get [charged](/en/networks/vnet/tariffication) for using them.
 {/note}
 
 1. Create the `my-gateway.yaml` manifest for the Gateway API resource of the `Gateway` [type](https://gateway-api.sigs.k8s.io/reference/api-types/gateway/):

@@ -76,7 +76,7 @@ Wait for the cluster to be created, this process might take a while.
 
 {note:warn}
 
-When installing the Docker Registry and Ingress NGINX add-ons, [standard load balancers](/en/networks/balancing/concepts/load-balancer#types_of_load_balancers) will be created for them.
+When installing the Docker Registry and Ingress NGINX add-ons, [standard load balancers](/en/networks/balancing/concepts/about#balancing-load-balancer-types) will be created for them.
 
 Usage of load balancers is [charged](/en/networks/vnet/tariffication).
 

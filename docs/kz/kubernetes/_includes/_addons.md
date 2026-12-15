@@ -237,7 +237,7 @@ S3-CSI сіз {linkto(/kz/kubernetes/mk8s/instructions/addons/advanced-installat
 
 {note:warn}
 
-Аддонды орнату кезінде ол үшін {linkto(../../../../../networks/balancing/concepts/load-balancer#balancing-load-balancer-types)[text=стандартты жүктеме теңгергіші]} жасалады. Теңгергішті пайдалану {linkto(../../../../../networks/vnet/tariffication#vnet-tariffication)[text=тарифтеледі]}.
+Аддонды орнату кезінде ол үшін {linkto(../../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=стандартты жүктеме теңгергіші]} жасалады. Теңгергішті пайдалану {linkto(../../../../../networks/vnet/tariffication#vnet-tariffication)[text=тарифтеледі]}.
 
 {/note}
 
@@ -526,7 +526,7 @@ HAMi аддоны тек {linkto(../../flavors#mk8s-flavors-gpu)[text=GPU бар
 
 {note:warn}
 
-Аддонды орнату кезінде ол үшін {linkto(../../../../../networks/balancing/concepts/load-balancer#balancing-load-balancer-types)[text=стандартты жүктеме теңгергіші]} жасалады. Теңгергішті пайдалану {linkto(../../../../../networks/vnet/tariffication#vnet-tariffication)[text=тарифтеледі]}.
+Аддонды орнату кезінде ол үшін {linkto(../../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=стандартты жүктеме теңгергіші]} жасалады. Теңгергішті пайдалану {linkto(../../../../../networks/vnet/tariffication#vnet-tariffication)[text=тарифтеледі]}.
 
 {/note}
 

@@ -48,7 +48,7 @@
 ## {heading(Installing add-on)[id=installing_addon]}
 
 {note:warn}
-When installing the add-on, [standard load balancers](/en/networks/balancing/concepts/load-balancer#types_of_load_balancers) are created for them. You get charged for using them according to the [tariffs](/en/networks/vnet/tariffication) of the Cloud Networks service.
+When installing the add-on, [standard load balancers](/en/networks/balancing/concepts/about#balancing-load-balancer-types) are created for them. You get charged for using them according to the [tariffs](/en/networks/vnet/tariffication) of the Cloud Networks service.
 {/note}
 
 [Several installation options](/en/kubernetes/k8s/concepts/addons-and-settings/addons#k8s-addons-install-features) are available for the add-on:

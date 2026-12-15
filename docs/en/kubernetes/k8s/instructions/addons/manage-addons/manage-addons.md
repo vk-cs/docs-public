@@ -88,7 +88,7 @@ In Managed Containers, you can install [add-ons](/en/kubernetes/k8s/concepts/add
 
 {note:warn}
 
-When installing the Docker Registry and Ingress NGINX add-ons, [standard load balancers](/en/networks/balancing/concepts/load-balancer#types_of_load_balancers) are created for them.
+When installing the Docker Registry and Ingress NGINX add-ons, [standard load balancers](/en/networks/balancing/concepts/about#balancing-load-balancer-types) are created for them.
 
 Usage of this load balancer is [charged](/en/networks/vnet/tariffication).
 

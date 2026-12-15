@@ -12,7 +12,7 @@
     - {linkto(../../networks/vnet#vnet)[text=Cloud Networks]} — SDN (Software Defined Network) технологиясының көмегімен таңдалған {linkto(../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects)[text=жоба]} аясындағы желілік өзара әрекеттесуді қамтамасыз етеді. OpenStack Neutron негізінде жұмыс істейді. Өз құрамына мынадай компоненттерді қамтиды:
 
         - {linkto(../../networks/vnet/concepts/dns#vnet-dns)[text=DNS]} — {var(cloud)} сервистері үшін атауларды шешуді қамтамасыз ететін приватты DNS-ті қолдайды.
-        - {linkto(../../networks/balancing/concepts/load-balancer#balancing-load-balancer)[text=Load Balancer]} — қосымшалардың жоғары қолжетімділігі мен икемді масштабталуын қамтамасыз ете отырып, инфрақұрылымға түсетін жүктемені таратады.
+        - {linkto(../../networks/balancing/concepts/about#balancing-load-balancer)[text=Load Balancer]} — қосымшалардың жоғары қолжетімділігі мен икемді масштабталуын қамтамасыз ете отырып, инфрақұрылымға түсетін жүктемені таратады.
 
   {/cut}
 

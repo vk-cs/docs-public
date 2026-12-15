@@ -1,0 +1,14 @@
+{
+  "title": "Managing listeners",
+  "shortDescription": "How to manage load balancer listeners using the OpenStack CLI",
+  "metaDescription": "Learn how to manage load balancer listeners in VK Cloud: view, create, edit, disable, and delete listeners.",
+  "sectionTitle": "Managing listeners",
+  "icon": "",
+  "weight": 6,
+  "build": {
+    "for": [
+      "public"
+    ]
+  },
+  "uuid": ""
+}

@@ -175,7 +175,7 @@
 
 {note:warn}
 
-When creating a cluster of the listed DBMS types, a [service load balancer](/en/networks/balancing/concepts/load-balancer#types_of_load_balancers) will be created for it.
+When creating a cluster of the listed DBMS types, a [service load balancer](/en/networks/balancing/concepts/about#balancing-load-balancer-types) will be created for it.
 
 Using a load balancer [charged](/en/networks/vnet/tariffication).
 
@@ -481,7 +481,7 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
 
 {note:warn}
 
-When creating a cluster of the listed DBMS types, a [service load balancer](/en/networks/balancing/concepts/load-balancer#types_of_load_balancers) will be created for it.
+When creating a cluster of the listed DBMS types, a [service load balancer](/en/networks/balancing/concepts/about#balancing-load-balancer-types) will be created for it.
 
 Using a load balancer [charged](/en/networks/vnet/tariffication).
 

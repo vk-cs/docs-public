@@ -22,7 +22,7 @@ Managed Containers сервисінде Kubernetes кластерлерінің 
 - виртуалды машиналар (ВМ);
 - ВМ дискілері;
 - {linkto(../../reference/pvs-and-pvcs#k8s-pvs-and-pvcs)[text=тұрақты томдар (PV)]};
-- Kubernetes API-іне қол жеткізуді қамтамасыз ететін {linkto(../../../../networks/balancing/concepts/load-balancer#balancing-load-balancer-types)[text=сервистік жүктеме теңгергіштері]} және олардың IP мекенжайлары.
+- Kubernetes API-іне қол жеткізуді қамтамасыз ететін {linkto(../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=сервистік жүктеме теңгергіштері]} және олардың IP мекенжайлары.
 
 Порттар, сондай-ақ стандартты жүктеме теңгергіштері және олардың IP мекенжайлары пайдаланушылық жобаларда орналастырылады. 
 

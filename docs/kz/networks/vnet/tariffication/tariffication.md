@@ -18,7 +18,7 @@
   - Егер порт `ext-net` немесе `internet` желісіне қосылған болса, портқа тағайындалған жария IP-адрес.
   - Қолданыстағы жария Floating IP-адрестер (тіпті олар ешбір портқа тағайындалмаса да).
 
-- {linkto(../../balancing/concepts/load-balancer#balancing-load-balancer-types)[text=Стандартты және сервистік]} жүктеме теңгергіштері.
+- {linkto(../../balancing/concepts/about#balancing-load-balancer-types)[text=Стандартты және сервистік]} жүктеме теңгергіштері.
 
 ## {heading(Тарификацияланбайды)[id=vnet-tariffication-not-charged]}
 

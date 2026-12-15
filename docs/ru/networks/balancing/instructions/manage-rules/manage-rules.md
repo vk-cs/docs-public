@@ -147,18 +147,18 @@ openstack loadbalancer <КОМАНДА> --help
 
       Запишите идентификатор созданного пула (`id`).
 
-   1. Определите IP-адреса виртуальных машин, которые будут участниками (members) пула. Также {linkto(../../../../networks/vnet/instructions/net#vnet-net-view)[text=определите идентификатор]} подсети, в которой находятся виртуальные машины.
+   1. Определите IP-адреса виртуальных машин, которые будут участниками пула. Также {linkto(../../../../networks/vnet/instructions/net#vnet-net-view)[text=определите идентификатор]} подсети, в которой находятся виртуальные машины.
 
       Эти виртуальные машины должны быть либо размещены в подсети, где находится балансировщик, для которого создается правило балансировки, либо доступны из этой подсети.
 
-   1. Для каждой такой виртуальной машины создайте member-объект, который будет участником созданного пула:
+   1. Для каждой такой виртуальной машины создайте бэкенд, который будет участником созданного пула:
 
       {tabs}
       {tab(Linux/macOS (bash, zsh))}
 
       ```console
       openstack loadbalancer member create \
-          --name <ИМЯ_УЧАСТНИКА> \
+          --name <ИМЯ_БЭКЕНДА> \
           --address <IP-АДРЕС_ВМ> \
           --subnet-id <ID_ПОДСЕТИ> \
           --protocol-port <НОМЕР_ПОРТА_НАЗНАЧЕНИЯ> \
@@ -170,7 +170,7 @@ openstack loadbalancer <КОМАНДА> --help
 
       ```console
       openstack loadbalancer member create `
-          --name <ИМЯ_УЧАСТНИКА> `
+          --name <ИМЯ_БЭКЕНДА> `
           --address <IP-АДРЕС_ВМ> `
           --subnet-id <ID_ПОДСЕТИ> `
           --protocol-port <НОМЕР_ПОРТА_НАЗНАЧЕНИЯ> `
@@ -181,10 +181,10 @@ openstack loadbalancer <КОМАНДА> --help
       {/tabs}
 
       {note:warn}
-      Все member-объекты в рамках одного пула должны использовать один и тот же порт.
+      Все бэкенды в рамках одного пула должны использовать один и тот же порт.
       {/note}
 
-   1. Создайте для пула healthmonitor-объект. Он будет проверять состояние и доступность участников (members) пула:
+   1. Создайте для пула healthmonitor-объект. Он будет проверять состояние и доступность бэкендов:
 
       {tabs}
       {tab(Linux/macOS (bash, zsh))}
@@ -194,8 +194,8 @@ openstack loadbalancer <КОМАНДА> --help
           --name <ИМЯ_HEALTHMONITOR-ОБЪЕКТА> \
           --delay <ЗАДЕРЖКА_В_СЕКУНДАХ> \
           --timeout <ТАЙМ-АУТ_В_СЕКУНДАХ> \
-          --max-retries <КОЛИЧЕСТВО_УСПЕШНЫХ_ПОПЫТОК> \
-          --max-retries-down <КОЛИЧЕСТВО_НЕУСПЕШНЫХ_ПОПЫТОК> \
+          --max-retries <КОЛИЧЕСТВО_УСПЕШНЫХ_ПРОВЕРОК> \
+          --max-retries-down <КОЛИЧЕСТВО_НЕУСПЕШНЫХ_ПРОВЕРОК> \
           --type <ТИП_ПРОВЕРКИ> \
           <ID_ПУЛА>
       ```
@@ -208,8 +208,8 @@ openstack loadbalancer <КОМАНДА> --help
           --name <ИМЯ_HEALTHMONITOR-ОБЪЕКТА> `
           --delay <ЗАДЕРЖКА_В_СЕКУНДАХ> `
           --timeout <ТАЙМ-АУТ_В_СЕКУНДАХ> `
-          --max-retries <КОЛИЧЕСТВО_УСПЕШНЫХ_ПОПЫТОК>`
-          --max-retries-down <КОЛИЧЕСТВО_НЕУСПЕШНЫХ_ПОПЫТОК> `
+          --max-retries <КОЛИЧЕСТВО_УСПЕШНЫХ_ПРОВЕРОК> `
+          --max-retries-down <КОЛИЧЕСТВО_НЕУСПЕШНЫХ_ПРОВЕРОК> `
           --type <ТИП_ПРОВЕРКИ> `
           <ID_ПУЛА>
       ```
@@ -228,6 +228,7 @@ openstack loadbalancer <КОМАНДА> --help
           --name <ИМЯ_ПРОСЛУШИВАТЕЛЯ> \
           --protocol <ПРОТОКОЛ> \
           --default-pool <ID_ПУЛА> \
+          --default-tls-container-ref <СЕРТИФИКАТ> \
           --protocol-port <НОМЕР_ПОРТА> \
           --timeout-member-data <ТАЙМ-АУТ_1> \
           --timeout-member-connect <ТАЙМ-АУТ_2> \
@@ -244,6 +245,7 @@ openstack loadbalancer <КОМАНДА> --help
           --name <ИМЯ_ПРОСЛУШИВАТЕЛЯ> `
           --protocol <ПРОТОКОЛ> `
           --default-pool <ID_ПУЛА> `
+          --default-tls-container-ref <СЕРТИФИКАТ> `
           --protocol-port <НОМЕР_ПОРТА> `
           --timeout-member-data <ТАЙМ-АУТ_1> `
           --timeout-member-connect <ТАЙМ-АУТ_2> `
@@ -258,8 +260,9 @@ openstack loadbalancer <КОМАНДА> --help
 
       - `<ID_БАЛАНСИРОВЩИКА>` — идентификатор балансировщика нагрузки.
       - `<ИМЯ_ПРОСЛУШИВАТЕЛЯ>` — название прослушивателя.
-      - `<ПРОТОКОЛ>` — протокол балансировки. Возможные значения: `TCP`, `HTTP`, `HTTPS`.
+      - `<ПРОТОКОЛ>` — протокол балансировки. Возможные значения: `TCP`, `HTTP`, `HTTPS`, `TERMINATED_HTTPS`, `UDP`.
       - `<ID_ПУЛА>` — идентификатор пула.
+      - `<СЕРТИФИКАТ>` — ссылка на сертификат, который балансировщик использует для терминирования SSL-соединения. Аргумент указывается только для протокола `TERMINATED_HTTPS`, для остальных протоколов его нужно убрать из команды.
       - `<НОМЕР_ПОРТА>` — порт протокола балансировки.
       - `<ТАЙМ-АУТ_1>` — тайм-аут бездействия сервера. По умолчанию — `50000`.
       - `<ТАЙМ-АУТ_2>` — тайм-аут установки соединения балансировщика с сервером. По умолчанию — `5000`.
@@ -297,6 +300,10 @@ openstack loadbalancer <КОМАНДА> --help
 ```
 {/note}
 
+{note:warn}
+Протокол и порт прослушивателя, балансировщик и протокол пула, а также адрес, подсеть и порт бэкенда, тип проверки доступности изменить нельзя. Чтобы изменить эти параметры, удалите соответствующий объект и создайте его заново.
+{/note}
+
 1. Убедитесь, что:
 
    1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]} вместе с {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=дополнительным пакетом]} `python-octaviaclient`.
@@ -322,6 +329,8 @@ openstack loadbalancer <КОМАНДА> --help
       ```console
       openstack loadbalancer listener set \
           --name <ИМЯ_ПРОСЛУШИВАТЕЛЯ> \
+          --default-pool <ID_ПУЛА> \
+          --default-tls-container-ref <СЕРТИФИКАТ> \
           --timeout-member-data <ТАЙМ-АУТ_1> \
           --timeout-member-connect <ТАЙМ-АУТ_2> \
           --timeout-client-data <ТАЙМ-АУТ_3> \
@@ -335,6 +344,8 @@ openstack loadbalancer <КОМАНДА> --help
       ```console
       openstack loadbalancer listener set `
           --name <ИМЯ_ПРОСЛУШИВАТЕЛЯ> `
+          --default-pool <ID_ПУЛА> `
+          --default-tls-container-ref <СЕРТИФИКАТ> `
           --timeout-member-data <ТАЙМ-АУТ_1> `
           --timeout-member-connect <ТАЙМ-АУТ_2> `
           --timeout-client-data <ТАЙМ-АУТ_3> `
@@ -348,6 +359,8 @@ openstack loadbalancer <КОМАНДА> --help
       Здесь:
 
       - `<ИМЯ_ПРОСЛУШИВАТЕЛЯ>` — название прослушивателя.
+      - `<ID_ПУЛА>` — идентификатор пула.
+      - `<СЕРТИФИКАТ>` — ссылка на сертификат, который балансировщик использует для терминирования SSL-соединения. Аргумент указывается только для протокола `TERMINATED_HTTPS`, для остальных протоколов его нужно убрать из команды.
       - `<ТАЙМ-АУТ_1>` — тайм-аут бездействия сервера. По умолчанию — `50000`.
       - `<ТАЙМ-АУТ_2>` — тайм-аут установки соединения балансировщика с сервером. По умолчанию — `5000`.
       - `<ТАЙМ-АУТ_3>` — тайм-аут бездействия клиента. По умолчанию — `50000`.
@@ -359,7 +372,7 @@ openstack loadbalancer <КОМАНДА> --help
    ```console
    openstack loadbalancer pool show <ID_ПУЛА>
    ```
-   Запишите идентификатор объекта, проверяющего доступность участников пула (`healthmonitor_id`).
+   Запишите идентификатор объекта, проверяющего доступность бэкендов (`healthmonitor_id`).
 1. Измените параметры пула, в котором будут размещены потребители трафика:
 
       {tabs}
@@ -367,9 +380,7 @@ openstack loadbalancer <КОМАНДА> --help
 
       ```console
       openstack loadbalancer pool set \
-          --loadbalancer <ID_БАЛАНСИРОВЩИКА> \
           --name <ИМЯ_ПУЛА> \
-          --protocol <ПРОТОКОЛ_НАЗНАЧЕНИЯ> \
           --lb-algorithm <АЛГОРИТМ_БАЛАНСИРОВКИ> \
           <ID_ПУЛА>
 
@@ -380,34 +391,28 @@ openstack loadbalancer <КОМАНДА> --help
 
       ```console
       openstack loadbalancer pool set `
-          --loadbalancer <ID_БАЛАНСИРОВЩИКА> `
           --name <ИМЯ_ПУЛА> `
-          --protocol <ПРОТОКОЛ_НАЗНАЧЕНИЯ> `
           --lb-algorithm <АЛГОРИТМ_БАЛАНСИРОВКИ> `
           <ID_ПУЛА>
       ```
 
       {/tab}
       {/tabs}
-1. Получите идентификаторы участников пула:
+1. Получите идентификаторы участников пула (бэкендов):
 
    ```console
    openstack loadbalancer member list <ID_ПУЛА>
    ```
 
-1. Измените параметры участников пула:
+1. Измените параметры участников пула (бэкендов):
 
       {tabs}
       {tab(Linux/macOS (bash, zsh))}
 
       ```console
       openstack loadbalancer member set \
-          --name <ИМЯ_УЧАСТНИКА> \
-          --address <IP-АДРЕС_ВМ> \
-          --subnet-id <ID_ПОДСЕТИ> \
-          --protocol-port <НОМЕР_ПОРТА_НАЗНАЧЕНИЯ> \
-          <ID_ПУЛА> \
-          <ID_УЧАСТНИКА>
+          --name <ИМЯ_БЭКЕНДА> \
+          <ID_ПУЛА> <ID_БЭКЕНДА>
       ```
 
       {/tab}
@@ -415,19 +420,15 @@ openstack loadbalancer <КОМАНДА> --help
 
       ```console
       openstack loadbalancer member set `
-          --name <ИМЯ_УЧАСТНИКА> `
-          --address <IP-АДРЕС_ВМ> `
-          --subnet-id <ID_ПОДСЕТИ> `
-          --protocol-port <НОМЕР_ПОРТА_НАЗНАЧЕНИЯ> `
-          <ID_ПУЛА> `
-          <ID_УЧАСТНИКА>
+          --name <ИМЯ_БЭКЕНДА> `
+          <ID_ПУЛА> <ID_БЭКЕНДА>
       ```
 
       {/tab}
       {/tabs}
 
       {note:warn}
-      Все участники в рамках одного пула должны использовать один и тот же порт.
+      Все бэкенды в рамках одного пула должны использовать один и тот же порт.
       {/note}
 
 1. Измените параметры проверки доступности:
@@ -440,9 +441,8 @@ openstack loadbalancer <КОМАНДА> --help
           --name <ИМЯ_HEALTHMONITOR-ОБЪЕКТА> \
           --delay <ЗАДЕРЖКА_В_СЕКУНДАХ> \
           --timeout <ТАЙМ-АУТ_В_СЕКУНДАХ> \
-          --max-retries <КОЛИЧЕСТВО_УСПЕШНЫХ_ПОПЫТОК> \
-          --max-retries-down <КОЛИЧЕСТВО_НЕУСПЕШНЫХ_ПОПЫТОК> \
-          --type <ТИП_ПРОВЕРКИ> \
+          --max-retries <КОЛИЧЕСТВО_УСПЕШНЫХ_ПРОВЕРОК> \
+          --max-retries-down <КОЛИЧЕСТВО_НЕУСПЕШНЫХ_ПРОВЕРОК> \
           <ID_HEALTHMONITOR-ОБЪЕКТА> 
       ```
 
@@ -454,9 +454,8 @@ openstack loadbalancer <КОМАНДА> --help
           --name <ИМЯ_HEALTHMONITOR-ОБЪЕКТА> `
           --delay <ЗАДЕРЖКА_В_СЕКУНДАХ> `
           --timeout <ТАЙМ-АУТ_В_СЕКУНДАХ> `
-          --max-retries <КОЛИЧЕСТВО_УСПЕШНЫХ_ПОПЫТОК>`
-          --max-retries-down <КОЛИЧЕСТВО_НЕУСПЕШНЫХ_ПОПЫТОК> `
-          --type <ТИП_ПРОВЕРКИ> `
+          --max-retries <КОЛИЧЕСТВО_УСПЕШНЫХ_ПРОВЕРОК> `
+          --max-retries-down <КОЛИЧЕСТВО_НЕУСПЕШНЫХ_ПРОВЕРОК> `
           <ID_HEALTHMONITOR-ОБЪЕКТА> 
       ```
 
@@ -505,7 +504,7 @@ openstack loadbalancer <КОМАНДА> --help
 1. Определите идентификатор прослушивателя. Для этого выведите список прослушивателей балансировщика нагрузки:
 
    ```console
-   openstack loadbalancer listener list --load-balancer <ID_БАЛАНСИРОВЩИКА>
+   openstack loadbalancer listener list --loadbalancer <ID_БАЛАНСИРОВЩИКА>
    ```
 
 1. Определите идентификатор пула, используемого этим прослушивателем:

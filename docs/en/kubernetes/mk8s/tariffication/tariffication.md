@@ -17,7 +17,7 @@ Tariffication specifics:
 - Random access memory (RAM) — for each 1 GB of RAM.
 - Disks — for each 1 GB of disk space, the price depends on the type of disk (SSD, HDD, High-IOPS, Low Latency NVMe).
 - [Persistent volumes (PVs)](/en/kubernetes/mk8s/concepts/storage#pv-disks).
-- [Service load balancers](/en/networks/balancing/concepts/load-balancer#types_of_load_balancers).
+- [Service load balancers](/en/networks/balancing/concepts/about#balancing-load-balancer-types).
 - [Floating IP addresses](/en/networks/vnet/concepts/ips-and-inet#floating-ip).
 
 ## {heading(What is not charged)[id=mk8s-tariffication-no]}
