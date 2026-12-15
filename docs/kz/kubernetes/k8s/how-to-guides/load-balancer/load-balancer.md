@@ -5,7 +5,7 @@
 `spec.type: LoadBalancer` түріндегі барлық Kubernetes сервистері үшін VK Cloud платформасы берілген мінез-құлыққа сәйкес келетін TCP жүктеме теңгергішін автоматты түрде жасай алады.
 
 {note:warn}
-Жаяту кезінде әр сервис үшін {linkto(../../../../networks/balancing/concepts/load-balancer#balancing-load-balancer-types)[text=стандартты жүктеме теңгергіші]} жасалады.
+Жаяту кезінде әр сервис үшін {linkto(../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=стандартты жүктеме теңгергіші]} жасалады.
 
 Жүктеме теңгергіштерін пайдалану {linkto(../../../../networks/vnet/tariffication#vnet-tariffication)[text=тарификацияланады]}.
 {/note}

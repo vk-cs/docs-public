@@ -16,7 +16,7 @@ Tariffication specifics:
 - CPU (vCPU) — for each core. 1 vCPU corresponds to 1 physical core of the virtualization server.
 - Random access memory (RAM) — for each 1 GB of RAM.
 - Disks — for each 1 GB of disk space, the price depends on the type of disk (SSD, HDD, High-IOPS, Low Latency NVMe).
-- [Service load balancers](/en/networks/balancing/concepts/load-balancer#types_of_load_balancers).
+- [Service load balancers](/en/networks/balancing/concepts/about#balancing-load-balancer-types).
 - [Floating IP addresses](/en/networks/vnet/concepts/ips-and-inet#floating-ip).
 - GPU and vGPU.
 

@@ -18,7 +18,7 @@ Service projects host the following:
 - Virtual machines (VMs).
 - VM disks.
 - [Persistent volumes (PVs)](/en/kubernetes/mk8s/reference/pvs-and-pvcs).
-- [Service load balancers](/en/networks/balancing/concepts/load-balancer#types_of_load_balancers) that provide access to the Kubernetes API and their IP addresses.
+- [Service load balancers](/en/networks/balancing/concepts/about#balancing-load-balancer-types) that provide access to the Kubernetes API and their IP addresses.
 
 Ports, as well as standard load balancers and their IP addresses, are hosted in user projects.
 

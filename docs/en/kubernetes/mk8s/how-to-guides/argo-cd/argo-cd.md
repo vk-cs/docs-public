@@ -395,7 +395,7 @@ As a result, Argo CD starts monitoring the `apps/demo` directory of the reposito
 To open the application at a permanent address, install the {linkto(../../concepts/addons-and-settings/addons#mk8s-addons-kgateway)[text=Kgateway]} add-on. The `Gateway` and `HTTPRoute` objects describe the routing. You add them to the repository with the demo application, and Argo CD applies them like the other manifests.
 
 {note:warn}
-For the `Gateway` object, a [standard load balancer](/en/networks/balancing/concepts/load-balancer#types_of_load_balancers) and a {linkto(../../../../networks/vnet/concepts/ips-and-inet#floating-ip)[text=Floating IP address]} are created. You get [charged](/en/networks/vnet/tariffication) for using them.
+For the `Gateway` object, a [standard load balancer](/en/networks/balancing/concepts/about#balancing-load-balancer-types) and a {linkto(../../../../networks/vnet/concepts/ips-and-inet#floating-ip)[text=Floating IP address]} are created. You get [charged](/en/networks/vnet/tariffication) for using them.
 {/note}
 
 1. [Install the Kgateway add-on](/en/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-kgateway), if not done so already.

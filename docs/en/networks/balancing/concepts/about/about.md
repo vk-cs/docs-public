@@ -63,3 +63,16 @@ Such a balancer is created automatically to ensure the operation of services and
 ## {heading(Balancing methods)[id=balancing-load-balancer-methods]}
 
 {include(../../../../_includes/_load_balancer.md)[tags=concepts]}
+
+## {heading(Load balancer objects)[id=balancing-load-balancer-objects]}
+
+To accept incoming traffic and distribute it across servers, you need to configure four types of load balancer objects:
+
+- Listener — accepts incoming connections on the specified protocol and port and passes them to a pool.
+- Balancing pool (pool) — a group of backends between which traffic is distributed. For a pool, you set the destination protocol, the balancing method, and, if necessary, session persistence.
+- Pool member (backend, member) — a server, for example a virtual machine, that is located behind the load balancer and receives requests. A backend is defined by an IP address and a port. All backends of one pool must use the same port. Each backend has a weight: the higher the weight, the larger the share of traffic directed to this backend.
+- Health monitor (healthmonitor) — periodically checks whether the pool backends respond. A backend that fails the check does not receive traffic, and after it recovers, it is automatically returned to service.
+
+The state of pools and backends is displayed in {linkto(../lb-statuses#balancing-lb-statuses)[text=statuses]}.
+
+You can {linkto(../../../../networks/balancing/instructions/manage-listeners#balancing-manage-listeners)[text=manage]} listeners, as well as {linkto(../../../../networks/balancing/instructions/manage-pools#balancing-manage-pools)[text=pools, backends, and health monitors]}, using the OpenStack CLI.

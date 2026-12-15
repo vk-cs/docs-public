@@ -3,7 +3,7 @@
 {include(/kz/_includes/_translated_by_ai.md)}
 
 {ifdef(public)}
-Жүктеме {linkto(../../../../networks/balancing/concepts/load-balancer#balancing-load-balancer-types)[text=стандартты түрдегі]} теңгерімдеушісімен мәселелер байқалады. 
+Жүктеме {linkto(../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=стандартты түрдегі]} теңгерімдеушісімен мәселелер байқалады. 
 {/ifdef}
 Теңгерімдеуші `504 Gateway Timeout` қатесін қайтарады. 
 

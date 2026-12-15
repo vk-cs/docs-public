@@ -14,7 +14,7 @@ Cloud Networks provides networking within the selected [project](../../../../too
 
     They can be used to connect both VK Cloud subnets alone and VK Cloud subnets to subnets at a remote site.
 
-  - [Load balancers](/en/networks/balancing/concepts/load-balancer) to distribute incoming traffic across multiple instances of platform services.
+  - [Load balancers](/en/networks/balancing/concepts/about) to distribute incoming traffic across multiple instances of platform services.
   - [Security groups](../traffic-limiting) with rules to restrict traffic to specific platform services.
   - [VPN](../vpn) to connect a third-party network to a network created within the platform.
 

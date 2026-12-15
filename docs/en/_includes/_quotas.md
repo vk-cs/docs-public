@@ -5,7 +5,7 @@
    - The amount spent over the last 3 months is more than 10000 rubles in the Moscow [region](/en/tools-for-using-services/account/concepts/regions) or 65000 tenge in the Kazakhstan region.
    - The remaining funds on the balance are 8000 rubles or more in the Moscow region or 52000 tenge or more in the Kazakhstan region.
 
-- The number of resources ordered in the project is: 4 or more [virtual machines](/en/computing/iaas/concepts/about#virtual_machines) or 2 or more [load balancers](/en/networks/balancing/concepts/load-balancer).
+- The number of resources ordered in the project is: 4 or more [virtual machines](/en/computing/iaas/concepts/about#virtual_machines) or 2 or more [load balancers](/en/networks/balancing/concepts/about).
 - Less than 50 [Floating IP-addresses](/en/networks/vnet/concepts/ips-and-inet#floating-ip) have been allocated to the project.
 
 {/includetag}

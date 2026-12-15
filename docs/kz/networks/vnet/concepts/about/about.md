@@ -18,7 +18,7 @@ Cloud Networks сервисі таңдалған {linkto(../../../../tools-for-u
 
     Олардың көмегімен тек {var(cloud)} ішкі желілерін ғана емес, {var(cloud)} ішкі желілерін қашықтағы алаңдағы ішкі желілермен де байланыстыруға болады.
 
-  - {linkto(../../../../networks/balancing/concepts/load-balancer#balancing-load-balancer)[text=Жүктеме теңгергіштері]} {var(cloud)} сервистерінің бірнеше данасына кіріс трафигін тарату үшін.
+  - {linkto(../../../../networks/balancing/concepts/about#balancing-load-balancer)[text=Жүктеме теңгергіштері]} {var(cloud)} сервистерінің бірнеше данасына кіріс трафигін тарату үшін.
   - {linkto(../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-secgroups)[text=Қауіпсіздік топтары]} {var(cloud)} белгілі бір сервистеріне трафикті шектеу ережелерімен.
   - {linkto(../../../../networks/vnet/concepts/vpn#vnet-vpn)[text=VPN]} {var(cloud)} ішкі желілерін клиенттік ішкі желілермен байланыстыру үшін.
 

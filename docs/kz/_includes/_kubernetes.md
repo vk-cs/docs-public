@@ -53,7 +53,7 @@
 
 {note:warn}
 
-Docker Registry және Ingress NGINX аддондарын орнату кезінде олар үшін [стандартты жүктеме теңгергіштері](/kz/networks/balancing/concepts/load-balancer#tipy_balansirovshchikov_nagruzki) жасалады.
+Docker Registry және Ingress NGINX аддондарын орнату кезінде олар үшін [стандартты жүктеме теңгергіштері](/kz/networks/balancing/concepts/about#tipy_balansirovshchikov_nagruzki) жасалады.
 
 Теңгергіштерді пайдалану [тарифтеледі](/kz/networks/vnet/tariffication).
 

@@ -174,7 +174,7 @@ Increasing quotas must be performed on behalf of a user with the project owner [
     - **Automatic quota increase** — quotas will be expanded automatically, without requesting technical support. The value of each quota can be increased by no more than 30% of the current value. Available if all the following conditions are met:
 
         - One of the billing conditions is met: the amount spent over the last 3 months exceeds 10000 rubles in the Moscow region or 65000 tenge in the Kazakhstan region, or the remaining funds on the balance exceed 8000 rubles in the Moscow region or 52000 tenge in the Kazakhstan region.
-        - One of the conditions for the resources ordered in the project is met: 4 or more [virtual machines](/en/computing/iaas/concepts/about#virtual_machines) or 2 or more [load balancers](/en/networks/balancing/concepts/load-balancer).
+        - One of the conditions for the resources ordered in the project is met: 4 or more [virtual machines](/en/computing/iaas/concepts/about#virtual_machines) or 2 or more [load balancers](/en/networks/balancing/concepts/about).
         - Less than 50 [Floating IP addresses](/en/networks/vnet/concepts/ips-and-inet#floating-ip) have been allocated to the project.
 
     - **Additional resources** — the request will be sent to technical support. Use this if automatic quota increase is not sufficient.

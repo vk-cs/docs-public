@@ -63,7 +63,7 @@ You can use VK Cloud to deploy virtualization, monitoring, container, and data s
 
     - [DNS](/en/networks/dns) — supports public and private DNS, providing name resolution for the services of the VK Cloud platform.
     - [CDN](/en/networks/cdn) — organizes content transfer from your servers to users with minimal delay.
-    - [Load Balancer](/en/networks/balancing/concepts/load-balancer) — distributes the load on the infrastructure, providing fault tolerance and flexible scaling of applications.
+    - [Load Balancer](/en/networks/balancing/concepts/about) — distributes the load on the infrastructure, providing fault tolerance and flexible scaling of applications.
     - [AntiDDoS](/ru/security/firewall-and-protection-ddos#antiddos "change-lang") — filters traffic coming to VK Cloud resources deployed in the project to block DDoS attacks.
     - [WAF](/ru/security/firewall-and-protection-ddos#waf "change-lang") (Web Application Firewall) — configures rules for filtering incoming and outgoing traffic to detect and block network attacks.
 

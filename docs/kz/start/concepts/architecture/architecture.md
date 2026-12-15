@@ -67,7 +67,7 @@ VK Cloud-та виртуализация, мониторинг, контейне
 
     - [DNS](/kz/networks/dns) — VK Cloud платформасының сервистері үшін атауларды шешуді қамтамасыз ететін жария және жеке DNS-ті қолдайды.
     - [CDN](/kz/networks/cdn) — контентті серверлеріңізден пайдаланушыларға ең аз кідіріспен жеткізуді ұйымдастырады.
-    - [Load Balancer](/kz/networks/balancing/concepts/load-balancer) — қолданбалардың істен шығуға төзімділігін және икемді ауқымдалуын қамтамасыз ете отырып, инфрақұрылымға түсетін жүктемені бөледі.
+    - [Load Balancer](/kz/networks/balancing/concepts/about) — қолданбалардың істен шығуға төзімділігін және икемді ауқымдалуын қамтамасыз ете отырып, инфрақұрылымға түсетін жүктемені бөледі.
     - [AntiDDoS](/kz/security/firewall-and-protection-ddos#firewall-and-protection-ddos-antiddos) — DDoS-шабуылдарды бұғаттау үшін жобада орналастырылған VK Cloud ресурстарына келетін трафикті сүзгіден өткізеді.
     - [WAF](/kz/security/firewall-and-protection-ddos#firewall-and-protection-ddos-waf) (Web Application Firewall) — желілік шабуылдарды анықтау және бұғаттау үшін кіріс және шығыс трафикті сүзгілеу ережелерін баптайды.
 

@@ -2,7 +2,7 @@ Integration with the [VK Cloud monitoring service](/en/monitoring-services/monit
 
 {note:warn}
 
-When installing a cluster, VK Cloud creates a [service load balancer](/en/networks/balancing/concepts/load-balancer#types_of_load_balancers). Usage of this load balancer is [charged](/en/networks/vnet/tariffication).
+When installing a cluster, VK Cloud creates a [service load balancer](/en/networks/balancing/concepts/about#balancing-load-balancer-types). Usage of this load balancer is [charged](/en/networks/vnet/tariffication).
 
 {/note}
 

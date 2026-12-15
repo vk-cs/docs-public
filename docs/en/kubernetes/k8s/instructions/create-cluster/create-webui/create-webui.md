@@ -4,7 +4,7 @@ Creating [first-generation](/en/kubernetes/k8s/concepts/cluster-generations) clu
 
 
 {note:warn}
-When installing a cluster, VK Cloud creates a [service load balancer](/en/networks/balancing/concepts/load-balancer#types_of_load_balancers). Usage of this load balancer is [charged](/en/networks/vnet/tariffication).
+When installing a cluster, VK Cloud creates a [service load balancer](/en/networks/balancing/concepts/about#balancing-load-balancer-types). Usage of this load balancer is [charged](/en/networks/vnet/tariffication).
 {/note}
 
 ## {heading(Before you create a cluster)[id=k8s-create-webui-prepare]}

@@ -17,7 +17,7 @@
 
     {note:warn}
 
-    When installing the add-on, a [standard load balancer](/en/networks/balancing/concepts/load-balancer#types_of_load_balancers) will be created.
+    When installing the add-on, a [standard load balancer](/en/networks/balancing/concepts/about#balancing-load-balancer-types) will be created.
 
     Usage of this load balancer is [charged](/en/networks/vnet/tariffication).
 

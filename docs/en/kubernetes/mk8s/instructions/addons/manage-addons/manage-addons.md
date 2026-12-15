@@ -52,7 +52,7 @@ In Managed Containers, you can install [add-ons](/en/kubernetes/mk8s/concepts/ad
 
 {note:warn}
 
-When installing the Docker Registry and Ingress NGINX add-ons, VK Cloud creates [standard load balancers](/en/networks/balancing/concepts/load-balancer#types_of_load_balancers) for them.
+When installing the Docker Registry and Ingress NGINX add-ons, VK Cloud creates [standard load balancers](/en/networks/balancing/concepts/about#balancing-load-balancer-types) for them.
 
 Usage of this load balancer is [charged](/en/networks/vnet/tariffication).
 

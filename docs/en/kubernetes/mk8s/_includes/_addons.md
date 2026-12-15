@@ -235,7 +235,7 @@ S3-CSI can create buckets in any S3-compatible storage that you specify when [in
 <!--Docker Registry -->
 
 {note:warn}
-When installing the add-on, [standard load balancers](/en/networks/balancing/concepts/load-balancer#types_of_load_balancers) will be created for them. You get charged for using them according to the [tariffs](/en/networks/vnet/tariffication) of the Cloud Networks service.
+When installing the add-on, [standard load balancers](/en/networks/balancing/concepts/about#balancing-load-balancer-types) will be created for them. You get charged for using them according to the [tariffs](/en/networks/vnet/tariffication) of the Cloud Networks service.
 {/note}
 
 {tabs}
@@ -508,7 +508,7 @@ The HAMi add-on is only available for [worker nodes on GPU](/en/kubernetes/mk8s/
 <!--Ingress Controller (NGINX) -->
 
 {note:warn}
-When installing the add-on, [standard load balancers](/en/networks/balancing/concepts/load-balancer#types_of_load_balancers) will be created for them. You get charged for using them according to the [tariffs](/en/networks/vnet/tariffication) of the Cloud Networks service.
+When installing the add-on, [standard load balancers](/en/networks/balancing/concepts/about#balancing-load-balancer-types) will be created for them. You get charged for using them according to the [tariffs](/en/networks/vnet/tariffication) of the Cloud Networks service.
 {/note}
 
 {tabs}
