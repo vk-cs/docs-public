@@ -57,8 +57,6 @@ A description of the response headers is given in {linkto(#tab_response_headers)
 |Header
 |Description
 
-{ifdef(s3,s3-pdf)}
-
 2+|**Object encryption headers**
 
 2+|If all headers are specified, customer-key encryption is used. If only **x-amz-server-side-encryption** is specified, encryption is performed using KMS-generated keys
@@ -78,8 +76,6 @@ Value: `AES256`
 
 |`x-amz-server-side-encryption-customer-key-MD5`
 |Specifies the 128-bit MD5 hash of the key. A message integrity check to verify that the encryption key was transmitted without errors
-
-{/ifdef}
 
 2+|**Object tagging headers**
 
@@ -165,8 +161,6 @@ A description of the response headers is given in {linkto(#tab_response_headers2
 |Header
 |Description
 
-{ifdef(s3,s3-pdf)}
-
 2+|**Object encryption headers**
 
 2+|If all headers are specified, customer-key encryption is used. If only **x-amz-server-side-encryption** is specified, encryption is performed using KMS-generated keys
@@ -186,8 +180,6 @@ Value: `AES256`
 
 |`x-amz-server-side-encryption-customer-key-MD5`
 |Specifies the 128-bit MD5 hash of the key. A message integrity check to verify that the encryption key was transmitted without errors
-
-{/ifdef}
 
 2+|**Object tagging headers**
 
@@ -293,8 +285,6 @@ A description of the request headers is given in {linkto(#tab_request_headers2)[
 |`x-amz-object-lock-retain-until-date`
 |The date and time the retention period ends
 
-{ifdef(s3,s3-pdf)}
-
 2+|**Object encryption headers**
 
 2+|If all headers are specified, customer-key encryption is used. If only **x-amz-server-side-encryption** is specified, encryption is performed using KMS-generated keys
@@ -314,8 +304,6 @@ Value: `AES256`
 
 |`x-amz-server-side-encryption-customer-key-MD5`
 |Specifies the 128-bit MD5 hash of the key. A message integrity check to verify that the encryption key was transmitted without errors
-
-{/ifdef}
 
 2+|**Object tagging headers**
 
@@ -394,8 +382,6 @@ A description of the request headers is given in {linkto(#tab_request_headers3)[
 |`x-amz-object-lock-retain-until-date`
 |The date and time the retention period ends
 
-{ifdef(s3,s3-pdf)}
-
 2+|**Object encryption headers**
 
 2+|If all headers are specified, customer-key encryption is used. If only **x-amz-server-side-encryption** is specified, encryption is performed using KMS-generated keys
@@ -415,8 +401,6 @@ Value: `AES256`
 
 |`x-amz-server-side-encryption-customer-key-MD5`
 |Specifies the 128-bit MD5 hash of the key. A message integrity check to verify that the encryption key was transmitted without errors
-
-{/ifdef}
 
 2+|**Object tagging headers**
 

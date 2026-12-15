@@ -57,8 +57,6 @@ Authorization: AWS4-HMAC-SHA256 Credential=II5JDQBAN3JYM4DNEB6C/20200831/ru-msk/
 |`x-amz-object-lock-retain-until-date`
 |Дата и время окончания временной блокировки
 
-{ifdef(s3,s3-pdf)}
-
 2+|**Заголовки шифрования объектов**
 
 2+|Если указаны все заголовки, используется шифрование пользовательским ключом. Если указан только заголовок **x-amz-server-side-encryption**, используется шифрование с помощью ключей, сгенерированных KMS
@@ -78,8 +76,6 @@ Authorization: AWS4-HMAC-SHA256 Credential=II5JDQBAN3JYM4DNEB6C/20200831/ru-msk/
 
 |`x-amz-server-side-encryption-customer-key-MD5`
 |Указывает 128-bit MD5 хеш ключа. Проверка целостности сообщения, чтобы убедиться, что ключ шифрования был передан без ошибок
-
-{/ifdef}
 
 2+|**Заголовки маркировки объектов**
 

@@ -49,13 +49,13 @@
    - `<ПУТЬ>` — каталогқа дейінгі жол. Белгілі бір каталогта орналасқан нысандар тізімін шығару үшін жолды көрсетіңіз. Мысалы: сізде тек белгілі бір каталогта орналасқан нысандарға қол жеткізу мүмкіндігі бар болса.
    - `--recursive` — пайдаланған кезде команда бакетте немесе көрсетілген каталогта орналасқан барлық нысандарға орындалатын параметр.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпоинтінің мекенжайы. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда пайдаланылатын домендік атауы бар сілтеме. Атау пішімі өзгеше болуы мүмкін. Сілтеменің нақты пішімін білу үшін әкімшіңізге хабарласыңыз.
+   - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда пайдаланылатын домендік атауы бар эндпоинт мекенжайы. Атау пішімі өзгеше болуы мүмкін. Сілтеменің нақты пішімін білу үшін әкімшіңізге хабарласыңыз.
      {/ifdef}
 
   {cut(Нысандар тізімін қарау командасының мысалы)}
@@ -218,13 +218,13 @@
    - `<ИМЯ_БАКЕТА>` — нысандардың нұсқаларын қарау қажет бакеттің атауы.
    - (Қалауыңыз бойынша) `--prefix` — нысандарды сүзгілеу қажет кілт префиксі. Мысалы: `image/`, `pre/`, `image/photo`.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпоинтінің мекенжайы. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда пайдаланылатын домендік атауы бар сілтеме. Атау пішімі өзгеше болуы мүмкін. Сілтеменің нақты пішімін білу үшін әкімшіңізге хабарласыңыз.
+   - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда пайдаланылатын домендік атауы бар эндпоинт мекенжайы. Атау пішімі өзгеше болуы мүмкін. Сілтеменің нақты пішімін білу үшін әкімшіңізге хабарласыңыз.
      {/ifdef}
 
    {cut(Команда мен жауаптың мысалы)}
@@ -300,6 +300,7 @@
    - **Атауы** — нысанның атауы.
    - **Өлшемі** — нысанның өлшемі.
    - **Нысан иесі** — нысан тиесілі {ifndef(s3,s3-pdf)}{linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view)[text=жобаның идентификаторы]}{/ifndef}{ifdef(s3,s3-pdf)}жобаның идентификаторы{/ifdef}.
+   - **Шифрлау** — нысанды {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=шифрлау]} режимі: SSE-S3 немесе SSE-C. Нысан шифрланған болса көрсетіледі.
    - **Сақтау класы** — {linkto(../../../concepts/about#s3-concepts-about-storage-class)[text=нысанның сақтау класы]}.
    - **Жасалған күні** — нысанның бакетке қосылған күні мен уақыты.
    - **Өзгертілген күні** — нысанның соңғы өзгертілген күні мен уақыты.
@@ -312,7 +313,13 @@
 {tab(AWS CLI)}
 
 1. Әлі орнатылмаған болса, {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} орнатыңыз және баптаңыз.
-1. Консольде команданы орындаңыз:
+1. Консольде {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=шифрлау режиміне]} байланысты команданы орындаңыз:
+
+   {tabs}
+
+   {tab(Шифрсыз немесе SSE-S3)}
+
+   Объект шифрланбаған болса немесе {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} режимінде шифрланған болса, команданы пайдаланыңыз: сұрауда кілтті көрсету қажет емес.
 
    ```console
    aws s3api head-object \
@@ -320,6 +327,32 @@
       --key <КЛЮЧ_ОБЪЕКТА> \
       --version-id <ID_ВЕРСИИ> \
       --endpoint-url <ENDPOINT_URL>
+   ```
+
+   Мұнда:
+
+   - `<ИМЯ_БАКЕТА>` — нысан орналасқан бакеттің атауы.
+   - `<КЛЮЧ_ОБЪЕКТА>` — нысанға дейінгі жолды қоса алғанда, нысанның толық атауы.
+   - (Қалауыңыз бойынша) `<ID_ВЕРСИИ>` — {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=нұсқаларды басқаруы]} бар бакеттегі нысанның {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=нұсқаның идентификаторы]}. `--version-id` параметрі көрсетілмесе, ағымдағы нұсқа пайдаланылады.
+   - `<ENDPOINT_URL>` — {var(s3)} эндпоинтінің мекенжайы. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+
+     - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Объект {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} режимінде шифрланған болса, команданы пайдаланыңыз: сұрауда оны шифрлау үшін қолданылған кілтті көрсету қажет.
+
+   ```console
+   aws s3api head-object \
+      --bucket <ИМЯ_БАКЕТА> \
+      --key <КЛЮЧ_ОБЪЕКТА> \
+      --version-id <ID_ВЕРСИИ> \
+      --endpoint-url <ENDPOINT_URL> \
+      --sse-customer-algorithm AES256 \
+      --sse-customer-key fileb://<ФАЙЛ_КЛЮЧА>
    ```
 
    Мұнда:
@@ -336,6 +369,12 @@
      {ifdef(s3,s3-pdf)}
    - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда пайдаланылатын домендік атауы бар сілтеме. Атау пішімі өзгеше болуы мүмкін. Сілтеменің нақты пішімін білу үшін әкімшіңізге хабарласыңыз.
      {/ifdef}
+   - `--sse-customer-algorithm AES256` — қасиеттерін алу қажет объекттің {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} шифрлау режимін көрсетеді. `--sse-customer-key` параметрімен бірге көрсету керек. SSE-C бар сұраулар тек HTTPS арқылы орындалады, сондықтан `https://` хаттамасы бар эндпоинтті пайдаланыңыз.
+   - `--sse-customer-key fileb://<ФАЙЛ_КЛЮЧА>` — объектті шифрлау үшін қолданылған шифрлау кілті. `<ФАЙЛ_КЛЮЧА>` — ұзындығы 256 бит кілті бар файлға апаратын жол.
+
+   {/tab}
+
+   {/tabs}
 
    {cut(Команда мен жауаптың мысалы)}
 
@@ -370,6 +409,10 @@
 {/tabs}
 
 ## {heading(Объектті жүктеп алу)[id=s3-instructions-manage-object-download]}
+
+{note:warn}
+{linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} режимінде шифрланған объектті тек AWS CLI және API арқылы жүктеп алуға болады.
+{/note}
 
 {tabs}
 
@@ -419,7 +462,13 @@
 
 1. Әлі орнатылмаған болса, {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} орнатып, баптаңыз.
 1. Консоль ашып, объектіні жүктеп алу қажет каталогке өтіңіз.
-1. Команданы орындаңыз:
+1. {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=шифрлау режиміне]} байланысты команданы орындаңыз:
+
+   {tabs}
+
+   {tab(Шифрсыз немесе SSE-S3)}
+
+   Объект шифрланбаған болса немесе {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} режимінде шифрланған болса, команданы пайдаланыңыз: сұрауда кілтті көрсету қажет емес.
 
    ```console
    aws s3api get-object \
@@ -428,6 +477,34 @@
      --version-id <ID_ВЕРСИИ> \
      <ИМЯ_ФАЙЛА> \
      --endpoint-url <ENDPOINT_URL>
+   ```
+
+   Мұнда:
+
+   - `<ИМЯ_БАКЕТА>` — қажетті объект орналасқан бакеттің атауы.
+   - `<КЛЮЧ_ОБЪЕКТА>` — объектінің атауы және оған дейінгі жол, каталогтар болса, оларды қоса.
+   - (Міндетті емес) `<ID_ВЕРСИИ>` — версиялауы бар бакеттегі объектінің {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=нұсқа идентификаторы]}. `--version-id` параметрі көрсетілмесе, ағымдағы нұсқа қолданылады.
+   - `<ИМЯ_ФАЙЛА>` — жүктеп алынған файлға берілетін атау.
+   - `<ENDPOINT_URL>` — {var(s3)} эндпоинтінің мекенжайы. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+
+     - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Объект {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} режимінде шифрланған болса, команданы пайдаланыңыз: сұрауда оны шифрлау үшін қолданылған кілтті көрсету қажет.
+
+   ```console
+   aws s3api get-object \
+     --bucket <ИМЯ_БАКЕТА> \
+     --key <КЛЮЧ_ОБЪЕКТА> \
+     --version-id <ID_ВЕРСИИ> \
+     <ИМЯ_ФАЙЛА> \
+     --endpoint-url <ENDPOINT_URL> \
+     --sse-customer-algorithm AES256 \
+     --sse-customer-key fileb://<ФАЙЛ_КЛЮЧА>
    ```
 
    Мұнда:
@@ -445,6 +522,17 @@
      {ifdef(s3,s3-pdf)}
    - `<ENDPOINT_URL>` — сервис орнатылған кезде көрсетілген домендік атауы бар сілтеме.
      {/ifdef}
+   - `--sse-customer-algorithm AES256` — жүктеп алу қажет объекттің {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} шифрлау режимін көрсетеді. `--sse-customer-key` параметрімен бірге көрсету керек. SSE-C бар сұраулар тек HTTPS арқылы орындалады, сондықтан `https://` хаттамасы бар эндпоинтті пайдаланыңыз.
+
+     {note:warn}
+     Шифрлау кілті {var(s3)} қызметінде сақталмайды. Кілт жоғалса, деректерді қалпына келтіру мүмкін емес.
+     {/note}
+
+   - `--sse-customer-key fileb://<ФАЙЛ_КЛЮЧА>` — объектті шифрлау үшін қолданылған шифрлау кілті. `<ФАЙЛ_КЛЮЧА>` — ұзындығы 256 бит кілті бар файлға апаратын жол.
+
+   {/tab}
+
+   {/tabs}
 
    {cut(Объектті жүктеп алу командасының мысалы)}
 
@@ -633,13 +721,13 @@
    - `<ИМЯ_БАКЕТА>` — қажетті объект орналасқан бакеттің атауы.
    - `<КЛЮЧ_ОБЪЕКТА>` — объектінің толық атауы, оған дейінгі жолды қоса.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпоинтінің мекенжайы. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеруі мүмкін. Сілtemенің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
+   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпоинт мекенжайы. Атау форматы өзгеруі мүмкін. Сілtemенің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
      {/ifdef}
 
    {cut(Объектке қолжетімділікті баптау командасының мысалы)}
@@ -672,13 +760,13 @@
    - `<ПУТЬ>` — объектілеріне қолжетімділікті өзгерту қажет каталогқа дейінгі жол.
    - `<НАСТРОЙКА_ACL>` — ACL қолжетімділік деңгейі. Көрсетілген қолжетімділік деңгейі жобада бапталмаған болса, объектке `private` қолжетімділік деңгейі беріледі.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпоинтінің мекенжайы. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеруі мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
+   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпоинт мекенжайы. Атау форматы өзгеруі мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
      {/ifdef}
 
    Объекттердің модификациялау уақыты жаңартылады. Объекттердің өмірлік циклін (lifecycle) басқару кезінде және шартты сұрауларды (`if-modified-since`) қолданғанда мұны ескеріңіз.
@@ -714,11 +802,47 @@
 
 1. {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} орнатып, баптаңыз, егер ол әлі орнатылмаған болса.
 
-1. Консольде команданы орындаңыз:
+1. Консольде {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=шифрлау режиміне]} байланысты команданы орындаңыз:
+
+   {tabs}
+
+   {tab(Шифрсыз)}
+
+   Объект көшірмесін шифрлау қажет болмаса, команданы пайдаланыңыз. Көшірме тек мақсатты бакет үшін әдепкі SSE-S3 шифрлауы {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=қосылған]} болғанда ғана шифрланады.
 
    ```console
    aws s3 cp --recursive s3://<ҚАЗНА_ДЕРЕККӨЗ>/<ОБЪЕКТ_ДЕРЕККӨЗ_КІЛТІ> s3://<ҚАЗНА_ҚАБЫЛДАҒЫШ>/<ОБЪЕКТ_ҚАБЫЛДАҒЫШ_КІЛТІ> \
-      --endpoint-url <ENDPOINT_URL>
+      --endpoint-url <ENDPOINT_URL> \
+      --sse-c-copy-source AES256 \
+      --sse-c-copy-source-key fileb://<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>
+   ```
+
+   Мұнда:
+
+   - `--recursive` — пайдаланылған кезде команда бакетте немесе көрсетілген каталогта орналасқан барлық объекттерге орындалатын параметр.
+   - `<ҚАЗНА_ДЕРЕККӨЗ>` — объект көшірілетін бакеттің атауы.
+   - `<ОБЪЕКТ_ДЕРЕККӨЗ_КІЛТІ>` — көшірілетін объекттің немесе объекттер көшірілетін каталогтың толық атауы, соның ішінде оған дейінгі жол.
+   - `<ҚАЗНА_ҚАБЫЛДАҒЫШ>` — объект көшірілетін бакеттің атауы. Егер атаулар сәйкес келсе, объект сол бакетке көшіріледі.
+   - `<ОБЪЕКТ_ҚАБЫЛДАҒЫШ_КІЛТІ>` — объекттің немесе объекттер көшірілетін каталогтың толық атауы, соның ішінде оған дейінгі жол.
+   - `<ENDPOINT_URL>` — {var(s3)} эндпоинтінің мекенжайы. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+
+     - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
+   - (Қалауыңыз бойынша) `--sse-c-copy-source AES256` — бастапқы объект шифрланған болса, {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} шифрлау режимін көрсетеді. `--sse-c-copy-source-key` параметрімен бірге көрсету керек. Шифрланбаған бастапқы объект үшін және SSE-S3 үшін параметр қажет емес.
+   - (Қалауыңыз бойынша) `--sse-c-copy-source-key fileb://<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>` — бастапқы объектті шифрлау кілті. `<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>` — ұзындығы 256 бит кілті бар файлға апаратын жол.
+
+   {/tab}
+
+   {tab(SSE-S3)}
+
+   Объект көшірмесін {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} режимінде шифрлау үшін команданы пайдаланыңыз. Шифрлау кілттерін {var(s3)} басқарады, сондықтан кілтті көрсету қажет емес.
+
+   ```console
+   aws s3 cp --recursive s3://<ҚАЗНА_ДЕРЕККӨЗ>/<ОБЪЕКТ_ДЕРЕККӨЗ_КІЛТІ> s3://<ҚАЗНА_ҚАБЫЛДАҒЫШ>/<ОБЪЕКТ_ҚАБЫЛДАҒЫШ_КІЛТІ> \
+      --endpoint-url <ENDPOINT_URL> \
+      --sse AES256 \
+      --sse-c-copy-source AES256 \
+      --sse-c-copy-source-key fileb://<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>
    ```
 
    Мұнда:
@@ -737,6 +861,49 @@
      {ifdef(s3,s3-pdf)}
    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
      {/ifdef}
+   - `--sse AES256` — көшірмені {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} шифрлау режимін көрсетеді: көшірме {var(s3)} басқаратын кілттермен шифрланады. Мақсатты бакет үшін әдепкі шифрлау {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=қосылған]} болса, параметр қажет емес.
+   - (Қалауыңыз бойынша) `--sse-c-copy-source AES256` — бастапқы объект шифрланған болса, {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} шифрлау режимін көрсетеді. `--sse-c-copy-source-key` параметрімен бірге көрсету керек. Шифрланбаған бастапқы объект үшін және SSE-S3 үшін параметр қажет емес.
+   - (Қалауыңыз бойынша) `--sse-c-copy-source-key fileb://<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>` — бастапқы объектті шифрлау кілті. `<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>` — ұзындығы 256 бит кілті бар файлға апаратын жол.
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Объект көшірмесін {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} режимінде шифрлау үшін команданы пайдаланыңыз. Шифрлау кілтін өзіңіз жасап, өзіңіз сақтауыңыз керек.
+
+   ```console
+   aws s3 cp --recursive s3://<ҚАЗНА_ДЕРЕККӨЗ>/<ОБЪЕКТ_ДЕРЕККӨЗ_КІЛТІ> s3://<ҚАЗНА_ҚАБЫЛДАҒЫШ>/<ОБЪЕКТ_ҚАБЫЛДАҒЫШ_КІЛТІ> \
+      --endpoint-url <ENDPOINT_URL> \
+      --sse-c AES256 \
+      --sse-c-key fileb://<КІЛТ_ФАЙЛЫ> \
+      --sse-c-copy-source AES256 \
+      --sse-c-copy-source-key fileb://<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>
+   ```
+
+   Мұнда:
+
+   - `--recursive` — пайдаланылған кезде команда бакетте немесе көрсетілген каталогта орналасқан барлық объекттерге орындалатын параметр.
+   - `<ҚАЗНА_ДЕРЕККӨЗ>` — объект көшірілетін бакеттің атауы.
+   - `<ОБЪЕКТ_ДЕРЕККӨЗ_КІЛТІ>` — көшірілетін объекттің немесе объекттер көшірілетін каталогтың толық атауы, соның ішінде оған дейінгі жол.
+   - `<ҚАЗНА_ҚАБЫЛДАҒЫШ>` — объект көшірілетін бакеттің атауы. Егер атаулар сәйкес келсе, объект сол бакетке көшіріледі.
+   - `<ОБЪЕКТ_ҚАБЫЛДАҒЫШ_КІЛТІ>` — объекттің немесе объекттер көшірілетін каталогтың толық атауы, соның ішінде оған дейінгі жол.
+   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+
+     - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
+   - `--sse-c AES256` — көшірмені {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} шифрлау режимін көрсетеді: көшірме сіз сұрауда беретін кілтпен шифрланады. `--sse-c-key` параметрімен бірге көрсету керек. SSE-C бар сұраулар тек HTTPS арқылы орындалады, сондықтан `https://` хаттамасы бар эндпоинтті пайдаланыңыз.
+
+     {note:warn}
+     Шифрлау кілті {var(s3)} қызметінде сақталмайды. Кілт жоғалса, деректерді қалпына келтіру мүмкін емес.
+     {/note}
+
+   - `--sse-c-key fileb://<КІЛТ_ФАЙЛЫ>` — SSE-C үшін көшірмені шифрлау кілті. `<КІЛТ_ФАЙЛЫ>` — ұзындығы 256 бит кілті бар файлға апаратын жол.
+   - (Қалауыңыз бойынша) `--sse-c-copy-source AES256` — бастапқы объект шифрланған болса, {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} шифрлау режимін көрсетеді. `--sse-c-copy-source-key` параметрімен бірге көрсету керек. Шифрланбаған бастапқы объект үшін және SSE-S3 үшін параметр қажет емес.
+   - (Қалауыңыз бойынша) `--sse-c-copy-source-key fileb://<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>` — бастапқы объектті шифрлау кілті. `<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>` — ұзындығы 256 бит кілті бар файлға апаратын жол.
+
+   {/tab}
+
+   {/tabs}
 
    {cut(Бір объектті басқа бакетке көшіру командасының мысалы)}
 
@@ -915,7 +1082,7 @@
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірінің домені.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
+   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпоинт мекенжайы. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
      {/ifdef}
 
    Жауап мысалы:
@@ -948,7 +1115,13 @@
 Объектті көшіру кезінде тегтерді сақтау үшін `--tagging-directive COPY` опциясымен `copy-object` командасын орындаңыз.
 
 1. {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} орнатып, баптаңыз, егер ол әлі орнатылмаған болса.
-1. Консольде команданы орындаңыз:
+1. Консольде {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=шифрлау режиміне]} байланысты команданы орындаңыз:
+
+   {tabs}
+
+   {tab(Шифрсыз)}
+
+   Объект көшірмесін шифрлау қажет болмаса, команданы пайдаланыңыз. Көшірме тек мақсатты бакет үшін әдепкі SSE-S3 шифрлауы {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=қосылған]} болғанда ғана шифрланады.
 
    ```console
    aws s3api copy-object \
@@ -956,7 +1129,41 @@
       --bucket <МАҚСАТТЫ_ҚАЗНА_АТАУЫ> \
       --key <МАҚСАТТЫ_ОБЪЕКТ_КІЛТІ> \
       --tagging-directive COPY \
-      --endpoint-url <ENDPOINT_URL>
+      --endpoint-url <ENDPOINT_URL> \
+      --copy-source-sse-customer-algorithm AES256 \
+      --copy-source-sse-customer-key fileb://<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>
+   ```
+
+   Мұнда:
+
+   - `<ДЕРЕККӨЗ_ҚАЗНА_АТАУЫ>` — объект көшірілетін бакеттің атауы.
+   - `<ДЕРЕККӨЗ_ОБЪЕКТ_КІЛТІ>` — көшірілетін объекттің толық атауы, соның ішінде оған дейінгі жол.
+   - (Қалауыңыз бойынша) `<НҰСҚА_ID>` — {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=нұсқалар басқарылатын]} бакеттегі объекттің {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=нұсқа идентификаторы]}. Егер `?versionId=<НҰСҚА_ID>` параметрі көрсетілмесе, ағымдағы нұсқа қолданылады.
+   - `<МАҚСАТТЫ_ҚАЗНА_АТАУЫ>` — объект көшірілетін бакеттің атауы.
+   - `<МАҚСАТТЫ_ОБЪЕКТ_КІЛТІ>` — объект көшірмесінің толық атауы, соның ішінде оған дейінгі жол. Атауларды таңдау кезінде {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=ұсыныстарды]} орындаңыз.
+   - `<ENDPOINT_URL>` — {var(s3)} қызметінің домені, аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+
+     - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірінің домені;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірінің домені.
+   - (Қалауыңыз бойынша) `--copy-source-sse-customer-algorithm AES256` — бастапқы объект шифрланған болса, {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} шифрлау режимін көрсетеді. `--copy-source-sse-customer-key` параметрімен бірге көрсету керек. Шифрланбаған бастапқы объект үшін және SSE-S3 үшін параметр қажет емес.
+   - (Қалауыңыз бойынша) `--copy-source-sse-customer-key fileb://<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>` — бастапқы объектті шифрлау кілті. `<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>` — ұзындығы 256 бит кілті бар файлға апаратын жол.
+
+   {/tab}
+
+   {tab(SSE-S3)}
+
+   Объект көшірмесін {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} режимінде шифрлау үшін команданы пайдаланыңыз. Шифрлау кілттерін {var(s3)} басқарады, сондықтан кілтті көрсету қажет емес.
+
+   ```console
+   aws s3api copy-object \
+      --copy-source <ДЕРЕККӨЗ_ҚАЗНА_АТАУЫ>/<ДЕРЕККӨЗ_ОБЪЕКТ_КІЛТІ>?versionId=<НҰСҚА_ID> \
+      --bucket <МАҚСАТТЫ_ҚАЗНА_АТАУЫ> \
+      --key <МАҚСАТТЫ_ОБЪЕКТ_КІЛТІ> \
+      --tagging-directive COPY \
+      --endpoint-url <ENDPOINT_URL> \
+      --server-side-encryption AES256 \
+      --copy-source-sse-customer-algorithm AES256 \
+      --copy-source-sse-customer-key fileb://<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>
    ```
 
    Мұнда:
@@ -975,6 +1182,53 @@
      {ifdef(s3,s3-pdf)}
    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
      {/ifdef}
+   - `--server-side-encryption AES256` — көшірмені {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} шифрлау режимін көрсетеді: көшірме {var(s3)} басқаратын кілттермен шифрланады. Мақсатты бакет үшін әдепкі шифрлау {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=қосылған]} болса, параметр қажет емес.
+   - (Қалауыңыз бойынша) `--copy-source-sse-customer-algorithm AES256` — бастапқы объект шифрланған болса, {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} шифрлау режимін көрсетеді. `--copy-source-sse-customer-key` параметрімен бірге көрсету керек. Шифрланбаған бастапқы объект үшін және SSE-S3 үшін параметр қажет емес.
+   - (Қалауыңыз бойынша) `--copy-source-sse-customer-key fileb://<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>` — бастапқы объектті шифрлау кілті. `<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>` — ұзындығы 256 бит кілті бар файлға апаратын жол.
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Объект көшірмесін {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} режимінде шифрлау үшін команданы пайдаланыңыз. Шифрлау кілтін өзіңіз жасап, өзіңіз сақтауыңыз керек.
+
+   ```console
+   aws s3api copy-object \
+      --copy-source <ДЕРЕККӨЗ_ҚАЗНА_АТАУЫ>/<ДЕРЕККӨЗ_ОБЪЕКТ_КІЛТІ>?versionId=<НҰСҚА_ID> \
+      --bucket <МАҚСАТТЫ_ҚАЗНА_АТАУЫ> \
+      --key <МАҚСАТТЫ_ОБЪЕКТ_КІЛТІ> \
+      --tagging-directive COPY \
+      --endpoint-url <ENDPOINT_URL> \
+      --sse-customer-algorithm AES256 \
+      --sse-customer-key fileb://<КІЛТ_ФАЙЛЫ> \
+      --copy-source-sse-customer-algorithm AES256 \
+      --copy-source-sse-customer-key fileb://<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>
+   ```
+
+   Мұнда:
+
+   - `<ДЕРЕККӨЗ_ҚАЗНА_АТАУЫ>` — объект көшірілетін бакеттің атауы.
+   - `<ДЕРЕККӨЗ_ОБЪЕКТ_КІЛТІ>` — көшірілетін объекттің толық атауы, соның ішінде оған дейінгі жол.
+   - (Қалауыңыз бойынша) `<НҰСҚА_ID>` — {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=нұсқалар басқарылатын]} бакеттегі объекттің {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=нұсқа идентификаторы]}. Егер `?versionId=<НҰСҚА_ID>` параметрі көрсетілмесе, ағымдағы нұсқа қолданылады.
+   - `<МАҚСАТТЫ_ҚАЗНА_АТАУЫ>` — объект көшірілетін бакеттің атауы.
+   - `<МАҚСАТТЫ_ОБЪЕКТ_КІЛТІ>` — объект көшірмесінің толық атауы, соның ішінде оған дейінгі жол. Атауларды таңдау кезінде {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=ұсыныстарды]} орындаңыз.
+   - `<ENDPOINT_URL>` — {var(s3)} қызметінің домені, аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+
+     - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірінің домені;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірінің домені.
+   - `--sse-customer-algorithm AES256` — көшірмені {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} шифрлау режимін көрсетеді: көшірме сіз сұрауда беретін кілтпен шифрланады. `--sse-customer-key` параметрімен бірге көрсету керек. SSE-C бар сұраулар тек HTTPS арқылы орындалады, сондықтан `https://` хаттамасы бар эндпоинтті пайдаланыңыз.
+
+     {note:warn}
+     Шифрлау кілті {var(s3)} қызметінде сақталмайды. Кілт жоғалса, деректерді қалпына келтіру мүмкін емес.
+     {/note}
+
+   - `--sse-customer-key fileb://<КІЛТ_ФАЙЛЫ>` — SSE-C үшін көшірмені шифрлау кілті. `<КІЛТ_ФАЙЛЫ>` — ұзындығы 256 бит кілті бар файлға апаратын жол.
+   - (Қалауыңыз бойынша) `--copy-source-sse-customer-algorithm AES256` — бастапқы объект шифрланған болса, {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} шифрлау режимін көрсетеді. `--copy-source-sse-customer-key` параметрімен бірге көрсету керек. Шифрланбаған бастапқы объект үшін және SSE-S3 үшін параметр қажет емес.
+   - (Қалауыңыз бойынша) `--copy-source-sse-customer-key fileb://<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>` — бастапқы объектті шифрлау кілті. `<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>` — ұзындығы 256 бит кілті бар файлға апаратын жол.
+
+   {/tab}
+
+   {/tabs}
 
 {/tab}
 
@@ -989,7 +1243,13 @@
 Объектті көшіру кезінде тегтерді ауыстыру үшін `--tagging-directive REPLACE` опциясымен `copy-object` командасын орындаңыз.
 
 1. {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} орнатып, баптаңыз, егер ол әлі орнатылмаған болса.
-1. Консольде команданы орындаңыз:
+1. Консольде {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=шифрлау режиміне]} байланысты команданы орындаңыз:
+
+   {tabs}
+
+   {tab(Шифрсыз)}
+
+   Объект көшірмесін шифрлау қажет болмаса, команданы пайдаланыңыз. Көшірме тек мақсатты бакет үшін әдепкі SSE-S3 шифрлауы {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=қосылған]} болғанда ғана шифрланады.
 
    ```console
    aws s3api copy-object \
@@ -998,7 +1258,79 @@
       --key <МАҚСАТТЫ_ОБЪЕКТ_КІЛТІ> \
       --tagging-directive REPLACE \
       --tagging "<ТЕГТЕР>" \
-      --endpoint-url <ENDPOINT_URL>
+      --endpoint-url <ENDPOINT_URL> \
+      --copy-source-sse-customer-algorithm AES256 \
+      --copy-source-sse-customer-key fileb://<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>
+   ```
+
+   Мұнда:
+
+   - `<ДЕРЕККӨЗ_ҚАЗНА_АТАУЫ>` — объект көшірілетін бакеттің атауы.
+   - `<ДЕРЕККӨЗ_ОБЪЕКТ_КІЛТІ>` — көшірілетін объекттің толық атауы, соның ішінде оған дейінгі жол.
+   - (Қалауыңыз бойынша) `<НҰСҚА_ID>` — {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=нұсқалар басқарылатын]} бакеттегі объекттің {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=нұсқа идентификаторы]}. Егер `?versionId=<НҰСҚА_ID>` параметрі көрсетілмесе, ағымдағы нұсқа қолданылады.
+   - `<МАҚСАТТЫ_ҚАЗНА_АТАУЫ>` — объект көшірілетін бакеттің атауы.
+   - `<МАҚСАТТЫ_ОБЪЕКТ_КІЛТІ>` — объект көшірмесінің толық атауы, соның ішінде оған дейінгі жол. Атауларды таңдау кезінде {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=ұсыныстарды]} орындаңыз.
+   - `<ТЕГТЕР>` — `<КІЛТ_1>=<МӘН_1>&...<КІЛТ_N>=<МӘН_N>` форматындағы тегтер. Мысалы: `Key1=Value1&Key2=Value2`.
+   - `<ENDPOINT_URL>` — {var(s3)} қызметінің домені, аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+
+     - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірінің домені;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірінің домені.
+   - (Қалауыңыз бойынша) `--copy-source-sse-customer-algorithm AES256` — бастапқы объект шифрланған болса, {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} шифрлау режимін көрсетеді. `--copy-source-sse-customer-key` параметрімен бірге көрсету керек. Шифрланбаған бастапқы объект үшін және SSE-S3 үшін параметр қажет емес.
+   - (Қалауыңыз бойынша) `--copy-source-sse-customer-key fileb://<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>` — бастапқы объектті шифрлау кілті. `<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>` — ұзындығы 256 бит кілті бар файлға апаратын жол.
+
+   {/tab}
+
+   {tab(SSE-S3)}
+
+   Объект көшірмесін {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} режимінде шифрлау үшін команданы пайдаланыңыз. Шифрлау кілттерін {var(s3)} басқарады, сондықтан кілтті көрсету қажет емес.
+
+   ```console
+   aws s3api copy-object \
+      --copy-source <ДЕРЕККӨЗ_ҚАЗНА_АТАУЫ>/<ДЕРЕККӨЗ_ОБЪЕКТ_КІЛТІ>?versionId=<НҰСҚА_ID> \
+      --bucket <МАҚСАТТЫ_ҚАЗНА_АТАУЫ> \
+      --key <МАҚСАТТЫ_ОБЪЕКТ_КІЛТІ> \
+      --tagging-directive REPLACE \
+      --tagging "<ТЕГТЕР>" \
+      --endpoint-url <ENDPOINT_URL> \
+      --server-side-encryption AES256 \
+      --copy-source-sse-customer-algorithm AES256 \
+      --copy-source-sse-customer-key fileb://<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>
+   ```
+
+   Мұнда:
+
+   - `<ДЕРЕККӨЗ_ҚАЗНА_АТАУЫ>` — объект көшірілетін бакеттің атауы.
+   - `<ДЕРЕККӨЗ_ОБЪЕКТ_КІЛТІ>` — көшірілетін объекттің толық атауы, соның ішінде оған дейінгі жол.
+   - (Қалауыңыз бойынша) `<НҰСҚА_ID>` — {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=нұсқалар басқарылатын]} бакеттегі объекттің {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=нұсқа идентификаторы]}. Егер `?versionId=<НҰСҚА_ID>` параметрі көрсетілмесе, ағымдағы нұсқа қолданылады.
+   - `<МАҚСАТТЫ_ҚАЗНА_АТАУЫ>` — объект көшірілетін бакеттің атауы.
+   - `<МАҚСАТТЫ_ОБЪЕКТ_КІЛТІ>` — объект көшірмесінің толық атауы, соның ішінде оған дейінгі жол. Атауларды таңдау кезінде {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=ұсыныстарды]} орындаңыз.
+   - `<ТЕГТЕР>` — `<КІЛТ_1>=<МӘН_1>&...<КІЛТ_N>=<МӘН_N>` форматындағы тегтер. Мысалы: `Key1=Value1&Key2=Value2`.
+   - `<ENDPOINT_URL>` — {var(s3)} қызметінің домені, аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+
+     - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірінің домені;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірінің домені.
+   - `--server-side-encryption AES256` — көшірмені {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} шифрлау режимін көрсетеді: көшірме {var(s3)} басқаратын кілттермен шифрланады. Мақсатты бакет үшін әдепкі шифрлау {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=қосылған]} болса, параметр қажет емес.
+   - (Қалауыңыз бойынша) `--copy-source-sse-customer-algorithm AES256` — бастапқы объект шифрланған болса, {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} шифрлау режимін көрсетеді. `--copy-source-sse-customer-key` параметрімен бірге көрсету керек. Шифрланбаған бастапқы объект үшін және SSE-S3 үшін параметр қажет емес.
+   - (Қалауыңыз бойынша) `--copy-source-sse-customer-key fileb://<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>` — бастапқы объектті шифрлау кілті. `<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>` — ұзындығы 256 бит кілті бар файлға апаратын жол.
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Объект көшірмесін {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} режимінде шифрлау үшін команданы пайдаланыңыз. Шифрлау кілтін өзіңіз жасап, өзіңіз сақтауыңыз керек.
+
+   ```console
+   aws s3api copy-object \
+      --copy-source <ДЕРЕККӨЗ_ҚАЗНА_АТАУЫ>/<ДЕРЕККӨЗ_ОБЪЕКТ_КІЛТІ>?versionId=<НҰСҚА_ID> \
+      --bucket <МАҚСАТТЫ_ҚАЗНА_АТАУЫ> \
+      --key <МАҚСАТТЫ_ОБЪЕКТ_КІЛТІ> \
+      --tagging-directive REPLACE \
+      --tagging "<ТЕГТЕР>" \
+      --endpoint-url <ENDPOINT_URL> \
+      --sse-customer-algorithm AES256 \
+      --sse-customer-key fileb://<КІЛТ_ФАЙЛЫ> \
+      --copy-source-sse-customer-algorithm AES256 \
+      --copy-source-sse-customer-key fileb://<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>
    ```
 
    Мұнда:
@@ -1018,6 +1350,19 @@
      {ifdef(s3,s3-pdf)}
    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
      {/ifdef}
+   - `--sse-customer-algorithm AES256` — көшірмені {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} шифрлау режимін көрсетеді: көшірме сіз сұрауда беретін кілтпен шифрланады. `--sse-customer-key` параметрімен бірге көрсету керек. SSE-C бар сұраулар тек HTTPS арқылы орындалады, сондықтан `https://` хаттамасы бар эндпоинтті пайдаланыңыз.
+
+     {note:warn}
+     Шифрлау кілті {var(s3)} қызметінде сақталмайды. Кілт жоғалса, деректерді қалпына келтіру мүмкін емес.
+     {/note}
+
+   - `--sse-customer-key fileb://<КІЛТ_ФАЙЛЫ>` — SSE-C үшін көшірмені шифрлау кілті. `<КІЛТ_ФАЙЛЫ>` — ұзындығы 256 бит кілті бар файлға апаратын жол.
+   - (Қалауыңыз бойынша) `--copy-source-sse-customer-algorithm AES256` — бастапқы объект шифрланған болса, {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} шифрлау режимін көрсетеді. `--copy-source-sse-customer-key` параметрімен бірге көрсету керек. Шифрланбаған бастапқы объект үшін және SSE-S3 үшін параметр қажет емес.
+   - (Қалауыңыз бойынша) `--copy-source-sse-customer-key fileb://<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>` — бастапқы объектті шифрлау кілті. `<ДЕРЕККӨЗ_КІЛТ_ФАЙЛЫ>` — ұзындығы 256 бит кілті бар файлға апаратын жол.
+
+   {/tab}
+
+   {/tabs}
 
 {/tab}
 
@@ -1032,10 +1377,59 @@
 Жаңа объектті жүктеп салған кезде оған тег қосу үшін `--tagging` опциясымен `put-object` командасын орындаңыз.
 
 1. {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} орнатып, баптаңыз, егер ол әлі орнатылмаған болса.
-1. Консольде команданы орындаңыз:
+1. Консольде {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=шифрлау режиміне]} байланысты команданы орындаңыз:
+
+   {tabs}
+
+   {tab(Шифрсыз)}
+
+   Объектті шифрлау қажет болмаса, команданы пайдаланыңыз. Объект тек бакет үшін әдепкі SSE-S3 шифрлауы {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=қосылған]} болғанда ғана шифрланады.
 
    ```console
    aws s3api put-object --endpoint-url <ENDPOINT_URL> --bucket <ҚАЗНА_АТАУЫ> --key <ОБЪЕКТ_КІЛТІ> --body <ФАЙЛ_ЖОЛЫ> --tagging "<ТЕГТЕР>"
+   ```
+
+   Мұнда:
+
+   - `<ENDPOINT_URL>` — {var(s3)} қызметінің домені, аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+
+     - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірінің домені;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірінің домені.
+   - `<ҚАЗНА_АТАУЫ>` — жасалған кезде бакетке берілген атау.
+   - `<ОБЪЕКТ_КІЛТІ>` — объекттің толық атауы, соның ішінде оған дейінгі жол. Атауларды таңдау кезінде {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=ұсыныстарды]} орындаңыз.
+   - `<ФАЙЛ_ЖОЛЫ>` — жергілікті файлға дейінгі жол.
+   - `<ТЕГТЕР>` — `<КІЛТ_1>=<МӘН_1>&...<КІЛТ_N>=<МӘН_N>` форматындағы тегтер. Мысалы: `Key1=Value1&Key2=Value2`.
+
+   {/tab}
+
+   {tab(SSE-S3)}
+
+   Объектті {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} режимінде шифрлау үшін команданы пайдаланыңыз. Шифрлау кілттерін {var(s3)} басқарады, сондықтан кілтті көрсету қажет емес.
+
+   ```console
+   aws s3api put-object --endpoint-url <ENDPOINT_URL> --bucket <ҚАЗНА_АТАУЫ> --key <ОБЪЕКТ_КІЛТІ> --body <ФАЙЛ_ЖОЛЫ> --tagging "<ТЕГТЕР>" --server-side-encryption AES256
+   ```
+
+   Мұнда:
+
+   - `<ENDPOINT_URL>` — {var(s3)} қызметінің домені, аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+
+     - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірінің домені;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірінің домені.
+   - `<ҚАЗНА_АТАУЫ>` — жасалған кезде бакетке берілген атау.
+   - `<ОБЪЕКТ_КІЛТІ>` — объекттің толық атауы, соның ішінде оған дейінгі жол. Атауларды таңдау кезінде {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=ұсыныстарды]} орындаңыз.
+   - `<ФАЙЛ_ЖОЛЫ>` — жергілікті файлға дейінгі жол.
+   - `<ТЕГТЕР>` — `<КІЛТ_1>=<МӘН_1>&...<КІЛТ_N>=<МӘН_N>` форматындағы тегтер. Мысалы: `Key1=Value1&Key2=Value2`.
+   - `--server-side-encryption AES256` — объектті {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} шифрлау режимін көрсетеді: объект {var(s3)} басқаратын кілттермен шифрланады. Бакет үшін әдепкі шифрлау {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=қосылған]} болса, параметр қажет емес.
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Объектті {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} режимінде шифрлау үшін команданы пайдаланыңыз. Шифрлау кілтін өзіңіз жасап, өзіңіз сақтауыңыз керек.
+
+   ```console
+   aws s3api put-object --endpoint-url <ENDPOINT_URL> --bucket <ҚАЗНА_АТАУЫ> --key <ОБЪЕКТ_КІЛТІ> --body <ФАЙЛ_ЖОЛЫ> --tagging "<ТЕГТЕР>" --sse-customer-algorithm AES256 --sse-customer-key fileb://<КІЛТ_ФАЙЛЫ>
    ```
 
    Мұнда:
@@ -1053,6 +1447,17 @@
    - `<ОБЪЕКТ_КІЛТІ>` — объекттің толық атауы, соның ішінде оған дейінгі жол. Атауларды таңдау кезінде {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=ұсыныстарды]} орындаңыз.
    - `<ФАЙЛ_ЖОЛЫ>` — жергілікті файлға дейінгі жол.
    - `<ТЕГТЕР>` — `<КІЛТ_1>=<МӘН_1>&...<КІЛТ_N>=<МӘН_N>` форматындағы тегтер. Мысалы: `Key1=Value1&Key2=Value2`.
+   - `--sse-customer-algorithm AES256` — объектті {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} шифрлау режимін көрсетеді: объект сіз сұрауда беретін кілтпен шифрланады. `--sse-customer-key` параметрімен бірге көрсету керек. SSE-C бар сұраулар тек HTTPS арқылы орындалады, сондықтан `https://` хаттамасы бар эндпоинтті пайдаланыңыз.
+
+     {note:warn}
+     Шифрлау кілті {var(s3)} қызметінде сақталмайды. Кілт жоғалса, деректерді қалпына келтіру мүмкін емес.
+     {/note}
+
+   - `--sse-customer-key fileb://<КІЛТ_ФАЙЛЫ>` — SSE-C шифрлау кілті. `<КІЛТ_ФАЙЛЫ>` — ұзындығы 256 бит кілті бар файлға апаратын жол.
+
+   {/tab}
+
+   {/tabs}
 
 {/tab}
 
@@ -1126,7 +1531,7 @@
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірінің домені.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
+   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпоинт мекенжайы. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
      {/ifdef}
 
 {/tab}
@@ -1164,7 +1569,7 @@
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірінің домені.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
+   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпоинт мекенжайы. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
      {/ifdef}
 
 {/tab}
@@ -1252,13 +1657,13 @@
       {/note}
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпоинтінің мекенжайы. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу аймағы үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан аймағы үшін.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясында қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
+   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясында қолданылатын домендік атауы бар эндпоинт мекенжайы. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
      {/ifdef}
 
    {/tab}
@@ -1316,13 +1721,13 @@
       Егер нысанның {linkto(../../../concepts/versioning#s3-concepts-versioning-delete-marker)[text=жою маркері]} болып табылатын нұсқасын көрсетсеңіз, ағымдағы нұсқа алдыңғы нұсқаға айналады.
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпоинтінің мекенжайы. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу аймағы үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан аймағы үшін.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясында қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
+   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясында қолданылатын домендік атауы бар эндпоинт мекенжайы. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
      {/ifdef}
 
    {/tab}
@@ -1525,13 +1930,13 @@
 
    - `<ИМЯ_БАКЕТА>` — аяқталмаған жүктеулерді жою қажет бакеттің атауы.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпоинтінің мекенжайы. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу аймағы үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан аймағы үшін.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясында қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
+   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясында қолданылатын домендік атауы бар эндпоинт мекенжайы. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
      {/ifdef}
 
    {cut(Аяқталмаған жүктеулерді көру командасының мысалы)}
@@ -1624,13 +2029,13 @@
    - `<КЛЮЧ_ОБЪЕКТА>` — жеке кабинеттегі **Multipart** қойындысындағы **Название** өрісіндегі мән немесе AWS CLI жауабындағы `Key` параметрінің мәні.
    - `<ID_ЗАГРУЗКИ>` — жеке кабинеттегі **Multipart** қойындысындағы **ID** өрісіндегі мән немесе AWS CLI жауабындағы `UploadId` параметрінің мәні.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпоинтінің мекенжайы. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу аймағы үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан аймағы үшін.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясында қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
+   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясында қолданылатын домендік атауы бар эндпоинт мекенжайы. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
      {/ifdef}
 
    Команданы орындау мысалы:

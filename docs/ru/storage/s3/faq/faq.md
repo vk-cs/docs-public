@@ -24,7 +24,7 @@
 
    - `<ИМЯ_БАКЕТА>` — имя бакета, общий размер которого нужно посмотреть.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — должен соответствовать {linkto(../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+   - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto(../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.

@@ -37,13 +37,13 @@ This document uses the abbreviations listed in {linkto(#tab_terms)[text=table %n
 |An administration tool via a web interface (Web UI).
 
 |KMS
-|Key Management Service — a centralized encryption key management service. Hashicorp Vault is used as the KMS for {var(s3)}
+|Key Management Service — an encryption key management service. In SSE-S3 mode, key encryption keys (KEK) are stored in a separate isolated key management service
 
 |S3
 |Simple Storage Service. An object storage service
 
 |SSE
-|Server-side encryption. Each object in {var(s3)} is encrypted with a unique key using KMS (SSE-E) or with a key provided by the user (SSE-C)
+|{linkto(../encryption#s3-concepts-encryption)[text=Server-side encryption]}. Two modes are supported: SSE-S3, where the keys are managed by {var(s3)}, and SSE-C, where an object is encrypted with a key provided by the user
 
 |URL
 |Uniform Resource Locator — a system of unified addresses for electronic resources, or a uniform resource location identifier. Used as the standard format for writing links to objects on the Internet

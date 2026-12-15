@@ -64,13 +64,13 @@ To view the properties of a bucket using the file manager, follow these steps:
    Here:
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
+   - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
      {/ifdef}
 
    {cut(Example of a command to view the list of buckets)}
@@ -208,7 +208,7 @@ Binding a domain to a bucket will allow you to access the bucket objects through
 1. Go to the bucket settings in one of the following ways:
 
    - Click ![ ](../../../assets/more-icon.svg "inline") for the desired bucket and select **Настройки** (Settings).
-   - Click the name of the desired bucket, then on the bucket page click the button ![ ](../../../assets/settings-icon.svg "inline").
+   - Click the name of the desired bucket, then on the bucket page click the **Bucket settings** button.
 
 1. Go to the **Домен** (Domain) tab and click the button ![plus-icon](../../../assets/plus-icon.svg "inline") **Привязать домен** (Bind domain).
 1. In the window that opens, copy the value for the CNAME record of the form `<ИМЯ_БАКЕТА>.<ENDPOINT_ДОМЕН>`. Example record: `mybucket.hb.ru-msk.vkcloud-storage.ru`.
@@ -238,33 +238,62 @@ If the bucket name contains a dot, it will only be accessible using the HTTP pro
 
 {var(s3)} allows you to synchronize bucket objects and files of a local directory. During synchronization, {var(s3)} checks the presence of the file or object, their size, and the date of the last modification. The comparison occurs at the moment the command or request is executed. Depending on the command or request, the contents of either the bucket or the local directory are updated.
 
+### {heading(Updating the local directory to match the bucket)[id=s3-instructions-manage-bucket-sync-local]}
+
 {tabs}
 
 {tab(AWS CLI)}
 
 1. Install and configure {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} if it is not already installed.
 1. In the console, go to the local directory that needs to be synchronized with the bucket.
-1. Run the command in the console:
+1. Run the command in the console depending on the {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=encryption mode]}:
 
-   - To update the local directory to match the bucket:
+   {tabs}
 
-     ```console
-     aws s3 sync s3://<ИМЯ_БАКЕТА> . --endpoint-url <ENDPOINT_URL>
-     ```
-   - To update the bucket to match the local directory:
+   {tab(No encryption or SSE-S3)}
 
-     ```console
-     aws s3 sync . s3://<ИМЯ_БАКЕТА> --endpoint-url <ENDPOINT_URL>
-     ```
-       {ifdef(public)}
-     - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   Use the command if the objects in the bucket are not encrypted or are encrypted in {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} mode. You do not need to specify a key in the request.
 
-       - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
-       - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
-       {/ifdef}
-       {ifdef(s3,s3-pdf)}
-     - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
-       {/ifdef}
+   ```console
+   aws s3 sync s3://<ИМЯ_БАКЕТА> . --endpoint-url <ENDPOINT_URL>
+   ```
+
+   Here:
+
+   - `<ИМЯ_БАКЕТА>` — bucket name to synchronize the local directory with.
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+
+     - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Use the command if the objects in the bucket are encrypted in {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} mode. You must specify in the request the key that was used to encrypt them.
+
+   ```console
+   aws s3 sync s3://<ИМЯ_БАКЕТА> . --endpoint-url <ENDPOINT_URL> --sse-c AES256 --sse-c-key fileb://<ФАЙЛ_КЛЮЧА>
+   ```
+
+   Here:
+
+   - `<ИМЯ_БАКЕТА>` — bucket name to synchronize the local directory with.
+   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+
+     - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
+   - `--sse-c AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} encryption mode for the downloaded objects. Must be specified together with `--sse-c-key`. SSE-C requests are only executed over HTTPS, so use an endpoint with the `https://` protocol.
+
+     {note:warn}
+     The encryption key is not stored in the {var(s3)} service. If you lose the key, the data cannot be recovered.
+     {/note}
+
+   - `--sse-c-key fileb://<ФАЙЛ_КЛЮЧА>` — the encryption key that was used to encrypt the objects. `<ФАЙЛ_КЛЮЧА>` is the path to the file with a 256-bit key.
+
+   {/tab}
+
+   {/tabs}
 
    {cut(Example of a command to update the local directory to match the bucket)}
 
@@ -281,6 +310,86 @@ If the bucket name contains a dot, it will only be accessible using the HTTP pro
    ```
 
    {/cut}
+
+{/tab}
+
+{/tabs}
+
+### {heading(Updating the bucket to match the local directory)[id=s3-instructions-manage-bucket-sync-bucket]}
+
+{tabs}
+
+{tab(AWS CLI)}
+
+1. Install and configure {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} if it is not already installed.
+1. In the console, go to the local directory that needs to be synchronized with the bucket.
+1. Run the command in the console depending on the {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=encryption mode]}:
+
+   {tabs}
+
+   {tab(No encryption)}
+
+   Use the command if the uploaded objects do not need to be encrypted. The objects will be encrypted only if default SSE-S3 encryption is {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=enabled]} for the bucket.
+
+   ```console
+   aws s3 sync . s3://<ИМЯ_БАКЕТА> --endpoint-url <ENDPOINT_URL>
+   ```
+
+   Here:
+
+   - `<ИМЯ_БАКЕТА>` — bucket name to synchronize the local directory with.
+   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+
+     - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
+
+   {/tab}
+
+   {tab(SSE-S3)}
+
+   Use the command to encrypt the uploaded objects in {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} mode. The encryption keys are managed by {var(s3)}, so you do not need to specify a key.
+
+   ```console
+   aws s3 sync . s3://<ИМЯ_БАКЕТА> --endpoint-url <ENDPOINT_URL> --sse AES256
+   ```
+
+   Here:
+
+   - `<ИМЯ_БАКЕТА>` — bucket name to synchronize the local directory with.
+   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+
+     - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
+   - `--sse AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} encryption mode for the uploaded objects: the objects are encrypted with keys managed by {var(s3)}. The parameter is not needed if default encryption is {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=enabled]} for the bucket.
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Use the command to encrypt the uploaded objects in {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} mode. You must create the encryption key and store it yourself.
+
+   ```console
+   aws s3 sync . s3://<ИМЯ_БАКЕТА> --endpoint-url <ENDPOINT_URL> --sse-c AES256 --sse-c-key fileb://<ФАЙЛ_КЛЮЧА>
+   ```
+
+   Here:
+
+   - `<ИМЯ_БАКЕТА>` — bucket name to synchronize the local directory with.
+   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+
+     - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
+   - `--sse-c AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} encryption mode for the uploaded objects: the objects are encrypted with the key that you pass in the request. Must be specified together with `--sse-c-key`. SSE-C requests are only executed over HTTPS, so use an endpoint with the `https://` protocol.
+
+     {note:warn}
+     The encryption key is not stored in the {var(s3)} service. If you lose the key, the data cannot be recovered.
+     {/note}
+
+   - `--sse-c-key fileb://<ФАЙЛ_КЛЮЧА>` — the SSE-C encryption key. `<ФАЙЛ_КЛЮЧА>` is the path to the file with a 256-bit key. AWS CLI will encode the key in Base64 on its own and pass its MD5 hash.
+
+   {/tab}
+
+   {/tabs}
 
    {cut(Example of a command to update the bucket to match the local directory)}
 
@@ -377,7 +486,7 @@ Here and below we use the file manager "CloudBerry Explorer for Amazon S3". If y
 
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
+   - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
      {/ifdef}
 
    {cut(Example of a command to delete a bucket and all objects in it)}

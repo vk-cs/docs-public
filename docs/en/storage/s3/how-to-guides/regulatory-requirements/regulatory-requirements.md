@@ -60,7 +60,7 @@ Make sure that you have {linkto(../../connect/s3-cli#s3-connect-cli)[text=instal
    Here:
 
    - `<BUCKET_NAME>` — name of the bucket.
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
@@ -91,7 +91,7 @@ Here:
   - `GOVERNANCE` — {linkto(../../concepts/objects-lock#s3-concepts-object-lock-governance)[text=governance lock mode]} that allows it to be bypassed;
   - `COMPLIANCE` — {linkto(../../concepts/objects-lock#s3-concepts-object-lock-compliance)[text=strict lock mode]} that does not allow it to be removed until the specified period expires.
 - `<RETENTION_PERIOD>` — the lock period in days (`Days`) or years (`Years`) from the moment the object is uploaded. You cannot specify `Days` and `Years` at the same time. Example: `1825` days (5 years).
-- `<ENDPOINT_URL>` — must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+- `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
   - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
   - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
@@ -122,7 +122,7 @@ Here:
 - `<BUCKET_NAME>` — name of the bucket.
 - `<OBJECT_KEY>` — full name of the object, including its path.
 - `<RETENTION_PERIOD>` — date and time when the lock expires, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Example: `2030-01-01T00:00:00.000Z`.
-- `<ENDPOINT_URL>` — must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+- `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
   - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
   - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
@@ -142,7 +142,7 @@ Here:
 
 - `<BUCKET_NAME>` — name of the bucket that contains the desired object.
 - `<OBJECT_KEY>` — name of the object and its path, including directories, if any.
-- `<ENDPOINT_URL>` — must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+- `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
   - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
   - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
@@ -178,7 +178,7 @@ Upon receiving an official request to retain data for an indefinite period, use 
 
    - `<BUCKET_NAME>` — name of the bucket that contains the desired object.
    - `<OBJECT_KEY>` — full name of the object, including its path.
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
@@ -196,7 +196,7 @@ Upon receiving an official request to retain data for an indefinite period, use 
 
    - `<BUCKET_NAME>` — name of the bucket.
    - `<OBJECT_KEY>` — full name of the object, including its path.
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.

@@ -60,7 +60,7 @@ AWS CLI {linkto(../../connect/s3-cli#s3-connect-cli)[text=орнатылған �
    Мұнда:
 
    - `<БАКЕТ_АТЫ>` — бакет атауы.
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
@@ -92,7 +92,7 @@ AWS CLI {linkto(../../connect/s3-cli#s3-connect-cli)[text=орнатылған �
    - `<БАКЕТ_АТЫ>` — бакет атауы.
    - `<НЫСАН_КІЛТІ>` — нысанның толық атауы, оған дейінгі жолды қоса.
    - `<БЛОКТАУ_МЕРЗІМІ>` — блоктау аяқталу күні мен уақыты [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) форматында. Мысал: `2030-01-01T00:00:00.000Z`.
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
@@ -112,7 +112,7 @@ aws s3api get-object-retention \
 
 - `<БАКЕТ_АТЫ>` — қажетті нысан орналасқан бакеттің атауы.
 - `<НЫСАН_КІЛТІ>` — нысанның атауы және оған дейінгі жол, бар болса директорияларды қоса.
-- `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+- `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
   - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
   - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
@@ -136,7 +136,7 @@ aws s3api delete-object \
 - `<БАКЕТ_АТЫ>` — нысан орналасқан бакеттің атауы.
 - `<НЫСАН_КІЛТІ>` — нысанның толық атауы, оған дейінгі жолды қоса.
 - `<ВЕРСИЯ_ID>` — {linkto(../../concepts/versioning#s3-concepts-versioning)[text=версиялауы бар]} бакеттегі нысанның {linkto(../../concepts/versioning#s3-concepts-versioning-version-id)[text=версия идентификаторы]}.
-- `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+- `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
    - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
    - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
@@ -162,7 +162,7 @@ aws s3api get-object \
 - `<НЫСАН_КІЛТІ>` — нысанның атауы және оған дейінгі жол, бар болса директорияларды қоса.
 - `<ВЕРСИЯ_ID>` — версиялауы бар бакеттегі нысанның {linkto(../../concepts/versioning#s3-concepts-versioning-version-id)[text=версия идентификаторы]}. Егер `--version-id` параметрі көрсетілмесе, ағымдағы версия қолданылады.
 - `<ФАЙЛ_АТЫ>` — жүктеп алынған файлға берілетін атау.
-- `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+- `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
   - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
   - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.

@@ -57,8 +57,6 @@ Request header descriptions are provided in {linkto(#tab_request1)[text=table %n
 |`x-amz-object-lock-retain-until-date`
 |Date and time the temporary lock expires
 
-{ifdef(s3,s3-pdf)}
-
 2+|**Object encryption headers**
 
 2+|If all headers are specified, encryption with a customer-provided key is used. If only the **x-amz-server-side-encryption** header is specified, encryption using KMS-generated keys is used
@@ -78,8 +76,6 @@ Value: `AES256`
 
 |`x-amz-server-side-encryption-customer-key-MD5`
 |Specifies the 128-bit MD5 hash of the key. Message integrity check to ensure the encryption key was transmitted without errors
-
-{/ifdef}
 
 2+|**Object tagging headers**
 

@@ -47,13 +47,13 @@
    - `<ПУТЬ>` — путь до директории. Укажите путь, чтобы вывести список объектов, расположенных в определенной директории. Пример: если у вас есть доступ только к объектам, расположенным в определенной директории.
    - `--recursive` — параметр, при использовании которого команда выполнится для всех объектов, расположенных в бакете или в указанной директории.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+   - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
+   - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
      {/ifdef}
 
   {cut(Пример команды просмотра списка объектов)}
@@ -216,13 +216,13 @@
    - `<ИМЯ_БАКЕТА>` — имя бакета, версии объектов которого нужно просмотреть.
    - (Опционально) `--prefix` — префикс ключа, по которому нужно отфильтровать объекты. Например: `image/`, `pre/`, `image/photo`.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+   - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
+   - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
      {/ifdef}
 
    {cut(Пример команды и ответа)}
@@ -298,6 +298,7 @@
    - **Название** — имя объекта.
    - **Размер** — размер объекта.
    - **Владелец объекта** — {ifndef(s3,s3-pdf)}{linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view)[text=идентификатор проекта]}{/ifndef}{ifdef(s3,s3-pdf)}идентификатор проекта{/ifdef}, к которому относится объект.
+   - **Шифрование** — режим {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=шифрования]} объекта: SSE-S3 или SSE-C. Отображается, если объект зашифрован.
    - **Класс хранения** — {linkto(../../../concepts/about#s3-concepts-about-storage-class)[text=класс хранения объекта]}.
    - **Дата создания** — дата и время добавления объекта в бакет.
    - **Дата изменения** — дата и время последнего изменения объекта.
@@ -310,7 +311,13 @@
 {tab(AWS CLI)}
 
 1. Установите и настройте {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}, если он еще не установлен.
-1. В консоли выполните команду:
+1. В консоли выполните команду в зависимости от {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=режима шифрования]}:
+
+   {tabs}
+
+   {tab(Без шифрования или SSE-S3)}
+
+   Используйте команду, если объект не зашифрован или зашифрован в режиме {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]}: ключ в запросе указывать не нужно.
 
    ```console
    aws s3api head-object \
@@ -318,6 +325,37 @@
       --key <КЛЮЧ_ОБЪЕКТА> \
       --version-id <ID_ВЕРСИИ> \
       --endpoint-url <ENDPOINT_URL>
+   ```
+
+   Здесь:
+
+   - `<ИМЯ_БАКЕТА>` — имя бакета, в котором расположен объект.
+   - `<КЛЮЧ_ОБЪЕКТА>` — полное имя объекта, включая путь до него.
+   - (Опционально) `<ID_ВЕРСИИ>` — {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=идентификатор версии]} объекта в бакете с {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=версионированием]}. Если параметр `--version-id` не указан, будет использована текущая версия.
+     {ifdef(public)}
+   - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+
+     - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
+     {/ifdef}
+     {ifdef(s3,s3-pdf)}
+   - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
+     {/ifdef}
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Используйте команду, если объект зашифрован в режиме {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]}: в запросе нужно указать ключ, которым он был зашифрован.
+
+   ```console
+   aws s3api head-object \
+      --bucket <ИМЯ_БАКЕТА> \
+      --key <КЛЮЧ_ОБЪЕКТА> \
+      --version-id <ID_ВЕРСИИ> \
+      --endpoint-url <ENDPOINT_URL> \
+      --sse-customer-algorithm AES256 \
+      --sse-customer-key fileb://<ФАЙЛ_КЛЮЧА>
    ```
 
    Здесь:
@@ -334,6 +372,12 @@
      {ifdef(s3,s3-pdf)}
    - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
      {/ifdef}
+   - `--sse-customer-algorithm AES256` — указывает режим шифрования {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} объекта, свойства которого нужно получить. Нужно указывать вместе с `--sse-customer-key`. Запросы с SSE-C выполняются только по HTTPS, поэтому используйте эндпоинт с протоколом `https://`.
+   - `--sse-customer-key fileb://<ФАЙЛ_КЛЮЧА>` — ключ шифрования, которым был зашифрован объект. `<ФАЙЛ_КЛЮЧА>` — путь к файлу с ключом длиной 256 бит.
+
+   {/tab}
+
+   {/tabs}
 
    {cut(Пример команды и ответа)}
 
@@ -368,6 +412,10 @@
 {/tabs}
 
 ## {heading(Скачивание объекта)[id=s3-instructions-manage-object-download]}
+
+{note:warn}
+Скачать объект, зашифрованный в режиме {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]}, можно только через AWS CLI и API.
+{/note}
 
 {tabs}
 
@@ -417,7 +465,13 @@
 
 1. Установите и настройте {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}, если он еще не установлен.
 1. Откройте консоль и перейдите в директорию, в которую нужно скачать объект.
-1. Выполните команду:
+1. Выполните команду в зависимости от {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=режима шифрования]}:
+
+   {tabs}
+
+   {tab(Без шифрования или SSE-S3)}
+
+   Используйте команду, если объект не зашифрован или зашифрован в режиме {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]}: ключ в запросе указывать не нужно.
 
    ```console
    aws s3api get-object \
@@ -435,6 +489,39 @@
    - (Опционально) `<ID_ВЕРСИИ>` — {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=идентификатор версии]} объекта в бакете с версионированием. Если параметр `--version-id` не указан, будет использована текущая версия.
    - `<ИМЯ_ФАЙЛА>` — имя, которое будет присвоено скачанному файлу.
      {ifdef(public)}
+   - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+
+     - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
+     {/ifdef}
+     {ifdef(s3,s3-pdf)}
+   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое было указано при установке сервиса.
+     {/ifdef}
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Используйте команду, если объект зашифрован в режиме {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]}: в запросе нужно указать ключ, которым он был зашифрован.
+
+   ```console
+   aws s3api get-object \
+     --bucket <ИМЯ_БАКЕТА> \
+     --key <КЛЮЧ_ОБЪЕКТА> \
+     --version-id <ID_ВЕРСИИ> \
+     <ИМЯ_ФАЙЛА> \
+     --endpoint-url <ENDPOINT_URL> \
+     --sse-customer-algorithm AES256 \
+     --sse-customer-key fileb://<ФАЙЛ_КЛЮЧА>
+   ```
+
+   Здесь:
+
+   - `<ИМЯ_БАКЕТА>` — имя бакета, в котором находится нужный объект.
+   - `<КЛЮЧ_ОБЪЕКТА>` — имя объекта и путь до него, включая директории, если они есть.
+   - (Опционально) `<ID_ВЕРСИИ>` — {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=идентификатор версии]} объекта в бакете с версионированием. Если параметр `--version-id` не указан, будет использована текущая версия.
+   - `<ИМЯ_ФАЙЛА>` — имя, которое будет присвоено скачанному файлу.
+     {ifdef(public)}
    - `<ENDPOINT_URL>` — должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
@@ -443,6 +530,17 @@
      {ifdef(s3,s3-pdf)}
    - `<ENDPOINT_URL>` — ссылка с доменным именем, которое было указано при установке сервиса.
      {/ifdef}
+   - `--sse-customer-algorithm AES256` — указывает режим шифрования {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} объекта, который нужно скачать. Нужно указывать вместе с `--sse-customer-key`. Запросы с SSE-C выполняются только по HTTPS, поэтому используйте эндпоинт с протоколом `https://`.
+
+     {note:warn}
+     Ключ шифрования не хранится в сервисе {var(s3)}. При потере ключа восстановить данные невозможно.
+     {/note}
+
+   - `--sse-customer-key fileb://<ФАЙЛ_КЛЮЧА>` — ключ шифрования, которым был зашифрован объект. `<ФАЙЛ_КЛЮЧА>` — путь к файлу с ключом длиной 256 бит.
+
+   {/tab}
+
+   {/tabs}
 
    {cut(Пример команды скачивания объекта)}
 
@@ -631,13 +729,13 @@
    - `<ИМЯ_БАКЕТА>` — имя бакета, в котором находится нужный объект.
    - `<КЛЮЧ_ОБЪЕКТА>` — полное имя объекта, включая путь до него.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+   - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
+   - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
      {/ifdef}
 
    {cut(Пример команды настройки доступа к объекту)}
@@ -670,13 +768,13 @@
    - `<ПУТЬ>` — путь до директории, доступ к объектам в которой нужно изменить.
    - `<НАСТРОЙКА_ACL>` — уровень доступа ACL. Если указанный уровень доступа не настроен в проекте, то объекту будет присвоен уровень доступа `private`.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+   - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
+   - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
      {/ifdef}
 
    Время модификации объектов обновится. Учитывайте это при управлении жизненным циклом (lifecycle) объектов и использовании условных запросов (`if-modified-since`).
@@ -712,11 +810,52 @@
 
 1. Установите и настройте {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}, если он еще не установлен.
 
-1. В консоли выполните команду:
+1. В консоли выполните команду в зависимости от {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=режима шифрования]}:
+
+   {tabs}
+
+   {tab(Без шифрования)}
+
+   Используйте команду, если копию объекта шифровать не нужно. Копия будет зашифрована, только если для бакета назначения {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=включено]} шифрование SSE-S3 по умолчанию.
 
    ```console
    aws s3 cp --recursive s3://<БАКЕТ_ИСТОЧНИК>/<КЛЮЧ_ОБЪЕКТА_ИСТОЧНИКА> s3://<БАКЕТ_ПРИЕМНИК>/<КЛЮЧ_ОБЪЕКТА_ПРИЕМНИКА> \
-      --endpoint-url <ENDPOINT_URL>
+      --endpoint-url <ENDPOINT_URL> \
+      --sse-c-copy-source AES256 \
+      --sse-c-copy-source-key fileb://<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>
+   ```
+
+   Здесь:
+
+   - `--recursive` — параметр, при использовании которого команда выполнится для всех объектов, расположенных в бакете или в указанной директории.
+   - `<БАКЕТ_ИСТОЧНИК>` — имя бакета, из которого копируется объект.
+   - `<КЛЮЧ_ОБЪЕКТА_ИСТОЧНИКА>` — полное имя копируемого объекта или директории, из которой копируются объекты, включая путь до нее.
+   - `<БАКЕТ_ПРИЕМНИК>` — имя бакета, в который копируется объект. Если имена совпадают, объект копируется в тот же бакет.
+   - `<КЛЮЧ_ОБЪЕКТА_ПРИЕМНИКА>` — полное имя объекта или директории, в которую копируются объекты, включая путь до нее.
+     {ifdef(public)}
+   - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+
+     - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
+     {/ifdef}
+     {ifdef(s3,s3-pdf)}
+   - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
+     {/ifdef}
+   - (Опционально) `--sse-c-copy-source AES256` — указывает режим шифрования {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]}, если исходный объект зашифрован. Нужно указывать вместе с `--sse-c-copy-source-key`. Для незашифрованного исходного объекта и для SSE-S3 параметр не нужен.
+   - (Опционально) `--sse-c-copy-source-key fileb://<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>` — ключ шифрования исходного объекта. `<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>` — путь к файлу с ключом длиной 256 бит.
+
+   {/tab}
+
+   {tab(SSE-S3)}
+
+   Используйте команду, чтобы зашифровать копию объекта в режиме {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]}. Ключами шифрования управляет {var(s3)}, поэтому ключ указывать не нужно.
+
+   ```console
+   aws s3 cp --recursive s3://<БАКЕТ_ИСТОЧНИК>/<КЛЮЧ_ОБЪЕКТА_ИСТОЧНИКА> s3://<БАКЕТ_ПРИЕМНИК>/<КЛЮЧ_ОБЪЕКТА_ПРИЕМНИКА> \
+      --endpoint-url <ENDPOINT_URL> \
+      --sse AES256 \
+      --sse-c-copy-source AES256 \
+      --sse-c-copy-source-key fileb://<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>
    ```
 
    Здесь:
@@ -735,6 +874,54 @@
      {ifdef(s3,s3-pdf)}
    - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
      {/ifdef}
+   - `--sse AES256` — указывает режим шифрования {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} копии: копия шифруется ключами, которыми управляет {var(s3)}. Параметр не нужен, если для бакета назначения {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=включено]} шифрование по умолчанию.
+   - (Опционально) `--sse-c-copy-source AES256` — указывает режим шифрования {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]}, если исходный объект зашифрован. Нужно указывать вместе с `--sse-c-copy-source-key`. Для незашифрованного исходного объекта и для SSE-S3 параметр не нужен.
+   - (Опционально) `--sse-c-copy-source-key fileb://<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>` — ключ шифрования исходного объекта. `<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>` — путь к файлу с ключом длиной 256 бит.
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Используйте команду, чтобы зашифровать копию объекта в режиме {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]}. Создать ключ шифрования и хранить его нужно самостоятельно.
+
+   ```console
+   aws s3 cp --recursive s3://<БАКЕТ_ИСТОЧНИК>/<КЛЮЧ_ОБЪЕКТА_ИСТОЧНИКА> s3://<БАКЕТ_ПРИЕМНИК>/<КЛЮЧ_ОБЪЕКТА_ПРИЕМНИКА> \
+      --endpoint-url <ENDPOINT_URL> \
+      --sse-c AES256 \
+      --sse-c-key fileb://<ФАЙЛ_КЛЮЧА> \
+      --sse-c-copy-source AES256 \
+      --sse-c-copy-source-key fileb://<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>
+   ```
+
+   Здесь:
+
+   - `--recursive` — параметр, при использовании которого команда выполнится для всех объектов, расположенных в бакете или в указанной директории.
+   - `<БАКЕТ_ИСТОЧНИК>` — имя бакета, из которого копируется объект.
+   - `<КЛЮЧ_ОБЪЕКТА_ИСТОЧНИКА>` — полное имя копируемого объекта или директории, из которой копируются объекты, включая путь до нее.
+   - `<БАКЕТ_ПРИЕМНИК>` — имя бакета, в который копируется объект. Если имена совпадают, объект копируется в тот же бакет.
+   - `<КЛЮЧ_ОБЪЕКТА_ПРИЕМНИКА>` — полное имя объекта или директории, в которую копируются объекты, включая путь до нее.
+     {ifdef(public)}
+   - `<ENDPOINT_URL>` — должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+
+     - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
+     {/ifdef}
+     {ifdef(s3,s3-pdf)}
+   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
+     {/ifdef}
+   - `--sse-c AES256` — указывает режим шифрования {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} копии: копия шифруется ключом, который вы передаете в запросе. Нужно указывать вместе с `--sse-c-key`. Запросы с SSE-C выполняются только по HTTPS, поэтому используйте эндпоинт с протоколом `https://`.
+
+     {note:warn}
+     Ключ шифрования не хранится в сервисе {var(s3)}. При потере ключа восстановить данные невозможно.
+     {/note}
+
+   - `--sse-c-key fileb://<ФАЙЛ_КЛЮЧА>` — ключ шифрования копии для SSE-C. `<ФАЙЛ_КЛЮЧА>` — путь к файлу с ключом длиной 256 бит.
+   - (Опционально) `--sse-c-copy-source AES256` — указывает режим шифрования {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]}, если исходный объект зашифрован. Нужно указывать вместе с `--sse-c-copy-source-key`. Для незашифрованного исходного объекта и для SSE-S3 параметр не нужен.
+   - (Опционально) `--sse-c-copy-source-key fileb://<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>` — ключ шифрования исходного объекта. `<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>` — путь к файлу с ключом длиной 256 бит.
+
+   {/tab}
+
+   {/tabs}
 
    {cut(Пример команды копирования одного объекта в другой бакет)}
 
@@ -914,7 +1101,7 @@
      - `https://hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
+   - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
      {/ifdef}
 
    Пример ответа:
@@ -947,7 +1134,13 @@
 Чтобы сохранить теги при копировании объекта, выполните команду `copy-object` с опцией `--tagging-directive COPY`.
 
 1. Установите и настройте {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}, если он еще не установлен.
-1. В консоли выполните команду:
+1. В консоли выполните команду в зависимости от {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=режима шифрования]}:
+
+   {tabs}
+
+   {tab(Без шифрования)}
+
+   Используйте команду, если копию объекта шифровать не нужно. Копия будет зашифрована, только если для бакета назначения {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=включено]} шифрование SSE-S3 по умолчанию.
 
    ```console
    aws s3api copy-object \
@@ -955,7 +1148,46 @@
       --bucket <ИМЯ_БАКЕТА_НАЗНАЧЕНИЯ> \
       --key <КЛЮЧ_ОБЪЕКТА_НАЗНАЧЕНИЯ> \
       --tagging-directive COPY \
-      --endpoint-url <ENDPOINT_URL>
+      --endpoint-url <ENDPOINT_URL> \
+      --copy-source-sse-customer-algorithm AES256 \
+      --copy-source-sse-customer-key fileb://<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>
+   ```
+
+   Здесь:
+
+   - `<ИМЯ_БАКЕТА_ИСТОЧНИКА>` — имя бакета, из которого нужно скопировать объект.
+   - `<КЛЮЧ_ОБЪЕКТА_ИСТОЧНИКА>` — полное имя копируемого объекта, включая путь до него.
+   - (Опционально) `<ID_ВЕРСИИ>` — {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=идентификатор версии]} объекта в бакете с {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=версионированием]}. Если параметр `?versionId=<ID_ВЕРСИИ>` не указан, будет использована текущая версия.
+   - `<ИМЯ_БАКЕТА_НАЗНАЧЕНИЯ>` — имя бакета, в который нужно скопировать объект.
+   - `<КЛЮЧ_ОБЪЕКТА_НАЗНАЧЕНИЯ>` — полное имя для копии объекта, включая путь до него. Следуйте {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=рекомендациям]} при выборе имен.
+     {ifdef(public)}
+   - `<ENDPOINT_URL>` — домен сервиса {var(s3)}, должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+
+     - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — домен региона Москва;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
+     {/ifdef}
+     {ifdef(s3,s3-pdf)}
+   - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
+     {/ifdef}
+   - (Опционально) `--copy-source-sse-customer-algorithm AES256` — указывает режим шифрования {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]}, если исходный объект зашифрован. Нужно указывать вместе с `--copy-source-sse-customer-key`. Для незашифрованного исходного объекта и для SSE-S3 параметр не нужен.
+   - (Опционально) `--copy-source-sse-customer-key fileb://<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>` — ключ шифрования исходного объекта. `<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>` — путь к файлу с ключом длиной 256 бит.
+
+   {/tab}
+
+   {tab(SSE-S3)}
+
+   Используйте команду, чтобы зашифровать копию объекта в режиме {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]}. Ключами шифрования управляет {var(s3)}, поэтому ключ указывать не нужно.
+
+   ```console
+   aws s3api copy-object \
+      --copy-source <ИМЯ_БАКЕТА_ИСТОЧНИКА>/<КЛЮЧ_ОБЪЕКТА_ИСТОЧНИКА>?versionId=<ID_ВЕРСИИ> \
+      --bucket <ИМЯ_БАКЕТА_НАЗНАЧЕНИЯ> \
+      --key <КЛЮЧ_ОБЪЕКТА_НАЗНАЧЕНИЯ> \
+      --tagging-directive COPY \
+      --endpoint-url <ENDPOINT_URL> \
+      --server-side-encryption AES256 \
+      --copy-source-sse-customer-algorithm AES256 \
+      --copy-source-sse-customer-key fileb://<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>
    ```
 
    Здесь:
@@ -974,6 +1206,58 @@
      {ifdef(s3,s3-pdf)}
    - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
      {/ifdef}
+   - `--server-side-encryption AES256` — указывает режим шифрования {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} копии: копия шифруется ключами, которыми управляет {var(s3)}. Параметр не нужен, если для бакета назначения {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=включено]} шифрование по умолчанию.
+   - (Опционально) `--copy-source-sse-customer-algorithm AES256` — указывает режим шифрования {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]}, если исходный объект зашифрован. Нужно указывать вместе с `--copy-source-sse-customer-key`. Для незашифрованного исходного объекта и для SSE-S3 параметр не нужен.
+   - (Опционально) `--copy-source-sse-customer-key fileb://<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>` — ключ шифрования исходного объекта. `<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>` — путь к файлу с ключом длиной 256 бит.
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Используйте команду, чтобы зашифровать копию объекта в режиме {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]}. Создать ключ шифрования и хранить его нужно самостоятельно.
+
+   ```console
+   aws s3api copy-object \
+      --copy-source <ИМЯ_БАКЕТА_ИСТОЧНИКА>/<КЛЮЧ_ОБЪЕКТА_ИСТОЧНИКА>?versionId=<ID_ВЕРСИИ> \
+      --bucket <ИМЯ_БАКЕТА_НАЗНАЧЕНИЯ> \
+      --key <КЛЮЧ_ОБЪЕКТА_НАЗНАЧЕНИЯ> \
+      --tagging-directive COPY \
+      --endpoint-url <ENDPOINT_URL> \
+      --sse-customer-algorithm AES256 \
+      --sse-customer-key fileb://<ФАЙЛ_КЛЮЧА> \
+      --copy-source-sse-customer-algorithm AES256 \
+      --copy-source-sse-customer-key fileb://<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>
+   ```
+
+   Здесь:
+
+   - `<ИМЯ_БАКЕТА_ИСТОЧНИКА>` — имя бакета, из которого нужно скопировать объект.
+   - `<КЛЮЧ_ОБЪЕКТА_ИСТОЧНИКА>` — полное имя копируемого объекта, включая путь до него.
+   - (Опционально) `<ID_ВЕРСИИ>` — {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=идентификатор версии]} объекта в бакете с {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=версионированием]}. Если параметр `?versionId=<ID_ВЕРСИИ>` не указан, будет использована текущая версия.
+   - `<ИМЯ_БАКЕТА_НАЗНАЧЕНИЯ>` — имя бакета, в который нужно скопировать объект.
+   - `<КЛЮЧ_ОБЪЕКТА_НАЗНАЧЕНИЯ>` — полное имя для копии объекта, включая путь до него. Следуйте {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=рекомендациям]} при выборе имен.
+     {ifdef(public)}
+   - `<ENDPOINT_URL>` — домен сервиса {var(s3)}, должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+
+     - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — домен региона Москва;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
+     {/ifdef}
+     {ifdef(s3,s3-pdf)}
+   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
+     {/ifdef}
+   - `--sse-customer-algorithm AES256` — указывает режим шифрования {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} копии: копия шифруется ключом, который вы передаете в запросе. Нужно указывать вместе с `--sse-customer-key`. Запросы с SSE-C выполняются только по HTTPS, поэтому используйте эндпоинт с протоколом `https://`.
+
+     {note:warn}
+     Ключ шифрования не хранится в сервисе {var(s3)}. При потере ключа восстановить данные невозможно.
+     {/note}
+
+   - `--sse-customer-key fileb://<ФАЙЛ_КЛЮЧА>` — ключ шифрования копии для SSE-C. `<ФАЙЛ_КЛЮЧА>` — путь к файлу с ключом длиной 256 бит.
+   - (Опционально) `--copy-source-sse-customer-algorithm AES256` — указывает режим шифрования {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]}, если исходный объект зашифрован. Нужно указывать вместе с `--copy-source-sse-customer-key`. Для незашифрованного исходного объекта и для SSE-S3 параметр не нужен.
+   - (Опционально) `--copy-source-sse-customer-key fileb://<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>` — ключ шифрования исходного объекта. `<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>` — путь к файлу с ключом длиной 256 бит.
+
+   {/tab}
+
+   {/tabs}
 
 {/tab}
 
@@ -988,7 +1272,13 @@
 Чтобы заменить теги при копировании объекта, выполните команду `copy-object` с опцией `--tagging-directive REPLACE`.
 
 1. Установите и настройте {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}, если он еще не установлен.
-1. В консоли выполните команду:
+1. В консоли выполните команду в зависимости от {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=режима шифрования]}:
+
+   {tabs}
+
+   {tab(Без шифрования)}
+
+   Используйте команду, если копию объекта шифровать не нужно. Копия будет зашифрована, только если для бакета назначения {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=включено]} шифрование SSE-S3 по умолчанию.
 
    ```console
    aws s3api copy-object \
@@ -997,7 +1287,48 @@
       --key <КЛЮЧ_ОБЪЕКТА_НАЗНАЧЕНИЯ> \
       --tagging-directive REPLACE \
       --tagging "<ТЕГИ>" \
-      --endpoint-url <ENDPOINT_URL>
+      --endpoint-url <ENDPOINT_URL> \
+      --copy-source-sse-customer-algorithm AES256 \
+      --copy-source-sse-customer-key fileb://<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>
+   ```
+
+   Здесь:
+
+   - `<ИМЯ_БАКЕТА_ИСТОЧНИКА>` — имя бакета, из которого нужно скопировать объект.
+   - `<КЛЮЧ_ОБЪЕКТА_ИСТОЧНИКА>` — полное имя копируемого объекта, включая путь до него.
+   - (Опционально) `<ID_ВЕРСИИ>` — {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=идентификатор версии]} объекта в бакете с {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=версионированием]}. Если параметр `?versionId=<ID_ВЕРСИИ>` не указан, будет использована текущая версия.
+   - `<ИМЯ_БАКЕТА_НАЗНАЧЕНИЯ>` — имя бакета, в который нужно скопировать объект.
+   - `<КЛЮЧ_ОБЪЕКТА_НАЗНАЧЕНИЯ>` — полное имя для копии объекта, включая путь до него. Следуйте {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=рекомендациям]} при выборе имен.
+   - `<ТЕГИ>` — теги в формате `<КЛЮЧ_1>=<ЗНАЧЕНИЕ_1>&...<КЛЮЧ_N>=<ЗНАЧЕНИЕ_N>`. Например: `Key1=Value1&Key2=Value2`.
+     {ifdef(public)}
+   - `<ENDPOINT_URL>` — домен сервиса {var(s3)}, должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+
+     - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — домен региона Москва;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
+     {/ifdef}
+     {ifdef(s3,s3-pdf)}
+   - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
+     {/ifdef}
+   - (Опционально) `--copy-source-sse-customer-algorithm AES256` — указывает режим шифрования {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]}, если исходный объект зашифрован. Нужно указывать вместе с `--copy-source-sse-customer-key`. Для незашифрованного исходного объекта и для SSE-S3 параметр не нужен.
+   - (Опционально) `--copy-source-sse-customer-key fileb://<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>` — ключ шифрования исходного объекта. `<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>` — путь к файлу с ключом длиной 256 бит.
+
+   {/tab}
+
+   {tab(SSE-S3)}
+
+   Используйте команду, чтобы зашифровать копию объекта в режиме {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]}. Ключами шифрования управляет {var(s3)}, поэтому ключ указывать не нужно.
+
+   ```console
+   aws s3api copy-object \
+      --copy-source <ИМЯ_БАКЕТА_ИСТОЧНИКА>/<КЛЮЧ_ОБЪЕКТА_ИСТОЧНИКА>?versionId=<ID_ВЕРСИИ> \
+      --bucket <ИМЯ_БАКЕТА_НАЗНАЧЕНИЯ> \
+      --key <КЛЮЧ_ОБЪЕКТА_НАЗНАЧЕНИЯ> \
+      --tagging-directive REPLACE \
+      --tagging "<ТЕГИ>" \
+      --endpoint-url <ENDPOINT_URL> \
+      --server-side-encryption AES256 \
+      --copy-source-sse-customer-algorithm AES256 \
+      --copy-source-sse-customer-key fileb://<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>
    ```
 
    Здесь:
@@ -1017,6 +1348,60 @@
      {ifdef(s3,s3-pdf)}
    - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
      {/ifdef}
+   - `--server-side-encryption AES256` — указывает режим шифрования {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} копии: копия шифруется ключами, которыми управляет {var(s3)}. Параметр не нужен, если для бакета назначения {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=включено]} шифрование по умолчанию.
+   - (Опционально) `--copy-source-sse-customer-algorithm AES256` — указывает режим шифрования {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]}, если исходный объект зашифрован. Нужно указывать вместе с `--copy-source-sse-customer-key`. Для незашифрованного исходного объекта и для SSE-S3 параметр не нужен.
+   - (Опционально) `--copy-source-sse-customer-key fileb://<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>` — ключ шифрования исходного объекта. `<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>` — путь к файлу с ключом длиной 256 бит.
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Используйте команду, чтобы зашифровать копию объекта в режиме {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]}. Создать ключ шифрования и хранить его нужно самостоятельно.
+
+   ```console
+   aws s3api copy-object \
+      --copy-source <ИМЯ_БАКЕТА_ИСТОЧНИКА>/<КЛЮЧ_ОБЪЕКТА_ИСТОЧНИКА>?versionId=<ID_ВЕРСИИ> \
+      --bucket <ИМЯ_БАКЕТА_НАЗНАЧЕНИЯ> \
+      --key <КЛЮЧ_ОБЪЕКТА_НАЗНАЧЕНИЯ> \
+      --tagging-directive REPLACE \
+      --tagging "<ТЕГИ>" \
+      --endpoint-url <ENDPOINT_URL> \
+      --sse-customer-algorithm AES256 \
+      --sse-customer-key fileb://<ФАЙЛ_КЛЮЧА> \
+      --copy-source-sse-customer-algorithm AES256 \
+      --copy-source-sse-customer-key fileb://<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>
+   ```
+
+   Здесь:
+
+   - `<ИМЯ_БАКЕТА_ИСТОЧНИКА>` — имя бакета, из которого нужно скопировать объект.
+   - `<КЛЮЧ_ОБЪЕКТА_ИСТОЧНИКА>` — полное имя копируемого объекта, включая путь до него.
+   - (Опционально) `<ID_ВЕРСИИ>` — {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=идентификатор версии]} объекта в бакете с {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=версионированием]}. Если параметр `?versionId=<ID_ВЕРСИИ>` не указан, будет использована текущая версия.
+   - `<ИМЯ_БАКЕТА_НАЗНАЧЕНИЯ>` — имя бакета, в который нужно скопировать объект.
+   - `<КЛЮЧ_ОБЪЕКТА_НАЗНАЧЕНИЯ>` — полное имя для копии объекта, включая путь до него. Следуйте {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=рекомендациям]} при выборе имен.
+   - `<ТЕГИ>` — теги в формате `<КЛЮЧ_1>=<ЗНАЧЕНИЕ_1>&...<КЛЮЧ_N>=<ЗНАЧЕНИЕ_N>`. Например: `Key1=Value1&Key2=Value2`.
+     {ifdef(public)}
+   - `<ENDPOINT_URL>` — домен сервиса {var(s3)}, должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+
+     - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — домен региона Москва;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
+     {/ifdef}
+     {ifdef(s3,s3-pdf)}
+   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
+     {/ifdef}
+   - `--sse-customer-algorithm AES256` — указывает режим шифрования {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} копии: копия шифруется ключом, который вы передаете в запросе. Нужно указывать вместе с `--sse-customer-key`. Запросы с SSE-C выполняются только по HTTPS, поэтому используйте эндпоинт с протоколом `https://`.
+
+     {note:warn}
+     Ключ шифрования не хранится в сервисе {var(s3)}. При потере ключа восстановить данные невозможно.
+     {/note}
+
+   - `--sse-customer-key fileb://<ФАЙЛ_КЛЮЧА>` — ключ шифрования копии для SSE-C. `<ФАЙЛ_КЛЮЧА>` — путь к файлу с ключом длиной 256 бит.
+   - (Опционально) `--copy-source-sse-customer-algorithm AES256` — указывает режим шифрования {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]}, если исходный объект зашифрован. Нужно указывать вместе с `--copy-source-sse-customer-key`. Для незашифрованного исходного объекта и для SSE-S3 параметр не нужен.
+   - (Опционально) `--copy-source-sse-customer-key fileb://<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>` — ключ шифрования исходного объекта. `<ФАЙЛ_КЛЮЧА_ИСТОЧНИКА>` — путь к файлу с ключом длиной 256 бит.
+
+   {/tab}
+
+   {/tabs}
 
 {/tab}
 
@@ -1031,10 +1416,41 @@
 Чтобы добавить тег к новому объекту при его загрузке, выполните команду `put-object` с опцией `--tagging`.
 
 1. Установите и настройте {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}, если он еще не установлен.
-1. В консоли выполните команду:
+1. В консоли выполните команду в зависимости от {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=режима шифрования]}:
+
+   {tabs}
+
+   {tab(Без шифрования)}
+
+   Используйте команду, если объект шифровать не нужно. Объект будет зашифрован, только если для бакета {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=включено]} шифрование SSE-S3 по умолчанию.
 
    ```console
    aws s3api put-object --endpoint-url <ENDPOINT_URL> --bucket <ИМЯ_БАКЕТА> --key <КЛЮЧ_ОБЪЕКТА> --body <ПУТЬ_К_ФАЙЛУ> --tagging "<ТЕГИ>"
+   ```
+
+   Здесь:
+
+     {ifdef(public)}
+   - `<ENDPOINT_URL>` — домен сервиса {var(s3)}, должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+    
+     - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — домен региона Москва;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
+     {/ifdef}
+     {ifdef(s3,s3-pdf)}
+   - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
+     {/ifdef}
+   - `<ИМЯ_БАКЕТА>` — имя бакета, присвоенное ему при создании.
+   - `<КЛЮЧ_ОБЪЕКТА>` — полное имя объекта, включая путь до него. Следуйте {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=рекомендациям]} при выборе имен.
+   - `<ПУТЬ_К_ФАЙЛУ>` — путь к локальному файлу.
+   - `<ТЕГИ>` — теги в формате `<КЛЮЧ_1>=<ЗНАЧЕНИЕ_1>&...<КЛЮЧ_N>=<ЗНАЧЕНИЕ_N>`. Например: `Key1=Value1&Key2=Value2`.
+
+   {/tab}
+
+   {tab(SSE-S3)}
+
+   Используйте команду, чтобы зашифровать объект в режиме {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]}. Ключами шифрования управляет {var(s3)}, поэтому ключ указывать не нужно.
+   ```console
+   aws s3api put-object --endpoint-url <ENDPOINT_URL> --bucket <ИМЯ_БАКЕТА> --key <КЛЮЧ_ОБЪЕКТА> --body <ПУТЬ_К_ФАЙЛУ> --tagging "<ТЕГИ>" --server-side-encryption AES256
    ```
 
    Здесь:
@@ -1052,6 +1468,44 @@
    - `<КЛЮЧ_ОБЪЕКТА>` — полное имя объекта, включая путь до него. Следуйте {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=рекомендациям]} при выборе имен.
    - `<ПУТЬ_К_ФАЙЛУ>` — путь к локальному файлу.
    - `<ТЕГИ>` — теги в формате `<КЛЮЧ_1>=<ЗНАЧЕНИЕ_1>&...<КЛЮЧ_N>=<ЗНАЧЕНИЕ_N>`. Например: `Key1=Value1&Key2=Value2`.
+   - `--server-side-encryption AES256` — указывает режим шифрования {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} объекта: объект шифруется ключами, которыми управляет {var(s3)}. Параметр не нужен, если для бакета {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=включено]} шифрование по умолчанию.
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Используйте команду, чтобы зашифровать объект в режиме {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]}. Создать ключ шифрования и хранить его нужно самостоятельно.
+
+   ```console
+   aws s3api put-object --endpoint-url <ENDPOINT_URL> --bucket <ИМЯ_БАКЕТА> --key <КЛЮЧ_ОБЪЕКТА> --body <ПУТЬ_К_ФАЙЛУ> --tagging "<ТЕГИ>" --sse-customer-algorithm AES256 --sse-customer-key fileb://<ФАЙЛ_КЛЮЧА>
+   ```
+
+   Здесь:
+
+     {ifdef(public)}
+   - `<ENDPOINT_URL>` — домен сервиса {var(s3)}, должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+    
+     - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — домен региона Москва;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
+     {/ifdef}
+     {ifdef(s3,s3-pdf)}
+   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
+     {/ifdef}
+   - `<ИМЯ_БАКЕТА>` — имя бакета, присвоенное ему при создании.
+   - `<КЛЮЧ_ОБЪЕКТА>` — полное имя объекта, включая путь до него. Следуйте {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=рекомендациям]} при выборе имен.
+   - `<ПУТЬ_К_ФАЙЛУ>` — путь к локальному файлу.
+   - `<ТЕГИ>` — теги в формате `<КЛЮЧ_1>=<ЗНАЧЕНИЕ_1>&...<КЛЮЧ_N>=<ЗНАЧЕНИЕ_N>`. Например: `Key1=Value1&Key2=Value2`.
+   - `--sse-customer-algorithm AES256` — указывает режим шифрования {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} объекта: объект шифруется ключом, который вы передаете в запросе. Нужно указывать вместе с `--sse-customer-key`. Запросы с SSE-C выполняются только по HTTPS, поэтому используйте эндпоинт с протоколом `https://`.
+
+     {note:warn}
+     Ключ шифрования не хранится в сервисе {var(s3)}. При потере ключа восстановить данные невозможно.
+     {/note}
+
+   - `--sse-customer-key fileb://<ФАЙЛ_КЛЮЧА>` — ключ шифрования для SSE-C. `<ФАЙЛ_КЛЮЧА>` — путь к файлу с ключом длиной 256 бит.
+
+   {/tab}
+
+   {/tabs}
 
 {/tab}
 
@@ -1125,7 +1579,7 @@
      - `https://hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
+   - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
      {/ifdef}
 
 {/tab}
@@ -1163,7 +1617,7 @@
      - `https://hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
+   - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
      {/ifdef}
 
 {/tab}
@@ -1251,13 +1705,13 @@
       {/note}
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+   - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
+   - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
      {/ifdef}
 
    {/tab}
@@ -1315,13 +1769,13 @@
       Если указать версию объекта, которая является {linkto(../../../concepts/versioning#s3-concepts-versioning-delete-marker)[text=маркером удаления]}, текущей версией становится предыдущая версия.
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+   - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
+   - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
      {/ifdef}
 
    {/tab}
@@ -1524,13 +1978,13 @@
 
    - `<ИМЯ_БАКЕТА>` — имя бакета, для которого нужно удалить незавершенные загрузки.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+   - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
+   - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
      {/ifdef}
 
    {cut(Пример команды просмотра незавершенных загрузок)}
@@ -1623,13 +2077,13 @@
    - `<КЛЮЧ_ОБЪЕКТА>` — значение в поле **Название** на вкладке **Multipart** в личном кабинете или значение параметра `Key` в ответе AWS CLI.
    - `<ID_ЗАГРУЗКИ>` — значение в поле **ID** на вкладке **Multipart** в личном кабинете или значение параметра `UploadId` в ответе AWS CLI.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+   - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
+   - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
      {/ifdef}
 
    Пример выполнения команды:

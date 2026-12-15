@@ -1,0 +1,14 @@
+{
+  "title": "Encryption",
+  "shortDescription": "Жүктелетін объектілерді шифрлау үшін бакетті баптау",
+  "metaDescription": "VK Object Storage бакеттеріндегі шифрлаумен жұмыс істеудің барлық қолжетімді әдістері: Бакет шифрлауын орнату (PutBucketEncryption), бакет шифрлау конфигурациясын тексеру (GetBucketEncryption), бакет шифрлауын өшіру (DeleteBucketEncryption)",
+  "sectionTitle": "Encryption",
+  "icon": "",
+  "weight": 4,
+  "uuid": "",
+  "build": {
+    "for": [
+      "public"
+    ]
+  }
+}
