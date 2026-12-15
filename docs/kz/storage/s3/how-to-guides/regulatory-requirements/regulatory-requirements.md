@@ -60,7 +60,7 @@ AWS CLI {linkto(../../connect/s3-cli#s3-connect-cli)[text=орнатылғаны
    Мұнда:
 
    - `<БАКЕТ_АТЫ>` — бакет атауы.
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
@@ -91,7 +91,7 @@ aws s3api put-object-lock-configuration \
   - `GOVERNANCE` — оны айналып өту мүмкіндігі бар {linkto(../../concepts/objects-lock#s3-concepts-object-lock-governance)[text=басқарылатын блоктау режимі]};
   - `COMPLIANCE` — белгіленген мерзім бітпей тұрып оны алу мүмкіндігі жоқ {linkto(../../concepts/objects-lock#s3-concepts-object-lock-compliance)[text=қатаң блоктау режимі]}.
 - `<БЛОКТАУ_МЕРЗІМІ>` — нысан жүктелген сәттен бастап блоктау мерзімі күндермен (`Days`) немесе жылдармен (`Years`). `Days` және `Years` мәндерін бір мезгілде көрсетуge болмайды. Мысал: `1825` күн (5 жыл).
-- `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+- `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
   - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
   - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
@@ -122,7 +122,7 @@ aws s3api put-object \
 - `<БАКЕТ_АТЫ>` — бакет атауы.
 - `<НЫСАН_КІЛТІ>` — оған дейінгі жолды қоса алғанда нысанның толық атауы.
 - `<БЛОКТАУ_МЕРЗІМІ>` — блоктау аяқталуының күні мен уақыты [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) форматында. Мысал: `2030-01-01T00:00:00.000Z`.
-- `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+- `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
   - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
   - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
@@ -142,7 +142,7 @@ aws s3api get-object-retention \
 
 - `<БАКЕТ_АТЫ>` — қажетті нысан орналасқан бакеттің атауы.
 - `<НЫСАН_КІЛТІ>` — бар болса, каталогтарды қоса алғанда нысанның атауы және оған дейінгі жол.
-- `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+- `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
   - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
   - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
@@ -178,7 +178,7 @@ aws s3api get-object-retention \
 
    - `<БАКЕТ_АТЫ>` — қажетті нысан орналасқан бакеттің атауы.
    - `<НЫСАН_КІЛТІ>` — оған дейінгі жолды қоса алғанда нысанның толық атауы.
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
@@ -196,7 +196,7 @@ aws s3api get-object-retention \
 
    - `<БАКЕТ_АТЫ>` — бакет атауы.
    - `<НЫСАН_КІЛТІ>` — оған дейінгі жолды қоса алғанда нысанның толық атауы.
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.

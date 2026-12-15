@@ -19,12 +19,12 @@
 
 {includetag(s3_create_cdn_s3)}
    - Click ![ ](../../../../../assets/more-icon.svg "inline") for the bucket you need and select **Settings**.
-   - Click the name of the bucket you need, then on the bucket page click the ![ ](../../../../../assets/settings-icon.svg "inline") button.
+   - Click the name of the bucket you need, then on the bucket page click the **Bucket settings** button.
 {/includetag}
 
 {includetag(s3_create_cdn_net)}
    - Click ![ ](../../../../assets/more-icon.svg "inline") for the bucket you need and select **Settings**.
-   - Click the name of the bucket you need, then on the bucket page click the ![ ](../../../../assets/settings-icon.svg "inline") button.
+   - Click the name of the bucket you need, then on the bucket page click the **Bucket settings** button.
 {/includetag}
 
 {includetag(s3_create_cdn_all)}

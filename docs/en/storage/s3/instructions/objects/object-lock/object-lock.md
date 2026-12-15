@@ -35,7 +35,7 @@ To manage the default temporary lock:
 1. Go to the bucket settings in one of the following ways:
 
    - Click ![ ](../../../assets/more-icon.svg "inline") for the desired bucket and select **Settings**.
-   - Click the name of the desired bucket, then on the bucket page click the ![ ](../../../assets/settings-icon.svg "inline") button.
+   - Click the name of the desired bucket, then on the bucket page click the **Bucket settings** button.
 
 1. Go to the **Lock** tab.
 1. Enable object locking, if this has not been done before.
@@ -88,7 +88,7 @@ To manage the default temporary lock:
     - `<RETENTION_PERIOD>` — the lock period in days (`Days`) or years (`Years`) from the moment the object is uploaded. You cannot specify `Days` and `Years` at the same time. Example: `1825` days (5 years).
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
         - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
         - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
@@ -142,7 +142,7 @@ To manage the default temporary lock:
     - `<BUCKET_NAME>` — name of the bucket for which the default lock is being removed.
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
         - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
         - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
@@ -151,7 +151,7 @@ To manage the default temporary lock:
 
     {ifdef(s3,s3-pdf)}
 
-    - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
+    - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
 
     {/ifdef}
 
@@ -172,7 +172,7 @@ To manage the default temporary lock:
     - `<BUCKET_NAME>` — name of the bucket for which the default lock configuration is requested.
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
       - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
       - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
@@ -181,7 +181,7 @@ To manage the default temporary lock:
 
     {ifdef(s3,s3-pdf)}
 
-    - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
+    - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
 
     {/ifdef}
 
@@ -282,7 +282,7 @@ To manage a permanent lock:
     - `<OBJECT_KEY>` — full name of the object, including its path.
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
       - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
       - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
@@ -291,7 +291,7 @@ To manage a permanent lock:
 
     {ifdef(s3,s3-pdf)}
 
-    - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
+    - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
 
     {/ifdef}
 
@@ -335,7 +335,7 @@ To manage a permanent lock:
     - `<BUCKET_NAME>` — name of the bucket that contains the desired object.
     - `<OBJECT_KEY>` — full name of the object, including its path.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
@@ -378,7 +378,7 @@ To manage a permanent lock:
     - `<OBJECT_KEY>` — full name of the object, including its path.
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
       - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
       - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
@@ -387,7 +387,7 @@ To manage a permanent lock:
 
     {ifdef(s3,s3-pdf)}
 
-    - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
+    - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
 
     {/ifdef}
 
@@ -423,7 +423,7 @@ To manage a permanent lock:
     - `<BUCKET_NAME>` — name of the bucket.
     - `<OBJECT_KEY>` — full name of the object, including its path.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
@@ -542,7 +542,7 @@ To manage a retention period:
     - `<YYYY-MM-DD HH:MM:SS>` — date and time when the lock expires.
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
         - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
         - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
@@ -551,7 +551,7 @@ To manage a retention period:
 
     {ifdef(s3,s3-pdf)}
 
-    - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
+    - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
 
     {/ifdef}
 
@@ -606,7 +606,7 @@ To manage a retention period:
     - `<YYYY-MM-DD HH:MM:SS>` — date and time when the lock expires.
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
       - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
       - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
@@ -615,7 +615,7 @@ To manage a retention period:
 
     {ifdef(s3,s3-pdf)}
 
-    - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
+    - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
 
     {/ifdef}
 
@@ -665,7 +665,7 @@ To manage a retention period:
     - `<YYYY-MM-DD HH:MM:SS>` — new, later date and time when the lock expires.
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
       - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
       - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
@@ -674,7 +674,7 @@ To manage a retention period:
 
     {ifdef(s3,s3-pdf)}
 
-    - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
+    - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
 
     {/ifdef}
 
@@ -713,7 +713,7 @@ To manage a retention period:
     - `<BUCKET_NAME>` — name of the bucket that contains the desired object.
     - `<OBJECT_KEY>` — name of the object and its path, including directories, if any.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
@@ -808,7 +808,7 @@ To perform an action bypassing the lock:
       If you specify an object version that is a {linkto(../../../concepts/versioning#s3-concepts-versioning-delete-marker)[text=delete marker]}, the previous version becomes the current version.
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
       - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
       - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
@@ -817,7 +817,7 @@ To perform an action bypassing the lock:
 
     {ifdef(s3,s3-pdf)}
 
-    - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
+    - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
 
     {/ifdef}
 
@@ -857,7 +857,7 @@ To perform an action bypassing the lock:
     - `<OBJECT_KEY>` — full name of the object, including its path.
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
         - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
         - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
@@ -866,7 +866,7 @@ To perform an action bypassing the lock:
 
     {ifdef(s3,s3-pdf)}
 
-    - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
+    - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
 
     {/ifdef}
 
@@ -910,7 +910,7 @@ To perform an action bypassing the lock:
     - `<YYYY-MM-DD HH:MM:SS>` — new, earlier date and time when the lock expires.
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
         - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
         - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
@@ -919,7 +919,7 @@ To perform an action bypassing the lock:
 
     {ifdef(s3,s3-pdf)}
 
-    - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
+    - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
 
     {/ifdef}
 
@@ -966,7 +966,7 @@ To perform an action bypassing the lock:
     - `<YYYY-MM-DD HH:MM:SS>` — date and time when the lock expires.
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
         - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
         - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
@@ -975,7 +975,7 @@ To perform an action bypassing the lock:
 
     {ifdef(s3,s3-pdf)}
 
-    - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
+    - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
 
     {/ifdef}
 

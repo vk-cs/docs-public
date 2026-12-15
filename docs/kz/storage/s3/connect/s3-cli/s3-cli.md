@@ -115,13 +115,13 @@ aws s3 ls --endpoint-url <ENDPOINT_URL>
 Мұнда:
 
   {ifdef(public)}
-- `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
+- `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
 
   - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу аймағы үшін;
   - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан аймағы үшін.
   {/ifdef}
   {ifdef(s3,s3-pdf)}
-- `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясыңызда қолданылатын домендік атауы бар сілтеме. Атау пішімі өзгеше болуы мүмкін. Сілтеменің нақты пішімін білу үшін әкімшіңізге хабарласыңыз.
+- `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясыңызда қолданылатын домендік атауы бар эндпойнт адресі. Атау пішімі өзгеше болуы мүмкін. Сілтеменің нақты пішімін білу үшін әкімшіңізге хабарласыңыз.
   {/ifdef}
 
 {note:warn}

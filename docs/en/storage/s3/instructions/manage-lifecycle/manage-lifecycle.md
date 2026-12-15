@@ -27,7 +27,7 @@
 1. Open the bucket settings in one of the following ways:
 
    - Click ![ ](../../assets/more-icon.svg "inline") for the desired bucket and select **Settings**.
-   - Click the name of the desired bucket, then on the bucket page click the ![ ](../../assets/settings-icon.svg "inline") button.
+   - Click the name of the desired bucket, then on the bucket page click the **Bucket settings** button.
 
 1. Go to the **Lifecycle** tab.
 {/tab}
@@ -45,13 +45,13 @@
 
    - `<BUCKET_NAME>` — the name of the bucket whose rules configuration you want to get.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
+   - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
      {/ifdef}
 
 {/tab}
@@ -87,7 +87,7 @@ Use the `GET /lifecycle` method of the {linkto(../../api/lifecycle#api-spec-s3-g
 1. Open the bucket settings in one of the following ways:
 
    - Click ![ ](../../assets/more-icon.svg "inline") for the desired bucket and select **Settings**.
-   - Click the name of the desired bucket, then on the bucket page click the ![ ](../../assets/settings-icon.svg "inline") button.
+   - Click the name of the desired bucket, then on the bucket page click the **Bucket settings** button.
 
 1. Go to the **Lifecycle** tab.
 1. Click the **Add rule** button or ![plus-icon](../../assets/plus-icon.svg "inline") **Add new rule**, if the bucket already has added rules.
@@ -127,7 +127,7 @@ Use the `GET /lifecycle` method of the {linkto(../../api/lifecycle#api-spec-s3-g
 1. Open the bucket settings in one of the following ways:
 
    - Click ![ ](../../assets/more-icon.svg "inline") for the desired bucket and select **Settings**.
-   - Click the name of the desired bucket, then on the bucket page click the ![ ](../../assets/settings-icon.svg "inline") button.
+   - Click the name of the desired bucket, then on the bucket page click the **Bucket settings** button.
 
 1. Go to the **Lifecycle** tab.
 1. Click the ![pencil-icon](../../assets/pencil-icon.svg "inline") icon for the rule you want to edit.
@@ -163,7 +163,7 @@ To prevent objects from being deleted according to a specified rule, disable it:
 1. Open the bucket settings in one of the following ways:
 
    - Click ![ ](../../assets/more-icon.svg "inline") for the desired bucket and select **Settings**.
-   - Click the name of the desired bucket, then on the bucket page click the ![ ](../../assets/settings-icon.svg "inline") button.
+   - Click the name of the desired bucket, then on the bucket page click the **Bucket settings** button.
 
 1. Go to the **Lifecycle** tab.
 1. Disable the desired rule on the right.
@@ -195,7 +195,7 @@ To prevent objects from being deleted according to a specified rule, disable it:
 1. Open the bucket settings in one of the following ways:
 
    - Click ![ ](../../assets/more-icon.svg "inline") for the desired bucket and select **Settings**.
-   - Click the name of the desired bucket, then on the bucket page click the ![ ](../../assets/settings-icon.svg "inline") button.
+   - Click the name of the desired bucket, then on the bucket page click the **Bucket settings** button.
 
 1. Go to the **Lifecycle** tab.
 1. Click the ![trash-icon](../../assets/trash-icon.svg "inline") icon for the rule you want to delete.
@@ -228,13 +228,13 @@ Adding a new rules configuration deletes the current configuration, including th
    - `<BUCKET_NAME>` — the name of the bucket to which you want to add the rules configuration.
    - `<FILE_NAME>` — the name of the file with the lifecycle rules configuration.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
+   - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
      {/ifdef}
 
 {/tab}
@@ -264,13 +264,13 @@ Use the `PUT /lifecycle` method of the {linkto(../../api/lifecycle#api-spec-s3-p
 
    - `<BUCKET_NAME>` — the name of the bucket whose rules configuration you want to delete.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
+   - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
      {/ifdef}
 
 {/tab}

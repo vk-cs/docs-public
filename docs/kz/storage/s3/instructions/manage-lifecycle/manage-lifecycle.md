@@ -25,7 +25,7 @@
 1. Бакет баптауларына келесі тәсілдердің бірімен өтіңіз:
 
    - Қажетті бакет үшін ![more-icon](../../assets/more-icon.svg "inline") басып, **Баптаулар** тармағын таңдаңыз.
-   - Қажетті бакеттің атын басып, бакет бетінде ![settings-icon](../../assets/settings-icon.svg "inline") түймесін басыңыз.
+   - Қажетті бакеттің атын басып, бакет бетінде **Бакет баптаулары** түймесін басыңыз.
 
 1. **Өмірлік цикл** қойындысына өтіңіз. Ережелермен қажетті операцияны орындаңыз.
 
@@ -141,13 +141,13 @@
 
    - `<ИМЯ_БАКЕТА>` — ережелер конфигурациясын алу қажетті бакеттің атауы.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
 
    - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу аймағы үшін;
    - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан аймағы үшін.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізғе хабарласыңыз.
+   - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізғе хабарласыңыз.
      {/ifdef}
 
    {/tab}
@@ -167,13 +167,13 @@
       - `<ИМЯ_БАКЕТА>` — ережелер конфигурациясын қосу қажетті бакеттің атауы.
       - `<ИМЯ_ФАЙЛА>` — өмірлік цикл ережелерінің конфигурациясы бар файлдың атауы.
         {ifdef(public)}
-      - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
+      - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
 
          - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу аймағы үшін;
          - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан аймағы үшін.
         {/ifdef}
         {ifdef(s3,s3-pdf)}
-      - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізге хабарласыңыз.
+      - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізге хабарласыңыз.
         {/ifdef}
 
    {/tab}
@@ -190,13 +190,13 @@
 
       - `<ИМЯ_БАКЕТА>` — ережелер конфигурациясын алу қажетті бакеттің атауы.
         {ifdef(public)}
-      - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
+      - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
 
          - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу аймағы үшін;
          - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан аймағы үшін.
         {/ifdef}
         {ifdef(s3,s3-pdf)}
-      - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізге хабарласыңыз.
+      - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізге хабарласыңыз.
         {/ifdef}
       - `<ИМЯ_ФАЙЛА>` — өмірлік цикл ережелерінің ағымдағы конфигурациясы жазылатын файлдың атауы.
 
@@ -212,13 +212,13 @@
       - `<ИМЯ_БАКЕТА>` — ережелер конфигурациясын қосу қажетті бакеттің атауы.
       - `<ИМЯ_ФАЙЛА>` — өмірлік цикл ережелерінің конфигурациясы бар файлдың атауы.
         {ifdef(public)}
-      - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
+      - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
 
          - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу аймағы үшін;
          - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан аймағы үшін.
         {/ifdef}
         {ifdef(s3,s3-pdf)}
-      - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізге хабарласыңыз.
+      - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізге хабарласыңыз.
         {/ifdef}
 
    {/tab}
@@ -235,13 +235,13 @@
 
    - `<ИМЯ_БАКЕТА>` — ережелер конфигурациясын жою қажетті бакеттің атауы.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
 
       - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу аймағы үшін;
       - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан аймағы үшін.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізге хабарласыңыз.
+   - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізге хабарласыңыз.
      {/ifdef}
 
    {/tab}

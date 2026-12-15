@@ -17,7 +17,7 @@
 
    - `<ИМЯ_БАКЕТА>` — the name of the bucket for which to get the static website configuration.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — the Moscow region domain;
      - `https://hb.kz-ast.vkcloud-storage.ru` — the Kazakhstan region domain.
@@ -50,7 +50,7 @@ Applying a new {linkto(../../concepts/static-site-hosting#s3-concepts-static-sit
    - `<ИМЯ_БАКЕТА>` — the name of the bucket for which to apply the static website configuration.
    - `<КОНФИГУРАЦИЯ>` — the name of the static website configuration file in JSON format.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — the Moscow region domain;
      - `https://hb.kz-ast.vkcloud-storage.ru` — the Kazakhstan region domain.
@@ -105,7 +105,7 @@ Applying a new {linkto(../../concepts/static-site-hosting#s3-concepts-static-sit
    - `<ИМЯ_БАКЕТА>` — the name of the bucket for which to edit the static website configuration.
    - `<КОНФИГУРАЦИЯ>` — the name of the static website configuration file in JSON format.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — the Moscow region domain;
      - `https://hb.kz-ast.vkcloud-storage.ru` — the Kazakhstan region domain.
@@ -126,7 +126,7 @@ Applying a new {linkto(../../concepts/static-site-hosting#s3-concepts-static-sit
    - `<ИМЯ_БАКЕТА>` — the name of the bucket for which to apply the static website configuration.
    - `<КОНФИГУРАЦИЯ>` — the name of the static website configuration file in JSON format.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — the Moscow region domain;
      - `https://hb.kz-ast.vkcloud-storage.ru` — the Kazakhstan region domain.
@@ -148,7 +148,7 @@ Applying a new {linkto(../../concepts/static-site-hosting#s3-concepts-static-sit
 
    - `<ИМЯ_БАКЕТА>` — the name of the bucket for which to delete the static website configuration.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — the Moscow region domain;
      - `https://hb.kz-ast.vkcloud-storage.ru` — the Kazakhstan region domain.

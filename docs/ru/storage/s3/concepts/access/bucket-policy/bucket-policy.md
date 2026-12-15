@@ -192,13 +192,11 @@ _Политика доступа (bucket policy)_ — способ управл�
 |`S3:PutBucketVersioning`
 |Включить или приостановить версионирование бакета
 
-{ifdef(s3,s3-pdf)}
 |`S3:GetEncryptionConfiguration`
 |Запросить конфигурацию шифрования в бакете
 
 |`S3:PutEncryptionConfiguration`
 |Установить или перезаписать конфигурацию шифрования в бакете
-{/ifdef}
 
 |`S3:GetLifecycleConfiguration`
 |Запросить правила жизненного цикла бакета
@@ -374,6 +372,12 @@ _Политика доступа (bucket policy)_ — способ управл�
 
 |`aws:SourceIp`
 |IP-адрес клиента, откуда пришел запрос. Используется для ограничения доступа по IPv4 или IPv6 CIDR-диапазонам
+
+|`s3:x-amz-server-side-encryption`
+|Алгоритм шифрования. Используется для ограничения загрузки в хранилище без шифрования {linkto(../../encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]}. Возможное значение: `AES256`
+
+|`s3:x-amz-server-side-encryption-customer-algorithm`
+|Алгоритм шифрования. Используется для ограничения загрузки в хранилище без шифрования {linkto(../../encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]}. Возможное значение: `AES256`
 
 |===
 
@@ -880,6 +884,50 @@ _Политика доступа (bucket policy)_ — способ управл�
         "Condition": {
           "DateEquals": {
             "s3:object-lock-retain-until-date": "2026-09-17T00:00:00Z"
+          }
+        }
+      }
+    ]
+  }
+  ```
+
+- Запретить загрузку объектов без шифрования SSE-S3:
+
+  ```json
+  {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "DenyUnencryptedUploads",
+        "Effect": "Deny",
+        "Principal": "*",
+        "Action": "s3:PutObject",
+        "Resource": ["arn:aws:s3:::my-bucket/*"],
+        "Condition": {
+          "StringNotEquals": {
+            "s3:x-amz-server-side-encryption": "AES256"
+          }
+        }
+      }
+    ]
+  }
+  ```
+
+- Запретить загрузку объектов без шифрования SSE-C:
+
+  ```json
+  {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "DenyUploadsWithoutSSEC",
+        "Effect": "Deny",
+        "Principal": "*",
+        "Action": "s3:PutObject",
+        "Resource": ["arn:aws:s3:::my-bucket/*"],
+        "Condition": {
+          "StringNotEquals": {
+            "s3:x-amz-server-side-encryption-customer-algorithm": "AES256"
           }
         }
       }

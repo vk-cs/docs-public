@@ -194,13 +194,11 @@ The `Action` parameter defines which actions with buckets and objects will be {l
 |`S3:PutBucketVersioning`
 |Enable or suspend versioning of a bucket
 
-{ifdef(s3,s3-pdf)}
 |`S3:GetEncryptionConfiguration`
 |Request the encryption configuration of a bucket
 
 |`S3:PutEncryptionConfiguration`
 |Set or overwrite the encryption configuration of a bucket
-{/ifdef}
 
 |`S3:GetLifecycleConfiguration`
 |Request the lifecycle rules of a bucket
@@ -376,6 +374,12 @@ It is specified inside the {linkto(#s3-concepts-bucket-policy-conditions-operato
 
 |`aws:SourceIp`
 |The IP address of the client from which the request came. Used to restrict access by IPv4 or IPv6 CIDR ranges
+
+|`s3:x-amz-server-side-encryption`
+|The encryption algorithm. Used to restrict uploading to the storage without {linkto(../../encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} encryption. Possible value: `AES256`
+
+|`s3:x-amz-server-side-encryption-customer-algorithm`
+|The encryption algorithm. Used to restrict uploading to the storage without {linkto(../../encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} encryption. Possible value: `AES256`
 
 |===
 
@@ -882,6 +886,50 @@ The `Resource` parameter can contain:
         "Condition": {
           "DateEquals": {
             "s3:object-lock-retain-until-date": "2026-09-17T00:00:00Z"
+          }
+        }
+      }
+    ]
+  }
+  ```
+
+- Prohibit uploading objects without SSE-S3 encryption:
+
+  ```json
+  {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "DenyUnencryptedUploads",
+        "Effect": "Deny",
+        "Principal": "*",
+        "Action": "s3:PutObject",
+        "Resource": ["arn:aws:s3:::my-bucket/*"],
+        "Condition": {
+          "StringNotEquals": {
+            "s3:x-amz-server-side-encryption": "AES256"
+          }
+        }
+      }
+    ]
+  }
+  ```
+
+- Prohibit uploading objects without SSE-C encryption:
+
+  ```json
+  {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "DenyUploadsWithoutSSEC",
+        "Effect": "Deny",
+        "Principal": "*",
+        "Action": "s3:PutObject",
+        "Resource": ["arn:aws:s3:::my-bucket/*"],
+        "Condition": {
+          "StringNotEquals": {
+            "s3:x-amz-server-side-encryption-customer-algorithm": "AES256"
           }
         }
       }

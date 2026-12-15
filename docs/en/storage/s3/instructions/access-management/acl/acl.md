@@ -18,13 +18,13 @@
 
    - `<BUCKET_NAME>` — the name of the bucket whose ACL you want to retrieve.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may vary. To find out the exact link format, contact your administrator.
+   - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may vary. To find out the exact link format, contact your administrator.
      {/ifdef}
 
    {cut(Command example)}
@@ -65,13 +65,13 @@ Use the `GET /?acl` method of the {linkto(../../../api/acl#api-spec-s3-get-bucke
    - `<BUCKET_NAME>` — the name of the bucket for which you want to set the ACL.
    - `<OBJECT_KEY>` — the full name of the object, including the path to it.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may vary. To find out the exact link format, contact your administrator.
+   - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may vary. To find out the exact link format, contact your administrator.
      {/ifdef}
 
    {cut(Command example)}
@@ -121,13 +121,13 @@ A bucket ACL does not extend to object ACLs.
    - `<BUCKET_NAME>` — the name of the bucket for which you want to set the ACL.
    - `<FILE_NAME>` — the name of the file with the ACL configuration.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may vary. To find out the exact link format, contact your administrator.
+   - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may vary. To find out the exact link format, contact your administrator.
      {/ifdef}
 
    {cut(Command example)}
@@ -192,13 +192,13 @@ Use the `PUT /?acl` method of the {linkto(../../../api/acl#api-spec-s3-put-bucke
    - `<BUCKET_NAME>` — the name of the bucket for which you want to set the ACL.
    - `<PREDEFINED_ACL>` — the name of the {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-pre-set)[text=standard ACL]} to be set for the bucket.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may vary. To find out the exact link format, contact your administrator.
+   - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may vary. To find out the exact link format, contact your administrator.
      {/ifdef}
 
 {/tab}
@@ -240,13 +240,13 @@ Use the `PUT /?acl` method of the {linkto(../../../api/acl#api-spec-s3-put-bucke
       
    - `<PERMISSION_GRANTEE>` — the {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-permittees)[text=grantee]} who will be granted the permission for the bucket.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may vary. To find out the exact link format, contact your administrator.
+   - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may vary. To find out the exact link format, contact your administrator.
      {/ifdef}
 
 {/tab}
@@ -280,13 +280,13 @@ Use the `PUT /?acl` method of the {linkto(../../../api/acl#api-spec-s3-put-bucke
    - `<OBJECT_KEY>` — the full name of the object for which you want to set the ACL, including the path to it.
    - `<FILE_NAME>` — the name of the file with the ACL configuration.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may vary. To find out the exact link format, contact your administrator.
+   - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may vary. To find out the exact link format, contact your administrator.
      {/ifdef}
 
    {cut(Command example)}
@@ -353,13 +353,13 @@ Use the `PUT /{object}?acl` method of the {linkto(../../../api/acl#api-spec-s3-p
    - `<OBJECT_KEY>` — the full name of the object for which you want to set the ACL, including the path to it.
    - `<PREDEFINED_ACL>` — the name of the {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-pre-set)[text=standard ACL]} to be set for the object.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may vary. To find out the exact link format, contact your administrator.
+   - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may vary. To find out the exact link format, contact your administrator.
      {/ifdef}
 
 {/tab}
@@ -403,13 +403,13 @@ Use the `PUT /{object}?acl` method of the {linkto(../../../api/acl#api-spec-s3-p
 
    - `<PERMISSION_GRANTEE>` — the {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-permittees)[text=grantee]} who will be granted the permission for the object.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — a link with the domain name used in your {var(s3)} installation. The name format may vary. To find out the exact link format, contact your administrator.
+   - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may vary. To find out the exact link format, contact your administrator.
      {/ifdef}
 
 {/tab}

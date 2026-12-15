@@ -58,8 +58,6 @@ Authorization: AWS4-HMAC-SHA256 Credential=II5JDQBAN3JYM4DNEB6C/20200831/ru-msk/
 |`x-amz-object-lock-retain-until-date`
 |Уақытша бұғаттаудың аяқталу күні мен уақыты
 
-{ifdef(s3,s3-pdf)}
-
 2+|**Объектілерді шифрлау тақырыптары**
 
 2+|Егер барлық тақырыптар көрсетілсе, пайдаланушы кілтімен шифрлау қолданылады. Егер тек **x-amz-server-side-encryption** тақырыбы көрсетілсе, KMS генерациялаған кілттер арқылы шифрлау қолданылады
@@ -79,8 +77,6 @@ Authorization: AWS4-HMAC-SHA256 Credential=II5JDQBAN3JYM4DNEB6C/20200831/ru-msk/
 
 |`x-amz-server-side-encryption-customer-key-MD5`
 |Кілттің 128-bit MD5 хэшін көрсетеді. Шифрлау кілті қателерсіз берілгеніне көз жеткізу үшін хабарламаның тұтастығын тексеру
-
-{/ifdef}
 
 2+|**Объектілерді таңбалау тақырыптары**
 

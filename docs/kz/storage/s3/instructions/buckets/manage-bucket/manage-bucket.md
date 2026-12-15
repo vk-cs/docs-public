@@ -64,13 +64,13 @@
    Мұнда:
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпоинтінің мекенжайы. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
+   - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпоинт мекенжайы. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
      {/ifdef}
 
    {cut(Бакеттер тізімін көру командасының мысалы)}
@@ -210,7 +210,7 @@
 1. Бакет баптауларына мына тәсілдердің бірімен өтіңіз:
 
    - Қажетті бакет үшін ![ ](../../../assets/more-icon.svg "inline") басып, **Баптаулар** тармағын таңдаңыз.
-   - Қажетті бакеттің атын басып, бакет бетінде ![ ](../../../assets/settings-icon.svg "inline") батырмасын басыңыз.
+   - Қажетті бакеттің атын басып, бакет бетінде **Настройки бакета** батырмасын басыңыз.
 
 1. **Нұсқаларды басқару** қойындысына өтіңіз.
 1. Қосқыш көмегімен нұсқаларды басқаруды қосыңыз немесе уақытша тоқтатыңыз.
@@ -239,13 +239,13 @@
 
    - `<ИМЯ_БАКЕТА>` — нұсқаларды басқару күйін өзгерту қажет бакеттің аты.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпоинтінің мекенжайы. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
+   - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпоинт мекенжайы. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
      {/ifdef}
 
    {cut(Нұсқаларды басқаруды қосу командасының мысалы)}
@@ -278,13 +278,13 @@
 
    - `<ИМЯ_БАКЕТА>` — нұсқаларды басқару күйін өзгерту қажет бакеттің аты.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпоинтінің мекенжайы. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
+   - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпоинт мекенжайы. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
      {/ifdef}
 
    {cut(Нұсқаларды басқаруды уақытша тоқтату командасының мысалы)}
@@ -316,13 +316,13 @@
 
    - `<ИМЯ_БАКЕТА>` — нұсқаларды басқару күйін білу қажет бакеттің аты.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпоинтінің мекенжайы. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
+   - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпоинт мекенжайы. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
      {/ifdef}
 
    {cut(Команда мен жауаптың мысалы)}
@@ -382,7 +382,7 @@
 1. Бакет баптауларына мына тәсілдердің бірімен өтіңіз:
 
    - Қажетті бакет үшін ![ ](../../../assets/more-icon.svg "inline") басып, **Баптаулар** тармағын таңдаңыз.
-   - Қажетті бакеттің атын басып, бакет бетінде ![ ](../../../assets/settings-icon.svg "inline") батырмасын басыңыз.
+   - Қажетті бакеттің атын басып, бакет бетінде **Настройки бакета** батырмасын басыңыз.
 
 1. **Домен** қойындысына өтіп, ![plus-icon](../../../assets/plus-icon.svg "inline") **Доменді байланыстыру** батырмасын басыңыз.
 1. Ашылған терезеде `<ИМЯ_БАКЕТА>.<ENDPOINT_ДОМЕН>` түріндегі CNAME-жазба мәнін көшіріп алыңыз. Жазба мысалы: `mybucket.hb.ru-msk.vkcloud-storage.ru`.
@@ -412,33 +412,62 @@
 
 {var(s3)} бакет нысандарын жергілікті каталог файлдарымен синхрондауға мүмкіндік береді. Синхрондау кезінде {var(s3)} файлдың немесе нысанның бар-жоғын, олардың өлшемін және соңғы өзгеру күнін тексереді. Салыстыру команда немесе сұрау орындалған сәтте жүргізіледі. Командаға немесе сұрауға байланысты бакеттің немесе жергілікті каталогтың мазмұны жаңартылады.
 
+### {heading(Жергілікті каталогты бакетке сәйкес жаңарту)[id=s3-instructions-manage-bucket-sync-local]}
+
 {tabs}
 
 {tab(AWS CLI)}
 
 1. Әлі орнатылмаған болса, {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} орнатыңыз және баптаңыз.
 1. Консолда бакетпен синхрондау қажет жергілікті каталогқа өтіңіз.
-1. Консолда команданы орындаңыз:
+1. Консолда {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=шифрлау режиміне]} байланысты команданы орындаңыз:
 
-   - Жергілікті каталогты бакетке сәйкес жаңарту үшін:
+   {tabs}
 
-     ```console
-     aws s3 sync s3://<ИМЯ_БАКЕТА> . --endpoint-url <ENDPOINT_URL>
-     ```
-   - Бакетті жергілікті каталогқа сәйкес жаңарту үшін:
+   {tab(Шифрсыз немесе SSE-S3)}
 
-     ```console
-     aws s3 sync . s3://<ИМЯ_БАКЕТА> --endpoint-url <ENDPOINT_URL>
-     ```
-       {ifdef(public)}
-     - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   Бакеттегі нысандар шифрланбаған болса немесе {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} режимінде шифрланған болса, команданы пайдаланыңыз. Сұрауда кілтті көрсету қажет емес.
 
-       - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
-       - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
-       {/ifdef}
-       {ifdef(s3,s3-pdf)}
-     - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
-       {/ifdef}
+   ```console
+   aws s3 sync s3://<ИМЯ_БАКЕТА> . --endpoint-url <ENDPOINT_URL>
+   ```
+
+   Мұнда:
+
+   - `<ИМЯ_БАКЕТА>` — жергілікті директорияны синхрондау керек бакеттің атауы.
+   - `<ENDPOINT_URL>` — {var(s3)} эндпоинтінің мекенжайы. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+
+     - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Бакеттегі нысандар {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} режимінде шифрланған болса, команданы пайдаланыңыз. Сұрауда нысандарды шифрлау үшін қолданылған кілтті көрсету қажет.
+
+   ```console
+   aws s3 sync s3://<ИМЯ_БАКЕТА> . --endpoint-url <ENDPOINT_URL> --sse-c AES256 --sse-c-key fileb://<ФАЙЛ_КЛЮЧА>
+   ```
+
+   Мұнда:
+
+   - `<ИМЯ_БАКЕТА>` — жергілікті каталогты синхрондау қажет бакеттің аты.
+   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+
+     - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
+   - `--sse-c AES256` — жүктеп алынатын нысандарды {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} шифрлау режимін көрсетеді. `--sse-c-key` параметрімен бірге көрсету керек. SSE-C бар сұраулар тек HTTPS арқылы орындалады, сондықтан `https://` хаттамасы бар эндпоинтті пайдаланыңыз.
+
+     {note:warn}
+     Шифрлау кілті {var(s3)} қызметінде сақталмайды. Кілт жоғалса, деректерді қалпына келтіру мүмкін емес.
+     {/note}
+
+   - `--sse-c-key fileb://<ФАЙЛ_КЛЮЧА>` — нысандарды шифрлау үшін қолданылған шифрлау кілті. `<ФАЙЛ_КЛЮЧА>` — ұзындығы 256 бит кілті бар файлға апаратын жол.
+
+   {/tab}
+
+   {/tabs}
 
    {cut(Жергілікті каталогты бакетке сәйкес жаңарту командасының мысалы)}
 
@@ -455,6 +484,86 @@
    ```
 
    {/cut}
+
+{/tab}
+
+{/tabs}
+
+### {heading(Бакетті жергілікті каталогқа сәйкес жаңарту)[id=s3-instructions-manage-bucket-sync-bucket]}
+
+{tabs}
+
+{tab(AWS CLI)}
+
+1. Әлі орнатылмаған болса, {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} орнатыңыз және баптаңыз.
+1. Консолда бакетпен синхрондау қажет жергілікті каталогқа өтіңіз.
+1. Консолда {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=шифрлау режиміне]} байланысты команданы орындаңыз:
+
+   {tabs}
+
+   {tab(Шифрсыз)}
+
+   Жүктелетін нысандарды шифрлау қажет болмаса, команданы пайдаланыңыз. Нысандар тек бакет үшін әдепкі SSE-S3 шифрлауы {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=қосылған]} болғанда ғана шифрланады.
+
+   ```console
+   aws s3 sync . s3://<ИМЯ_БАКЕТА> --endpoint-url <ENDPOINT_URL>
+   ```
+
+   Мұнда:
+
+   - `<ИМЯ_БАКЕТА>` — жергілікті каталогты синхрондау қажет бакеттің аты.
+   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+
+     - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
+
+   {/tab}
+
+   {tab(SSE-S3)}
+
+   Жүктелетін нысандарды {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} режимінде шифрлау үшін команданы пайдаланыңыз. Шифрлау кілттерін {var(s3)} басқарады, сондықтан кілтті көрсету қажет емес.
+
+   ```console
+   aws s3 sync . s3://<ИМЯ_БАКЕТА> --endpoint-url <ENDPOINT_URL> --sse AES256
+   ```
+
+   Мұнда:
+
+   - `<ИМЯ_БАКЕТА>` — жергілікті каталогты синхрондау қажет бакеттің аты.
+   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+
+     - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
+   - `--sse AES256` — жүктелетін нысандарды {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} шифрлау режимін көрсетеді: нысандар {var(s3)} басқаратын кілттермен шифрланады. Бакет үшін әдепкі шифрлау {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=қосылған]} болса, параметр қажет емес.
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Жүктелетін нысандарды {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} режимінде шифрлау үшін команданы пайдаланыңыз. Шифрлау кілтін өзіңіз жасап, өзіңіз сақтауыңыз керек.
+
+   ```console
+   aws s3 sync . s3://<ИМЯ_БАКЕТА> --endpoint-url <ENDPOINT_URL> --sse-c AES256 --sse-c-key fileb://<ФАЙЛ_КЛЮЧА>
+   ```
+
+   Мұнда:
+
+   - `<ИМЯ_БАКЕТА>` — жергілікті каталогты синхрондау қажет бакеттің аты.
+   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+
+     - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
+   - `--sse-c AES256` — жүктелетін нысандарды {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} шифрлау режимін көрсетеді: нысандар сіз сұрауда беретін кілтпен шифрланады. `--sse-c-key` параметрімен бірге көрсету керек. SSE-C бар сұраулар тек HTTPS арқылы орындалады, сондықтан `https://` хаттамасы бар эндпоинтті пайдаланыңыз.
+
+     {note:warn}
+     Шифрлау кілті {var(s3)} қызметінде сақталмайды. Кілт жоғалса, деректерді қалпына келтіру мүмкін емес.
+     {/note}
+
+   - `--sse-c-key fileb://<ФАЙЛ_КЛЮЧА>` — SSE-C шифрлау кілті. `<ФАЙЛ_КЛЮЧА>` — ұзындығы 256 бит кілті бар файлға апаратын жол. AWS CLI кілтті Base64 түрінде өзі кодтайды және оның MD5 хешін береді.
+
+   {/tab}
+
+   {/tabs}
 
    {cut(Бакетті жергілікті каталогқа сәйкес жаңарту командасының мысалы)}
 
@@ -551,7 +660,7 @@ Backup сақтау класы бар бакетті өшіруге болмай
 
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізге хабарласыңыз.
+   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпоинт мекенжайы. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізге хабарласыңыз.
      {/ifdef}
 
    {cut(Бакетті және оның ішіндегі барлық нысандарды өшіру командасының мысалы)}

@@ -60,7 +60,7 @@ Make sure that you have {linkto(../../connect/s3-cli#s3-connect-cli)[text=instal
    Here:
 
    - `<BUCKET_NAME>` — name of the bucket.
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
@@ -92,7 +92,7 @@ Make sure that you have {linkto(../../connect/s3-cli#s3-connect-cli)[text=instal
    - `<BUCKET_NAME>` — name of the bucket.
    - `<OBJECT_KEY>` — full name of the object, including its path.
    - `<RETENTION_PERIOD>` — date and time when the lock expires, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Example: `2030-01-01T00:00:00.000Z`.
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
@@ -112,7 +112,7 @@ Here:
 
 - `<BUCKET_NAME>` — name of the bucket that contains the desired object.
 - `<OBJECT_KEY>` — name of the object and its path, including directories, if any.
-- `<ENDPOINT_URL>` — must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+- `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
   - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
   - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
@@ -136,7 +136,7 @@ Here:
 - `<BUCKET_NAME>` — name of the bucket where the object is located.
 - `<OBJECT_KEY>` — full name of the object, including its path.
 - `<VERSION_ID>` — {linkto(../../concepts/versioning#s3-concepts-versioning-version-id)[text=version identifier]} of the object in a bucket with {linkto(../../concepts/versioning#s3-concepts-versioning)[text=versioning]}.
-- `<ENDPOINT_URL>` — must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+- `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
    - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
    - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
@@ -162,7 +162,7 @@ Here:
 - `<OBJECT_KEY>` — name of the object and its path, including directories, if any.
 - `<VERSION_ID>` — {linkto(../../concepts/versioning#s3-concepts-versioning-version-id)[text=version identifier]} of the object in a bucket with versioning. If the `--version-id` parameter is not specified, the current version will be used.
 - `<FILE_NAME>` — the name that will be assigned to the downloaded file.
-- `<ENDPOINT_URL>` — must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+- `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
   - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
   - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.

@@ -35,7 +35,7 @@
 1. Бакеттің баптауларына мына тәсілдердің бірімен өтіңіз:
 
    - Қажетті бакет үшін ![ ](../../../assets/more-icon.svg "inline") түймесін басып, **Баптаулар** тармағын таңдаңыз.
-   - Қажетті бакеттің атын басып, бакет бетінде ![ ](../../../assets/settings-icon.svg "inline") түймесін басыңыз.
+   - Қажетті бакеттің атын басып, бакет бетінде **Бакет баптаулары** түймесін басыңыз.
 
 1. **Блоктау** қойындысына өтіңіз.
 1. Бұрын жасалмаса, нысандарды блоктауды қосыңыз.
@@ -88,7 +88,7 @@
    - `<СРОК_БЛОКИРОВКИ>` — нысан жүктелген сәттен бастап блоктау мерзімі күндермен (`Days`) немесе жылдармен (`Years`). `Days` және `Years` мәндерін бір мезгілде көрсетуге болмайды. Мысал: `1825` күн (5 жыл).
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
@@ -138,7 +138,7 @@
     - `<ИМЯ_БАКЕТА>` — әдепкі блоктау алынатын бакеттің атауы.
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
         - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
         - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
@@ -147,7 +147,7 @@
 
     {ifdef(s3,s3-pdf)}
 
-    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
+    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
 
     {/ifdef}
 
@@ -168,7 +168,7 @@
     - `<ИМЯ_БАКЕТА>` — әдепкі блоктау конфигурациясы сұралатын бакеттің атауы.
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
       - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
       - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
@@ -177,7 +177,7 @@
 
     {ifdef(s3,s3-pdf)}
 
-    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
+    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
 
     {/ifdef}
 
@@ -278,7 +278,7 @@
     - `<КЛЮЧ_ОБЪЕКТА>` — оған дейінгі жолы бар нысанның толық атауы.
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
       - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
       - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
@@ -287,7 +287,7 @@
 
     {ifdef(s3,s3-pdf)}
 
-    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
+    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
 
     {/ifdef}
 
@@ -331,7 +331,7 @@
    - `<ИМЯ_БАКЕТА>` — қажетті нысан орналасқан бакеттің атауы.
    - `<КЛЮЧ_ОБЪЕКТА>` — оған дейінгі жолы бар нысанның толық атауы.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
@@ -374,7 +374,7 @@
     - `<КЛЮЧ_ОБЪЕКТА>` — оған дейінгі жолы бар нысанның толық атауы.
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
       - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
       - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
@@ -383,7 +383,7 @@
 
     {ifdef(s3,s3-pdf)}
 
-    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
+    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
 
     {/ifdef}
 
@@ -419,7 +419,7 @@
    - `<ИМЯ_БАКЕТА>` — бакет атауы.
    - `<КЛЮЧ_ОБЪЕКТА>` — оған дейінгі жолы бар нысанның толық атауы.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
@@ -538,7 +538,7 @@
     - `<YYYY-MM-DD HH:MM:SS>` — құлыптау аяқталатын күн мен уақыт.
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
         - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
         - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
@@ -547,7 +547,7 @@
 
     {ifdef(s3,s3-pdf)}
 
-    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясында қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
+    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясында қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
 
     {/ifdef}
 
@@ -602,7 +602,7 @@
     - `<YYYY-MM-DD HH:MM:SS>` — құлыптау аяқталатын күн мен уақыт.
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
       - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
       - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
@@ -611,7 +611,7 @@
 
     {ifdef(s3,s3-pdf)}
 
-    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясында қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
+    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясында қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
 
     {/ifdef}
 
@@ -661,7 +661,7 @@
     - `<YYYY-MM-DD HH:MM:SS>` — құлыптау аяқталатын жаңа, одан кейінгі күн мен уақыт.
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
       - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
       - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
@@ -670,7 +670,7 @@
 
     {ifdef(s3,s3-pdf)}
 
-    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясында қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
+    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясында қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
 
     {/ifdef}
 
@@ -709,7 +709,7 @@
    - `<БАКЕТ_АТАУЫ>` — қажетті объект орналасқан бакеттің атауы.
    - `<ОБЪЕКТ_КІЛТІ>` — объектінің атауы және бар болса, оған дейінгі каталогтарымен жолы.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
@@ -804,7 +804,7 @@
       {linkto(../../../concepts/versioning#s3-concepts-versioning-delete-marker)[text=Жою маркері]} болып табылатын объект нұсқасын көрсетсеңіз, алдыңғы нұсқа ағымдағы нұсқаға айналады.
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
       - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
       - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
@@ -813,7 +813,7 @@
 
     {ifdef(s3,s3-pdf)}
 
-    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясында қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
+    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясында қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
 
     {/ifdef}
 
@@ -853,7 +853,7 @@
     - `<ОБЪЕКТ_КІЛТІ>` — оған дейінгі жолымен қоса объектінің толық атауы.
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
         - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
         - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
@@ -862,7 +862,7 @@
 
     {ifdef(s3,s3-pdf)}
 
-    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясында қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
+    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясында қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
 
     {/ifdef}
 
@@ -906,7 +906,7 @@
     - `<YYYY-MM-DD HH:MM:SS>` — құлыптау аяқталатын жаңа, одан ерте күн мен уақыт.
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
         - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
         - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
@@ -915,7 +915,7 @@
 
     {ifdef(s3,s3-pdf)}
 
-    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясында қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
+    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясында қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
 
     {/ifdef}
 
@@ -962,7 +962,7 @@
     - `<YYYY-MM-DD HH:MM:SS>` — құлыптау аяқталатын күн мен уақыт.
 
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
         - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
         - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
@@ -971,7 +971,7 @@
 
     {ifdef(s3,s3-pdf)}
 
-    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясында қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
+    - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясында қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
 
     {/ifdef}
 

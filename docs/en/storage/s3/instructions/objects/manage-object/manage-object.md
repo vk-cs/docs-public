@@ -248,6 +248,7 @@ A full description of the `list-object-versions` command parameters is available
    - **Name** — the object name.
    - **Size** — the object size.
    - **Object owner** — the [project ID](/en/tools-for-using-services/account/instructions/project-settings/manage) the object belongs to.
+   - **Encryption** — the {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=encryption]} mode of the object: SSE-S3 or SSE-C. Displayed if the object is encrypted.
    - **Storage class** — the [storage class](../../../concepts/about) of the object.
    - **Creation date** — the date and time the object was added to the bucket.
    - **Last modified** — the date and time of the last modification of the object.
@@ -260,7 +261,13 @@ A full description of the `list-object-versions` command parameters is available
 {tab(AWS CLI)}
 
 1. Install and configure [AWS CLI](../../../connect/s3-cli) if you haven't done so already.
-1. Open the console and run the command:
+1. Run the command in the console depending on the {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=encryption mode]}:
+
+   {tabs}
+
+   {tab(No encryption or SSE-S3)}
+
+   Use the command if the object is not encrypted or is encrypted in {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} mode: you do not need to specify a key in the request.
 
    ```console
    aws s3api head-object \
@@ -274,11 +281,43 @@ A full description of the `list-object-versions` command parameters is available
 
    - `<BUCKET_NAME>` — the name of the bucket where the object is located.
    - `<OBJECT_KEY>` — the full object name, including its path.
-   - (Optional) `<VERSION_ID>` — the version identifier of the object in a bucket with [versioning](../../../concepts/versioning). If the `--version-id` parameter is not specified, the current version will be used.
-   - `<ENDPOINT_URL>` — the VK Object Storage domain, which must match the account's [region](/en/tools-for-using-services/account/concepts/regions):
+   - (Optional) `<VERSION_ID>` — the {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=version identifier]} of the object in a bucket with {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=versioning]}. If the `--version-id` parameter is not specified, the current version will be used.
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
-     - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — the Moscow region domain;
-     - `https://hb.kz-ast.vkcloud-storage.ru` — the Kazakhstan region domain.
+     - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Use the command if the object is encrypted in {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} mode: you must specify in the request the key that was used to encrypt it.
+
+   ```console
+   aws s3api head-object \
+      --bucket <BUCKET_NAME> \
+      --key <OBJECT_KEY> \
+      --version-id <VERSION_ID> \
+      --endpoint-url <ENDPOINT_URL> \
+      --sse-customer-algorithm AES256 \
+      --sse-customer-key fileb://<KEY_FILE>
+   ```
+
+   Here:
+
+   - `<BUCKET_NAME>` — the name of the bucket where the object is located.
+   - `<OBJECT_KEY>` — the full object name, including its path.
+   - (Optional) `<VERSION_ID>` — the {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=version identifier]} of the object in a bucket with {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=versioning]}. If the `--version-id` parameter is not specified, the current version will be used.
+   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+
+     - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
+   - `--sse-customer-algorithm AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} encryption mode of the object whose properties you want to get. Must be specified together with `--sse-customer-key`. SSE-C requests are only executed over HTTPS, so use an endpoint with the `https://` protocol.
+   - `--sse-customer-key fileb://<KEY_FILE>` — the encryption key that was used to encrypt the object. `<KEY_FILE>` is the path to the file with a 256-bit key.
+
+   {/tab}
+
+   {/tabs}
 
    {cut(Example command and response)}
 
@@ -314,6 +353,10 @@ A full description of the `head-object` command parameters is available in the [
 
 ## {heading(Downloading an object)[id=s3-instructions-manage-object-download]}
 
+{note:warn}
+An object encrypted in {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} mode can only be downloaded via AWS CLI and API.
+{/note}
+
 {tabs}
 
 {tab(Management console)}
@@ -335,19 +378,72 @@ A full description of the `head-object` command parameters is available in the [
 
 1. Open the console and go to the directory where you want to download the object.
 
-1. Run the command:
+1. Run the command depending on the {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=encryption mode]}:
+
+   {tabs}
+
+   {tab(No encryption or SSE-S3)}
+
+   Use the command if the object is not encrypted or is encrypted in {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} mode: you do not need to specify a key in the request.
 
    ```console
-   aws s3api get-object --bucket <bucket_name> --key <object_key> <downloaded_file_name> --endpoint-url <domain>
+   aws s3api get-object \
+     --bucket <BUCKET_NAME> \
+     --key <OBJECT_KEY> \
+     --version-id <VERSION_ID> \
+     <DOWNLOADED_FILE_NAME> \
+     --endpoint-url <ENDPOINT_URL>
    ```
 
    Here:
 
-   - `<object_key>` — the object name and the path to it, including directories, if any.
-   - `<downloaded_file_name>` — the name that will be assigned to the downloaded object.
-   - `<domain>` — the VK Object Storage domain, which must match the account's [region](/en/tools-for-using-services/account/concepts/regions):
-       - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — the Moscow region domain;
-       - `https://hb.kz-ast.vkcloud-storage.ru` — the Kazakhstan region domain.
+   - `<BUCKET_NAME>` — the name of the bucket where the object is located.
+   - `<OBJECT_KEY>` — the object name and the path to it, including directories, if any.
+   - (Optional) `<VERSION_ID>` — the {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=version identifier]} of the object in a bucket with versioning. If the `--version-id` parameter is not specified, the current version will be used.
+   - `<DOWNLOADED_FILE_NAME>` — the name that will be assigned to the downloaded object.
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+
+     - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Use the command if the object is encrypted in {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} mode: you must specify in the request the key that was used to encrypt it.
+
+   ```console
+   aws s3api get-object \
+     --bucket <BUCKET_NAME> \
+     --key <OBJECT_KEY> \
+     --version-id <VERSION_ID> \
+     <DOWNLOADED_FILE_NAME> \
+     --endpoint-url <ENDPOINT_URL> \
+     --sse-customer-algorithm AES256 \
+     --sse-customer-key fileb://<KEY_FILE>
+   ```
+
+   Here:
+
+   - `<BUCKET_NAME>` — the name of the bucket where the object is located.
+   - `<OBJECT_KEY>` — the object name and the path to it, including directories, if any.
+   - (Optional) `<VERSION_ID>` — the {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=version identifier]} of the object in a bucket with versioning. If the `--version-id` parameter is not specified, the current version will be used.
+   - `<DOWNLOADED_FILE_NAME>` — the name that will be assigned to the downloaded object.
+   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+
+     - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
+   - `--sse-customer-algorithm AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} encryption mode of the object to download. Must be specified together with `--sse-customer-key`. SSE-C requests are only executed over HTTPS, so use an endpoint with the `https://` protocol.
+
+     {note:warn}
+     The encryption key is not stored in the {var(s3)} service. If you lose the key, the data cannot be recovered.
+     {/note}
+
+   - `--sse-customer-key fileb://<KEY_FILE>` — the encryption key that was used to encrypt the object. `<KEY_FILE>` is the path to the file with a 256-bit key.
+
+   {/tab}
+
+   {/tabs}
 
    {cut(Example command for downloading an object)}
 
@@ -710,20 +806,103 @@ This guide is suitable for copying an object within a single bucket or between b
 
 1. Install and configure [AWS CLI](../../../connect/s3-cli) if you haven't done so already.
 
-1. Open the console and run the command:
+1. Run the command in the console depending on the {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=encryption mode]}:
+
+   {tabs}
+
+   {tab(No encryption)}
+
+   Use the command if the object copy does not need to be encrypted. The copy will be encrypted only if default SSE-S3 encryption is {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=enabled]} for the destination bucket.
 
    ```console
-   aws s3 cp s3://<source_bucket>/<object_key> s3://<destination_bucket>/<object_key> --endpoint-url=<domain>
+   aws s3 cp --recursive s3://<SOURCE_BUCKET>/<SOURCE_OBJECT_KEY> s3://<DESTINATION_BUCKET>/<DESTINATION_OBJECT_KEY> \
+      --endpoint-url <ENDPOINT_URL> \
+      --sse-c-copy-source AES256 \
+      --sse-c-copy-source-key fileb://<SOURCE_KEY_FILE>
    ```
 
    Here:
 
-   - `<source_bucket>` — the name of the bucket the object is copied from.
-   - `<destination_bucket>` — the name of the bucket the object is copied to. If the names match, the object is copied within the same bucket.
-   - `<object_key>` — the object name and the path to it, including directories, if any.
-   - `<domain>` — the VK Object Storage domain, which must match the account's [region](/en/tools-for-using-services/account/concepts/regions):
-       - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — the Moscow region domain;
-       - `https://hb.kz-ast.vkcloud-storage.ru` — the Kazakhstan region domain.
+   - `--recursive` — a parameter that makes the command run for all objects located in the bucket or in the specified directory.
+   - `<SOURCE_BUCKET>` — the name of the bucket the object is copied from.
+   - `<SOURCE_OBJECT_KEY>` — the full name of the copied object or of the directory the objects are copied from, including its path.
+   - `<DESTINATION_BUCKET>` — the name of the bucket the object is copied to. If the names match, the object is copied within the same bucket.
+   - `<DESTINATION_OBJECT_KEY>` — the full name of the object or of the directory the objects are copied to, including its path.
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+
+     - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
+   - (Optional) `--sse-c-copy-source AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} encryption mode if the source object is encrypted. Must be specified together with `--sse-c-copy-source-key`. The parameter is not needed for an unencrypted source object or for SSE-S3.
+   - (Optional) `--sse-c-copy-source-key fileb://<SOURCE_KEY_FILE>` — the encryption key of the source object. `<SOURCE_KEY_FILE>` is the path to the file with a 256-bit key.
+
+   {/tab}
+
+   {tab(SSE-S3)}
+
+   Use the command to encrypt the object copy in {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} mode. The encryption keys are managed by {var(s3)}, so you do not need to specify a key.
+
+   ```console
+   aws s3 cp --recursive s3://<SOURCE_BUCKET>/<SOURCE_OBJECT_KEY> s3://<DESTINATION_BUCKET>/<DESTINATION_OBJECT_KEY> \
+      --endpoint-url <ENDPOINT_URL> \
+      --sse AES256 \
+      --sse-c-copy-source AES256 \
+      --sse-c-copy-source-key fileb://<SOURCE_KEY_FILE>
+   ```
+
+   Here:
+
+   - `--recursive` — a parameter that makes the command run for all objects located in the bucket or in the specified directory.
+   - `<SOURCE_BUCKET>` — the name of the bucket the object is copied from.
+   - `<SOURCE_OBJECT_KEY>` — the full name of the copied object or of the directory the objects are copied from, including its path.
+   - `<DESTINATION_BUCKET>` — the name of the bucket the object is copied to. If the names match, the object is copied within the same bucket.
+   - `<DESTINATION_OBJECT_KEY>` — the full name of the object or of the directory the objects are copied to, including its path.
+   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+
+     - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
+   - `--sse AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} encryption mode of the copy: the copy is encrypted with keys managed by {var(s3)}. The parameter is not needed if default encryption is {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=enabled]} for the destination bucket.
+   - (Optional) `--sse-c-copy-source AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} encryption mode if the source object is encrypted. Must be specified together with `--sse-c-copy-source-key`. The parameter is not needed for an unencrypted source object or for SSE-S3.
+   - (Optional) `--sse-c-copy-source-key fileb://<SOURCE_KEY_FILE>` — the encryption key of the source object. `<SOURCE_KEY_FILE>` is the path to the file with a 256-bit key.
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Use the command to encrypt the object copy in {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} mode. You must create the encryption key and store it yourself.
+
+   ```console
+   aws s3 cp --recursive s3://<SOURCE_BUCKET>/<SOURCE_OBJECT_KEY> s3://<DESTINATION_BUCKET>/<DESTINATION_OBJECT_KEY> \
+      --endpoint-url <ENDPOINT_URL> \
+      --sse-c AES256 \
+      --sse-c-key fileb://<KEY_FILE> \
+      --sse-c-copy-source AES256 \
+      --sse-c-copy-source-key fileb://<SOURCE_KEY_FILE>
+   ```
+
+   Here:
+
+   - `--recursive` — a parameter that makes the command run for all objects located in the bucket or in the specified directory.
+   - `<SOURCE_BUCKET>` — the name of the bucket the object is copied from.
+   - `<SOURCE_OBJECT_KEY>` — the full name of the copied object or of the directory the objects are copied from, including its path.
+   - `<DESTINATION_BUCKET>` — the name of the bucket the object is copied to. If the names match, the object is copied within the same bucket.
+   - `<DESTINATION_OBJECT_KEY>` — the full name of the object or of the directory the objects are copied to, including its path.
+   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+
+     - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
+   - `--sse-c AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} encryption mode of the copy: the copy is encrypted with the key that you pass in the request. Must be specified together with `--sse-c-key`. SSE-C requests are only executed over HTTPS, so use an endpoint with the `https://` protocol.
+
+     {note:warn}
+     The encryption key is not stored in the {var(s3)} service. If you lose the key, the data cannot be recovered.
+     {/note}
+
+   - `--sse-c-key fileb://<KEY_FILE>` — the encryption key of the copy for SSE-C. `<KEY_FILE>` is the path to the file with a 256-bit key.
+   - (Optional) `--sse-c-copy-source AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} encryption mode if the source object is encrypted. Must be specified together with `--sse-c-copy-source-key`. The parameter is not needed for an unencrypted source object or for SSE-S3.
+   - (Optional) `--sse-c-copy-source-key fileb://<SOURCE_KEY_FILE>` — the encryption key of the source object. `<SOURCE_KEY_FILE>` is the path to the file with a 256-bit key.
+
+   {/tab}
+
+   {/tabs}
 
    {cut(Example command for copying an object to another bucket)}
 
@@ -954,7 +1133,13 @@ To check the tags of an object, run the `get-object-tagging` command.
 To keep the tags when copying an object, run the `copy-object` command with the `--tagging-directive COPY` option.
 
 1. Install and configure [AWS CLI](../../../connect/s3-cli) if you haven't done so already.
-1. Open the console and run the command:
+1. Run the command in the console depending on the {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=encryption mode]}:
+
+   {tabs}
+
+   {tab(No encryption)}
+
+   Use the command if the object copy does not need to be encrypted. The copy will be encrypted only if default SSE-S3 encryption is {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=enabled]} for the destination bucket.
 
    ```console
    aws s3api copy-object \
@@ -962,20 +1147,101 @@ To keep the tags when copying an object, run the `copy-object` command with the 
       --bucket <DESTINATION_BUCKET_NAME> \
       --key <DESTINATION_OBJECT_KEY> \
       --tagging-directive COPY \
-      --endpoint-url <ENDPOINT_URL>
+      --endpoint-url <ENDPOINT_URL> \
+      --copy-source-sse-customer-algorithm AES256 \
+      --copy-source-sse-customer-key fileb://<SOURCE_KEY_FILE>
    ```
 
    Here:
 
    - `<SOURCE_BUCKET_NAME>` — the name of the bucket to copy the object from.
    - `<SOURCE_OBJECT_KEY>` — the full name of the copied object, including its path.
-   - (Optional) `<VERSION_ID>` — the version identifier of the object in a bucket with [versioning](../../../concepts/versioning). If the `?versionId=<VERSION_ID>` parameter is not specified, the current version will be used.
+   - (Optional) `<VERSION_ID>` — the {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=version identifier]} of the object in a bucket with {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=versioning]}. If the `?versionId=<VERSION_ID>` parameter is not specified, the current version will be used.
    - `<DESTINATION_BUCKET_NAME>` — the name of the bucket to copy the object to.
-   - `<DESTINATION_OBJECT_KEY>` — the full name for the object copy, including its path. Follow the [recommendations](../../../concepts/about) when choosing names.
-   - `<ENDPOINT_URL>` — the {var(s3)} service domain, which must match the account's [region](/en/tools-for-using-services/account/concepts/regions):
+   - `<DESTINATION_OBJECT_KEY>` — the full name for the object copy, including its path. Follow the {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=recommendations]} when choosing names.
+   - `<ENDPOINT_URL>` — the {var(s3)} service domain, which must match the account's {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — the Moscow region domain;
      - `https://hb.kz-ast.vkcloud-storage.ru` — the Kazakhstan region domain.
+   - (Optional) `--copy-source-sse-customer-algorithm AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} encryption mode if the source object is encrypted. Must be specified together with `--copy-source-sse-customer-key`. The parameter is not needed for an unencrypted source object or for SSE-S3.
+   - (Optional) `--copy-source-sse-customer-key fileb://<SOURCE_KEY_FILE>` — the encryption key of the source object. `<SOURCE_KEY_FILE>` is the path to the file with a 256-bit key.
+
+   {/tab}
+
+   {tab(SSE-S3)}
+
+   Use the command to encrypt the object copy in {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} mode. The encryption keys are managed by {var(s3)}, so you do not need to specify a key.
+
+   ```console
+   aws s3api copy-object \
+      --copy-source <SOURCE_BUCKET_NAME>/<SOURCE_OBJECT_KEY>?versionId=<VERSION_ID> \
+      --bucket <DESTINATION_BUCKET_NAME> \
+      --key <DESTINATION_OBJECT_KEY> \
+      --tagging-directive COPY \
+      --endpoint-url <ENDPOINT_URL> \
+      --server-side-encryption AES256 \
+      --copy-source-sse-customer-algorithm AES256 \
+      --copy-source-sse-customer-key fileb://<SOURCE_KEY_FILE>
+   ```
+
+   Here:
+
+   - `<SOURCE_BUCKET_NAME>` — the name of the bucket to copy the object from.
+   - `<SOURCE_OBJECT_KEY>` — the full name of the copied object, including its path.
+   - (Optional) `<VERSION_ID>` — the {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=version identifier]} of the object in a bucket with {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=versioning]}. If the `?versionId=<VERSION_ID>` parameter is not specified, the current version will be used.
+   - `<DESTINATION_BUCKET_NAME>` — the name of the bucket to copy the object to.
+   - `<DESTINATION_OBJECT_KEY>` — the full name for the object copy, including its path. Follow the {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=recommendations]} when choosing names.
+   - `<ENDPOINT_URL>` — the {var(s3)} service domain, which must match the account's {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+
+     - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — the Moscow region domain;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — the Kazakhstan region domain.
+   - `--server-side-encryption AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} encryption mode of the copy: the copy is encrypted with keys managed by {var(s3)}. The parameter is not needed if default encryption is {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=enabled]} for the destination bucket.
+   - (Optional) `--copy-source-sse-customer-algorithm AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} encryption mode if the source object is encrypted. Must be specified together with `--copy-source-sse-customer-key`. The parameter is not needed for an unencrypted source object or for SSE-S3.
+   - (Optional) `--copy-source-sse-customer-key fileb://<SOURCE_KEY_FILE>` — the encryption key of the source object. `<SOURCE_KEY_FILE>` is the path to the file with a 256-bit key.
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Use the command to encrypt the object copy in {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} mode. You must create the encryption key and store it yourself.
+
+   ```console
+   aws s3api copy-object \
+      --copy-source <SOURCE_BUCKET_NAME>/<SOURCE_OBJECT_KEY>?versionId=<VERSION_ID> \
+      --bucket <DESTINATION_BUCKET_NAME> \
+      --key <DESTINATION_OBJECT_KEY> \
+      --tagging-directive COPY \
+      --endpoint-url <ENDPOINT_URL> \
+      --sse-customer-algorithm AES256 \
+      --sse-customer-key fileb://<KEY_FILE> \
+      --copy-source-sse-customer-algorithm AES256 \
+      --copy-source-sse-customer-key fileb://<SOURCE_KEY_FILE>
+   ```
+
+   Here:
+
+   - `<SOURCE_BUCKET_NAME>` — the name of the bucket to copy the object from.
+   - `<SOURCE_OBJECT_KEY>` — the full name of the copied object, including its path.
+   - (Optional) `<VERSION_ID>` — the {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=version identifier]} of the object in a bucket with {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=versioning]}. If the `?versionId=<VERSION_ID>` parameter is not specified, the current version will be used.
+   - `<DESTINATION_BUCKET_NAME>` — the name of the bucket to copy the object to.
+   - `<DESTINATION_OBJECT_KEY>` — the full name for the object copy, including its path. Follow the {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=recommendations]} when choosing names.
+   - `<ENDPOINT_URL>` — the {var(s3)} service domain, which must match the account's {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+
+     - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — the Moscow region domain;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — the Kazakhstan region domain.
+   - `--sse-customer-algorithm AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} encryption mode of the copy: the copy is encrypted with the key that you pass in the request. Must be specified together with `--sse-customer-key`. SSE-C requests are only executed over HTTPS, so use an endpoint with the `https://` protocol.
+
+     {note:warn}
+     The encryption key is not stored in the {var(s3)} service. If you lose the key, the data cannot be recovered.
+     {/note}
+
+   - `--sse-customer-key fileb://<KEY_FILE>` — the encryption key of the copy for SSE-C. `<KEY_FILE>` is the path to the file with a 256-bit key.
+   - (Optional) `--copy-source-sse-customer-algorithm AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} encryption mode if the source object is encrypted. Must be specified together with `--copy-source-sse-customer-key`. The parameter is not needed for an unencrypted source object or for SSE-S3.
+   - (Optional) `--copy-source-sse-customer-key fileb://<SOURCE_KEY_FILE>` — the encryption key of the source object. `<SOURCE_KEY_FILE>` is the path to the file with a 256-bit key.
+
+   {/tab}
+
+   {/tabs}
 
 {/tab}
 
@@ -990,7 +1256,13 @@ To keep the tags when copying an object, run the `copy-object` command with the 
 To replace the tags when copying an object, run the `copy-object` command with the `--tagging-directive REPLACE` option.
 
 1. Install and configure [AWS CLI](../../../connect/s3-cli) if you haven't done so already.
-1. Open the console and run the command:
+1. Run the command in the console depending on the {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=encryption mode]}:
+
+   {tabs}
+
+   {tab(No encryption)}
+
+   Use the command if the object copy does not need to be encrypted. The copy will be encrypted only if default SSE-S3 encryption is {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=enabled]} for the destination bucket.
 
    ```console
    aws s3api copy-object \
@@ -999,21 +1271,106 @@ To replace the tags when copying an object, run the `copy-object` command with t
       --key <DESTINATION_OBJECT_KEY> \
       --tagging-directive REPLACE \
       --tagging "<TAGS>" \
-      --endpoint-url <ENDPOINT_URL>
+      --endpoint-url <ENDPOINT_URL> \
+      --copy-source-sse-customer-algorithm AES256 \
+      --copy-source-sse-customer-key fileb://<SOURCE_KEY_FILE>
    ```
 
    Here:
 
    - `<SOURCE_BUCKET_NAME>` — the name of the bucket to copy the object from.
    - `<SOURCE_OBJECT_KEY>` — the full name of the copied object, including its path.
-   - (Optional) `<VERSION_ID>` — the version identifier of the object in a bucket with [versioning](../../../concepts/versioning). If the `?versionId=<VERSION_ID>` parameter is not specified, the current version will be used.
+   - (Optional) `<VERSION_ID>` — the {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=version identifier]} of the object in a bucket with {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=versioning]}. If the `?versionId=<VERSION_ID>` parameter is not specified, the current version will be used.
    - `<DESTINATION_BUCKET_NAME>` — the name of the bucket to copy the object to.
-   - `<DESTINATION_OBJECT_KEY>` — the full name for the object copy, including its path. Follow the [recommendations](../../../concepts/about) when choosing names.
+   - `<DESTINATION_OBJECT_KEY>` — the full name for the object copy, including its path. Follow the {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=recommendations]} when choosing names.
    - `<TAGS>` — tags in the format `<KEY_1>=<VALUE_1>&...<KEY_N>=<VALUE_N>`. For example: `Key1=Value1&Key2=Value2`.
-   - `<ENDPOINT_URL>` — the {var(s3)} service domain, which must match the account's [region](/en/tools-for-using-services/account/concepts/regions):
+   - `<ENDPOINT_URL>` — the {var(s3)} service domain, which must match the account's {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — the Moscow region domain;
      - `https://hb.kz-ast.vkcloud-storage.ru` — the Kazakhstan region domain.
+   - (Optional) `--copy-source-sse-customer-algorithm AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} encryption mode if the source object is encrypted. Must be specified together with `--copy-source-sse-customer-key`. The parameter is not needed for an unencrypted source object or for SSE-S3.
+   - (Optional) `--copy-source-sse-customer-key fileb://<SOURCE_KEY_FILE>` — the encryption key of the source object. `<SOURCE_KEY_FILE>` is the path to the file with a 256-bit key.
+
+   {/tab}
+
+   {tab(SSE-S3)}
+
+   Use the command to encrypt the object copy in {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} mode. The encryption keys are managed by {var(s3)}, so you do not need to specify a key.
+
+   ```console
+   aws s3api copy-object \
+      --copy-source <SOURCE_BUCKET_NAME>/<SOURCE_OBJECT_KEY>?versionId=<VERSION_ID> \
+      --bucket <DESTINATION_BUCKET_NAME> \
+      --key <DESTINATION_OBJECT_KEY> \
+      --tagging-directive REPLACE \
+      --tagging "<TAGS>" \
+      --endpoint-url <ENDPOINT_URL> \
+      --server-side-encryption AES256 \
+      --copy-source-sse-customer-algorithm AES256 \
+      --copy-source-sse-customer-key fileb://<SOURCE_KEY_FILE>
+   ```
+
+   Here:
+
+   - `<SOURCE_BUCKET_NAME>` — the name of the bucket to copy the object from.
+   - `<SOURCE_OBJECT_KEY>` — the full name of the copied object, including its path.
+   - (Optional) `<VERSION_ID>` — the {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=version identifier]} of the object in a bucket with {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=versioning]}. If the `?versionId=<VERSION_ID>` parameter is not specified, the current version will be used.
+   - `<DESTINATION_BUCKET_NAME>` — the name of the bucket to copy the object to.
+   - `<DESTINATION_OBJECT_KEY>` — the full name for the object copy, including its path. Follow the {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=recommendations]} when choosing names.
+   - `<TAGS>` — tags in the format `<KEY_1>=<VALUE_1>&...<KEY_N>=<VALUE_N>`. For example: `Key1=Value1&Key2=Value2`.
+   - `<ENDPOINT_URL>` — the {var(s3)} service domain, which must match the account's {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+
+     - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — the Moscow region domain;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — the Kazakhstan region domain.
+   - `--server-side-encryption AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} encryption mode of the copy: the copy is encrypted with keys managed by {var(s3)}. The parameter is not needed if default encryption is {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=enabled]} for the destination bucket.
+   - (Optional) `--copy-source-sse-customer-algorithm AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} encryption mode if the source object is encrypted. Must be specified together with `--copy-source-sse-customer-key`. The parameter is not needed for an unencrypted source object or for SSE-S3.
+   - (Optional) `--copy-source-sse-customer-key fileb://<SOURCE_KEY_FILE>` — the encryption key of the source object. `<SOURCE_KEY_FILE>` is the path to the file with a 256-bit key.
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Use the command to encrypt the object copy in {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} mode. You must create the encryption key and store it yourself.
+
+   ```console
+   aws s3api copy-object \
+      --copy-source <SOURCE_BUCKET_NAME>/<SOURCE_OBJECT_KEY>?versionId=<VERSION_ID> \
+      --bucket <DESTINATION_BUCKET_NAME> \
+      --key <DESTINATION_OBJECT_KEY> \
+      --tagging-directive REPLACE \
+      --tagging "<TAGS>" \
+      --endpoint-url <ENDPOINT_URL> \
+      --sse-customer-algorithm AES256 \
+      --sse-customer-key fileb://<KEY_FILE> \
+      --copy-source-sse-customer-algorithm AES256 \
+      --copy-source-sse-customer-key fileb://<SOURCE_KEY_FILE>
+   ```
+
+   Here:
+
+   - `<SOURCE_BUCKET_NAME>` — the name of the bucket to copy the object from.
+   - `<SOURCE_OBJECT_KEY>` — the full name of the copied object, including its path.
+   - (Optional) `<VERSION_ID>` — the {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=version identifier]} of the object in a bucket with {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=versioning]}. If the `?versionId=<VERSION_ID>` parameter is not specified, the current version will be used.
+   - `<DESTINATION_BUCKET_NAME>` — the name of the bucket to copy the object to.
+   - `<DESTINATION_OBJECT_KEY>` — the full name for the object copy, including its path. Follow the {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=recommendations]} when choosing names.
+   - `<TAGS>` — tags in the format `<KEY_1>=<VALUE_1>&...<KEY_N>=<VALUE_N>`. For example: `Key1=Value1&Key2=Value2`.
+   - `<ENDPOINT_URL>` — the {var(s3)} service domain, which must match the account's {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+
+     - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — the Moscow region domain;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — the Kazakhstan region domain.
+   - `--sse-customer-algorithm AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} encryption mode of the copy: the copy is encrypted with the key that you pass in the request. Must be specified together with `--sse-customer-key`. SSE-C requests are only executed over HTTPS, so use an endpoint with the `https://` protocol.
+
+     {note:warn}
+     The encryption key is not stored in the {var(s3)} service. If you lose the key, the data cannot be recovered.
+     {/note}
+
+   - `--sse-customer-key fileb://<KEY_FILE>` — the encryption key of the copy for SSE-C. `<KEY_FILE>` is the path to the file with a 256-bit key.
+   - (Optional) `--copy-source-sse-customer-algorithm AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} encryption mode if the source object is encrypted. Must be specified together with `--copy-source-sse-customer-key`. The parameter is not needed for an unencrypted source object or for SSE-S3.
+   - (Optional) `--copy-source-sse-customer-key fileb://<SOURCE_KEY_FILE>` — the encryption key of the source object. `<SOURCE_KEY_FILE>` is the path to the file with a 256-bit key.
+
+   {/tab}
+
+   {/tabs}
 
 {/tab}
 
@@ -1028,7 +1385,13 @@ To replace the tags when copying an object, run the `copy-object` command with t
 To add a tag to a new object when uploading it, run the `put-object` command with the `--tagging` option.
 
 1. Install and configure [AWS CLI](../../../connect/s3-cli) if you haven't done so already.
-1. Open the console and run the command:
+1. Run the command in the console depending on the {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=encryption mode]}:
+
+   {tabs}
+
+   {tab(No encryption)}
+
+   Use the command if the object does not need to be encrypted. The object will be encrypted only if default SSE-S3 encryption is {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=enabled]} for the bucket.
 
    ```console
    aws s3api put-object --endpoint-url <ENDPOINT_URL> --bucket <BUCKET_NAME> --key <OBJECT_KEY> --body <FILE_PATH> --tagging "<TAGS>"
@@ -1036,14 +1399,67 @@ To add a tag to a new object when uploading it, run the `put-object` command wit
 
    Here:
 
-   - `<ENDPOINT_URL>` — the {var(s3)} service domain, which must match the account's [region](/en/tools-for-using-services/account/concepts/regions):
+   - `<ENDPOINT_URL>` — the {var(s3)} service domain, which must match the account's {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — the Moscow region domain;
      - `https://hb.kz-ast.vkcloud-storage.ru` — the Kazakhstan region domain.
    - `<BUCKET_NAME>` — the name of the bucket assigned to it at creation.
-   - `<OBJECT_KEY>` — the full object name, including its path. Follow the [recommendations](../../../concepts/about) when choosing names.
+   - `<OBJECT_KEY>` — the full object name, including its path. Follow the {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=recommendations]} when choosing names.
    - `<FILE_PATH>` — the path to the local file.
    - `<TAGS>` — tags in the format `<KEY_1>=<VALUE_1>&...<KEY_N>=<VALUE_N>`. For example: `Key1=Value1&Key2=Value2`.
+
+   {/tab}
+
+   {tab(SSE-S3)}
+
+   Use the command to encrypt the object in {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} mode. The encryption keys are managed by {var(s3)}, so you do not need to specify a key.
+   ```console
+   aws s3api put-object --endpoint-url <ENDPOINT_URL> --bucket <BUCKET_NAME> --key <OBJECT_KEY> --body <FILE_PATH> --tagging "<TAGS>" --server-side-encryption AES256
+   ```
+
+   Here:
+
+   - `<ENDPOINT_URL>` — the {var(s3)} service domain, which must match the account's {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+
+     - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — the Moscow region domain;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — the Kazakhstan region domain.
+   - `<BUCKET_NAME>` — the name of the bucket assigned to it at creation.
+   - `<OBJECT_KEY>` — the full object name, including its path. Follow the {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=recommendations]} when choosing names.
+   - `<FILE_PATH>` — the path to the local file.
+   - `<TAGS>` — tags in the format `<KEY_1>=<VALUE_1>&...<KEY_N>=<VALUE_N>`. For example: `Key1=Value1&Key2=Value2`.
+   - `--server-side-encryption AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} encryption mode of the object: the object is encrypted with keys managed by {var(s3)}. The parameter is not needed if default encryption is {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=enabled]} for the bucket.
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Use the command to encrypt the object in {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} mode. You must create the encryption key and store it yourself.
+
+   ```console
+   aws s3api put-object --endpoint-url <ENDPOINT_URL> --bucket <BUCKET_NAME> --key <OBJECT_KEY> --body <FILE_PATH> --tagging "<TAGS>" --sse-customer-algorithm AES256 --sse-customer-key fileb://<KEY_FILE>
+   ```
+
+   Here:
+
+   - `<ENDPOINT_URL>` — the {var(s3)} service domain, which must match the account's {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+
+     - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — the Moscow region domain;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — the Kazakhstan region domain.
+   - `<BUCKET_NAME>` — the name of the bucket assigned to it at creation.
+   - `<OBJECT_KEY>` — the full object name, including its path. Follow the {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=recommendations]} when choosing names.
+   - `<FILE_PATH>` — the path to the local file.
+   - `<TAGS>` — tags in the format `<KEY_1>=<VALUE_1>&...<KEY_N>=<VALUE_N>`. For example: `Key1=Value1&Key2=Value2`.
+   - `--sse-customer-algorithm AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} encryption mode of the object: the object is encrypted with the key that you pass in the request. Must be specified together with `--sse-customer-key`. SSE-C requests are only executed over HTTPS, so use an endpoint with the `https://` protocol.
+
+     {note:warn}
+     The encryption key is not stored in the {var(s3)} service. If you lose the key, the data cannot be recovered.
+     {/note}
+
+   - `--sse-customer-key fileb://<KEY_FILE>` — the SSE-C encryption key. `<KEY_FILE>` is the path to the file with a 256-bit key.
+
+   {/tab}
+
+   {/tabs}
 
 {/tab}
 

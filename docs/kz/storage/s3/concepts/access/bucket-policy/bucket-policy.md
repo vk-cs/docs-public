@@ -194,13 +194,11 @@ JSON-файлының құрылымы:
 |`S3:PutBucketVersioning`
 |Бакеттің версиялауын қосу немесе уақытша тоқтату
 
-{ifdef(s3,s3-pdf)}
 |`S3:GetEncryptionConfiguration`
 |Бакеттегі шифрлау конфигурациясын сұрау
 
 |`S3:PutEncryptionConfiguration`
 |Бакеттегі шифрлау конфигурациясын орнату немесе қайта жазу
-{/ifdef}
 
 |`S3:GetLifecycleConfiguration`
 |Бакеттің өмірлік цикл ережелерін сұрау
@@ -376,6 +374,12 @@ JSON-файлының құрылымы:
 
 |`aws:SourceIp`
 |Сұраныс келген клиенттің IP-адресі. IPv4 немесе IPv6 CIDR-диапазондары бойынша кіруді шектеу үшін қолданылады
+
+|`s3:x-amz-server-side-encryption`
+|Шифрлау алгоритмі. {linkto(../../encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} шифрлауынсыз қоймаға жүктеуді шектеу үшін қолданылады. Мүмкін мән: `AES256`
+
+|`s3:x-amz-server-side-encryption-customer-algorithm`
+|Шифрлау алгоритмі. {linkto(../../encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} шифрлауынсыз қоймаға жүктеуді шектеу үшін қолданылады. Мүмкін мән: `AES256`
 
 |===
 
@@ -882,6 +886,50 @@ JSON-файлының құрылымы:
         "Condition": {
           "DateEquals": {
             "s3:object-lock-retain-until-date": "2026-09-17T00:00:00Z"
+          }
+        }
+      }
+    ]
+  }
+  ```
+
+- Объектілерді SSE-S3 шифрлауынсыз жүктеуге тыйым салу:
+
+  ```json
+  {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "DenyUnencryptedUploads",
+        "Effect": "Deny",
+        "Principal": "*",
+        "Action": "s3:PutObject",
+        "Resource": ["arn:aws:s3:::my-bucket/*"],
+        "Condition": {
+          "StringNotEquals": {
+            "s3:x-amz-server-side-encryption": "AES256"
+          }
+        }
+      }
+    ]
+  }
+  ```
+
+- Объектілерді SSE-C шифрлауынсыз жүктеуге тыйым салу:
+
+  ```json
+  {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "DenyUploadsWithoutSSEC",
+        "Effect": "Deny",
+        "Principal": "*",
+        "Action": "s3:PutObject",
+        "Resource": ["arn:aws:s3:::my-bucket/*"],
+        "Condition": {
+          "StringNotEquals": {
+            "s3:x-amz-server-side-encryption-customer-algorithm": "AES256"
           }
         }
       }

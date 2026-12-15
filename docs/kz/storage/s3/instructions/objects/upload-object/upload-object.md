@@ -16,6 +16,8 @@
 
 ## {heading(Стандартты жүктеу)[id=s3-instructions-upload-object-standard]}
 
+Жеке кабинеттен басқа, объектілерді сақтау орнына AWS CLI және API көмегімен де жүктеуге болады. Жеке объектіні {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=шифрлаумен]} жүктеу AWS CLI және API арқылы қолжетімді. Сондай-ақ бакет үшін әдепкі SSE-S3 шифрлауы {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=қосылған]} болса, барлық объектілер {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} шифрлауымен жүктеледі.
+
 {tabs}
 
 {tab(Жеке кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
@@ -76,13 +78,59 @@
 
 1. {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} орнатылмаған болса, орнатып, баптаңыз.
 1. Бакет жасалмаған болса, {linkto(../../buckets/create-bucket#s3-instructions-create-bucket)[text=бакет]} жасаңыз.
-1. Консольде команданы орындаңыз:
+1. Консольде {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=шифрлау режиміне]} байланысты команданы орындаңыз:
+
+   {tabs}
+
+   {tab(Шифрсыз)}
+
+   Объектіні шифрлау қажет болмаса, команданы пайдаланыңыз. Объект тек бакет үшін әдепкі SSE-S3 шифрлауы {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=қосылған]} болғанда ғана шифрланады.
 
    ```console
    aws s3 cp <ЖОЛ> s3://<БАКЕТ_АТАУЫ>/<ОБЪЕКТ_КІЛТІ>
       --endpoint-url <ENDPOINT_URL>
       --storage-class <САҚТАУ_КЛАССЫ>
       --acl <ACL_BАПТАУЫ>
+   ```
+
+   Мұнда:
+
+   - `<ЖОЛ>` — жергілікті файлға жол.
+   - `<БАКЕТ_АТАУЫ>` — объект жүктелетін бакеттің атауы.
+   - `<ОБЪЕКТ_КІЛТІ>` — объекттің толық атауы, оға дейінгі жолды қоса. Атауларды таңдағанда {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=ұсыныстарды]} орындаңыз.
+
+      Бакетте {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=версиялау]} қосылған болса, бар объект кілтімен толық сәйкес келетін объект кілтін көрсеткенде, жүктелетін мазмұны бар объекттің жаңа версиясы жасалады.
+
+      {note:warn}
+      Егер объект кілті бакетте бар, бірақ версиялауы тоқтатылған немесе ешқашан қосылмаған объект кілтімен толық сәйкес келсе, объект қайта жазылады.
+      {/note}
+
+   - `<ENDPOINT_URL>` — {var(s3)} эндпоинтінің мекенжайы. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+
+     - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
+   - (Қалауыңыз бойынша) `<САҚТАУ_КЛАССЫ>` — объекттің {linkto(../../../concepts/about#s3-concepts-about-storage-class)[text=сақтау класын]} анықтайды. Көрсетілмеген жағдайда сақтау класы бакеттен мұраланады. Қолжетімді мәндер:
+
+     - `STANDARD` — Hotbox сақтау класына сәйкес;
+     - `STANDARD_IA` — Icebox сақтау класына сәйкес.
+   - (Қалауыңыз бойынша) `<ACL_BАПТАУЫ>` — {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-pre-set)[text=ACL баптауларын]} анықтайды. Қолжетімді мәндер:
+
+     - `private` — баптау көрсетілмеген жағдайдағы әдепкі мән;
+     - `public-read`;
+     - `public-read-write`.
+
+   {/tab}
+
+   {tab(SSE-S3)}
+
+   Объектіні {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} режимінде шифрлау үшін команданы пайдаланыңыз. Шифрлау кілттерін {var(s3)} басқарады, сондықтан кілтті көрсету қажет емес.
+
+   ```console
+   aws s3 cp <ЖОЛ> s3://<БАКЕТ_АТАУЫ>/<ОБЪЕКТ_КІЛТІ>
+      --endpoint-url <ENDPOINT_URL>
+      --storage-class <САҚТАУ_КЛАССЫ>
+      --acl <ACL_BАПТАУЫ>
+      --sse AES256
    ```
 
    Мұнда:
@@ -110,12 +158,64 @@
 
      - `STANDARD` — Hotbox сақтау класына сәйкес;
      - `STANDARD_IA` — Icebox сақтау класына сәйкес.
-
    - (Қалауыңыз бойынша) `<ACL_BАПТАУЫ>` — {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-pre-set)[text=ACL баптауларын]} анықтайды. Қолжетімді мәндер:
 
      - `private` — баптау көрсетілмеген жағдайдағы әдепкі мән;
      - `public-read`;
      - `public-read-write`.
+   - `--sse AES256` — объектіні {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} шифрлау режимін көрсетеді: объект {var(s3)} басқаратын кілттермен шифрланады. Бакет үшін әдепкі шифрлау {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=қосылған]} болса, параметр қажет емес.
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Объектіні {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} режимінде шифрлау үшін команданы пайдаланыңыз. Шифрлау кілтін өзіңіз жасап, өзіңіз сақтауыңыз керек.
+
+   ```console
+   aws s3 cp <ЖОЛ> s3://<БАКЕТ_АТАУЫ>/<ОБЪЕКТ_КІЛТІ>
+      --endpoint-url <ENDPOINT_URL>
+      --storage-class <САҚТАУ_КЛАССЫ>
+      --acl <ACL_BАПТАУЫ>
+      --sse-c AES256
+      --sse-c-key fileb://<КІЛТ_ФАЙЛЫ>
+   ```
+
+   Мұнда:
+
+   - `<ЖОЛ>` — жергілікті файлға жол.
+   - `<БАКЕТ_АТАУЫ>` — объект жүктелетін бакеттің атауы.
+   - `<ОБЪЕКТ_КІЛТІ>` — объекттің толық атауы, оға дейінгі жолды қоса. Атауларды таңдағанда {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=ұсыныстарды]} орындаңыз.
+
+      Бакетте {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=версиялау]} қосылған болса, бар объект кілтімен толық сәйкес келетін объект кілтін көрсеткенде, жүктелетін мазмұны бар объекттің жаңа версиясы жасалады.
+
+      {note:warn}
+      Егер объект кілті бакетте бар, бірақ версиялауы тоқтатылған немесе ешқашан қосылмаған объект кілтімен толық сәйкес келсе, объект қайта жазылады.
+      {/note}
+
+   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+
+     - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
+   - (Қалауыңыз бойынша) `<САҚТАУ_КЛАССЫ>` — объекттің {linkto(../../../concepts/about#s3-concepts-about-storage-class)[text=сақтау класын]} анықтайды. Көрсетілмеген жағдайда сақтау класы бакеттен мұраланады. Қолжетімді мәндер:
+
+     - `STANDARD` — Hotbox сақтау класына сәйкес;
+     - `STANDARD_IA` — Icebox сақтау класына сәйкес.
+   - (Қалауыңыз бойынша) `<ACL_BАПТАУЫ>` — {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-pre-set)[text=ACL баптауларын]} анықтайды. Қолжетімді мәндер:
+
+     - `private` — баптау көрсетілмеген жағдайдағы әдепкі мән;
+     - `public-read`;
+     - `public-read-write`.
+   - `--sse-c AES256` — объектіні {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} шифрлау режимін көрсетеді: объект сіз сұрауда беретін кілтпен шифрланады. `--sse-c-key` параметрімен бірге көрсету керек. SSE-C бар сұраулар тек HTTPS арқылы орындалады, сондықтан `https://` хаттамасы бар эндпоинтті пайдаланыңыз.
+
+     {note:warn}
+     Шифрлау кілті {var(s3)} қызметінде сақталмайды. Кілт жоғалса, деректерді қалпына келтіру мүмкін емес.
+     {/note}
+
+   - `--sse-c-key fileb://<КІЛТ_ФАЙЛЫ>` — SSE-C шифрлау кілті. `<КІЛТ_ФАЙЛЫ>` — ұзындығы 256 бит кілті бар файлға апаратын жол. Кілтті жасау үшін, мысалы, `openssl rand -out <КІЛТ_ФАЙЛЫ> 32` командасын орындаңыз. Файлды сенімді жерде сақтаңыз: кілт объектіні жүктеп алу және онымен басқа операцияларды орындау үшін қажет болады. AWS CLI кілтті Base64 түрінде өзі кодтайды және оның MD5 хешін береді.
+
+   {/tab}
+
+   {/tabs}
 
 {cut(Объект жасау командасының мысалы)}
 
@@ -281,13 +381,42 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
 1. {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} орнатып, баптаңыз, егер ол әлі орнатылмаған болса. JSON шығу форматын орнатыңыз, себебі мәтіндік форматтар құрама жүктеу командаларын орындау кезінде танылмайды.
 1. {linkto(../../buckets/create-bucket#s3-instructions-create-bucket)[text=Бакет]} жасаңыз, егер ол әлі жасалмаған болса.
 1. Бакетке жүктеп салу қажет файлды бөліктерге бөліңіз. Мысалы, Linux жүйелерінде мұны `split` командасы арқылы жасауға болады.
-1. Құрама жүктеуді бастаңыз. Консольде команданы орындаңыз:
+1. Құрама жүктеуді бастаңыз. Консольде {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=шифрлау режиміне]} байланысты команданы орындаңыз:
+
+   {tabs}
+
+   {tab(Шифрсыз)}
+
+   Объектіні шифрлау қажет болмаса, команданы пайдаланыңыз. Объект тек бакет үшін әдепкі SSE-S3 шифрлауы {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=қосылған]} болғанда ғана шифрланады.
 
    ```console
    aws s3api create-multipart-upload \
       --bucket <ИМЯ_БАКЕТА> \
       --key <КЛЮЧ_ОБЪЕКТА> \
       --endpoint-url <ENDPOINT_URL>
+   ```
+
+   Мұнда:
+
+   - `<ИМЯ_БАКЕТА>` — объект жүктеп салынатын бакеттің атауы.
+   - `<КЛЮЧ_ОБЪЕКТА>` — құрама жүктеу басталатын объектінің толық атауы, соның ішінде оған дейінгі жолмен бірге. Атауларды таңдағанда {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=ұсыныстарды]} орындаңыз.
+   - `<ENDPOINT_URL>` — {var(s3)} эндпоинтінің мекенжайы. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+
+     - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
+
+   {/tab}
+
+   {tab(SSE-S3)}
+
+   Объектіні {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} режимінде шифрлау үшін команданы пайдаланыңыз. Шифрлау кілттерін {var(s3)} басқарады, сондықтан кілтті көрсету қажет емес.
+
+   ```console
+   aws s3api create-multipart-upload \
+      --bucket <ИМЯ_БАКЕТА> \
+      --key <КЛЮЧ_ОБЪЕКТА> \
+      --endpoint-url <ENDPOINT_URL> \
+      --server-side-encryption AES256
    ```
 
    Мұнда:
@@ -303,6 +432,42 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
      {ifdef(s3,s3-pdf)}
    - `<ENDPOINT_URL>` — {var(s3)} инсталляциясыңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізғе хабарласыңыз.
      {/ifdef}
+   - `--server-side-encryption AES256` — объектіні {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} шифрлау режимін көрсетеді: объект {var(s3)} басқаратын кілттермен шифрланады. Бакет үшін әдепкі шифрлау {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=қосылған]} болса, параметр қажет емес.
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Объектіні {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} режимінде шифрлау үшін команданы пайдаланыңыз. Шифрлау кілтін өзіңіз жасап, өзіңіз сақтауыңыз керек.
+
+   ```console
+   aws s3api create-multipart-upload \
+      --bucket <ИМЯ_БАКЕТА> \
+      --key <КЛЮЧ_ОБЪЕКТА> \
+      --endpoint-url <ENDPOINT_URL> \
+      --sse-customer-algorithm AES256 \
+      --sse-customer-key fileb://<ФАЙЛ_КЛЮЧА>
+   ```
+
+   Мұнда:
+
+   - `<ИМЯ_БАКЕТА>` — объект жүктеп салынатын бакеттің атауы.
+   - `<КЛЮЧ_ОБЪЕКТА>` — құрама жүктеу басталатын объектінің толық атауы, соның ішінде оған дейінгі жолмен бірге. Атауларды таңдағанда {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=ұсыныстарды]} орындаңыз.
+   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+
+     - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
+   - `--sse-customer-algorithm AES256` — объектіні {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} шифрлау режимін көрсетеді: объект сіз сұрауда беретін кілтпен шифрланады. `--sse-customer-key` параметрімен бірге көрсету керек. Объектінің әрбір бөлігін жүктегенде де осы параметрлерді көрсету керек. SSE-C бар сұраулар тек HTTPS арқылы орындалады, сондықтан `https://` хаттамасы бар эндпоинтті пайдаланыңыз.
+
+     {note:warn}
+     Шифрлау кілті {var(s3)} қызметінде сақталмайды. Кілт жоғалса, деректерді қалпына келтіру мүмкін емес.
+     {/note}
+
+   - `--sse-customer-key fileb://<ФАЙЛ_КЛЮЧА>` — SSE-C шифрлау кілті. `<ФАЙЛ_КЛЮЧА>` — ұзындығы 256 бит кілті бар файлға апаратын жол.
+
+   {/tab}
+
+   {/tabs}
 
    {cut(Құрама жүктеу жасау командасының мысалы)}
 
@@ -326,7 +491,13 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
    ```
    {/cut}
 
-1. Файлдың бірінші бөлігін жүктеп салыңыз. Консольді ашыңыз, жүктеп салу үшін файл орналасқан каталогке өтіп, команданы орындаңыз:
+1. Файлдың бірінші бөлігін жүктеп салыңыз. Консольді ашыңыз, жүктеп салу үшін файл орналасқан каталогке өтіп, {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=шифрлау режиміне]} байланысты команданы орындаңыз:
+
+   {tabs}
+
+   {tab(Шифрсыз немесе SSE-S3)}
+
+   Объект шифрсыз немесе {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} режимінде жүктелсе, команданы пайдаланыңыз: сұрауда кілтті көрсету қажет емес.
 
    ```console
    aws s3api upload-part \
@@ -342,6 +513,35 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
 
    - `<НОМЕР_ЧАСТИ>` — бөліктердің жиналу ретіндегі бөлік нөмірі. Бөлікті жүктеп салу реті маңызды емес.
    - `<ID_ЗАГРУЗКИ>` — алдыңғы қадамда алынған жүктеу идентификаторы (`UploadId`).
+
+   {/tab}
+
+   {tab(SSE-C)}
+
+   Объект {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} режимінде жүктелсе, команданы пайдаланыңыз: құрама жүктеуді бастау кезіндегі кілтті көрсетіңіз.
+
+   ```console
+   aws s3api upload-part \
+      --bucket <ИМЯ_БАКЕТА> \
+      --key <КЛЮЧ_ОБЪЕКТА> \
+      --part-number <НОМЕР_ЧАСТИ> \
+      --body <ИМЯ_ЧАСТИ> \
+      --upload-id <ID_ЗАГРУЗКИ> \
+      --endpoint-url <ENDPOINT_URL> \
+      --sse-customer-algorithm AES256 \
+      --sse-customer-key fileb://<ФАЙЛ_КЛЮЧА>
+   ```
+
+   Мұнда:
+
+   - `<НОМЕР_ЧАСТИ>` — бөліктердің жиналу ретіндегі бөлік нөмірі. Бөлікті жүктеп салу реті маңызды емес.
+   - `<ID_ЗАГРУЗКИ>` — алдыңғы қадамда алынған жүктеу идентификаторы (`UploadId`).
+   - `--sse-customer-algorithm AES256` — объектіні {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} шифрлау режимін көрсетеді. Жүктелетін әрбір бөлік үшін `--sse-customer-key` параметрімен бірге көрсету керек. SSE-C бар сұраулар тек HTTPS арқылы орындалады, сондықтан `https://` хаттамасы бар эндпоинтті пайдаланыңыз.
+   - `--sse-customer-key fileb://<ФАЙЛ_КЛЮЧА>` — SSE-C шифрлау кілті. Жүктеуді бастау кезіндегі кілтті пайдаланыңыз.
+
+   {/tab}
+
+   {/tabs}
 
    Сәтті жүктеу нәтижесінде жауапта жүктелген бөліктің `ETag` мәні қайтарады. Алынған мәнді сақтаңыз, ол объектіні жүктеуді аяқтау үшін қажет болады.
 
@@ -515,13 +715,13 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
    - `<КЛЮЧ_ОБЪЕКТА>` — құрама жүктеу басталған объектінің толық атауы, соның ішінде оған дейінгі жолмен бірге.
    - `<ID_ЗАГРУЗКИ>` — құрама жүктеу жасау кезінде алынған жүктеу идентификаторы (`UploadId`).
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — {var(s3)} эндпоинтінің мекенжайы. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
      {/ifdef}
      {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — {var(s3)} инсталляциясыңызда қолданылатын домендік атауы бар сілтеме. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізғе хабарласыңыз.
+   - `<ENDPOINT_URL>` — {var(s3)} инсталляциясыңызда қолданылатын домендік атауы бар эндпоинт мекенжайы. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізғе хабарласыңыз.
      {/ifdef}
 
    Команда сәтті орындалғанда жауап шығармайды, ал бұрын жүктелген файл бөліктерінің барлығы жойылады.

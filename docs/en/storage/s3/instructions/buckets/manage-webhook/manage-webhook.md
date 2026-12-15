@@ -31,7 +31,7 @@ Notifications are usually delivered within seconds, but sometimes it may take a 
 1. Open the bucket settings in one of the following ways:
 
    - Click ![ ](../../../assets/more-icon.svg "inline") for the desired bucket and select **Settings**.
-   - Click the name of the desired bucket, then click the ![ ](../../../assets/settings-icon.svg "inline") button on the bucket page.
+   - Click the name of the desired bucket, then click the **Bucket settings** button on the bucket page.
 
 1. Go to the **Webhooks** tab and click the ![plus-icon](../../../assets/plus-icon.svg "inline") **Add** button.
 1. Specify the webhook parameters:
@@ -81,7 +81,7 @@ You can study the webhook exchange mechanism in {var(s3)} in detail using the [e
 1. Open the bucket settings in one of the following ways:
 
    - Click ![ ](../../../assets/more-icon.svg "inline") for the desired bucket and select **Settings**.
-   - Click the name of the desired bucket, then click the ![ ](../../../assets/settings-icon.svg "inline") button on the bucket page.
+   - Click the name of the desired bucket, then click the **Bucket settings** button on the bucket page.
 
 1. Go to the **Webhooks** tab.
 1. Click ![ ](../../../assets/more-icon.svg "inline") for the desired webhook and select ![pencil-icon](../../../assets/pencil-icon.svg "inline") **Edit hook**.
@@ -117,7 +117,7 @@ This is a group operation: if necessary, you can delete multiple webhooks by sel
 1. Open the bucket settings in one of the following ways:
 
    - Click ![ ](../../../assets/more-icon.svg "inline") for the desired bucket and select **Settings**.
-   - Click the name of the desired bucket, then click the ![ ](../../../assets/settings-icon.svg "inline") button on the bucket page.
+   - Click the name of the desired bucket, then click the **Bucket settings** button on the bucket page.
 
 1. Go to the **Webhooks** tab.
 1. Delete the webhook in one of the following ways:

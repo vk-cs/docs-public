@@ -26,7 +26,7 @@ You can view the total bucket size using AWS CLI:
 
    - `<BUCKET_NAME>` — the name of the bucket whose total size you need to view.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.

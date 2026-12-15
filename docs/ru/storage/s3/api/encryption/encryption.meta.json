@@ -8,6 +8,7 @@
   "uuid": "a94df829-5cec-42e9-b63b-a9028f10427e",
   "build": {
     "for": [
+      "public",
       "s3",
       "s3-pdf"
     ]

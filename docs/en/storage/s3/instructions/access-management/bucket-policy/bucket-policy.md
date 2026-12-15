@@ -63,7 +63,7 @@
 
    - `<BUCKET_NAME>` — the name of the bucket for which you need to retrieve the access policy configuration.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — the domain of the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — the domain of the Kazakhstan region.
@@ -97,7 +97,7 @@ Applying a new {linkto(../../../concepts/static-site-hosting#s3-concepts-static-
    - `<BUCKET_NAME>` — the name of the bucket for which you need to apply the access policy configuration.
      {ifdef(public)}
    - `<CONFIGURATION>` — the name of the access policy configuration file in JSON format.
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — the domain of the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — the domain of the Kazakhstan region.
@@ -124,7 +124,7 @@ Applying a new {linkto(../../../concepts/static-site-hosting#s3-concepts-static-
 
    - `<BUCKET_NAME>` — the name of the bucket for which you need to edit the access policy configuration.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — the domain of the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — the domain of the Kazakhstan region.
@@ -149,7 +149,7 @@ Applying a new {linkto(../../../concepts/static-site-hosting#s3-concepts-static-
    - `<BUCKET_NAME>` — the name of the bucket for which you need to apply the access policy configuration.
    - `<CONFIGURATION>` — the name of the access policy configuration file in JSON format.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — the domain of the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — the domain of the Kazakhstan region.
@@ -173,7 +173,7 @@ Applying a new {linkto(../../../concepts/static-site-hosting#s3-concepts-static-
 
    - `<BUCKET_NAME>` — the name of the bucket for which you need to delete the access policy configuration.
      {ifdef(public)}
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — the domain of the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — the domain of the Kazakhstan region.
