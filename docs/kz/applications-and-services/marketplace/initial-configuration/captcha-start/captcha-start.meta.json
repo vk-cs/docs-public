@@ -1,0 +1,18 @@
+{
+  "title": "VK Капча орнату",
+  "shortDescription": "VK Капча сервистін орнату және сервистік токенді алу",
+  "metaDescription": "VK Капча сервистін Marketplace арқылы VK Cloud-та орнатуды біліңіз: сервисті қосу, параметрлерді баптау және пошта арқылы сервистік токенді алу.",
+  "sectionTitle": "VK Капча орнату",
+  "icon": "",
+  "weight": 28,
+  "hidden": true,
+  "uuid": "",
+  "additionalUuids": [
+    "9442dea0-65cf-4689-bdaf-9a86de3debf9"
+  ],
+  "build": {
+    "for": [
+      "public"
+    ]
+  }
+}

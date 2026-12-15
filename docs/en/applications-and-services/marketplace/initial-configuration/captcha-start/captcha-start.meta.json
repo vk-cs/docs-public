@@ -1,0 +1,18 @@
+{
+  "title": "Deployment of VK Капча",
+  "shortDescription": "Deploying the VK Капча service and getting a service token",
+  "metaDescription": "Learn how to deploy the VK Капча service in VK Cloud through Marketplace: connecting the service, configuring parameters, and getting a service token by email.",
+  "sectionTitle": "Deployment of VK Капча",
+  "icon": "",
+  "weight": 28,
+  "uuid": "",
+  "hidden": true,
+  "additionalUuids": [
+    "b3f26f7e-0546-4f7f-b3dd-050817de6f7f"
+  ],
+  "build": {
+    "for": [
+      "public"
+    ]
+  }
+}

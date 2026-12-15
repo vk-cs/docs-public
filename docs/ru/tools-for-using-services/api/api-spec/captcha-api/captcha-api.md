@@ -4,11 +4,11 @@ API VK Капча позволяет создавать капча-сессию 
 
 {cut(Получение эндпоинта и сервисного токена)}
 
-1. Получите сервисный токен `service_token` для доступа к VK Капча. Для этого отправьте запрос на регистрацию в сервисе в [отдел продаж](https://cloud.vk.ru/contacts/). При необходимости укажите:
+1. Получите сервисный токен `service_token` для доступа к VK Капча. Для этого {linkto({@root}/applications-and-services/marketplace/initial-configuration/captcha-start#captcha-start)[text=разверните сервис из Marketplace]}.
 
-   {include(../../../../_includes/_captcha-get-token.md)[tags=captcha-get-token]}
+   {include(../../../../_includes/_captcha-get-token.md)}
 
-1. Используйте эндпоинт: https://api.vk.ru/method.
+1. Используйте эндпоинт: `https://api.vk.ru/method`.
 {/cut}
 
 {note:info}

@@ -6,11 +6,11 @@ The VK Капча API allows creating a captcha session and validating the token
 
 {cut(Getting the endpoint and service token)}
 
-1. Get the `service_token` service token to access VK Капча. To do this, send a service registration request to the [sales department](https://cloud.vk.ru/contacts/). If necessary, specify:
+1. Get the `service_token` service token to access VK Капча. To do this, {linkto({@root}/applications-and-services/marketplace/initial-configuration/captcha-start#captcha-start)[text=deploy the service from Marketplace]}.
 
-   {include(../../../../_includes/_captcha-get-token.md)[tags=captcha-get-token]}
+   {include(../../../../_includes/_captcha-get-token.md)}
 
-1. Use the endpoint: https://api.vk.ru/method.
+1. Use the endpoint: `https://api.vk.ru/method`.
 {/cut}
 
 {note:info}

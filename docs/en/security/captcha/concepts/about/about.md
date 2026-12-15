@@ -2,15 +2,9 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-VK Капча is a service that determines in real time whether an application user is human. The service protects key user interaction points — authorization, registration, API endpoints — from automated attacks. Such attacks include:
+{include(../../../../_includes/_captcha-about.md)[tags=captcha-about,all]}
 
-- mass registration of fake accounts;
-- brute force password attacks;
-- automated message submission via web forms;
-- content scraping;
-- application-level DDoS attacks.
-
-The service filters out bots and verifies legitimate users with minimal involvement on their part. The service infrastructure includes SDKs for web applications, iOS, and Android, as well as a backend API. Verification can be initiated either by the backend or by the application frontend.
+The VK Капча service is {linkto({@root}/applications-and-services/marketplace/initial-configuration/captcha-start#captcha-start)[text=deployed from Marketplace]} to a {var(cloud)} project. After the deployment, a message with the `service_token` service token for accessing VK Капча will be sent to the email address linked to {var(cloud)}.
 
 ## {heading(How the service works)[id=captcha-about-how-it-works]}
 

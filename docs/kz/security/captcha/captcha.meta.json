@@ -3,9 +3,9 @@
   "shortDescription": "Капча арқылы пайдаланушыларды верификациялау қызметі",
   "metaDescription": "VK Капча — капча көмегімен қосымшаны боттардан қорғау тәсілі. Веб, iOS және Android үшін SDK, көпдеңгейлі тексеру, 12 тіл.",
   "sectionTitle": "VK Капча",
-  "hidden": true,
   "icon": "",
-  "weight": 3,
+  "weight": 4,
+  "hidden": true,
   "relativeSections": [
     {
       "partialPath": "/kz/tools-for-using-services/api/api-spec/captcha-api"
