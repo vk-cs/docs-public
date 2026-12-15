@@ -13,10 +13,10 @@ Internet Explorer браузеріне қолдау көрсетілмейді.
 {/note}
 {/includetag}
 {includetag(captcha-req-ios)}
-- iOS 12-нұсқасы және одан жоғары;
+- iOS 15-нұсқасы және одан жоғары;
 - Xcode 16.2-нұсқасы және одан жоғары;
 - Swift Package Manager 5.9-нұсқасы және одан жоғары;
-- CocoaPods 1.13-нұсқасы және одан жоғары.
+- CocoaPods 1.9-нұсқасы және одан жоғары.
 {/includetag}
 {includetag(captcha-req-android)}
 - Android 5.0-нұсқасы (API 21) және одан жоғары;

@@ -6,18 +6,14 @@
 
    {tab(Swift Package Manager)}
 
-   1. Добавьте библиотеку в зависимости в файле `Package.swift`:
+   Добавьте библиотеку в зависимости в файле `Package.swift`:
 
-      ```swift
-      dependencies: \[ 
-        .package(url: "https://github.com/VKCOM/vkid-captcha-ios-sdk", .upToNextMajor(from: "<ВЕРСИЯ>"))
-      \]
-      ```
-      Здесь `<ВЕРСИЯ>` — версия VK Капча SDK для iOS Swift Package Manager (`0.1.0`)
-
-   1. [Скачайте](https://artifactory-external.vkpartner.ru/artifactory/vk-id-captcha/ios/VKCaptchaSDK-0.1.0.zip) ZIP-архив и распакуйте его.
-
-   1. Добавьте в ваш проект файл `VKCaptchaSDKResources.bundle` из архива.
+   ```swift
+   dependencies: [
+     .package(url: "https://github.com/VKCOM/vkid-captcha-ios-sdk", .upToNextMajor(from: "<ВЕРСИЯ>"))
+   ]
+   ```
+   Здесь `<ВЕРСИЯ>` — версия VK Капча SDK для iOS Swift Package Manager (`1.0.0`).
 
    {/tab}
 
@@ -26,10 +22,9 @@
    1. Добавьте библиотеку в файл `Podfile`:
 
       ```ruby
-      `source 'https://github.com/VKCOM/vkid-captcha-ios-sdk.git' `
-      `pod 'VKCaptchaSDK', '~> <ВЕРСИЯ>'`
+      pod 'VKCaptchaSDK', '~> <ВЕРСИЯ>', :source => 'https://github.com/VKCOM/vkid-captcha-ios-sdk.git'
       ```
-      Здесь `<ВЕРСИЯ>` — версия VK Капча SDK для iOS CocoaPods (`0.1.1`).
+      Здесь `<ВЕРСИЯ>` — версия VK Капча SDK для iOS CocoaPods (`1.0.0`).
 
    1. Выполните команду в директории с файлом `Podfile`:
 
@@ -43,54 +38,147 @@
 
 1. Получите от {linkto(../connect-backend#captcha-connect-backend)[text=бэкенда]} ссылку для запуска виджета капчи.
 
-1. Создайте конфигурацию капчи. Воспользуйтесь конфигурационным объектом {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-init)[text=VKCaptchaConfiguration(url:)]}.
+1. Создайте конфигурацию капчи. Воспользуйтесь конфигурационным объектом {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-init)[text=VKCaptchaConfiguration(url:theme:language:)]}.
 
-1. Отобразите капчу пользователю. Воспользуйтесь методом SDK {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-show)[text=VKCaptcha.getCaptchaViewController(completion:)]}.
+1. Запустите проверку пользователя одним из методов SDK:
 
-1. Обработайте результат прохождения капчи:
+   - Отображение видимой капчи средствами UIKit: получите контроллер методом {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-show)[text=VKCaptcha.getCaptchaViewController(completion:)]} и отобразите его средствами UIKit.
+   - Отображение видимой капчи средствами SDK: вызовите метод {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-open)[text=VKCaptcha.openCaptcha(presenter:completion:)]} и передайте ему объект показа.
+   - Невидимая капча: вызовите метод {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-invisible)[text=VKCaptcha.openInvisibleCaptcha(presenter:completion:)]}. Проверка пройдет в фоновом режиме. Если сервис оценит пользователя как подозрительного, VK Капча SDK автоматически покажет видимую капчу.
+
+1. {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-result)[text=Обработайте результат]} прохождения капчи:
 
    - Если метод вернул токен успешного прохождения капчи, отправьте его бэкенду для валидации.
    - Если пользователь закрыл капчу, бэкенду ничего не отправляется. Определите, что будет происходить во фронтенде в этом случае.
 
-Пример кода на Swift:
+Примеры кода на Swift:
+
+{tabs}
+
+{tab(Видимая капча: UIKit)}
 
 ```swift
+import UIKit
 import VKCaptchaSDK
 
-struct APIResponse: Decodable {
-   let captchaUrl: String?
-}
+final class ExampleViewController: UIViewController {
+    private var activeCaptcha: VKCaptcha?
 
-func handleCaptcha(captchaUrl: URL) {
-   let config = VKCaptchaConfiguration(url: captchaUrl) // Ссылка для запуска виджета капчи, полученная от бэкенда, содержит сессионный токен
-   let captcha = VKCaptcha(configuration: config)
+    func startCaptcha(url: URL) {
+        guard activeCaptcha == nil else { return }
 
-   let vc = captcha.getCaptchaViewController { [weak self] result in
-      switch result {
-         case .success(let token):
-            self?.repeatRequest(with: token)
-         case .failure:
-                 // Обработка закрытия капчи
-                 break
-      }
-   }
+        let captcha = VKCaptcha(configuration: VKCaptchaConfiguration(url: url))
+        activeCaptcha = captcha
 
-   present(vc, animated: true)
-}
+        let controller = captcha.getCaptchaViewController { [weak self] result in
+            self?.handleCaptchaResult(result)
+        }
+        present(controller, animated: true)
+    }
 
-func performAction() {
-   URLSession.shared.dataTask(with: url) { data, _, _ in
-   guard let data = data,
-           let response = try? JSONDecoder().decode(APIResponse.self, from: data),
-      let captchaUrlString = response.captchaUrl,
-              let captchaUrl = URL(string: captchaUrlString) else {
-         // Обработка успешного ответа без капчи
-         return
-      }
+    private func handleCaptchaResult(_ result: Result<String, Error>) {
+        activeCaptcha = nil
 
-      DispatchQueue.main.async { [weak self] in
-         self?.handleCaptcha(captchaUrl: captchaUrl)
-      }
-   }.resume()
+        switch result {
+        case .success(let token):
+            repeatRequest(withCaptchaToken: token)
+        case .failure(VKCaptchaResultError.cancel):
+            break
+        case .failure(let error):
+            print(error.localizedDescription)
+        }
+    }
+
+    private func repeatRequest(withCaptchaToken token: String) {
+        // Повторите исходный запрос к бэкенду, передав token
+    }
 }
 ```
+
+{/tab}
+
+{tab(Видимая капча: SDK)}
+
+```swift
+import UIKit
+import VKCaptchaSDK
+
+final class ExampleViewController: UIViewController {
+    private var activeCaptcha: VKCaptcha?
+
+    func startCaptcha(url: URL) {
+        guard activeCaptcha == nil else { return }
+
+        let captcha = VKCaptcha(configuration: VKCaptchaConfiguration(url: url))
+        activeCaptcha = captcha
+
+        let presenter = VKCaptchaPresenterDefault(presentingViewController: self)
+        captcha.openCaptcha(presenter: presenter) { [weak self] result in
+            self?.handleCaptchaResult(result)
+        }
+    }
+
+    private func handleCaptchaResult(_ result: Result<String, Error>) {
+        activeCaptcha = nil
+
+        switch result {
+        case .success(let token):
+            repeatRequest(withCaptchaToken: token)
+        case .failure(VKCaptchaResultError.cancel):
+            break
+        case .failure(let error):
+            print(error.localizedDescription)
+        }
+    }
+
+    private func repeatRequest(withCaptchaToken token: String) {
+        // Повторите исходный запрос к бэкенду, передав token
+    }
+}
+```
+
+{/tab}
+
+{tab(Невидимая капча)}
+
+```swift
+import UIKit
+import VKCaptchaSDK
+
+final class ExampleViewController: UIViewController {
+    private var activeCaptcha: VKCaptcha?
+
+    func startCaptcha(url: URL) {
+        guard activeCaptcha == nil else { return }
+
+        let captcha = VKCaptcha(configuration: VKCaptchaConfiguration(url: url))
+        activeCaptcha = captcha
+
+        let presenter = VKCaptchaPresenterDefault(presentingViewController: self)
+        captcha.openInvisibleCaptcha(presenter: presenter) { [weak self] result in
+            self?.handleCaptchaResult(result)
+        }
+    }
+
+    private func handleCaptchaResult(_ result: Result<String, Error>) {
+        activeCaptcha = nil
+
+        switch result {
+        case .success(let token):
+            repeatRequest(withCaptchaToken: token)
+        case .failure(VKCaptchaResultError.cancel):
+            break
+        case .failure(let error):
+            print(error.localizedDescription)
+        }
+    }
+
+    private func repeatRequest(withCaptchaToken token: String) {
+        // Повторите исходный запрос к бэкенду, передав token
+    }
+}
+```
+
+{/tab}
+
+{/tabs}

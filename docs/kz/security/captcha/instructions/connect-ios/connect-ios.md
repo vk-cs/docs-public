@@ -8,18 +8,14 @@
 
    {tab(Swift Package Manager)}
 
-   1. `Package.swift` файлында кітапхананы тәуелділіктерге қосыңыз:
+   `Package.swift` файлында кітапхананы тәуелділіктерге қосыңыз:
 
-      ```swift
-      dependencies: \[ 
-        .package(url: "https://github.com/VKCOM/vkid-captcha-ios-sdk", .upToNextMajor(from: "<ВЕРСИЯ>"))
-      \]
-      ```
-      Мұнда `<ВЕРСИЯ>` — iOS Swift Package Manager арналған VK Капча SDK нұсқасы (`0.1.0`)
-
-   1. [Жүктеп алыңыз](https://artifactory-external.vkpartner.ru/artifactory/vk-id-captcha/ios/VKCaptchaSDK-0.1.0.zip) ZIP-архивті және оны тарқатыңыз.
-
-   1. Жобаңызға архивтен `VKCaptchaSDKResources.bundle` файлын қосыңыз.
+   ```swift
+   dependencies: [
+     .package(url: "https://github.com/VKCOM/vkid-captcha-ios-sdk", .upToNextMajor(from: "<ВЕРСИЯ>"))
+   ]
+   ```
+   Мұнда `<ВЕРСИЯ>` — iOS Swift Package Manager арналған VK Капча SDK нұсқасы (`1.0.0`).
 
    {/tab}
 
@@ -28,12 +24,11 @@
    1. Кітапхананы `Podfile` файлына қосыңыз:
 
       ```ruby
-      `source 'https://github.com/VKCOM/vkid-captcha-ios-sdk.git' `
-      `pod 'VKCaptchaSDK', '~> <ВЕРСИЯ>'`
+      pod 'VKCaptchaSDK', '~> <ВЕРСИЯ>', :source => 'https://github.com/VKCOM/vkid-captcha-ios-sdk.git'
       ```
-      Мұнда `<ВЕРСИЯ>` — iOS CocoaPods арналған VK Капча SDK нұсқасы (`0.1.1`).
+      Мұнда `<ВЕРСИЯ>` — iOS CocoaPods арналған VK Капча SDK нұсқасы (`1.0.0`).
 
-   1. `Podfile` файлы орналасқан каталогта командаға орындаңыз:
+   1. `Podfile` файлы орналасқан директорияда команданы орындаңыз:
 
       ```console
       pod install --repo-update
@@ -45,54 +40,147 @@
 
 1. {linkto(../connect-backend#captcha-connect-backend)[text=Бэкендтен]} капча виджетін іске қосуға арналған сілтемені алыңыз.
 
-1. Капча конфигурациясын жасаңыз. Ол үшін {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-init)[text=VKCaptchaConfiguration(url:)]} конфигурациялық нысанын пайдаланыңыз.
+1. Капча конфигурациясын жасаңыз. Ол үшін {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-init)[text=VKCaptchaConfiguration(url:theme:language:)]} конфигурациялық нысанын пайдаланыңыз.
 
-1. Капчаны пайдаланушыға көрсетіңіз. Ол үшін SDK-ның {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-show)[text=VKCaptcha.getCaptchaViewController(completion:)]} әдісін пайдаланыңыз.
+1. Пайдаланушыны тексеруді SDK әдістерінің бірімен іске қосыңыз:
 
-1. Капчадан өту нәтижесін өңдеңіз:
+   - Көрінетін капчаны UIKit арқылы көрсету: {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-show)[text=VKCaptcha.getCaptchaViewController(completion:)]} әдісімен контроллерді алыңыз және оны UIKit арқылы көрсетіңіз.
+   - Көрінетін капчаны SDK арқылы көрсету: {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-open)[text=VKCaptcha.openCaptcha(presenter:completion:)]} әдісін шақырыңыз және оған көрсету объектісін беріңіз.
+   - Көрінбейтін капча: {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-invisible)[text=VKCaptcha.openInvisibleCaptcha(presenter:completion:)]} әдісін шақырыңыз. Тексеру фондық режимде өтеді. Егер сервис пайдаланушыны күдікті деп бағаласа, VK Капча SDK автоматты түрде көрінетін капчаны көрсетеді.
+
+1. Капчадан өту {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-result)[text=нәтижесін өңдеңіз]}:
 
    - Егер әдіс капчадан сәтті өту токенін қайтарса, оны валидациялау үшін бэкендке жіберіңіз.
    - Егер пайдаланушы капчаны жапса, бэкендке ештеңе жіберілмейді. Бұл жағдайда фронтендте не болатынын анықтаңыз.
 
-Swift тіліндегі код мысалы:
+Swift тіліндегі код мысалдары:
+
+{tabs}
+
+{tab(Көрінетін капча: UIKit)}
 
 ```swift
+import UIKit
 import VKCaptchaSDK
 
-struct APIResponse: Decodable {
-   let captchaUrl: String?
-}
+final class ExampleViewController: UIViewController {
+    private var activeCaptcha: VKCaptcha?
 
-func handleCaptcha(captchaUrl: URL) {
-   let config = VKCaptchaConfiguration(url: captchaUrl) // Бэкендтен алынған капча виджетін іске қосу сілтемесі сессиялық токенді қамтиды
-   let captcha = VKCaptcha(configuration: config)
+    func startCaptcha(url: URL) {
+        guard activeCaptcha == nil else { return }
 
-   let vc = captcha.getCaptchaViewController { [weak self] result in
-      switch result {
-         case .success(let token):
-            self?.repeatRequest(with: token)
-         case .failure:
-                 // Капчаны жабу өңдеуі
-                 break
-      }
-   }
+        let captcha = VKCaptcha(configuration: VKCaptchaConfiguration(url: url))
+        activeCaptcha = captcha
 
-   present(vc, animated: true)
-}
+        let controller = captcha.getCaptchaViewController { [weak self] result in
+            self?.handleCaptchaResult(result)
+        }
+        present(controller, animated: true)
+    }
 
-func performAction() {
-   URLSession.shared.dataTask(with: url) { data, _, _ in
-   guard let data = data,
-           let response = try? JSONDecoder().decode(APIResponse.self, from: data),
-      let captchaUrlString = response.captchaUrl,
-              let captchaUrl = URL(string: captchaUrlString) else {
-         // Капчасыз сәтті жауапты өңдеу
-         return
-      }
+    private func handleCaptchaResult(_ result: Result<String, Error>) {
+        activeCaptcha = nil
 
-      DispatchQueue.main.async { [weak self] in
-         self?.handleCaptcha(captchaUrl: captchaUrl)
-      }
-   }.resume()
+        switch result {
+        case .success(let token):
+            repeatRequest(withCaptchaToken: token)
+        case .failure(VKCaptchaResultError.cancel):
+            break
+        case .failure(let error):
+            print(error.localizedDescription)
+        }
+    }
+
+    private func repeatRequest(withCaptchaToken token: String) {
+        // Бастапқы сұрауды бэкендке token беріп қайталаңыз
+    }
 }
 ```
+
+{/tab}
+
+{tab(Көрінетін капча: SDK)}
+
+```swift
+import UIKit
+import VKCaptchaSDK
+
+final class ExampleViewController: UIViewController {
+    private var activeCaptcha: VKCaptcha?
+
+    func startCaptcha(url: URL) {
+        guard activeCaptcha == nil else { return }
+
+        let captcha = VKCaptcha(configuration: VKCaptchaConfiguration(url: url))
+        activeCaptcha = captcha
+
+        let presenter = VKCaptchaPresenterDefault(presentingViewController: self)
+        captcha.openCaptcha(presenter: presenter) { [weak self] result in
+            self?.handleCaptchaResult(result)
+        }
+    }
+
+    private func handleCaptchaResult(_ result: Result<String, Error>) {
+        activeCaptcha = nil
+
+        switch result {
+        case .success(let token):
+            repeatRequest(withCaptchaToken: token)
+        case .failure(VKCaptchaResultError.cancel):
+            break
+        case .failure(let error):
+            print(error.localizedDescription)
+        }
+    }
+
+    private func repeatRequest(withCaptchaToken token: String) {
+        // Бастапқы сұрауды бэкендке token беріп қайталаңыз
+    }
+}
+```
+
+{/tab}
+
+{tab(Көрінбейтін капча)}
+
+```swift
+import UIKit
+import VKCaptchaSDK
+
+final class ExampleViewController: UIViewController {
+    private var activeCaptcha: VKCaptcha?
+
+    func startCaptcha(url: URL) {
+        guard activeCaptcha == nil else { return }
+
+        let captcha = VKCaptcha(configuration: VKCaptchaConfiguration(url: url))
+        activeCaptcha = captcha
+
+        let presenter = VKCaptchaPresenterDefault(presentingViewController: self)
+        captcha.openInvisibleCaptcha(presenter: presenter) { [weak self] result in
+            self?.handleCaptchaResult(result)
+        }
+    }
+
+    private func handleCaptchaResult(_ result: Result<String, Error>) {
+        activeCaptcha = nil
+
+        switch result {
+        case .success(let token):
+            repeatRequest(withCaptchaToken: token)
+        case .failure(VKCaptchaResultError.cancel):
+            break
+        case .failure(let error):
+            print(error.localizedDescription)
+        }
+    }
+
+    private func repeatRequest(withCaptchaToken token: String) {
+        // Бастапқы сұрауды бэкендке token беріп қайталаңыз
+    }
+}
+```
+
+{/tab}
+
+{/tabs}

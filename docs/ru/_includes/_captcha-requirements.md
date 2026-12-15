@@ -13,10 +13,10 @@
 {/note}
 {/includetag}
 {includetag(captcha-req-ios)}
-- iOS версии 12 и выше;
+- iOS версии 15 и выше;
 - Xcode версии 16.2 и выше;
 - Swift Package Manager версии 5.9 и выше;
-- CocoaPods версии 1.13 и выше.
+- CocoaPods версии 1.9 и выше.
 {/includetag}
 {includetag(captcha-req-android)}
 - Android версии 5.0 (API 21) и выше;
