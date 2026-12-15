@@ -5,7 +5,7 @@
   "sectionTitle": "Sending a request to the model via API",
   "icon": "",
   "weight": 4,
-  "uuid": "",
+  "uuid": "418eac79-c250-40d5-8162-bf68fd5e0450",
   "build": {
     "for": [
       "public"

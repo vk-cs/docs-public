@@ -5,7 +5,7 @@
   "sectionTitle": "Encryption",
   "icon": "",
   "weight": 4,
-  "uuid": "",
+  "uuid": "26fd48b5-e904-49f4-8494-94eaccead8d5",
   "build": {
     "for": [
       "public"

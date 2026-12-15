@@ -5,7 +5,7 @@
   "sectionTitle": "Tariffication",
   "icon": "",
   "weight": 4,
-  "uuid": "",
+  "uuid": "e83f2ea2-1f21-4218-8e85-8a4d68eb4175",
   "build": {
     "for": [
       "public"

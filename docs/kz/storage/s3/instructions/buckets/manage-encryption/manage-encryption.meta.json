@@ -5,7 +5,7 @@
   "sectionTitle": "Бакет шифрлауын басқару",
   "icon": "",
   "weight": 4,
-  "uuid": "",
+  "uuid": "de6a0ccd-9307-4ad9-93aa-d9df3c4d5711",
   "build": {
     "for": [
       "public",

@@ -19465,7 +19465,7 @@
   },
   {
     "source": "/en/networks/vnet/concepts/load-balancer",
-    "destination": "/en/networks/balancing/concepts/load-balancer",
+    "destination": "/en/networks/balancing/concepts/about",
     "permanent": false,
     "locale": false
   },
@@ -34862,6 +34862,24 @@
   {
     "source": "/en/tools-for-using-services/api/api-spec/api-anycast",
     "destination": "/en/tools-for-using-services/api/api-spec/network-api/neutron-sprut-api",
+    "permanent": false,
+    "locale": false
+  },
+  {
+    "source": "/ru/security/captcha/instructions/get-token",
+    "destination": "/ru/applications-and-services/marketplace/initial-configuration/captcha-start",
+    "permanent": false,
+    "locale": false
+  },
+  {
+    "source": "/en/networks/balancing/concepts/load-balancer",
+    "destination": "/en/networks/balancing/concepts/about",
+    "permanent": false,
+    "locale": false
+  },
+  {
+    "source": "/en/security/captcha/instructions/get-token",
+    "destination": "/en/applications-and-services/marketplace/initial-configuration/captcha-start",
     "permanent": false,
     "locale": false
   }

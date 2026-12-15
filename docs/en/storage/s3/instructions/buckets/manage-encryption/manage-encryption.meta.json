@@ -5,7 +5,7 @@
   "sectionTitle": "Managing bucket encryption",
   "icon": "",
   "weight": 4,
-  "uuid": "",
+  "uuid": "5d4bf2f6-0e05-47a7-9002-76cd3a2bcc5d",
   "build": {
     "for": [
       "public",

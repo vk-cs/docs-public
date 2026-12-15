@@ -5,7 +5,7 @@
   "sectionTitle": "About service",
   "icon": "",
   "weight": 1,
-  "uuid": "",
+  "uuid": "a5250f74-478c-417a-b74e-5f8aaca21670",
   "build": {
     "for": [
       "public"

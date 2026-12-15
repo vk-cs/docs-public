@@ -5,7 +5,7 @@
   "sectionTitle": "Access management",
   "icon": "",
   "weight": 3,
-  "uuid": "",
+  "uuid": "02b88e54-455c-4bc7-87be-680c6972f4e1",
   "build": {
     "for": [
       "public"

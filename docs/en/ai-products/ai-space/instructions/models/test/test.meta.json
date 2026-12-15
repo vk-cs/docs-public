@@ -5,7 +5,7 @@
   "sectionTitle": "Testing a model",
   "icon": "",
   "weight": 2,
-  "uuid": "",
+  "uuid": "b722cfd1-e1d9-4f50-869b-89b2041fad56",
   "build": {
     "for": [
       "public"

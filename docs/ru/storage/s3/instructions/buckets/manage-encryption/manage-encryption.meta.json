@@ -5,7 +5,7 @@
   "sectionTitle": "Управление шифрованием бакета",
   "icon": "",
   "weight": 4,
-  "uuid": "",
+  "uuid": "d3afac37-9fd7-447c-9f93-53c70178ec92",
   "build": {
     "for": [
       "public",

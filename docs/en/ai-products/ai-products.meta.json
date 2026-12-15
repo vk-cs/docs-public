@@ -4,7 +4,7 @@
   "metaDescription": "Learn about VK Cloud AI products: VK AI Space provides access to generative models through an API with pay-as-you-go billing for tokens.",
   "weight": 10,
   "icon": "",
-  "uuid": "",
+  "uuid": "cc3f0d8f-8a04-4a84-834b-7585c47a0393",
   "build": {
     "for": [
       "public"

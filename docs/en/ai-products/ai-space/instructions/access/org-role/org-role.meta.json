@@ -5,7 +5,7 @@
   "sectionTitle": "Changing a user's role in the organization",
   "icon": "",
   "weight": 3,
-  "uuid": "",
+  "uuid": "cd080913-aae6-486d-85c1-8f83a028f67e",
   "build": {
     "for": [
       "public"

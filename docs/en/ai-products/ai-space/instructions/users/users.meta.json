@@ -5,7 +5,7 @@
   "sectionTitle": "Managing users",
   "icon": "",
   "weight": 3,
-  "uuid": "",
+  "uuid": "0fe02e60-58c8-406f-97a3-4557b769383e",
   "build": {
     "for": [
       "public"
