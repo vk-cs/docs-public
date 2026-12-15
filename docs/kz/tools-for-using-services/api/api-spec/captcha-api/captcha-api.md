@@ -6,11 +6,11 @@ VK Капча API пайдаланушы тексеруден өткенін р�
 
 {cut(Эндпоинт пен сервистік токенді алу)}
 
-1. VK Капчаға кіру үшін `service_token` сервистік токенін алыңыз. Ол үшін [сату бөліміне](https://cloud.vk.ru/contacts/) сервиске тіркелу сұранысын жіберіңіз. Қажет болса, көрсетіңіз:
+1. VK Капчаға кіру үшін `service_token` сервистік токенін алыңыз. Ол үшін {linkto({@root}/applications-and-services/marketplace/initial-configuration/captcha-start#captcha-start)[text=сервисті Marketplace арқылы орнатыңыз]}.
 
-   {include(../../../../_includes/_captcha-get-token.md)[tags=captcha-get-token]}
+   {include(../../../../_includes/_captcha-get-token.md)}
 
-1. Эндпоинтті пайдаланыңыз: https://api.vk.ru/method.
+1. Эндпоинтті пайдаланыңыз: `https://api.vk.ru/method`.
 {/cut}
 
 {note:info}
