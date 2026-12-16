@@ -1,35 +1,42 @@
 # {heading(Установка VK Капча SDK)[id=captcha-connect-web-install]}
 
-{tabs}
+1. (Опционально) Подключите [полифилл](https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Global_Objects/Object/values) для `Object.values` до загрузки VK Капча SDK, если при {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-render)[text=монтировании капчи]} используете параметр `hideFailureScreens` и хотите поддерживать браузеры без этого метода, например Google Chrome версий 52 и 53.
 
-{tab(npm)}
+1. Установите VK Капча SDK:
 
-```console
-npm install @vkid/captcha
-```
-{/tab}
+   {tabs}
 
-{tab(yarn)}
+   {tab(npm)}
 
-```console
-yarn add @vkid/captcha
-```
-{/tab}
+   ```console
+   npm install @vkid/captcha
+   ```
+   {/tab}
 
-{tab(pnpm)}
+   {tab(yarn)}
 
-```console
-pnpm add @vkid/captcha
-```
-{/tab}
+   ```console
+   yarn add @vkid/captcha
+   ```
+   {/tab}
 
-{tab(JS-скрипт)}
+   {tab(pnpm)}
 
-```javascript
-<script src="https://static.vk.ru/captchaSDK/loader/2/umd/index.js"></script>
-```
-После загрузки скрипта VK Капча SDK будет доступен в объекте `window.vkidCaptcha`. Здесь `vkidCaptcha` — promise-объект.
+   ```console
+   pnpm add @vkid/captcha
+   ```
+   {/tab}
 
-{/tab}
+   {tab(JS-скрипт)}
 
-{/tabs}
+   ```html
+   <script src="https://static.vk.ru/captchaSDK/loader/2/umd/index.js"></script>
+   ```
+
+   Разместите скрипт в теле страницы. После загрузки скрипта promise-объект `window.vkidCaptcha` вернет объект с классом `CaptchaWidget` и функцией `checkCaptchaError`.
+
+   После `await window.vkidCaptcha` все экспорты VK Капча SDK доступны в `window.CaptchaSDK`, включая `CaptchaPublicEvents.CHECK_FAILED` и `CaptchaCheckFailureReason`.
+
+   {/tab}
+
+   {/tabs}

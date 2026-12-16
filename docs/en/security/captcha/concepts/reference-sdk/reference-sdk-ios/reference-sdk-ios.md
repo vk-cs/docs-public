@@ -14,20 +14,17 @@ Create a `VKCaptcha` object with the `VKCaptchaConfiguration(url:theme:language:
 
 Configuration parameters:
 
-[cols="2,2,2,4", options="header", width=100%]
+[cols="3,2,5", options="header", width=100%]
 |===
 |Parameter
-|Required
 |Type
 |Description
 
-|`url`
-|![](../../../../../assets/check.svg "inline")
+|`url` (required)
 |`URL`
 |Link for launching the captcha received from the backend
 
-|`theme`
-|![](../../../../../assets/no.svg "inline")
+|`theme` (optional)
 |`CaptchaTheme`
 |Color scheme of the captcha. Possible values:
 
@@ -35,8 +32,7 @@ Configuration parameters:
 - `.dark` — dark;
 - `.system` — system (default value)
 
-|`language`
-|![](../../../../../assets/no.svg "inline")
+|`language` (optional)
 |`CaptchaLanguage?`
 |Language for localizing the captcha task. By default, the language of the current locale is used. If the VK Капча SDK does not support it, English is used. Possible values:
 
@@ -75,15 +71,13 @@ The `VKCaptcha.getCaptchaViewController(completion:)` method returns the captcha
 
 Method parameters:
 
-[cols="2,2,2,4", options="header", width=100%]
+[cols="3,2,5", options="header", width=100%]
 |===
 |Parameter
-|Required
 |Type
 |Description
 
-|`completion`
-|![](../../../../../assets/check.svg "inline")
+|`completion` (required)
 |`(Result<String, Error>) -> Void`
 |Callback function with the captcha completion result. For details, see the {linkto(#reference-sdk-ios-result)[text=%text]} section
 |===
@@ -109,20 +103,17 @@ The `VKCaptcha.openCaptcha(presenter:completion:)` method displays the captcha v
 
 Method parameters:
 
-[cols="2,2,2,4", options="header", width=100%]
+[cols="3,2,5", options="header", width=100%]
 |===
 |Parameter
-|Required
 |Type
 |Description
 
-|`presenter`
-|![](../../../../../assets/check.svg "inline")
+|`presenter` (required)
 |`VKCaptchaPresenter`
 |Object that displays and closes the captcha screen. The standard `VKCaptchaPresenterDefault` object displays the captcha modally over the passed view controller
 
-|`completion`
-|![](../../../../../assets/check.svg "inline")
+|`completion` (required)
 |`(Result<String, Error>) -> Void`
 |Callback function with the captcha completion result. For details, see the {linkto(#reference-sdk-ios-result)[text=%text]} section
 |===
@@ -154,20 +145,17 @@ Pass `VKCaptchaPresenterDefault(presentingViewController:)` with a view controll
 
 Method parameters:
 
-[cols="2,2,2,4", options="header", width=100%]
+[cols="3,2,5", options="header", width=100%]
 |===
 |Parameter
-|Required
 |Type
 |Description
 
-|`presenter`
-|![](../../../../../assets/check.svg "inline")
+|`presenter` (required)
 |`VKCaptchaPresenter`
 |Object that displays and closes the captcha screen. The standard `VKCaptchaPresenterDefault` object runs the hidden verification in the passed view controller and, if user participation is required, displays a visible captcha over it
 
-|`completion`
-|![](../../../../../assets/check.svg "inline")
+|`completion` (required)
 |`(Result<String, Error>) -> Void`
 |Callback function with the captcha completion result. For details, see the {linkto(#reference-sdk-ios-result)[text=%text]} section
 |===
@@ -248,20 +236,17 @@ The `VKCaptcha.closeCaptcha(animated:completion:)` method closes the visible cap
 
 Method parameters:
 
-[cols="2,2,2,4", options="header", width=100%]
+[cols="3,2,5", options="header", width=100%]
 |===
 |Parameter
-|Required
 |Type
 |Description
 
-|`animated`
-|![](../../../../../assets/no.svg "inline")
+|`animated` (optional)
 |`boolean`
 |Flag for the captcha closing animation. Default value is `true`
 
-|`completion`
-|![](../../../../../assets/no.svg "inline")
+|`completion` (optional)
 |`() -> Void`
 |Callback function called after the captcha is closed
 |===

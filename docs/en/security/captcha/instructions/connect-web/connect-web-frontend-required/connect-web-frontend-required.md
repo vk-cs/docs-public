@@ -10,13 +10,14 @@
 
    {tab(npm, yarn, pnpm)}
    ```typescript
-   import { CaptchaPublicEvents, CaptchaWidget } from "@vkid/captcha"; 
+   import { CaptchaPublicEvents, CaptchaWidget } from "@vkid/captcha";
    ```
    {/tab}
 
    {tab(JS script)}
    ```javascript
-   const { CaptchaPublicEvents, CaptchaWidget } = await window.vkidCaptcha; 
+   await window.vkidCaptcha;
+   const { CaptchaPublicEvents, CaptchaWidget } = window.CaptchaSDK;
    ```
    {/tab}
 
@@ -81,24 +82,26 @@
    
    {tab(Invisible captcha)}
 
-   Set the `invisible` parameter to `true`.
+   1. Set the `invisible` parameter to `true`.
 
-   Example:
-
-   ```typescript
-   await captchaWidget.render({
-      link,
-      lang: 'ru',
-      invisible: true,
-      notice: { position: 'bottom-left', draggable: true },
-   });
-   ```
+      Example:
    
-   For the invisible captcha, VK Капча SDK will display an automatic data processing notification to the user. 
+      ```typescript
+      await captchaWidget.render({
+         link,
+         lang: 'ru',
+         invisible: true,
+         notice: { position: 'bottom-left', draggable: true },
+      });
+      ```
 
-   {note:warn}
-   If you have hidden the VK Капча SDK notification, add your own notification for the user.
-   {/note}
+      For the invisible captcha, VK Капча SDK will display an automatic data processing notification to the user.
+
+      {note:warn}
+      If you have hidden the VK Капча SDK notification, add your own notification for the user.
+      {/note}
+
+   1. (Optional) To show the user your own message instead of the standard popup window when the background check is unsuccessful, add the `hideFailureScreens` parameter with the `true` value to the {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-render)[text=captchaWidget.render()]} call. Then, when the check is unsuccessful, the promise object of the {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-execute)[text=captchaWidget.execute()]} method will be rejected with a reason code, and VK Капча SDK will send the same code in the `captcha: check failed` event. If the service requests a visible task, it will open as usual.
 
    {/tab}
 
@@ -141,12 +144,13 @@
 
 1. Call the SDK method {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-execute)[text=captchaWidget.execute()]} on the target action.
 
-   The method will return a promise object with the captcha completion result: a successful captcha completion token if the user passed the captcha, or an error.
+   The method will return a promise object with the captcha completion result: a successful captcha completion token or an error. Wait for the result using `await` in a `try` block.
 
 1. Process the captcha completion result:
 
    - If the promise object contains a successful captcha completion token, send it to the backend for validation.
-   - Determine what will happen in the frontend if the promise object returns an error. Error codes are described in the article {linkto(../../../concepts/reference-sdk/reference-sdk-web#captcha-concepts-reference-sdk-web)[text=%text]}.
+   - If the promise object is rejected, `await` will throw an error. Handle it. Error codes are described in the article {linkto(../../../concepts/reference-sdk/reference-sdk-web#captcha-concepts-reference-sdk-web)[text=%text]}.
+   - (Optional) {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-hide-failure-screens)[text=Handle an unsuccessful invisible captcha check]}, if you specified the `hideFailureScreens` parameter with the `true` value in the `captchaWidget.render()` method.
 
 1. (Optional) For a single-page application (SPA, Single Page Application), where screens change without reloading the page, use the SDK method {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-destroy)[text=captchaWidget.destroy()]} to remove the previous captcha from the page.
 
@@ -177,9 +181,25 @@ await captchaWidget.render({
 });
 
 // Target action
+let submitting = false;
+
 async function onSubmit({ login, password }: Credentials) {
-   const captchaToken = await captchaWidget.execute();
-   await api.post('/api/login', { login, password, captchaToken });
+   if (submitting) {
+      return;
+   }
+   submitting = true;
+   try {
+      let captchaToken: string;
+      try {
+         captchaToken = await captchaWidget.execute();
+      } catch (reason) {
+         showCaptchaError(reason);
+         return;
+      }
+      await api.post('/api/login', { login, password, captchaToken });
+   } finally {
+      submitting = false;
+   }
 }
 ```
 
@@ -196,7 +216,7 @@ const captchaWidget = new CaptchaWidget();
 captchaWidget.on(CaptchaPublicEvents.SUCCESS, () => setCanSubmit(true));
 captchaWidget.on(CaptchaPublicEvents.TOKEN_EXPIRED, onTokenExpired);
 
-// Mounting — once per page load
+// Only one captcha works on the page. Before the next mounting, call captchaWidget.destroy().
 const { link } = await api.post('/api/captcha/session');
 await captchaWidget.render({
    link,
@@ -205,9 +225,25 @@ await captchaWidget.render({
 });
 
 // Target action
+let submitting = false;
+
 async function onSubmit({ login, password }: Credentials) {
-   const captchaToken = await captchaWidget.execute();
-   await api.post('/api/login', { login, password, captchaToken });
+   if (submitting) {
+      return;
+   }
+   submitting = true;
+   try {
+      let captchaToken: string;
+      try {
+         captchaToken = await captchaWidget.execute();
+      } catch (reason) {
+         showCaptchaError(reason);
+         return;
+      }
+      await api.post('/api/login', { login, password, captchaToken });
+   } finally {
+      submitting = false;
+   }
 }
 ```
 
@@ -224,7 +260,7 @@ const captchaWidget = new CaptchaWidget();
 captchaWidget.on(CaptchaPublicEvents.SUCCESS, onSuccess);
 captchaWidget.on(CaptchaPublicEvents.TOKEN_EXPIRED, onTokenExpired);
 
-// Mounting — once per page load
+// Only one captcha works on the page. Before the next mounting, call captchaWidget.destroy().
 const { link } = await api.post('/api/captcha/session');
 await captchaWidget.render({
    link,
@@ -232,12 +268,30 @@ await captchaWidget.render({
 });
 
 // Target action
+let submitting = false;
+
 async function onSubmit({ login, password }: Credentials) {
-   const captchaToken = await captchaWidget.execute();
-   await api.post('/api/login', { login, password, captchaToken });
+   if (submitting) {
+      return;
+   }
+   submitting = true;
+   try {
+      let captchaToken: string;
+      try {
+         captchaToken = await captchaWidget.execute();
+      } catch (reason) {
+         showCaptchaError(reason);
+         return;
+      }
+      await api.post('/api/login', { login, password, captchaToken });
+   } finally {
+      submitting = false;
+   }
 }
 ```
 
 {/tab}
 
 {/tabs}
+
+Here, `showCaptchaError(reason)` is a function of your application that shows the user an error message about the check. While the captcha check or sending data to the backend is in progress, `onSubmit` skips repeated calls.

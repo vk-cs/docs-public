@@ -12,20 +12,17 @@
 
 Әдіс параметрлері:
 
-[cols="2,2,2,4", options="header", width=100%]
+[cols="3,2,5", options="header", width=100%]
 |===
 |Параметр
-|Міндетті
 |Түрі
 |Сипаттамасы
 
-|`domain`
-|![](../../../../../assets/check.svg "inline")
+|`domain` (міндетті)
 |`string`
 |Капчадан өткеннен кейін токен алу үшін домен. `redirectUri`-де көрсетілген доменге сәйкес болуы тиіс
 
-|`redirectUri`
-|![](../../../../../assets/check.svg "inline")
+|`redirectUri` (міндетті)
 |`string`
 |Қосымшаңыздың фронтендінде капча виджетін іске қосуға арналған сілтеме, {linkto(../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]} әдісінің жауабындағы `link` параметрінде алынған. Сеанс токенін және метадеректерді қамтиды:
 
@@ -33,8 +30,7 @@
 - `session_token` — сеанс токені;
 - `variant` — капчаның көрсетілу түрі (`block` немесе `popup`)
 
-|`listener`
-|![](../../../../../assets/check.svg "inline")
+|`listener` (міндетті)
 |`VKCaptchaResultListener`
 |Кері байланыс функциясы (callback), капчадан өту аяқталғаннан кейін шақырылады
 
@@ -68,7 +64,7 @@ interface VKCaptchaResultListener {
                 // Қатені немесе капчаны жабуды өңдеу
             }
         }
-    }    
+    }
 }
 ```
 

@@ -10,13 +10,14 @@
 
    {tab(npm, yarn, pnpm)}
    ```typescript
-   import { CaptchaPublicEvents, CaptchaWidget } from "@vkid/captcha"; 
+   import { CaptchaPublicEvents, CaptchaWidget } from "@vkid/captcha";
    ```
    {/tab}
 
    {tab(JS-скрипт)}
    ```javascript
-   const { CaptchaPublicEvents, CaptchaWidget } = await window.vkidCaptcha; 
+   await window.vkidCaptcha;
+   const { CaptchaPublicEvents, CaptchaWidget } = window.CaptchaSDK;
    ```
    {/tab}
 
@@ -78,27 +79,29 @@
 1. Капчаны бетке монтаждаңыз. SDK әдісі {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-render)[text=captchaWidget.render()]} қолданыңыз.
 
    {tabs}
-
+   
    {tab(Көрінбейтін капча)}
 
-   `invisible` параметрінде `true` мәнін көрсетіңіз.
+   1. `invisible` параметрінде `true` мәнін көрсетіңіз.
 
-   Мысал:
+      Мысал:
+   
+      ```typescript
+      await captchaWidget.render({
+         link,
+         lang: 'ru',
+         invisible: true,
+         notice: { position: 'bottom-left', draggable: true },
+      });
+      ```
 
-   ```typescript
-   await captchaWidget.render({
-      link,
-      lang: 'ru',
-      invisible: true,
-      notice: { position: 'bottom-left', draggable: true },
-   });
-   ```
+      Көрінбейтін капча үшін VK Капча SDK пайдаланушыға деректерді өңдеу туралы автоматты хабарлама көрсетеді.
 
-   Көрінбейтін капча үшін VK Капча SDK пайдаланушыға деректерді өңдеу туралы автоматты хабарлама көрсетеді.
+      {note:warn}
+      Егер VK Капча SDK хабарламасын жасырсаңыз, пайдаланушыға өз хабарламаңызды қосыңыз.
+      {/note}
 
-   {note:warn}
-   Егер VK Капча SDK хабарламасын жасырсаңыз, пайдаланушыға өз хабарламаңызды қосыңыз.
-   {/note}
+   1. (Қалауыңыз бойынша) Фондық тексеру сәтсіз аяқталғанда пайдаланушыға стандартты қалқымалы терезенің орнына өз хабарламаңызды көрсету үшін {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-render)[text=captchaWidget.render()]} шақыруына `hideFailureScreens` параметрін `true` мәнімен қосыңыз. Сонда тексеру сәтсіз аяқталғанда {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-execute)[text=captchaWidget.execute()]} әдісінің promise-объектісі себеп кодымен қабылданбайды, ал VK Капча SDK сол кодты `captcha: check failed` оқиғасында жібереді. Сервис көрінетін тапсырма сұраса, ол әдеттегідей ашылады.
 
    {/tab}
 
@@ -141,12 +144,13 @@
 
 1. Мақсатты әрекетте SDK әдісі {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-execute)[text=captchaWidget.execute()]} шақырыңыз.
 
-   Әдіс капчадан өту нәтижесі бар promise-объектіні қайтарады: пайдаланушы капчадан өтсе — капчаны сәтті өту токенін, әйтпесе — қатені.
+   Әдіс капчадан өту нәтижесі бар promise-объектіні қайтарады: капчаны сәтті өту токенін немесе қатені. Нәтижені `try` блогында `await` арқылы күтіңіз.
 
 1. Капчадан өту нәтижесін өңдеңіз:
 
    - Егер promise-объектіде капчаны сәтті өту токені болса, оны валидациялау үшін бэкендке жіберіңіз.
-   - Promise-объекті қате қайтарған жағдайда фронтендте не болатынын анықтаңыз. Қате коддары {linkto(../../../concepts/reference-sdk/reference-sdk-web#captcha-concepts-reference-sdk-web)[text=%text]} мақаласында сипатталған.
+   - Promise-объекті қабылданбаса, `await` қате қайтарады. Оны өңдеңіз. Қате кодтары {linkto(../../../concepts/reference-sdk/reference-sdk-web#captcha-concepts-reference-sdk-web)[text=%text]} мақаласында сипатталған.
+   - (Қалауыңыз бойынша) {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-hide-failure-screens)[text=Көрінбейтін капчаның сәтсіз тексеруін өңдеңіз]}, егер `captchaWidget.render()` әдісінде `hideFailureScreens` параметрін `true` мәнімен көрсетсеңіз.
 
 1. (Қалауыңыз бойынша) Бет қайта жүктелмей экрандар ауысатын бір беттік қосымша (SPA, Single Page Application) үшін алдыңғы капчаны беттен алу үшін SDK әдісі {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-destroy)[text=captchaWidget.destroy()]} қолданыңыз.
 
@@ -177,9 +181,25 @@ await captchaWidget.render({
 });
 
 // Мақсатты әрекет
+let submitting = false;
+
 async function onSubmit({ login, password }: Credentials) {
-   const captchaToken = await captchaWidget.execute();
-   await api.post('/api/login', { login, password, captchaToken });
+   if (submitting) {
+      return;
+   }
+   submitting = true;
+   try {
+      let captchaToken: string;
+      try {
+         captchaToken = await captchaWidget.execute();
+      } catch (reason) {
+         showCaptchaError(reason);
+         return;
+      }
+      await api.post('/api/login', { login, password, captchaToken });
+   } finally {
+      submitting = false;
+   }
 }
 ```
 
@@ -196,7 +216,7 @@ const captchaWidget = new CaptchaWidget();
 captchaWidget.on(CaptchaPublicEvents.SUCCESS, () => setCanSubmit(true));
 captchaWidget.on(CaptchaPublicEvents.TOKEN_EXPIRED, onTokenExpired);
 
-// Монтаж — бет жүктелгенде бір рет
+// Бетте бір капча жұмыс істейді. Келесі монтаждан алдын captchaWidget.destroy() әдісін шақырыңыз.
 const { link } = await api.post('/api/captcha/session');
 await captchaWidget.render({
    link,
@@ -205,9 +225,25 @@ await captchaWidget.render({
 });
 
 // Мақсатты әрекет
+let submitting = false;
+
 async function onSubmit({ login, password }: Credentials) {
-   const captchaToken = await captchaWidget.execute();
-   await api.post('/api/login', { login, password, captchaToken });
+   if (submitting) {
+      return;
+   }
+   submitting = true;
+   try {
+      let captchaToken: string;
+      try {
+         captchaToken = await captchaWidget.execute();
+      } catch (reason) {
+         showCaptchaError(reason);
+         return;
+      }
+      await api.post('/api/login', { login, password, captchaToken });
+   } finally {
+      submitting = false;
+   }
 }
 ```
 
@@ -224,7 +260,7 @@ const captchaWidget = new CaptchaWidget();
 captchaWidget.on(CaptchaPublicEvents.SUCCESS, onSuccess);
 captchaWidget.on(CaptchaPublicEvents.TOKEN_EXPIRED, onTokenExpired);
 
-// Монтаж — бет жүктелгенде бір рет
+// Бетте бір капча жұмыс істейді. Келесі монтаждан алдын captchaWidget.destroy() әдісін шақырыңыз.
 const { link } = await api.post('/api/captcha/session');
 await captchaWidget.render({
    link,
@@ -232,12 +268,30 @@ await captchaWidget.render({
 });
 
 // Мақсатты әрекет
+let submitting = false;
+
 async function onSubmit({ login, password }: Credentials) {
-   const captchaToken = await captchaWidget.execute();
-   await api.post('/api/login', { login, password, captchaToken });
+   if (submitting) {
+      return;
+   }
+   submitting = true;
+   try {
+      let captchaToken: string;
+      try {
+         captchaToken = await captchaWidget.execute();
+      } catch (reason) {
+         showCaptchaError(reason);
+         return;
+      }
+      await api.post('/api/login', { login, password, captchaToken });
+   } finally {
+      submitting = false;
+   }
 }
 ```
 
 {/tab}
 
 {/tabs}
+
+Мұнда `showCaptchaError(reason)` — тексеру қатесі туралы хабарламаны пайдаланушыға көрсететін қосымшаңыздың функциясы. Капча тексеріліп жатқанда немесе деректер бэкендке жіберіліп жатқанда `onSubmit` қайта шақыруларды өткізіп жібереді.

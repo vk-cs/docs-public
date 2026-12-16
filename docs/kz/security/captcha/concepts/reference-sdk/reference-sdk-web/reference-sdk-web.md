@@ -8,7 +8,7 @@
 
 ## {heading(Капчаны орнату)[id=reference-sdk-web-render]}
 
-`captchaWidget.render()` әдісі капчаны бетке орнатады және капча қызметін іске қосады. Әдіс беттің әр жүктелуінде бір рет шақырылады.
+`captchaWidget.render()` әдісі капчаны бетке орнатады және капча қызметін іске қосады. Орнату әлі жалғасып жатқанда немесе капча орнатылып қойғанда әдісті қайта шақыру `already_initialized` қатесімен қабылданбайды. Келесі орнатудан алдын {linkto(#reference-sdk-web-destroy)[text=captchaWidget.destroy()]} әдісін шақырыңыз.
 
 Әдісті шақыру мысалы:
 
@@ -22,15 +22,13 @@ await captchaWidget.render({
 
 Әдіс параметрлері:
 
-[cols="2,2,2,4", options="header", width=100%]
+[cols="3,2,5", options="header", width=100%]
 |===
 |Параметр
-|Міндетті
 |Түрі
 |Сипаттамасы
 
-|`link`
-|![](../../../../../assets/check.svg "inline")
+|`link` (міндетті)
 |`string`
 |Капча виджетін іске қосуға арналған сілтеме, {linkto(../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]} әдісінің жауабындағы `link` параметрінде алынған. Сессиялық токен мен метадеректерді қамтиды:
 
@@ -38,23 +36,29 @@ await captchaWidget.render({
 - `session_token` — сессиялық токен;
 - `variant` — капчаның көрсетілу түрі (`block` немесе `popup`)
 
-|`invisible`
-|![](../../../../../assets/no.svg "inline")
+|`invisible` (міндетті емес)
 |`boolean`
 |{linkto(../../about#captcha-about-types)[text=көрінбейтін капча]} белгісі. Мүмкін мәндер:
 
-- `true` — көрінбейтін капча, тексеру фондық режимде жүреді және `captchaWidget.execute()` әдісімен іске қосылады;
+- `true` — көрінбейтін капча, тексеру фондық режимде жүреді және {linkto(#reference-sdk-web-execute)[text=captchaWidget.execute()]} әдісімен іске қосылады;
 - `false` — көрінетін капча
 
-|`container`
-|![](../../../../../assets/no.svg "inline")
+|`hideFailureScreens` (міндетті емес)
+|`boolean`
+|Көрінбейтін капчаның тексеруі сәтсіз аяқталғанда қате туралы хабарламасы бар стандартты қалқымалы терезені жасыру белгісі. Параметр тек `invisible: true`мен бірге жұмыс істейді. Мүмкін мәндер:
+
+- `true` — тексеру сәтсіз аяқталғанда терезе көрсетілмейді, ал себеп коды {linkto(#reference-sdk-web-execute)[text=captchaWidget.execute()]} әдісінің promise-объектісінің қабылданбауында және `captcha: check failed` оқиғасының `reason` өрісінде келеді;
+- `false` — тексеру сәтсіз аяқталғанда пайдаланушыға қате туралы хабарламасы бар стандартты қалқымалы терезе көрсетіледі (әдепкі мән).
+
+Параметр VK Капча SDK-да 2.1.0 нұсқасынан бастап қолжетімді. Толығырақ — {linkto(#reference-sdk-web-hide-failure-screens)[text=%text]} бөлімінде
+
+|`container` (міндетті емес)
 |`HTMLElement` \| `string`
 |Капча ендірілетін HTML-элемент немесе CSS-селектор. Көрсетілмесе, капча {linkto(#reference-sdk-web-execute)[text=captchaWidget.execute()]} әдісі арқылы беттің үстінде қалқымалы терезеде көрсетіледі.
 
 Егер CSS-селектор элементтерді таппаса, ендірілген капчаның орнына қалқымалы терезе көрсетіледі. Бұл қате емес
 
-|`lang`
-|![](../../../../../assets/no.svg "inline")
+|`lang` (міндетті емес)
 |`string`
 |Капча тапсырмасының және деректерді өңдеу туралы хабарламаның локализация тілі. Көрсетілмесе, браузер тілі қолданылады. Егер браузер тілі қызметке белгісіз болса, тапсырма тілі серверде анықталады, ал хабарлама орыс тілінде көрсетіледі. Мүмкін мәндер:
 
@@ -71,8 +75,7 @@ await captchaWidget.render({
 - `uz` — өзбекше;
 - `zh` — қытайша
 
-|`scheme`
-|![](../../../../../assets/no.svg "inline")
+|`scheme` (міндетті емес)
 |`string`
 |Капча виджетінің түс схемасы. Мүмкін мәндер:
 
@@ -81,13 +84,11 @@ await captchaWidget.render({
 
 Әдепкі бойынша капча интеграцияланған беттің немесе қосымшаның түс схемасына сәйкес келеді
 
-|`notice`
-|![](../../../../../assets/no.svg "inline")
+|`notice` (міндетті емес)
 |`object`
 |Деректерді өңдеу туралы хабарлама параметрлері. Хабарлама тек `invisible: true` кезінде көрсетіледі. Хабарламадағы мәтінді мен сілтемені өзгертуге болмайды, себебі бұл заңды хабарлама
 
-|`notice`.`position`
-|![](../../../../../assets/no.svg "inline")
+|`notice`.`position` (міндетті емес)
 |`string`
 |Хабарлама көрсетілетін беттің бұрышы. Мүмкін мәндер:
 
@@ -96,8 +97,7 @@ await captchaWidget.render({
 - `top-right` — жоғарғы оң жақ;
 - `top-left` — жоғарғы сол жақ
 
-|`notice`.`hidden`
-|![](../../../../../assets/no.svg "inline")
+|`notice`.`hidden` (міндетті емес)
 |`boolean`
 |Хабарламаны жасыру белгісі. Мүмкін мәндер:
 
@@ -105,16 +105,14 @@ await captchaWidget.render({
 - `false` — хабарлама көрсетіледі (әдепкі).
 Егер деректерді өңдеу туралы хабарлама жасырылған болса, өз хабарламаңызды қосыңыз
 
-|`notice`.`draggable`
-|![](../../../../../assets/no.svg "inline")
+|`notice`.`draggable` (міндетті емес)
 |`boolean`
 |Хабарламаны экран жиегі бойымен жылжыту белгісі. Таңдалған орын осы доменде сақталады. Мүмкін мәндер:
 
 - `true` — жылжытуға рұқсат етілген;
 - `false` — жылжытуға тыйым салынған (әдепкі)
 
-|`slowLoadAfter`
-|![](../../../../../assets/no.svg "inline")
+|`slowLoadAfter` (міндетті емес)
 |`number`
 |Капча виджеті әлі жүктелмеген оқиға жіберілетін уақыт, миллисекундпен. Әдепкі мәні — `10000`. Осы уақыт өткеннен кейін VK Капча SDK `captcha: load slow` оқиғасын жібереді. Оқиғаны жіберу капчаның жүктелуін тоқтатпайды
 |===
@@ -130,26 +128,26 @@ promise reject <ҚАТЕЛІК>
 
 [cols="3,7", options="header", width=100%]
 |===
-|Код 
+|Код
 |Себебі
 
-|`invalid_link` 
+|`invalid_link`
 |Капча виджетін іске қосу сілтемесінің қатесі
 
-|`mount_failed` 
+|`mount_failed`
 |Капчаны бетке орнату мүмкін болмады
 
-|`already_initialized` 
-|`captchaWidget.render()` әдісі бұрыннан шақырылған
+|`already_initialized`
+|Осы виджет данасында капчаны орнату әлі жалғасып жатыр немесе капча орнатылып қойған. Әдісті қайта шақырар алдын {linkto(#reference-sdk-web-close)[text=captchaWidget.close()]} әдісінен кейін {linkto(#reference-sdk-web-destroy)[text=captchaWidget.destroy()]} әдісін шақырыңыз
 
-|`failed` 
+|`failed`
 |Капча қызметі қате туралы хабарлады
 
-|`close` 
+|`close`
 |Пайдаланушы капчаны жапқан
 
-|`destroyed` 
-|Капча `captchaWidget.destroy()` әдісімен беттен алынған
+|`destroyed`
+|Капча {linkto(#reference-sdk-web-destroy)[text=captchaWidget.destroy()]} әдісімен беттен алынған
 |===
 
 ## {heading(Пайдаланушыны тексеруді іске қосу)[id=reference-sdk-web-execute]}
@@ -160,9 +158,14 @@ promise reject <ҚАТЕЛІК>
 - егер {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} әдісінде көрсетілген болса, капчасы бар қалқымалы терезені көрсетеді;
 - бэкендке беру үшін капчаны сәтті өткен токенін қайтарады.
 
-Әдіс орнатылған әр капча-сессияға бір рет шақырылады. Әдетте ол пайдаланушының мақсатты әрекетіне, мысалы, форманы жіберуға жауап ретінде іске қосылады, біреу оны капчаны бастаған бэкендтің жауабы бойынша да шақыруға болады.
+Әдетте ол пайдаланушының мақсатты әрекетіне, мысалы, форманы жіберуге жауап ретінде іске қосылады, сонымен қатар оны капчаны бастаған бэкендтің жауабы бойынша да шақыруға болады.
 
-Капча-сессия алғашқы тексеруде жұмсалады: сәтті тексеруден кейін әдісті қайта шақыру `already_checked` қатесімен қабылданбайды. Сол жүктелуде келесі тексеруді бастау үшін капчаны {linkto(#reference-sdk-web-destroy)[text=captchaWidget.destroy()]} әдісімен алып тастаңыз және оны {linkto(../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]} әдісінің жауабындағы жаңа сілтемемен {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} әдісімен қайта орнатыңыз.
+Сәтті тексеруден кейін әдісті қайта шақыру `already_checked` қатесімен қабылданбайды. Сол жүктелуде келесі тексеруді бастау үшін:
+
+- {linkto(#reference-sdk-web-destroy)[text=captchaWidget.destroy()]} әдісін шақырыңыз;
+- капчаны {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} әдісімен қайтадан орнатыңыз, ол үшін {linkto(../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]} әдісінің жауабындағы жаңа сілтемені қолданыңыз.
+
+Терезесі жасырылған көрінбейтін капчаның сәтсіз тексеруін өңдеу тәртібі {linkto(#reference-sdk-web-hide-failure-screens)[text=%text]} бөлімінде сипатталған.
 
 Әдісті шақыру мысалы:
 
@@ -172,15 +175,13 @@ const successToken = await captchaWidget.execute();
 
 `captchaWidget.execute()` әдісінің параметрлері:
 
-[cols="2,2,2,4", options="header", width=100%]
+[cols="3,2,5", options="header", width=100%]
 |===
 |Параметр
-|Міндетті
 |Түрі
 |Сипаттамасы
 
-|`timeout`
-|![](../../../../../assets/no.svg "inline")
+|`timeout` (міндетті емес)
 |`number`
 |Капча қызметінің жауабын күту уақыты, миллисекундпен. Әдепкі мәні — `10000`.
 
@@ -210,29 +211,44 @@ promise reject <ҚАТЕЛІК>
 |Код
 |Себебі
 
-|`not_initialized` 
-|`captchaWidget.render()` әдісі шақырылмаған немесе қатемен аяқталған 
+|`not_initialized`
+|{linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} әдісі шақырылмаған немесе қатемен аяқталған
 
-|`not_passed` 
+|`not_passed`
 |Пайдаланушы капчамен өзара әрекеттеспеген
 
-|`timeout` 
-|Тексеруге жауап белгіленген уақытта келмеген 
+|`timeout`
+|Тексеруге жауап белгіленген уақытта келмеген
 
-|`token_expired` 
+|`token_expired`
 |Токеннің қолданылу мерзімі аяқталған
 
-|`failed` 
+|`failed`
 |Тексеру сәтсіз өткен немесе капча виджетінің қатесі
 
-|`already_checked` 
+|`limit_reached`
+|Көрінбейтін капчаның фондық тексеруі сәтсіз аяқталды: әрекеттер санының шегіне жетілді.
+
+Код {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} әдісінде `hideFailureScreens` параметрі қосулы болғанда ғана қайтарылады. Толығырақ — {linkto(#reference-sdk-web-hide-failure-screens)[text=%text]} бөлімінде
+
+|`server_error`
+|Көрінбейтін капчаның фондық тексеруі сәтсіз аяқталды: капча қызметі тексеруді орындау кезінде қате қайтарды.
+
+Код {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} әдісінде `hideFailureScreens` параметрі қосулы болғанда ғана қайтарылады. Толығырақ — {linkto(#reference-sdk-web-hide-failure-screens)[text=%text]} бөлімінде
+
+|`blocked`
+|Көрінбейтін капчаның фондық тексеруі сәтсіз аяқталды: сервис пайдаланушыны адам деп танымады және көрінетін тапсырманы ұсынбады.
+
+Код {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} әдісінде `hideFailureScreens` параметрі қосулы болғанда ғана қайтарылады. Толығырақ — {linkto(#reference-sdk-web-hide-failure-screens)[text=%text]} бөлімінде
+
+|`already_checked`
 |Тексеру бұрыннан өтілген
 
-|`close` 
+|`close`
 |Пайдаланушы капчаны жапқан
 
-|`destroyed` 
-|Капча `captchaWidget.destroy()` әдісімен беттен алынған
+|`destroyed`
+|Капча {linkto(#reference-sdk-web-destroy)[text=captchaWidget.destroy()]} әдісімен беттен алынған
 |===
 
 ## {heading(Оқиғаларға жазылу)[id=reference-sdk-web-events-on]}
@@ -251,33 +267,37 @@ captchaWidget.on(CaptchaPublicEvents.SUCCESS, () => setCanSubmit(true));
 
 [cols="3,2,5", options="header", width=100%]
 |===
-|Оқиға 
-|Деректер 
-|Қашан жіберіледі 
+|Оқиға
+|Деректер
+|Қашан жіберіледі
 
-|`captcha: success` 
-|`{ token }` 
+|`captcha: success`
+|`{ token }`
 |Тексеру өтілді. Ендірілген құсбелгіде — жалауша басылған сәтте
 
-|`captcha: challenge visible` 
+|`captcha: challenge visible`
 |![](../../../../../assets/no.svg "inline")
-|Көрінбейтін тексеру көрінетін тапсырмаға айналды 
+|Көрінбейтін тексеру көрінетін тапсырмаға айналды
 
-|`captcha: challenge hidden` 
+|`captcha: challenge hidden`
 |![](../../../../../assets/no.svg "inline")
-|Көрінетін тапсырма жиналды 
+|Көрінетін тапсырма жиналды
 
-|`captcha: token expired` 
-|![](../../../../../assets/no.svg "inline") 
-|Токеннің қолданылу мерзімі аяқталды, оны бэкендке жіберу енді мағынасыз 
+|`captcha: check failed`
+|`{ reason }`
+|Көрінбейтін капчаның фондық тексеруі сәтсіз аяқталды, ал қате туралы хабарламасы бар стандартты қалқымалы терезе көрсетілмейді. Оқиға {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} әдісінде `hideFailureScreens` параметрі қосулы болғанда ғана жіберіледі. `reason` өрісінде {linkto(#reference-sdk-web-execute)[text=captchaWidget.execute()]} әдісінің promise-объектісі қабылданбаған сол код келеді
 
-|`captcha: load slow` 
-|`{ slowLoadAfter }` 
-|Капча қосымшасының жүктелуі `captchaWidget.render()` әдісінде көрсетілген `slowLoadAfter` шегінен ұзаққа созылып жатыр. Бұл қате емес, капча жүктелуін жалғастырады
+|`captcha: token expired`
+|![](../../../../../assets/no.svg "inline")
+|Токеннің қолданылу мерзімі аяқталды, оны бэкендке жіберу енді мағынасыз
+
+|`captcha: load slow`
+|`{ slowLoadAfter }`
+|Капча виджетінің жүктелуі {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} әдісінде көрсетілген `slowLoadAfter` шегінен ұзаққа созылып жатыр. Бұл қате емес, капча жүктелуін жалғастырады
 |===
 
 {note:warn}
-Оқиғаларға `captchaWidget.render()` әдісін шақырар алдында жазылыңыз, әйтпесе ерте оқиғалар жоғалады.
+Оқиғаларға {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} әдісін шақырар алдында жазылыңыз, әйтпесе ерте оқиғалар жоғалады.
 {/note}
 
 Ескірген {linkto(#reference-sdk-web-show)[text=captchaWidget.show()]} әдісін қолданғанда оқиғалар жіберілмейді. Нәтиже тек әдістің promise-объектісі арқылы келеді.
@@ -297,6 +317,173 @@ captchaWidget.off(CaptchaPublicEvents.SUCCESS, onSuccess);
 {note:warn}
 {linkto(#reference-sdk-web-events-on)[text=captchaWidget.on()]} әдісінде берген сол өңдеу функциясын беріңіз. Онсыз жазылудан бас тарту орындалмайды.
 {/note}
+
+## {heading(Көрінбейтін капчаның сәтсіз тексеруін өңдеу)[id=reference-sdk-web-hide-failure-screens]}
+
+Әдепкі бойынша көрінбейтін капчаның фондық тексеруі сәтсіз аяқталғанда пайдаланушыға қате туралы хабарламасы бар стандартты қалқымалы терезе көрсетіледі. Оның орнына өз хабарламаңызды көрсету немесе өңдеудің өз сценарийін қолдану үшін `hideFailureScreens` параметрін {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} әдісінде `invisible: true`мен бірге қосыңыз.
+
+Параметр қосулы кезде стандартты қалқымалы терезе төмендегі кестеде келтірілген үш жағдайда жасырылады. Сервис көрінетін тапсырма сұраса, терезе жасырылмайды. Терезе жасырылғанда {linkto(#reference-sdk-web-execute)[text=captchaWidget.execute()]} әдісінің promise-объектісі жол кодымен қабылданбайды, ал VK Капча SDK `captcha: check failed` оқиғасын `reason` өрісінде сол кодпен жібереді.
+
+Қате кодтары:
+
+[cols="3,7", options="header", width=100%]
+|===
+|Код
+|Себебі
+
+|`limit_reached`
+|Әрекеттер санының шегіне жетілді
+
+|`server_error`
+|Капча қызметі тексеруді орындау кезінде қате қайтарды
+
+|`blocked`
+|Сервис пайдаланушыны адам деп танымады және көрінетін тапсырманы ұсынбады
+|===
+
+TypeScript-те жол кодтарының орнына `CaptchaCheckFailureReason` санауын (enum), ал оқиға атауының орнына `CaptchaPublicEvents.CHECK_FAILED` тұрақтысын қолдануға болады.
+
+Тексеру өтілсе, {linkto(#reference-sdk-web-execute)[text=captchaWidget.execute()]} әдісі токен қайтарады. Сервис көрінетін тапсырма сұраса, VK Капча SDK оны ашады және дерексіз `captcha: challenge visible` оқиғасын жібереді, ал promise-объекті тапсырма нәтижесін күтуді жалғастырады. Параметр өшірулі кезде және көрінетін режимдерде бұрынғы әрекет қолданылады.
+
+Сәтсіз тексеруді екі тәсілмен өңдеуге болады: {linkto(#reference-sdk-web-execute)[text=captchaWidget.execute()]} әдісінің promise-объектісі қабылданбауы арқылы немесе `captcha: check failed` оқиғасы арқылы.
+
+Екі тәсілде де VK Капча SDK `Object.values` әдісін шақырады. Бұл әдіс жоқ браузерлерде, мысалы Google Chrome 52 және 53 нұсқаларында, VK Капча SDK жүктелгенше {linkto(../../../instructions/connect-web/connect-web-install#captcha-connect-web-install)[text=полифилл қосыңыз]}.
+
+{linkto(#reference-sdk-web-execute)[text=captchaWidget.execute()]} әдісінің promise-объектісі қабылданбауы арқылы өңдеу мысалы:
+
+```typescript
+import { CaptchaWidget } from '@vkid/captcha';
+
+const captchaWidget = new CaptchaWidget();
+let disposed = false;
+let ready = false;
+let submitting = false;
+
+async function onSubmit(event: Event) {
+    event.preventDefault();
+    if (!ready || submitting) {
+        return;
+    }
+    submitting = true;
+    try {
+        const token = await captchaWidget.execute().catch((reason: unknown) => {
+            if (!disposed) {
+                showCaptchaFailure(reason);
+            }
+        });
+        if (!disposed && token !== undefined) {
+            await submitForm(token);
+        }
+    } finally {
+        submitting = false;
+    }
+}
+
+form.addEventListener('submit', onSubmit);
+
+function disposeCaptcha() {
+    disposed = true;
+    form.removeEventListener('submit', onSubmit);
+    captchaWidget.destroy();
+}
+
+try {
+    await captchaWidget.render({ link, invisible: true, hideFailureScreens: true });
+    ready = true;
+} catch (reason) {
+    if (!disposed) {
+        showCaptchaFailure(reason);
+    }
+}
+```
+
+Мұнда:
+
+- Форманы жіберу өңдеушісі {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} шақырылғанға дейін қосылады. Капча дайын болмағанша немесе орнату қатемен аяқталса, форманы жіберу тоқтатылады.
+- `showCaptchaFailure()` және `submitForm()` — қосымшаңыздың функциялары. `showCaptchaFailure()` орнату мен тексеру қателерін көрсетеді.
+- `form` — қосымшаның HTML-формасы.
+- `link` — бэкендтен алынған капчаны іске қосу сілтемесі.
+- `submitForm()` форманы жібергеннен және мүмкін қателерді өңдегеннен кейін аяқталатын promise-объектісін қайтарады.
+- `ready` флагы капча орнатылғанға дейін форманың жіберілмеуін қамтамасыз етеді.
+- `submitting` флагы тексеру немесе форманы жіберу кезінде форманың қайта жіберілмеуін қамтамасыз етеді.
+- `disposeCaptcha()` функциясы жіберу өңдеушісін алып тастайды және виджетті жояды. `disposed` флагы нәтиже оны шақырғаннан кейін келгенде қате көрсетілмеуін немесе токен жіберілмеуін қамтамасыз етеді.
+- `catch` өңдеушісіне {linkto(#reference-sdk-web-execute)[text=captchaWidget.execute()]} әдісінің барлық қабылданбаулары түседі: сәтсіз тексерудің үш коды және қалған қате кодтары, мысалы `timeout`.
+
+`captcha: check failed` оқиғасы арқылы өңдеу мысалы:
+
+```typescript
+import { CaptchaCheckFailureReason, CaptchaPublicEvents, CaptchaWidget } from '@vkid/captcha';
+
+const captchaWidget = new CaptchaWidget();
+const failureReasons = new Set<unknown>([
+    CaptchaCheckFailureReason.LIMIT_REACHED,
+    CaptchaCheckFailureReason.SERVER_ERROR,
+    CaptchaCheckFailureReason.BLOCKED,
+]);
+
+let disposed = false;
+let ready = false;
+let submitting = false;
+
+captchaWidget.on(CaptchaPublicEvents.CHECK_FAILED,
+    ({ reason }: { reason: CaptchaCheckFailureReason }) => {
+        if (!disposed) {
+            showCaptchaFailure(reason);
+        }
+    }
+);
+
+async function onSubmit(event: Event) {
+    event.preventDefault();
+    if (!ready || submitting) {
+        return;
+    }
+    submitting = true;
+    try {
+        const token = await captchaWidget.execute().catch((reason: unknown) => {
+            if (!disposed && !failureReasons.has(reason)) {
+                showCaptchaError(reason);
+            }
+        });
+        if (!disposed && token !== undefined) {
+            await submitForm(token);
+        }
+    } finally {
+        submitting = false;
+    }
+}
+
+form.addEventListener('submit', onSubmit);
+
+function disposeCaptcha() {
+    disposed = true;
+    form.removeEventListener('submit', onSubmit);
+    captchaWidget.destroy();
+}
+
+try {
+    await captchaWidget.render({ link, invisible: true, hideFailureScreens: true });
+    ready = true;
+} catch (reason) {
+    if (!disposed) {
+        showCaptchaError(reason);
+    }
+}
+```
+
+Мұнда:
+
+- Форманы жіберу өңдеушісі {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} шақырылғанға дейін қосылады. Капча дайын болмағанша немесе орнату қатемен аяқталса, форманы жіберу тоқтатылады.
+- `showCaptchaFailure()`, `submitForm()` және `showCaptchaError()` — қосымшаңыздың функциялары.
+- `form` — қосымшаның HTML-формасы.
+- `link` — бэкендтен алынған капчаны іске қосу сілтемесі.
+- `failureReasons` тізімінде сәтсіз тексерудің үш коды `CaptchaCheckFailureReason` санауының мәндері ретінде келтірілген.
+- `ready`, `submitting` және `disposed` флагтары мен `disposeCaptcha()` функциясы бірінші мысалдағыдай жұмыс істейді.
+- Тексеру сәтсіз аяқталғанда promise-объекті қабылданбайды, бірақ хабарламаны оқиғаға жазылу көрсетеді. Promise-объектінің қабылданбауын өңдемесеңіз, браузер `unhandledrejection` қатесі туралы хабарлайды. Орнату қателерін және {linkto(#reference-sdk-web-execute)[text=captchaWidget.execute()]} әдісінің қалған қателерін `showCaptchaError()` көрсетеді.
+- `failureReasons` сүзгісі хабарлама екі рет көрсетілмеуі үшін қажет: сәтсіз тексерудің үш коды үшін оны оқиғаға жазылу көрсетеді, ал `catch` бұл кодтарды өткізіп жібереді.
+
+
+Сәтсіз тексеруден кейін {linkto(#reference-sdk-web-execute)[text=captchaWidget.execute()]} әдісін сол жүктелуде қайта шақырғанда сол код қайтарылады, ал `captcha: check failed` оқиғасы қайта келеді. Бұл кезде жаңа тексеру сұрауы жіберілмейді. Пайдаланушыға тағы бір мүмкіндік беру үшін бэкендтен {linkto(../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]} әдісімен жаңа сілтеме алыңыз және мысалдағы `disposeCaptcha()` функциясын шақырыңыз. Содан кейін жаңа виджет жасап, оны сол формаға орнатыңыз, ол үшін мысалды жаңа сілтемемен қайталаңыз. Бетті қайта жүктеудің қажеті жоқ.
 
 ## {heading(Капчаны жасыру)[id=reference-sdk-web-hide-popup]}
 
@@ -334,11 +521,11 @@ captchaWidget.close();
 
 `captchaWidget.destroy()` әдісі капчаны беттен алып, виджетті бастапқы күйге қайтарады: одан кейін сол бет жүктелуінде келесі капчаны {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} әдісімен орнатуға болады. Әдіс жауапта ештеңе қайтармайды.
 
-Әдіс беттері бетті қайта жүктестірілмей ауысатын бірбеткей қосымшаларға (SPA, Single Page Application) қажет. Бұл жағдайда капча экрандың өмірлік циклына байланады: экран пайда болғанда {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} әдісі шақырылады, ал осы экраннан кеткенде — `captchaWidget.destroy()`. Әр экранда өз капча-сессиясы және өз сілтемесі болады. Егер келесі экранда да `captchaWidget.destroy()` шақырылмай тұрып {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} әдісі шақырылса, promise-объект `already_initialized` қатесімен қабылданбайды.
+Әдіс экрандары бетті қайта жүктелмей ауысатын бір беттік қосымшаларға (SPA, Single Page Application) қажет. Бұл жағдайда капча экранның өмірлік циклына байланады: экран пайда болғанда {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} әдісі шақырылады, ал экраннан кеткенде форманы жіберу өңдеушісі (қоссаңыз) алынып тасталады және `captchaWidget.destroy()` шақырылады. Егер {linkto(#reference-sdk-web-hide-failure-screens)[text=%text]} бөліміндегі мысалдарды қолдансаңыз, экраннан кеткенде `disposeCaptcha()` шақырғаныңыз жеткілікті. Әр экранда өз капча-сессиясы және өз сілтемесі болады. Орнату әлі жалғасып жатқанда немесе капча орнатылып қойғанда сол виджет данасында {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} әдісін шақырсаңыз, promise-объекті `already_initialized` қатесімен қабылданбайды.
 
 Әр экранға өз `CaptchaWidget` данасы қажет. Бетте бір уақытта капчаның тек бір данасы жұмыс істеуі керек. Экрандар арасында ауысқанда алдымен ағымдағы данада `captchaWidget.destroy()` әдісін шақырыңыз, содан кейін жаңа дананы жасап, орнатыңыз.
 
-Келесі капчаға арналған сілтеме жаңа болуы керек: капча-сессия алғашқы тексеруде жұмсалады. Жаңа сілтемені {linkto(../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]} әдісімен сұраңыз. Сілтемені қосымша күйінде кештеуге болмайды: келесі экранда капча орнатылады, бірақ тексеру мерзімі өткен токен қайтарады. Сілтемені {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} әдісін шақыратын сол кодта сұраңыз.
+Келесі капчаға бэкендтен {linkto(../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]} әдісімен жаңа сілтеме алуды ұсынамыз. Сілтемені келесі экранда {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} әдісін шақыратын сол кодта сұраңыз.
 
 Promise-объектінің `destroyed` қатесімен қабылданбауын өңдеңіз. `captchaWidget.destroy()` әдісі {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} және {linkto(#reference-sdk-web-execute)[text=captchaWidget.execute()]} әдістерінің аяқталмаған promise-объектілерін `destroyed` қатесімен қабылданбайды етеді. React StrictMode режимінде әсер (эффект) әзірлеу режимінде екі рет орындалады, сондықтан {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} әдісінің алғашқы шақырылуы әрқашан қабылданбайды — консольде бұл өңделмеген promise-объект қабылданбауы ретінде көрінеді.
 
@@ -379,37 +566,32 @@ function unmountCaptcha() {
 
 Әдіс параметрлері:
 
-[cols="2,2,2,4", options="header", width=100%]
+[cols="3,2,5", options="header", width=100%]
 |===
 |Параметр
-|Міндетті
 |Түрі
 |Сипаттамасы
 
-|`container`
-|![](../../../../../assets/check.svg "inline")
+|`container` (міндетті)
 |`HTMLElement`
 |Капчасы бар виджетті көрсету қажет HTML-элемент
 
-|`view`
-|![](../../../../../assets/check.svg "inline")
+|`view` (міндетті)
 |`string`
 |Капча түрі. Мүмкін мәндер:
 
 - `popup` — қалқымалы терезе;
 - `block` — блок
 
-|`link`
-|![](../../../../../assets/no.svg "inline")
+|`link` (міндетті емес)
 |`string`
-|Капча виджетін іске қосуға арналған сілтеме, {linkto(../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]} әдісінің жауабындағы `link` параметрінде алынған. 
+|Капча виджетін іске қосуға арналған сілтеме, {linkto(../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]} әдісінің жауабындағы `link` параметрінде алынған.
 
 Ескірген `iframeSrc` параметрін ауыстырады. Екі параметрдің біреуі көрсетілуі керек.
 
-|`iframeSrc`
-|![](../../../../../assets/no.svg "inline")
+|`iframeSrc` (міндетті емес)
 |`string`
-|Ескірген параметр, үйлесімділік үшін қалдырылған. Жаңа параметр — `link`. Екі параметрдің біреуі көрсетілуі керек. 
+|Ескірген параметр, үйлесімділік үшін қалдырылған. Жаңа параметр — `link`. Екі параметрдің біреуі көрсетілуі керек.
 
 Қосымшаңыздың фронтендіндегі виджетті іске қосу сілтемесі, {linkto(../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]} әдісінің жауабындағы `link` параметрінде алынған. Сессиялық токен мен метадеректерді қамтиды:
 
@@ -417,21 +599,18 @@ function unmountCaptcha() {
 - `session_token` — сессиялық токен;
 - `variant` — капчаның көрсетілу түрі (`block` немесе `popup`)
 
-|`captchaType`
-|![](../../../../../assets/no.svg "inline")
+|`captchaType` (міндетті емес)
 |`string`
 |Капча түрі. Мүмкін мәні — `type_1` (әдепкі)
 
-|`autofocus`
-|![](../../../../../assets/no.svg "inline")
+|`autofocus` (міндетті емес)
 |`boolean`
 |Капчаның автофокус белгісі. Тек `view` аргументіндегі `block` мәні үшін қолданылады. Мүмкін мәндер:
 
 - `true` — автофокус қосулы (әдепкі). Беттегі фокус капчасы бар веб-элементке ауыстырылады.
 - `false` — автофокус өшірулі. Беттегі фокус капчасы бар веб-элемент пайда болғанға дейінгі орында қалады
 
-|`scheme`
-|![](../../../../../assets/no.svg "inline")
+|`scheme` (міндетті емес)
 |`string`
 |Капчасы бар виджеттің түс схемасы. Мүмкін мәндер:
 
@@ -440,8 +619,7 @@ function unmountCaptcha() {
 
 Әдепкі бойынша капча интеграцияланған беттің немесе қосымшаның түс схемасына сәйкес келеді
 
-|`lang`
-|![](../../../../../assets/no.svg "inline")
+|`lang` (міндетті емес)
 |`string`
 |Локализация тілі. Көрсетілмесе, мән серверде анықталады. Мүмкін мәндер:
 
@@ -458,8 +636,7 @@ function unmountCaptcha() {
 - `uz` — өзбекше;
 - `zh` — қытайша
 
-|`onClose`
-|![](../../../../../assets/no.svg "inline")
+|`onClose` (міндетті емес)
 |`() => void`
 |Капча жабылған туралы callback-хабарлама
 |===
@@ -467,7 +644,7 @@ function unmountCaptcha() {
 Әдіс капчаны өту нәтижесі бар promise-объектіні қайтарады:
 
 ```console
-promise resolve <КАПЧАНЫ ӨТУ ТОКЕНІ> 
+promise resolve <КАПЧАНЫ ӨТУ ТОКЕНІ>
 promise reject <ҚАТЕЛІК>
 ```
 
