@@ -118,7 +118,9 @@ When using a database cluster, if the wizard is unavailable, switching to other 
 
 {cut(What is the maximum amount of data that can be stored in a DBMS?)}
 
-The volume is limited by the capabilities of the disk — 2 TB for High-IOPS SSD, 5 TB for SSD (for one shard), or RAM (Redis, Tarantool).
+The volume is limited by the maximum size of the data disk for the selected disk type. The maximum sizes for different disk types are given in the section {linkto(../concepts/disks-autoscaling#dbaas-disks-autoscaling-autoscaling-params)[text=%text]}.
+
+Redis and Tarantool are in-memory DBMSs. For them, the maximum amount of stored data is limited by the RAM size of the selected {linkto(../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=VM flavor]}.
 
 {/cut}
 

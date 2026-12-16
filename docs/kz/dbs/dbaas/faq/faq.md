@@ -145,8 +145,9 @@ PostgreSQL үшін мониторинг әдепкі бойынша қосыл�
 
 {cut(СУБД-де сақтауға болатын деректердің ең үлкен көлемі қандай?)}
 
-Көлем диск мүмкіндіктерімен шектелген — High-IOPS SSD үшін 2 ТБ, SSD үшін 5 ТБ (бір шард үшін), немесе RAM көлемімен (Redis,
-Tarantool).
+Көлем таңдалған диск түрі үшін data-дисктің ең үлкен өлшемімен шектелген. Әртүрлі диск түрлері үшін ең үлкен өлшемдер {linkto(../concepts/disks-autoscaling#dbaas-disks-autoscaling-autoscaling-params)[text=%text]} бөлімінде келтірілген.
+
+Redis және Tarantool — резидентті ДҚБЖ. Олар үшін сақталатын деректердің ең үлкен көлемі таңдалған {linkto(../../../computing/iaas/concepts/vm/flavor#iaas-concepts-vm-flavor)[text=ВМ конфигурация үлгісінің]} RAM көлемімен шектеледі.
 
 {/cut}
 

@@ -37,6 +37,12 @@
 
       - **Disk Type**: [disk type](/en/computing/iaas/concepts/about#disks) for the DB instance.
 
+        Low Latency NVMe disks are available only for {linkto(../../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=VM flavors]} of the `High-performance CPUs` category and only for PostgreSQL.
+
+        {note:warn}
+        If you are creating a PostgreSQL database and selected the Low Latency NVMe disk type, we recommend setting up regular backups. To reduce latency, such disks are located on the same hypervisor as the DB instance. If the hypervisor fails, data may be lost and can be restored only from a backup.
+        {/note}
+
       - **Disk size, GB:** disk size (in gigabytes).
 
         The larger the disk size, the higher its performance in some disk operations.

@@ -220,7 +220,13 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
 
       - **Availability zone**: [availability zone](/en/intro/start/concepts/architecture#architecture-az) for the cluster.
 
-      - **Disk Type**: [disk type](/en/computing/iaas/concepts/about#disks) for the cluster.
+      - **Disk Type**: [disk type](/en/computing/iaas/concepts/about#disks) for the DB instance.
+
+        Low Latency NVMe disks are available only for {linkto(../../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=VM flavors]} of the `High-performance CPUs` category.
+
+        {note:warn}
+        If you selected the Low Latency NVMe disk type, we recommend setting up regular backups. To reduce latency, such disks are located on the same hypervisor as the DB instance. If the hypervisor fails, data may be lost and can be restored only from a backup.
+        {/note}
 
       - **Disk size, GB:** disk size (in gigabytes).
 
@@ -268,6 +274,12 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
       - **Availability zone for Master**: [availability zone](/en/intro/start/concepts/architecture#architecture-az) for the cluster.
 
       - **Disk Type**: [disk type](/en/computing/iaas/concepts/about#disks) for the cluster.
+
+        Low Latency NVMe disks are available only for {linkto(../../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=VM flavors]} of the `High-performance CPUs` category.
+
+        {note:warn}
+        If you selected the Low Latency NVMe disk type, we recommend setting up regular backups. To reduce latency, such disks are located on the same hypervisor as the DB instance. If the hypervisor fails, data may be lost and can be restored only from a backup.
+        {/note}
 
       - **Number of synchronous replicas** and **Number of asynchronous replicas**: Select the number of synchronous and asynchronous replicas that will be automatically deployed to other zones.
 

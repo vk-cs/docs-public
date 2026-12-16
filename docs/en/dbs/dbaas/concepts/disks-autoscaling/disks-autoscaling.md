@@ -22,7 +22,8 @@ Autoscaling is supported for the following types of disks:
 
 - 10 TB — for High-IOPS SSD;
 - 10 TB — for High-IOPS HA SSD;
-- 25 TB — for SSD disks
+- 25 TB — for SSD disks;
+- 2 TB — for Low Latency NVMe (PostgreSQL only)
 |Calculated automatically and cannot be set by the user
 
 |Threshold value, GB
