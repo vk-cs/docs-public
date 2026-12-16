@@ -128,7 +128,9 @@
 
 {cut(Какой максимальный объем данных можно хранить в СУБД?)}
 
-Объем ограничен возможностями диска — 2 ТБ для High-IOPS SSD, 5 Тб для SSD (для одного шарда), либо объемом RAM (Redis, Tarantool).
+Объем ограничен максимальным размером data-диска для выбранного типа диска. Максимальные размеры для разных типов дисков приведены в разделе {linkto(../concepts/disks-autoscaling#dbaas-disks-autoscaling-autoscaling-params)[text=%text]}.
+
+Redis и Tarantool относятся к резидентным СУБД. Для них максимальный объем хранимых данных ограничен размером RAM выбранного {linkto(../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=шаблона конфигурации ВМ]}.
 
 {/cut}
 
