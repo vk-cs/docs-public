@@ -14,20 +14,17 @@
 
 Конфигурация параметрлері:
 
-[cols="2,2,2,4", options="header", width=100%]
+[cols="3,2,5", options="header", width=100%]
 |===
 |Параметр
-|Міндетті
 |Түрі
 |Сипаттамасы
 
-|`url`
-|![](../../../../../assets/check.svg "inline")
+|`url` (міндетті)
 |`URL`
 |Бэкендтен алынған, капчаны іске қосуға арналған сілтеме
 
-|`theme`
-|![](../../../../../assets/no.svg "inline")
+|`theme` (міндетті емес)
 |`CaptchaTheme`
 |Капчаның түс схемасы. Мүмкін мәндер:
 
@@ -35,8 +32,7 @@
 - `.dark` — қараңғы;
 - `.system` — жүйелік (әдепкі мән)
 
-|`language`
-|![](../../../../../assets/no.svg "inline")
+|`language` (міндетті емес)
 |`CaptchaLanguage?`
 |Капча тапсырмасын локализациялау тілі. Әдепкі бойынша ағымдағы локальдің тілі қолданылады. Егер VK Капча SDK оны қолдамаса, ағылшын тілі қолданылады. Мүмкін мәндер:
 
@@ -75,15 +71,13 @@ private func prepareCaptcha(url: URL) -> VKCaptcha? {
 
 Әдіс параметрлері:
 
-[cols="2,2,2,4", options="header", width=100%]
+[cols="3,2,5", options="header", width=100%]
 |===
 |Параметр
-|Міндетті
 |Түрі
 |Сипаттамасы
 
-|`completion`
-|![](../../../../../assets/check.svg "inline")
+|`completion` (міндетті)
 |`(Result<String, Error>) -> Void`
 |Капчадан өту нәтижесі бар кері шақыру функциясы (callback). Толығырақ — {linkto(#reference-sdk-ios-result)[text=%text]} бөлімінде
 |===
@@ -109,20 +103,17 @@ private func showCaptcha(url: URL) {
 
 Әдіс параметрлері:
 
-[cols="2,2,2,4", options="header", width=100%]
+[cols="3,2,5", options="header", width=100%]
 |===
 |Параметр
-|Міндетті
 |Түрі
 |Сипаттамасы
 
-|`presenter`
-|![](../../../../../assets/check.svg "inline")
+|`presenter` (міндетті)
 |`VKCaptchaPresenter`
 |Капча экранын көрсететін және жабатын объект. Стандартты `VKCaptchaPresenterDefault` объектісі капчаны берілген контроллер үстінен модальды түрде көрсетеді
 
-|`completion`
-|![](../../../../../assets/check.svg "inline")
+|`completion` (міндетті)
 |`(Result<String, Error>) -> Void`
 |Капчадан өту нәтижесі бар кері шақыру функциясы (callback). Толығырақ — {linkto(#reference-sdk-ios-result)[text=%text]} бөлімінде
 |===
@@ -154,20 +145,17 @@ private func openCaptcha(url: URL) {
 
 Әдіс параметрлері:
 
-[cols="2,2,2,4", options="header", width=100%]
+[cols="3,2,5", options="header", width=100%]
 |===
 |Параметр
-|Міндетті
 |Түрі
 |Сипаттамасы
 
-|`presenter`
-|![](../../../../../assets/check.svg "inline")
+|`presenter` (міндетті)
 |`VKCaptchaPresenter`
 |Капча экранын көрсететін және жабатын объект. Стандартты `VKCaptchaPresenterDefault` объектісі берілген контроллерде жасырын тексеруді іске қосады және, егер пайдаланушының қатысуы қажет болса, оның үстінен көрінетін капчаны көрсетеді
 
-|`completion`
-|![](../../../../../assets/check.svg "inline")
+|`completion` (міндетті)
 |`(Result<String, Error>) -> Void`
 |Капчадан өту нәтижесі бар кері шақыру функциясы (callback). Толығырақ — {linkto(#reference-sdk-ios-result)[text=%text]} бөлімінде
 |===
@@ -248,20 +236,17 @@ private func handleCaptchaResult(_ result: Result<String, Error>) {
 
 Әдіс параметрлері:
 
-[cols="2,2,2,4", options="header", width=100%]
+[cols="3,2,5", options="header", width=100%]
 |===
 |Параметр
-|Міндетті
 |Түрі
 |Сипаттамасы
 
-|`animated`
-|![](../../../../../assets/no.svg "inline")
+|`animated` (міндетті емес)
 |`boolean`
 |Капчаны жабу анимациясының белгісі. Әдепкі мәні — `true`
 
-|`completion`
-|![](../../../../../assets/no.svg "inline")
+|`completion` (міндетті емес)
 |`() -> Void`
 |Капча жабылғаннан кейінгі кері шақыру функциясы (callback)
 |===

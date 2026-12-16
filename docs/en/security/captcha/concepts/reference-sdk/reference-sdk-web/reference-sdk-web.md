@@ -8,7 +8,7 @@
 
 ## {heading(Mount the captcha)[id=reference-sdk-web-render]}
 
-The `captchaWidget.render()` method mounts the captcha onto the page and starts the captcha service. The method is called once per page load.
+The `captchaWidget.render()` method mounts the captcha onto the page and starts the captcha service. If mounting is still in progress or the captcha has already been mounted, a repeated call to the method is rejected with the `already_initialized` error. Before the next mounting, call {linkto(#reference-sdk-web-destroy)[text=captchaWidget.destroy()]}.
 
 Example of a method call:
 
@@ -22,15 +22,13 @@ await captchaWidget.render({
 
 Method parameters:
 
-[cols="2,2,2,4", options="header", width=100%]
+[cols="3,2,5", options="header", width=100%]
 |===
 |Parameter
-|Required
 |Type
 |Description
 
-|`link`
-|![](../../../../../assets/check.svg "inline")
+|`link` (required)
 |`string`
 |Link for launching the captcha widget, received in the `link` parameter in the response of the {linkto(../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]} method. Contains a session token and metadata:
 
@@ -38,23 +36,29 @@ Method parameters:
 - `session_token` — session token;
 - `variant` — captcha display type (`block` or `popup`)
 
-|`invisible`
-|![](../../../../../assets/no.svg "inline")
+|`invisible` (optional)
 |`boolean`
 |Indicates an {linkto(../../about#captcha-about-types)[text=invisible captcha]}. Possible values:
 
-- `true` — invisible captcha, the check runs in the background and is triggered by the `captchaWidget.execute()` method;
+- `true` — invisible captcha, the check runs in the background and is triggered by the {linkto(#reference-sdk-web-execute)[text=captchaWidget.execute()]} method;
 - `false` — visible captcha
 
-|`container`
-|![](../../../../../assets/no.svg "inline")
+|`hideFailureScreens` (optional)
+|`boolean`
+|Flag for hiding the standard popup window with an error message when the invisible captcha check is unsuccessful. The parameter only works together with `invisible: true`. Possible values:
+
+- `true` — when the check is unsuccessful, the window is not shown, and the reason code arrives in the rejection of the promise object of the {linkto(#reference-sdk-web-execute)[text=captchaWidget.execute()]} method and in the `reason` field of the `captcha: check failed` event;
+- `false` — when the check is unsuccessful, the user sees the standard popup window with an error message (by default).
+
+The parameter is available in VK Капча SDK starting from version 2.1.0. For details, see the {linkto(#reference-sdk-web-hide-failure-screens)[text=%text]} section
+
+|`container` (optional)
 |`HTMLElement` \| `string`
 |HTML element or CSS selector into which the captcha is embedded. If not specified, the captcha is displayed in a pop-up window over the page using the {linkto(#reference-sdk-web-execute)[text=captchaWidget.execute()]} method.
 
 If the CSS selector does not find any elements, a pop-up window will be displayed instead of the embedded captcha. This is not an error
 
-|`lang`
-|![](../../../../../assets/no.svg "inline")
+|`lang` (optional)
 |`string`
 |Language for localizing the captcha task and the data processing notice. If not specified, the browser language is used. If the browser language is not recognized by the service, the task language will be determined on the server, and the notice will be displayed in Russian. Possible values:
 
@@ -71,8 +75,7 @@ If the CSS selector does not find any elements, a pop-up window will be displaye
 - `uz` — Uzbek;
 - `zh` — Chinese
 
-|`scheme`
-|![](../../../../../assets/no.svg "inline")
+|`scheme` (optional)
 |`string`
 |Color scheme of the captcha widget. Possible values:
 
@@ -81,13 +84,11 @@ If the CSS selector does not find any elements, a pop-up window will be displaye
 
 By default, it matches the color scheme of the page or application where the captcha is integrated
 
-|`notice`
-|![](../../../../../assets/no.svg "inline")
+|`notice` (optional)
 |`object`
 |Data processing notice settings. The notice is displayed only with `invisible: true`. The text and link in the notice cannot be changed, as it is a legal notice
 
-|`notice`.`position`
-|![](../../../../../assets/no.svg "inline")
+|`notice`.`position` (optional)
 |`string`
 |Corner of the page where the notice is displayed. Possible values:
 
@@ -96,8 +97,7 @@ By default, it matches the color scheme of the page or application where the cap
 - `top-right` — top right;
 - `top-left` — top left
 
-|`notice`.`hidden`
-|![](../../../../../assets/no.svg "inline")
+|`notice`.`hidden` (optional)
 |`boolean`
 |Indicates whether the notice is hidden. Possible values:
 
@@ -105,16 +105,14 @@ By default, it matches the color scheme of the page or application where the cap
 - `false` — notice is displayed (default).
 If the data processing notice is hidden, add your own notice
 
-|`notice`.`draggable`
-|![](../../../../../assets/no.svg "inline")
+|`notice`.`draggable` (optional)
 |`boolean`
 |Indicates whether the notice can be dragged along the edge of the screen. The chosen position is remembered for this domain. Possible values:
 
 - `true` — dragging is allowed;
 - `false` — dragging is not allowed (default)
 
-|`slowLoadAfter`
-|![](../../../../../assets/no.svg "inline")
+|`slowLoadAfter` (optional)
 |`number`
 |Time in milliseconds after which an event is sent that the captcha widget has not yet loaded. The default value is `10000`. After this time, VK Капча SDK sends the `captcha: load slow` event. Sending the event does not interrupt the captcha loading
 |===
@@ -130,26 +128,26 @@ Error codes:
 
 [cols="3,7", options="header", width=100%]
 |===
-|Code 
+|Code
 |Reason
 
-|`invalid_link` 
+|`invalid_link`
 |Invalid link for launching the captcha widget
 
-|`mount_failed` 
+|`mount_failed`
 |Failed to mount the captcha onto the page
 
-|`already_initialized` 
-|The `captchaWidget.render()` method has already been called
+|`already_initialized`
+|Mounting the captcha on this widget instance is still in progress, or the captcha has already been mounted. After {linkto(#reference-sdk-web-close)[text=captchaWidget.close()]}, call {linkto(#reference-sdk-web-destroy)[text=captchaWidget.destroy()]} before calling the method again
 
-|`failed` 
+|`failed`
 |The captcha service reported an error
 
-|`close` 
+|`close`
 |The user closed the captcha
 
-|`destroyed` 
-|The captcha was removed from the page by the `captchaWidget.destroy()` method
+|`destroyed`
+|The captcha was removed from the page by the {linkto(#reference-sdk-web-destroy)[text=captchaWidget.destroy()]} method
 |===
 
 ## {heading(Run the user check)[id=reference-sdk-web-execute]}
@@ -160,9 +158,14 @@ The `captchaWidget.execute()` method:
 - displays a pop-up window with the captcha, if this is set by the {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} method;
 - returns a token of successful captcha completion to pass to the backend.
 
-The method is called once per mounted captcha session. Usually, it is triggered in response to a user's target action, such as submitting a form, but it can also be called by a backend response that initiated the captcha.
+Usually, the method is triggered in response to a user's target action, such as submitting a form, but it can also be called by a backend response that initiated the captcha.
 
-The captcha session is consumed by the first check: after a successful check, a repeated call to the method is rejected with the `already_checked` error. To run the next check on the same page load, remove the captcha with the {linkto(#reference-sdk-web-destroy)[text=captchaWidget.destroy()]} method and mount it again with the {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} method using a new link from the response of the {linkto(../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]} method.
+After a successful check, a repeated call to the method is rejected with the `already_checked` error. To run the next check on the same page load:
+
+- call {linkto(#reference-sdk-web-destroy)[text=captchaWidget.destroy()]};
+- mount the captcha again with the {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} method using a new link from the response of the {linkto(../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]} method.
+
+The procedure for handling an unsuccessful invisible captcha check with the hidden window is described in the {linkto(#reference-sdk-web-hide-failure-screens)[text=%text]} section.
 
 Example of a method call:
 
@@ -172,15 +175,13 @@ const successToken = await captchaWidget.execute();
 
 Parameters of the `captchaWidget.execute()` method:
 
-[cols="2,2,2,4", options="header", width=100%]
+[cols="3,2,5", options="header", width=100%]
 |===
 |Parameter
-|Required
 |Type
 |Description
 
-|`timeout`
-|![](../../../../../assets/no.svg "inline")
+|`timeout` (optional)
 |`number`
 |Timeout for waiting for a response from the captcha service in milliseconds. The default value is `10000`.
 
@@ -210,29 +211,44 @@ Error codes:
 |Code
 |Reason
 
-|`not_initialized` 
-|The `captchaWidget.render()` method was not called or ended with an error 
+|`not_initialized`
+|The {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} method was not called or ended with an error
 
-|`not_passed` 
+|`not_passed`
 |The user did not interact with the captcha
 
-|`timeout` 
-|The check response did not arrive within the allotted time 
+|`timeout`
+|The check response did not arrive within the allotted time
 
-|`token_expired` 
+|`token_expired`
 |The token has expired
 
-|`failed` 
+|`failed`
 |The check failed or a captcha widget error occurred
 
-|`already_checked` 
+|`limit_reached`
+|The background check of the invisible captcha was unsuccessful: the attempt limit has been reached.
+
+The code is returned only if the `hideFailureScreens` parameter is enabled in the {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} method. For details, see the {linkto(#reference-sdk-web-hide-failure-screens)[text=%text]} section
+
+|`server_error`
+|The background check of the invisible captcha was unsuccessful: the captcha service returned an error while performing the check.
+
+The code is returned only if the `hideFailureScreens` parameter is enabled in the {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} method. For details, see the {linkto(#reference-sdk-web-hide-failure-screens)[text=%text]} section
+
+|`blocked`
+|The background check of the invisible captcha was unsuccessful: the service did not recognize the user as human and did not offer a visible task.
+
+The code is returned only if the `hideFailureScreens` parameter is enabled in the {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} method. For details, see the {linkto(#reference-sdk-web-hide-failure-screens)[text=%text]} section
+
+|`already_checked`
 |The check has already been passed
 
-|`close` 
+|`close`
 |The user closed the captcha
 
-|`destroyed` 
-|The captcha was removed from the page by the `captchaWidget.destroy()` method
+|`destroyed`
+|The captcha was removed from the page by the {linkto(#reference-sdk-web-destroy)[text=captchaWidget.destroy()]} method
 |===
 
 ## {heading(Subscribe to events)[id=reference-sdk-web-events-on]}
@@ -251,33 +267,37 @@ Events you can subscribe to:
 
 [cols="3,2,5", options="header", width=100%]
 |===
-|Event 
-|Data 
-|When it is sent 
+|Event
+|Data
+|When it is sent
 
-|`captcha: success` 
-|`{ token }` 
+|`captcha: success`
+|`{ token }`
 |Check passed. For the embedded checkbox — at the moment the checkbox is clicked
 
-|`captcha: challenge visible` 
+|`captcha: challenge visible`
 |![](../../../../../assets/no.svg "inline")
-|The invisible check expanded into a visible task 
+|The invisible check expanded into a visible task
 
-|`captcha: challenge hidden` 
+|`captcha: challenge hidden`
 |![](../../../../../assets/no.svg "inline")
-|The visible task is collapsed 
+|The visible task is collapsed
 
-|`captcha: token expired` 
-|![](../../../../../assets/no.svg "inline") 
-|The token has expired, sending it to the backend is no longer meaningful 
+|`captcha: check failed`
+|`{ reason }`
+|The background check of the invisible captcha was unsuccessful, and the standard popup window with an error message is not shown. The event is sent only if the `hideFailureScreens` parameter is enabled in the {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} method. The `reason` field contains the same code with which the promise object of the {linkto(#reference-sdk-web-execute)[text=captchaWidget.execute()]} method was rejected
 
-|`captcha: load slow` 
-|`{ slowLoadAfter }` 
-|The captcha application has been loading longer than the `slowLoadAfter` threshold specified in the `captchaWidget.render()` method. This is not an error, the captcha continues loading
+|`captcha: token expired`
+|![](../../../../../assets/no.svg "inline")
+|The token has expired, sending it to the backend is no longer meaningful
+
+|`captcha: load slow`
+|`{ slowLoadAfter }`
+|Loading the captcha widget takes longer than the `slowLoadAfter` threshold specified in the {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} method. This is not an error, the captcha continues loading
 |===
 
 {note:warn}
-Subscribe to events before calling the `captchaWidget.render()` method, otherwise early events will be lost.
+Subscribe to events before calling the {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} method, otherwise early events will be lost.
 {/note}
 
 When using the deprecated {linkto(#reference-sdk-web-show)[text=captchaWidget.show()]} method, events are not sent. The result comes only as a promise object of the method.
@@ -297,6 +317,173 @@ captchaWidget.off(CaptchaPublicEvents.SUCCESS, onSuccess);
 {note:warn}
 Pass the same handler function as in the {linkto(#reference-sdk-web-events-on)[text=captchaWidget.on()]} method. Without it, the subscription is not canceled.
 {/note}
+
+## {heading(Handle an unsuccessful invisible captcha check)[id=reference-sdk-web-hide-failure-screens]}
+
+By default, when the background check of the invisible captcha is unsuccessful, the user sees the standard popup window with an error message. To show your own message instead or apply your own handling scenario, enable the `hideFailureScreens` parameter in the {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} method together with `invisible: true`.
+
+When the parameter is enabled, the standard popup window is hidden in the three cases listed in the table below. The window is not hidden if the service requests a visible task. If the window is hidden, the promise object of the {linkto(#reference-sdk-web-execute)[text=captchaWidget.execute()]} method is rejected with a string code, and VK Капча SDK sends the `captcha: check failed` event with the same code in the `reason` field.
+
+Error codes:
+
+[cols="3,7", options="header", width=100%]
+|===
+|Code
+|Reason
+
+|`limit_reached`
+|The attempt limit has been reached
+
+|`server_error`
+|The captcha service returned an error while performing the check
+
+|`blocked`
+|The service did not recognize the user as human and did not offer a visible task
+|===
+
+In TypeScript, instead of string codes, you can use the `CaptchaCheckFailureReason` enum, and instead of the event name — `CaptchaPublicEvents.CHECK_FAILED`.
+
+If the check is passed, the {linkto(#reference-sdk-web-execute)[text=captchaWidget.execute()]} method returns a token. If the service requests a visible task, VK Капча SDK opens it and sends the `captcha: challenge visible` event without data, and the promise object continues to wait for the task result. When the parameter is disabled and in visible modes, the previous behavior applies.
+
+An unsuccessful check can be handled in two ways: through the rejection of the promise object of the {linkto(#reference-sdk-web-execute)[text=captchaWidget.execute()]} method or through the `captcha: check failed` event.
+
+In both cases, VK Капча SDK calls the `Object.values` method. In browsers without this method, such as Google Chrome versions 52 and 53, connect a polyfill before {linkto(../../../instructions/connect-web/connect-web-install#captcha-connect-web-install)[text=loading VK Капча SDK]}.
+
+Example of handling through the rejection of the promise object of the {linkto(#reference-sdk-web-execute)[text=captchaWidget.execute()]} method:
+
+```typescript
+import { CaptchaWidget } from '@vkid/captcha';
+
+const captchaWidget = new CaptchaWidget();
+let disposed = false;
+let ready = false;
+let submitting = false;
+
+async function onSubmit(event: Event) {
+    event.preventDefault();
+    if (!ready || submitting) {
+        return;
+    }
+    submitting = true;
+    try {
+        const token = await captchaWidget.execute().catch((reason: unknown) => {
+            if (!disposed) {
+                showCaptchaFailure(reason);
+            }
+        });
+        if (!disposed && token !== undefined) {
+            await submitForm(token);
+        }
+    } finally {
+        submitting = false;
+    }
+}
+
+form.addEventListener('submit', onSubmit);
+
+function disposeCaptcha() {
+    disposed = true;
+    form.removeEventListener('submit', onSubmit);
+    captchaWidget.destroy();
+}
+
+try {
+    await captchaWidget.render({ link, invisible: true, hideFailureScreens: true });
+    ready = true;
+} catch (reason) {
+    if (!disposed) {
+        showCaptchaFailure(reason);
+    }
+}
+```
+
+Here:
+
+- The submit handler is connected before calling {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]}. Until the captcha is ready or if mounting ended with an error, form submission is canceled.
+- `showCaptchaFailure()` and `submitForm()` are functions of your application. `showCaptchaFailure()` shows mounting and check errors.
+- `form` is the application's HTML form.
+- `link` is the captcha launch link received from the backend.
+- `submitForm()` returns a promise object that completes after the form is submitted and possible errors are handled.
+- The `ready` flag prevents the form from being submitted until the captcha is mounted.
+- The `submitting` flag prevents the form from being submitted again while the check or the form submission is in progress.
+- The `disposeCaptcha()` function removes the submit handler and deletes the widget. The `disposed` flag prevents an error from being shown or a token from being submitted if the result arrives after it is called.
+- The `catch` handler receives all rejections of the {linkto(#reference-sdk-web-execute)[text=captchaWidget.execute()]} method: the three unsuccessful check codes and the other error codes, such as `timeout`.
+
+Example of handling through the `captcha: check failed` event:
+
+```typescript
+import { CaptchaCheckFailureReason, CaptchaPublicEvents, CaptchaWidget } from '@vkid/captcha';
+
+const captchaWidget = new CaptchaWidget();
+const failureReasons = new Set<unknown>([
+    CaptchaCheckFailureReason.LIMIT_REACHED,
+    CaptchaCheckFailureReason.SERVER_ERROR,
+    CaptchaCheckFailureReason.BLOCKED,
+]);
+
+let disposed = false;
+let ready = false;
+let submitting = false;
+
+captchaWidget.on(CaptchaPublicEvents.CHECK_FAILED,
+    ({ reason }: { reason: CaptchaCheckFailureReason }) => {
+        if (!disposed) {
+            showCaptchaFailure(reason);
+        }
+    }
+);
+
+async function onSubmit(event: Event) {
+    event.preventDefault();
+    if (!ready || submitting) {
+        return;
+    }
+    submitting = true;
+    try {
+        const token = await captchaWidget.execute().catch((reason: unknown) => {
+            if (!disposed && !failureReasons.has(reason)) {
+                showCaptchaError(reason);
+            }
+        });
+        if (!disposed && token !== undefined) {
+            await submitForm(token);
+        }
+    } finally {
+        submitting = false;
+    }
+}
+
+form.addEventListener('submit', onSubmit);
+
+function disposeCaptcha() {
+    disposed = true;
+    form.removeEventListener('submit', onSubmit);
+    captchaWidget.destroy();
+}
+
+try {
+    await captchaWidget.render({ link, invisible: true, hideFailureScreens: true });
+    ready = true;
+} catch (reason) {
+    if (!disposed) {
+        showCaptchaError(reason);
+    }
+}
+```
+
+Here:
+
+- The submit handler is connected before calling {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]}. Until the captcha is ready or if mounting ended with an error, form submission is canceled.
+- `showCaptchaFailure()`, `submitForm()`, and `showCaptchaError()` are functions of your application.
+- `form` is the application's HTML form.
+- `link` is the captcha launch link received from the backend.
+- `failureReasons` lists the three unsuccessful check codes as values of the `CaptchaCheckFailureReason` enum.
+- The `ready`, `submitting`, and `disposed` flags and the `disposeCaptcha()` function work the same way as in the first example.
+- When the check is unsuccessful, the promise object is rejected, but the message is shown by the event subscription. Without handling the promise object rejection, the browser will report an `unhandledrejection` error. Mounting errors and the other errors of the {linkto(#reference-sdk-web-execute)[text=captchaWidget.execute()]} method are shown by `showCaptchaError()`.
+- The `failureReasons` filter is needed so that the message is not shown twice: for the three unsuccessful check codes, it is shown by the event subscription, and `catch` skips these codes.
+
+
+After an unsuccessful check, a repeated call to the {linkto(#reference-sdk-web-execute)[text=captchaWidget.execute()]} method on the same page load returns the same code, and the `captcha: check failed` event arrives again. No new check request is sent. To give the user another attempt, get a fresh link from the backend using the {linkto(../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]} method and call `disposeCaptcha()` from the example. Then create a new widget and mount it on the same form, repeating the example with the new link. There is no need to reload the page.
 
 ## {heading(Hide the captcha)[id=reference-sdk-web-hide-popup]}
 
@@ -334,11 +521,11 @@ captchaWidget.close();
 
 The `captchaWidget.destroy()` method removes the captcha from the page and returns the widget to its initial state: after it, the next captcha can be mounted on the same page load using the {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} method. The method returns nothing in the response.
 
-The method is needed for single-page applications (SPA, Single Page Application), where screens change without a page reload. In this case, the captcha is tied to the screen lifecycle: when the screen appears, the {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} method is called; when leaving this screen — `captchaWidget.destroy()`. Each screen has its own captcha session and its own link. If the next screen also calls the {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} method without a preceding `captchaWidget.destroy()` call, the promise object is rejected with the `already_initialized` error.
+The method is needed for single-page applications (SPA, Single Page Application), where screens change without a page reload. In this case, the captcha is tied to the screen lifecycle: when the screen appears, the {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} method is called; when leaving the screen, the form submit handler is removed if you added one, and `captchaWidget.destroy()` is called. If you use the examples from the {linkto(#reference-sdk-web-hide-failure-screens)[text=%text]} section, it is enough to call `disposeCaptcha()` when leaving the screen. Each screen has its own captcha session and its own link. If you call {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} on the same widget instance while mounting is still in progress or the captcha has already been mounted, the promise object is rejected with the `already_initialized` error.
 
 Each screen needs its own instance of `CaptchaWidget`. Only one captcha instance should be running on the page at a time. When switching between screens, first call `captchaWidget.destroy()` on the current instance, then create and mount a new one.
 
-The link for the next captcha must be new: the captcha session is consumed by the first check. Request a fresh link using the {linkto(../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]} method. You cannot cache the link in the application state: on the next screen, the captcha will be mounted, but the check will return an expired token. Request the link in the same code that calls {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]}.
+For the next captcha, we recommend getting a fresh link from the backend using the {linkto(../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]} method. Request the link in the same code that calls {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} on the next screen.
 
 Handle the rejection of the promise object with the `destroyed` error. The `captchaWidget.destroy()` method rejects unfinished promise objects of the {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} and {linkto(#reference-sdk-web-execute)[text=captchaWidget.execute()]} methods with the `destroyed` error. In React StrictMode, the effect is executed twice in development mode, so the first call to {linkto(#reference-sdk-web-render)[text=captchaWidget.render()]} is always rejected — in the console, it looks like an unhandled promise rejection.
 
@@ -379,37 +566,32 @@ The `captchaWidget.show()` method displays the captcha widget to the user in a w
 
 Method parameters:
 
-[cols="2,2,2,4", options="header", width=100%]
+[cols="3,2,5", options="header", width=100%]
 |===
 |Parameter
-|Required
 |Type
 |Description
 
-|`container`
-|![](../../../../../assets/check.svg "inline")
+|`container` (required)
 |`HTMLElement`
 |HTML element in which to display the captcha widget
 
-|`view`
-|![](../../../../../assets/check.svg "inline")
+|`view` (required)
 |`string`
 |Captcha type. Possible values:
 
 - `popup` — pop-up window;
 - `block` — block
 
-|`link`
-|![](../../../../../assets/no.svg "inline")
+|`link` (optional)
 |`string`
-|Link for launching the captcha widget, received in the `link` parameter in the response of the {linkto(../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]} method. 
+|Link for launching the captcha widget, received in the `link` parameter in the response of the {linkto(../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]} method.
 
 Replaces the deprecated `iframeSrc` parameter. One of the two parameters must be specified.
 
-|`iframeSrc`
-|![](../../../../../assets/no.svg "inline")
+|`iframeSrc` (optional)
 |`string`
-|Deprecated parameter, kept for compatibility. The new parameter is `link`. One of the two parameters must be specified. 
+|Deprecated parameter, kept for compatibility. The new parameter is `link`. One of the two parameters must be specified.
 
 Link for launching the widget in your application's frontend, received in the `link` parameter in the response of the {linkto(../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]} method. Contains a session token and metadata:
 
@@ -417,21 +599,18 @@ Link for launching the widget in your application's frontend, received in the `l
 - `session_token` — session token;
 - `variant` — captcha display type (`block` or `popup`)
 
-|`captchaType`
-|![](../../../../../assets/no.svg "inline")
+|`captchaType` (optional)
 |`string`
 |Captcha type. Possible value — `type_1` (default)
 
-|`autofocus`
-|![](../../../../../assets/no.svg "inline")
+|`autofocus` (optional)
 |`boolean`
 |Indicates captcha autofocus. Used only for the `block` value in the `view` argument. Possible values:
 
 - `true` — autofocus is enabled (default). The focus on the page will be moved to the web element with the captcha.
 - `false` — autofocus is disabled. The focus on the page will remain where it was before the web element with the captcha appeared
 
-|`scheme`
-|![](../../../../../assets/no.svg "inline")
+|`scheme` (optional)
 |`string`
 |Color scheme of the captcha widget. Possible values:
 
@@ -440,8 +619,7 @@ Link for launching the widget in your application's frontend, received in the `l
 
 By default, it matches the color scheme of the page or application where the captcha is integrated
 
-|`lang`
-|![](../../../../../assets/no.svg "inline")
+|`lang` (optional)
 |`string`
 |Localization language. If not specified, the value will be determined on the server. Possible values:
 
@@ -458,8 +636,7 @@ By default, it matches the color scheme of the page or application where the cap
 - `uz` — Uzbek;
 - `zh` — Chinese
 
-|`onClose`
-|![](../../../../../assets/no.svg "inline")
+|`onClose` (optional)
 |`() => void`
 |Callback notification about the captcha closing
 |===
@@ -467,7 +644,7 @@ By default, it matches the color scheme of the page or application where the cap
 The method returns a promise object with the captcha completion result:
 
 ```console
-promise resolve <CAPTCHA_COMPLETION_TOKEN> 
+promise resolve <CAPTCHA_COMPLETION_TOKEN>
 promise reject <ERROR>
 ```
 

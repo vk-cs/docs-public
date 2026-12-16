@@ -12,20 +12,17 @@
 
 Параметры конфигурации:
 
-[cols="2,2,2,4", options="header", width=100%]
+[cols="3,2,5", options="header", width=100%]
 |===
 |Параметр
-|Обязательный
 |Тип
 |Описание
 
-|`url`
-|![](../../../../../assets/check.svg "inline")
+|`url` (обязательный)
 |`URL`
 |Ссылка для запуска капчи, полученная от бэкенда
 
-|`theme`
-|![](../../../../../assets/no.svg "inline")
+|`theme` (опциональный)
 |`CaptchaTheme`
 |Цветовая тема капчи. Возможные значения:
 
@@ -33,8 +30,7 @@
 - `.dark` — темная;
 - `.system` — системная (значение по умолчанию)
 
-|`language`
-|![](../../../../../assets/no.svg "inline")
+|`language` (опциональный)
 |`CaptchaLanguage?`
 |Язык локализации задания капчи. По умолчанию используется язык текущей локали. Если VK Капча SDK его не поддерживает, используется английский. Возможные значения:
 
@@ -73,15 +69,13 @@ private func prepareCaptcha(url: URL) -> VKCaptcha? {
 
 Параметры метода:
 
-[cols="2,2,2,4", options="header", width=100%]
+[cols="3,2,5", options="header", width=100%]
 |===
 |Параметр
-|Обязательный
 |Тип
 |Описание
 
-|`completion`
-|![](../../../../../assets/check.svg "inline")
+|`completion` (обязательный)
 |`(Result<String, Error>) -> Void`
 |Функция обратного вызова (callback) с результатом прохождения капчи. Подробнее — в разделе {linkto(#reference-sdk-ios-result)[text=%text]}
 |===
@@ -107,20 +101,17 @@ private func showCaptcha(url: URL) {
 
 Параметры метода:
 
-[cols="2,2,2,4", options="header", width=100%]
+[cols="3,2,5", options="header", width=100%]
 |===
 |Параметр
-|Обязательный
 |Тип
 |Описание
 
-|`presenter`
-|![](../../../../../assets/check.svg "inline")
+|`presenter` (обязательный)
 |`VKCaptchaPresenter`
 |Объект, который показывает и закрывает экран капчи. Стандартный объект `VKCaptchaPresenterDefault` показывает капчу модально поверх переданного контроллера
 
-|`completion`
-|![](../../../../../assets/check.svg "inline")
+|`completion` (обязательный)
 |`(Result<String, Error>) -> Void`
 |Функция обратного вызова (callback) с результатом прохождения капчи. Подробнее — в разделе {linkto(#reference-sdk-ios-result)[text=%text]}
 |===
@@ -152,20 +143,17 @@ private func openCaptcha(url: URL) {
 
 Параметры метода:
 
-[cols="2,2,2,4", options="header", width=100%]
+[cols="3,2,5", options="header", width=100%]
 |===
 |Параметр
-|Обязательный
 |Тип
 |Описание
 
-|`presenter`
-|![](../../../../../assets/check.svg "inline")
+|`presenter` (обязательный)
 |`VKCaptchaPresenter`
 |Объект, который показывает и закрывает экран капчи. Стандартный объект `VKCaptchaPresenterDefault` запускает скрытую проверку в переданном контроллере и, если требуется участие пользователя, показывает видимую капчу поверх него
 
-|`completion`
-|![](../../../../../assets/check.svg "inline")
+|`completion` (обязательный)
 |`(Result<String, Error>) -> Void`
 |Функция обратного вызова (callback) с результатом прохождения капчи. Подробнее — в разделе {linkto(#reference-sdk-ios-result)[text=%text]}
 |===
@@ -246,20 +234,17 @@ private func handleCaptchaResult(_ result: Result<String, Error>) {
 
 Параметры метода:
 
-[cols="2,2,2,4", options="header", width=100%]
+[cols="3,2,5", options="header", width=100%]
 |===
 |Параметр
-|Обязательный
 |Тип
 |Описание
 
-|`animated`
-|![](../../../../../assets/no.svg "inline")
+|`animated` (опциональный)
 |`boolean`
 |Признак анимации закрытия капчи. Значение по умолчанию — `true`
 
-|`completion`
-|![](../../../../../assets/no.svg "inline")
+|`completion` (опциональный)
 |`() -> Void`
 |Функция обратного вызова (callback) после закрытия капчи
 |===

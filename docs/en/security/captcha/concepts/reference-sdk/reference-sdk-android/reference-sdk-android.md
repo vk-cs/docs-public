@@ -12,20 +12,17 @@ The `VKCaptcha.openCaptcha()` method displays the captcha to the user in an Andr
 
 Method parameters:
 
-[cols="2,2,2,4", options="header", width=100%]
+[cols="3,2,5", options="header", width=100%]
 |===
 |Parameter
-|Required
 |Type
 |Description
 
-|`domain`
-|![](../../../../../assets/check.svg "inline")
+|`domain` (required)
 |`string`
 |Domain for receiving the token after completing the captcha. Must match the domain specified in `redirectUri`
 
-|`redirectUri`
-|![](../../../../../assets/check.svg "inline")
+|`redirectUri` (required)
 |`string`
 |Link for launching the captcha widget in your application's frontend, received in the `link` parameter in the response of the {linkto(../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]} method. Contains a session token and metadata:
 
@@ -33,8 +30,7 @@ Method parameters:
 - `session_token` — session token;
 - `variant` — captcha display type (`block` or `popup`)
 
-|`listener`
-|![](../../../../../assets/check.svg "inline")
+|`listener` (required)
 |`VKCaptchaResultListener`
 |Callback function, called after the captcha is completed
 
@@ -68,7 +64,7 @@ interface VKCaptchaResultListener {
                 // Handle the error or captcha closure
             }
         }
-    }    
+    }
 }
 ```
 

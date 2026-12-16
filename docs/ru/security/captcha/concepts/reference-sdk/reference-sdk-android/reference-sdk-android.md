@@ -10,20 +10,17 @@
 
 Параметры метода:
 
-[cols="2,2,2,4", options="header", width=100%]
+[cols="3,2,5", options="header", width=100%]
 |===
 |Параметр
-|Обязательный
 |Тип
 |Описание
 
-|`domain`
-|![](../../../../../assets/check.svg "inline")
+|`domain` (обязательный)
 |`string`
 |Домен для получения токена после прохождения капчи. Должен соответствовать домену, указанному в `redirectUri`
 
-|`redirectUri`
-|![](../../../../../assets/check.svg "inline")
+|`redirectUri` (обязательный)
 |`string`
 |Ссылка для запуска виджета капчи во фронтенде вашего приложения, полученная в параметре `link` в ответе метода {linkto(../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]}. Содержит сессионный токен и метаданные:
 
@@ -31,8 +28,7 @@
 - `session_token` — сессионный токен;
 - `variant` — вид отображения капчи (`block` или `popup`)
 
-|`listener`
-|![](../../../../../assets/check.svg "inline")
+|`listener` (обязательный)
 |`VKCaptchaResultListener`
 |Функция обратного вызова (callback), вызывается после завершения прохождения капчи
 
@@ -66,7 +62,7 @@ interface VKCaptchaResultListener {
                 // Обработка ошибки или закрытия капчи
             }
         }
-    }    
+    }
 }
 ```
 
