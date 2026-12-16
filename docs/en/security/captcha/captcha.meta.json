@@ -5,7 +5,6 @@
   "sectionTitle": "VK Капча",
   "icon": "",
   "weight": 4,
-  "hidden": true,
   "relativeSections": [
     {
       "partialPath": "/en/tools-for-using-services/api/api-spec/captcha-api"
