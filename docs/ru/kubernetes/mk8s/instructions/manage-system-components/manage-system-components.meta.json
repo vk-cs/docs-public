@@ -5,7 +5,7 @@
   "sectionTitle": "Управление системными компонентами кластера",
   "icon": "",
   "weight": 7,
-  "uuid": "",
+  "uuid": "0a6d6298-30dd-4957-bddb-e80a6e1cc558",
   "build": {
     "for": [
       "public"

@@ -7,7 +7,7 @@
   "disableGithub": true,
   "disableDateInformation": true,
   "weight": 2,
-  "uuid": "",
+  "uuid": "187cae43-7dea-4902-b8d8-a12526b9f5f1",
   "build": {
     "for": [
       "dontbuild"
