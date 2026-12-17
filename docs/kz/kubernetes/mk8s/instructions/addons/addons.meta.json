@@ -4,7 +4,7 @@
   "metaDescription": "Kubernetes кластеріне аддондарды қалай орнатуға және оларды қалай басқаруға болады.",
   "sectionTitle": "Аддондармен жұмыс",
   "icon": "",
-  "weight": 6,
+  "weight": 5,
   "build": {
     "for": [
       "public"

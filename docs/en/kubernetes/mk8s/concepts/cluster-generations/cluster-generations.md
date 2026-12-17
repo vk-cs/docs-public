@@ -7,6 +7,7 @@ The Managed Containers service supports two generations of Kubernetes clusters:
    - Automated configuration and maintenance of the infrastructure.
    - Guarantee of high availability, fault tolerance, performance, and reliability of the Kubernetes clusters.
    - Reducing security risks and minimizing errors.
+   - Flexible configuration of cluster [system components](/en/kubernetes/mk8s/concepts/system-components) in the management console. Only the critical parameters of system components remain under the control of VK Cloud, while you can change the rest.
    - Advanced built-in monitoring based on the [VK Cloud monitoring](/en/monitoring-services/monitoring) service.
 
 ## {heading(Service projects)[id=service-projects]}

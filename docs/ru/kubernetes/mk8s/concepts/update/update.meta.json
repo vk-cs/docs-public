@@ -4,7 +4,7 @@
   "metaDescription": "Как устроен процесс обновления кластера Kubernetes в VK Cloud. Расчет процента узлов, недоступных при обновлении кластера",
   "sectionTitle": "Обновление версии кластера",
   "icon": "",
-  "weight": 12,
+  "weight": 13,
   "uuid": "7cf90646-f245-409c-9da8-94abbcb798cb",
   "build": {
     "for": [

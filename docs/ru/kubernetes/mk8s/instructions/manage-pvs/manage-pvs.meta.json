@@ -4,7 +4,7 @@
   "metaDescription": "Инструкция по управлению PV в кластерах Kubernetes второго поколения в сервисе Managed Containers на платформе VK Cloud: как перемещать PV между сервисным и пользовательским проектами и как их удалять",
   "sectionTitle": "Управление постоянными томами (PV)",
   "icon": "",
-  "weight": 9,
+  "weight": 4,
   "uuid": "e66a7ee0-7ae8-4cf9-ad10-fa45604094c1",
   "build": {
     "for": [

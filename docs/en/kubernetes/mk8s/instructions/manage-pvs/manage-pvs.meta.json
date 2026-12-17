@@ -4,7 +4,7 @@
   "metaDescription": "Instructions for managing PVs in Kubernetes clusters in the Managed Containers service on the VK Cloud platform: how to move PVs between service and user projects and how to delete them",
   "sectionTitle": "Managing persistent volumes (PVs)",
   "icon": "",
-  "weight": 9,
+  "weight": 4,
   "build": {
     "for": [
       "public"

@@ -4,7 +4,7 @@
   "metaDescription": "Контейнеры VK Cloud: инструменты для повышения безопасности кластера при работе с ресурсами Kubernetes.",
   "sectionTitle": "Политики безопасности",
   "icon": "",
-  "weight": 14,
+  "weight": 15,
   "uuid": "054a5b81-09a1-4e27-be6c-a673713a1698",
   "build": {
     "for": [

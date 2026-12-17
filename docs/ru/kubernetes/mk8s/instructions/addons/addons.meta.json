@@ -4,7 +4,7 @@
   "metaDescription": "Как устанавливать аддоны в кластер Kubernetes и управлять ими.",
   "sectionTitle": "Работа с аддонами",
   "icon": "",
-  "weight": 6,
+  "weight": 5,
   "uuid": "a0cef2f3-5f93-4953-a30f-12ece0aa639d",
   "build": {
     "for": [
