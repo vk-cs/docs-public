@@ -4,7 +4,7 @@
   "metaDescription": "Kubernetes,K8S,версия,компоненты,история,политика,поддержка",
   "sectionTitle": "О версиях и компонентах Kubernetes",
   "icon": "",
-  "weight": 11,
+  "weight": 12,
   "uuid": "44b87c84-2943-4cd7-a03e-f4bd1d050e5c",
   "build": {
     "for": [

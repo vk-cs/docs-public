@@ -103,9 +103,7 @@ For more details on disruptions and PDB, refer to the [official Kubernetes docum
    ```console
    scale-down: node <NODE_NAME> is not marked as unneeded for deletion
    ``` 
-   If they do, the grace period set for the node has not yet expired, so you do not need to do anything.
-
-   In Managed Containers, the grace period is set to 5 minutes. If the node is empty for 5 minutes (all its pods are evicted), and no new pods appear, Cluster Autoscaler triggers the removal of this node.
+   If they do, the grace period set for the node has not yet expired, so you do not need to do anything. If the node is empty for the specified time (all its pods are evicted), and no new pods appear, Cluster Autoscaler triggers the removal of this node. You can [view the grace period](/en/kubernetes/mk8s/instructions/manage-system-components#configure) set by default for your cluster in the management console.
 
 {/cut}
 

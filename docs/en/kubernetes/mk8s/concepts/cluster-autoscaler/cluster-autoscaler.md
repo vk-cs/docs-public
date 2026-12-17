@@ -5,7 +5,7 @@ In worker node groups, Cluster Autoscaler:
 - creates new nodes when required by the workload
 - removes underloaded nodes
 
-Cluster Autoscaler is pre-installed in all Kubernetes clusters that you create in the Managed Containers service, but it is not enabled by default. You need to enable automatic scaling manually for each group of worker nodes when [configuring its settings](/en/kubernetes/mk8s/instructions/helpers/node-group-settings).
+Cluster Autoscaler is a [system component](/en/kubernetes/mk8s/concepts/system-components) that is pre-installed in all Kubernetes clusters that you create in the Managed Containers service. It is not enabled by default. You need to enable automatic scaling manually for each group of worker nodes when [configuring its settings](/en/kubernetes/mk8s/instructions/helpers/node-group-settings). Cluster Autoscaler is enabled with the default settings, but you can [fine-tune](/en/kubernetes/mk8s/instructions/manage-system-components) it for your workloads in the management console.
 
 ## {heading(Increasing the number of worker nodes)[id=mk8s-cluster-autoscaler-increase-workers]}
 
@@ -25,8 +25,6 @@ Cluster Autoscaler checks the load of nodes in the cluster and decreases their n
 
    The grace period of the nodes is defined by the `--scale-down-unneeded-time` parameter. It specifies how long a node can remain with no pods before it can be removed when automatically scaling the cluster.
 
-   This parameter protects from accidentally removing the node if, for some reason, its pods are temporarily unavailable (for example, due to short-term load spikes). At the same time, it allows you to free up resources when the node becomes really unnecessary.
-
-   In Managed Containers, the grace period is set to 5 minutes. If the node is empty for 5 minutes (all its pods are evicted), and no new pods appear, Cluster Autoscaler triggers the removal of this node.
+   This parameter protects from accidentally removing the node if, for some reason, its pods are temporarily unavailable (for example, due to short-term load spikes). At the same time, it allows you to free up resources when the node becomes really unnecessary. If the node is empty for the specified time (all its pods are evicted), and no new pods appear, Cluster Autoscaler triggers the removal of this node. You can [view the grace period](/en/kubernetes/mk8s/instructions/manage-system-components#configure) set by default for your cluster in the management console.
 
 The number of nodes can only be decreased to the minimum value that you set in its group settings. If automatic scaling is enabled, but underloaded nodes do not get removed, try the solutions described in [Cluster Autoscaler is enabled, but underloaded nodes do not get removed](/en/kubernetes/mk8s/troubleshooting/cluster-does-not-scale-down).

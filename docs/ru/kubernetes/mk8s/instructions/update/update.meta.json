@@ -4,7 +4,7 @@
   "metaDescription": "Доступные операции с кластером Kubernetes и его узлами. Узнайте, как обновить кластер Kubernetes в личном кабинете VK Cloud или с помощью Terraform",
   "sectionTitle": "Обновление кластера",
   "icon": "",
-  "weight": 8,
+  "weight": 10,
   "uuid": "52cd62ab-c605-4023-b6a2-ba317750be97",
   "build": {
     "for": [

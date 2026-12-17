@@ -1,0 +1,3 @@
+- `Pending` — the settings are accepted. After they apply successfully, the component switches to the `Running` status.
+- `Running` — the system component is configured correctly and runs in the cluster.
+- `Failed` — Managed Containers could not apply the settings, or the settings made the component inoperable. You receive an error message with the reason. Managed Containers automatically restores the last working configuration of the system component within a few minutes.

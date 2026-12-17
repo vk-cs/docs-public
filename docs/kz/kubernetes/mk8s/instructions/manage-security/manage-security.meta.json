@@ -4,7 +4,7 @@
   "metaDescription": "VK Cloud контейнерлері: Kubernetes кластеріндегі қауіпсіздік саясаттарын жеке кабинет арқылы басқару.",
   "sectionTitle": "Қауіпсіздік саясаттарын басқару",
   "icon": "",
-  "weight": 5,
+  "weight": 8,
   "build": {
     "for": [
       "public"
