@@ -34882,11 +34882,5 @@
     "destination": "/en/applications-and-services/marketplace/initial-configuration/captcha-start",
     "permanent": false,
     "locale": false
-  },
-  {
-    "source": "/ru/start/legal/offer/private-special-conditions/policy-security-gate",
-    "destination": "/ru/start/legal/offer/private-special-conditions",
-    "permanent": false,
-    "locale": false
   }
 ]
