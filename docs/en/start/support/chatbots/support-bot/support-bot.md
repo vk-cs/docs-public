@@ -1,7 +1,5 @@
 # {heading(AI consultant {var(cloud)})[id=support-bot]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
-
 VK Tech Support is a bot in MAX and Telegram that allows you to manage technical support requests. Using the bot, you can:
 
 - create new requests;
@@ -26,12 +24,6 @@ To use these features, register with the chat bot.
 
 {/tab}
 
-{tab(Telegram)}
-
-{include(../../../../_includes/_tg-support-bot.md)[tags=registration_tg_bot]}
-
-{/tab}
-
 {/tabs}
 
 ## {heading(Creating a technical support request)[id=support-bot-creatе-request]}
@@ -41,12 +33,6 @@ To use these features, register with the chat bot.
 {tab(MAX)}
 
 {include(../../../../_includes/_max-support-bot.md)[tags=create_request_max_bot]}
-
-{/tab}
-
-{tab(Telegram)}
-
-{include(../../../../_includes/_tg-support-bot.md)[tags=create_request_tg_bot]}
 
 {/tab}
 
@@ -126,28 +112,6 @@ You can add the chat bot to any group in MAX or Telegram. This allows you to qui
 1. Configure the chat bot for operation in the group.
 
    1. Type the `/main` command in the input field.
-   1. Select the desired service from the list offered by the bot.
-
-   The bot connection and configuration for use in the group are complete.
-
-{/tab}
-
-{tab(Telegram)}
-
-1. Go to the desired group in Telegram.
-1. Open the list of group members and add the VK Tech Support bot to it.
-1. To allow the bot to register technical support requests, grant it group administrator rights:
-
-   1. Switch to the group editing mode.
-   1. Select **Administrators**.
-   1. Select **Add administrator** or click the corresponding button.
-   1. Select the member — VK Tech Support.
-   1. (Optional) Edit the rights for the new administrator.
-   1. Click **Done** or **Save**.
-
-1. Configure the chat bot for operation in the group.
-
-   1. On the group page, type the `/config@vk_tech_support_bot` command in the input field.
    1. Select the desired service from the list offered by the bot.
 
    The bot connection and configuration for use in the group are complete.
