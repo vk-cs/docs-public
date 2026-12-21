@@ -6,7 +6,7 @@
   "icon": "",
   "weight": 4,
   "uuid": "acc723f7-8679-4e39-b6c2-03a3e6c6ec2f",
-  "additionalUuids": ["1fb0cfe4-ceb5-4d98-b64f-6fa2916e2f8f","1bcf014e-ba98-48c8-98eb-0e57874a197f"],
+  "additionalUuids": ["1fb0cfe4-ceb5-4d98-b64f-6fa2916e2f8f","1bcf014e-ba98-48c8-98eb-0e57874a197f","5117c1e5-b059-4976-b105-49dc62d8e240","e2073b8b-708c-4b64-94aa-f5bd6d437f92"],
   "build": {
     "for": [
       "public"
