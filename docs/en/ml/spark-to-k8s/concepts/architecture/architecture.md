@@ -1,15 +1,15 @@
 ![Service architecture](/ru/ml/spark-to-k8s/concepts/architecture/assets/components_scheme.png)
 
-The Cloud Spark service includes the following components:
+The Managed Spark service includes the following components:
 
-- [a Cloud Spark cluster](#cluster_spark)
+- [a Managed Spark cluster](#cluster_spark)
 - [a virtual machine with Docker Registry](#vm_docker_registry)
 - [VK Object Storage](#object_storage)
 - [the Cloud ML Platform service](#service_ml_platform)
 
-## {heading(Cloud Spark cluster)[id=cluster_spark]}
+## {heading(Managed Spark cluster)[id=cluster_spark]}
 
-A Cloud Spark cluster is a K8s cluster deployed on the Managed Containers service. The cluster consists of:
+A Managed Spark cluster is a K8s cluster deployed on the Managed Containers service. The cluster consists of:
 
 - A master node running the Spark Driver process. This process breaks down a user application into *tasks* (units of execution) and distributes them across worker nodes for parallel execution.
 - Worker nodes, the number of which varies within given limits depending on the needs of the user application. When the user application starts, the Spark Executor process is launched on the worker nodes. It executes tasks coming from the Spark Driver process and returns the result back to Spark Driver.
@@ -20,19 +20,19 @@ A Cloud Spark cluster is a K8s cluster deployed on the Managed Containers servic
 
 ## {heading(VM with Docker Registry)[id=vm_docker_registry]}
 
-[Docker Registry](/en/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-registry) stores the default Docker container image, which includes libraries, dependencies, and settings for deploying the Cloud Spark cluster and running user applications on it.
+[Docker Registry](/en/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-registry) stores the default Docker container image, which includes libraries, dependencies, and settings for deploying the Managed Spark cluster and running user applications on it.
 
 If necessary, the user can upload their own Docker images to Docker Registry and then use them in the service.
 
 ## {heading(VK Object Storage)[id=object_storage]}
 
-[VK Object Storage](/en/storage/s3) is the VK Cloud object storage with the S3 support. When deploying the Cloud Spark service, a bucket integrated with the service is automatically created. It is used by default to store the Spark History Server logs, to download dependencies, files with user application code, and other artifacts required to complete user jobs.
+[VK Object Storage](/en/storage/s3) is the VK Cloud object storage with the S3 support. When deploying the Managed Spark service, a bucket integrated with the service is automatically created. It is used by default to store the Spark History Server logs, to download dependencies, files with user application code, and other artifacts required to complete user jobs.
 
-You can also connect additional buckets to the Cloud Spark service.
+You can also connect additional buckets to the Managed Spark service.
 
 ## {heading(Cloud ML Platform service)[id=service_ml_platform]}
 
-The Cloud ML Platform service includes the built-in Python library that provides methods for working with the Cloud Spark cluster. Using the library allows you to:
+The Cloud ML Platform service includes the built-in Python library that provides methods for working with the Managed Spark cluster. Using the library allows you to:
 
 - Get information about the parameters and state of the cluster and manage its operation.
 - Get ready-to-use manifests of the SparkApplication type and customize them for your applications.

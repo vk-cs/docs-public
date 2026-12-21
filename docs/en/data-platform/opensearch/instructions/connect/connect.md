@@ -6,7 +6,7 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-You can connect to an OpenSearch service instance via the web interface, curl, and third-party clients.
+You can connect to a Managed OpenSearch service instance via the web interface, curl, and third-party clients.
 
 {include(../../../_includes/_connect.md)[tags=connect-secure]}
 
@@ -15,7 +15,7 @@ You can connect to an OpenSearch service instance via the web interface, curl, a
 1. Go to the **Data Platform** → **Service Instances** section.
 1. Click the name of the service instance.
 1. On the instance page, go to the **General Information** tab.
-1. Follow the link specified in the **Opensearch UI** field.
+1. Follow the link specified in the **Managed OpenSearch UI** field.
 
    {include(../../../_includes/_connect.md)[tags=browser-warning]}
 
@@ -23,7 +23,7 @@ You can connect to an OpenSearch service instance via the web interface, curl, a
 
    {include(../../../_includes/_connect.md)[tags=browsers-action]}
    
-1. Enter the login and password of the OpenSearch account.
+1. Enter the login and password of the Managed OpenSearch account.
 1. Click **Log In**.
 
 ## {heading(Connecting via curl)[id=opensearch_connect-curl]}
@@ -31,7 +31,7 @@ You can connect to an OpenSearch service instance via the web interface, curl, a
 1. Go to the **Data Platform** → **Service Instances** section.
 1. Click the name of the service instance.
 1. On the instance page, go to the **General Information** tab.
-1. Copy the URL specified in the **Opensearch API** field.
+1. Copy the URL specified in the **Managed OpenSearch API** field.
 1. Open a terminal.
 1. Run the command:
 
@@ -41,8 +41,8 @@ You can connect to an OpenSearch service instance via the web interface, curl, a
 
    Here:
 
-   - `<LOGIN>` — the login of the OpenSearch account;
-   - `<PASSWORD>` — the password of the OpenSearch account;
-   - `<OPENSEARCH_API_URL>` — the copied Opensearch API URL.
+   - `<LOGIN>` — the login of the Managed OpenSearch account;
+   - `<PASSWORD>` — the password of the Managed OpenSearch account;
+   - `<OPENSEARCH_API_URL>` — the copied Managed OpenSearch API URL.
 
    {include(../../../_includes/_connect.md)[tags=curl-insecure]}

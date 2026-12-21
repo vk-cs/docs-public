@@ -1,6 +1,6 @@
 # {heading(Работа с секретами)[id=mlspark-library-reference-secrets]}
 
-Эти методы позволяют работать с секретами кластера Kubernetes в сервисе Managed Containers, который обеспечивает работу кластера Cloud Spark. [Секреты Kubernetes](https://kubernetes.io/docs/concepts/configuration/secret/) позволяют организовать безопасное хранение и использование чувствительных данных, которые могут понадобиться во время выполнения задания Spark.
+Эти методы позволяют работать с секретами кластера Kubernetes в сервисе Managed Containers, который обеспечивает работу кластера Managed Spark. [Секреты Kubernetes](https://kubernetes.io/docs/concepts/configuration/secret/) позволяют организовать безопасное хранение и использование чувствительных данных, которые могут понадобиться во время выполнения задания Spark.
 
 ## {heading(create_secret_from_yaml)[id=mlspark-library-reference-secrets-create_secret_from_yaml]}
 
@@ -20,7 +20,7 @@
 
 (обязательный)
 |`str`
-|Идентификатор кластера Cloud Spark, в котором нужно создать секрет. Список кластеров Cloud Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
+|Идентификатор кластера Managed Spark, в котором нужно создать секрет. Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
 
 |`secret_yaml_path`
 
@@ -127,9 +127,9 @@ create_secret_from_yaml(cluster_id: str,
 
 (необязательный)
 |`str`
-|Идентификатор кластера Cloud Spark, для которого нужно получить список секретов.
+|Идентификатор кластера Managed Spark, для которого нужно получить список секретов.
 
-Список кластеров Cloud Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
+Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
 
 |`namespace`
 
@@ -206,9 +206,9 @@ list_secrets(cluster_id: str,
 
 (обязательный)
 |`str`
-|Идентификатор кластера Cloud Spark, для которого нужно получить информацию о секрете.
+|Идентификатор кластера Managed Spark, для которого нужно получить информацию о секрете.
 
-Список кластеров Cloud Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
+Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
 
 |`secret_name`
 
@@ -320,9 +320,9 @@ get_secret_detail(cluster_id: str,
 
 (обязательный)
 |`str`
-|Идентификатор кластера Cloud Spark, для которого нужно получить информацию о секрете.
+|Идентификатор кластера Managed Spark, для которого нужно получить информацию о секрете.
 
-Список кластеров Cloud Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
+Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
 
 |`secret_name`
 
@@ -384,6 +384,6 @@ delete_secret(cluster_id: str,
         namespace='default')
    ```
 
-   Секрет будет удален из кластера Cloud Spark. Это можно проверить с помощью метода [list_secrets](#mlspark-library-reference-secrets-list_secrets).
+   Секрет будет удален из кластера Managed Spark. Это можно проверить с помощью метода [list_secrets](#mlspark-library-reference-secrets-list_secrets).
 
 {/cut}

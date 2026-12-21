@@ -6,7 +6,7 @@
 
 {include(/en/_includes/_translated_by_ai.md)}
 
-TLS certificate replacement is available for the following services: Cloud Trino, Cloud Airflow, Cloud ClickHouse, Cloud PostgreSQL, Redis, OpenSearch.
+TLS certificate replacement is available for the following services: Managed Trino, Managed Airflow, Managed ClickHouse, Managed PostgreSQL, Managed Redis, Managed OpenSearch.
 
 ## {heading(View the list of certificates)[id=certificates_view]}
 

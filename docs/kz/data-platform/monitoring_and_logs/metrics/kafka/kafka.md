@@ -1,4 +1,4 @@
-# {heading(Cloud Kafka)[id=kafka_metrics]}
+# {heading(Managed Kafka)[id=kafka_metrics]}
 
 {include(/kz/_includes/_translated_by_ai_kz.md)}
 
@@ -6,7 +6,7 @@
 {include(/kz/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-Cloud Kafka сервісінде Prometheus форматында келесі метрика түрлері жиналады:
+Managed Kafka сервісінде Prometheus форматында келесі метрика түрлері жиналады:
 
 - Kafka брокері мен координаторының метрикалары;
 - JVM метрикалары;

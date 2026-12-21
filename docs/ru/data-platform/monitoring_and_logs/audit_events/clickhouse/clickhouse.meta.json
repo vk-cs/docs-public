@@ -1,8 +1,8 @@
 {
-  "title": "Cloud ClickHouse",
+  "title": "Managed ClickHouse",
   "shortDescription": "SQL-запросы и подключения пользователей, которые фиксирует аудит",
-  "metaDescription": "Узнайте, какие SQL-запросы и события подключения пользователей Cloud ClickHouse поступают в сервис аудита VK Data Platform.",
-  "sectionTitle": "Cloud ClickHouse",
+  "metaDescription": "Узнайте, какие SQL-запросы и события подключения пользователей Managed ClickHouse поступают в сервис аудита VK Data Platform.",
+  "sectionTitle": "Managed ClickHouse",
   "weight": 1,
   "build": {
     "for": [

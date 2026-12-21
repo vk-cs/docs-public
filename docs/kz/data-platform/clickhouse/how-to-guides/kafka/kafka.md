@@ -1,4 +1,4 @@
-# {heading(Kafka-дан Cloud ClickHouse-қа деректерді жүктеу)[id=clickhouse_kafka]}
+# {heading(Kafka-дан Managed ClickHouse-қа деректерді жүктеу)[id=clickhouse_kafka]}
 
 {include(/kz/_includes/_translated_by_ai_kz.md)}
 
@@ -6,12 +6,12 @@
 {include(/kz/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-Kafka топиктерінен хабарламаларды Cloud ClickHouse-та оқу үшін Kafka қозғалтқышы бар кесте және материалдандырылған көрініс қолданылады. Kafka қозғалтқышының сипаттамасы [ClickHouse ресми құжаттамасында](https://clickhouse.com/docs/ru/integrations/kafka/kafka-table-engine) берілген.
+Kafka топиктерінен хабарламаларды Managed ClickHouse-та оқу үшін Kafka қозғалтқышы бар кесте және материалдандырылған көрініс қолданылады. Kafka қозғалтқышының сипаттамасы [ClickHouse ресми құжаттамасында](https://clickhouse.com/docs/ru/integrations/kafka/kafka-table-engine) берілген.
 
 ## {heading(Дайындық қадамдары)[id=clickhouse_kafka_preparation]}
 
-1. Cloud ClickHouse данасында {linkto(../../instructions/manage#clickhouse_add_connect)[text=Kafka қосылымын қосыңыз]}. Қосылым атауын жазыңыз: ол Kafka қозғалтқышы бар кестені жасағанда қажет болады.
-1. Cloud ClickHouse данасына {linkto(../../connections/connect#clickhouse_connect)[text=қосылыңыз]}.
+1. Managed ClickHouse данасында {linkto(../../instructions/manage#clickhouse_add_connect)[text=Kafka қосылымын қосыңыз]}. Қосылым атауын жазыңыз: ол Kafka қозғалтқышы бар кестені жасағанда қажет болады.
+1. Managed ClickHouse данасына {linkto(../../connections/connect#clickhouse_connect)[text=қосылыңыз]}.
 
 ## {heading({ifndef(data-p-pdf)}1. {/ifndef}Kafka қозғалтқышы бар кестені жасаңыз)[id=clickhouse_kafka_proxy_table]}
 
@@ -29,10 +29,10 @@ Kafka топиктерінен хабарламаларды Cloud ClickHouse-т�
 
    Мұнда:
 
-   - `<ИМЯ_БД>` — Cloud ClickHouse данасын жасағанда берілген деректер базасының атауы;
+   - `<ИМЯ_БД>` — Managed ClickHouse данасын жасағанда берілген деректер базасының атауы;
    - `<НАЗВАНИЕ_ПОДКЛЮЧЕНИЯ>` — дайындық қадамында жасалған Kafka қосылымының атауы.
 
-1. SQL-сұраныстың орындалу нәтижесін тексеріңіз: Cloud ClickHouse кластерінің әрбір түйіні үшін `status` бағанында `0` көрсетілген, ал `error` бағаны бос болуы керек. Бұл кестенің кластердің барлық түйіндерінде жасалғанын білдіреді.
+1. SQL-сұраныстың орындалу нәтижесін тексеріңіз: Managed ClickHouse кластерінің әрбір түйіні үшін `status` бағанында `0` көрсетілген, ал `error` бағаны бос болуы керек. Бұл кестенің кластердің барлық түйіндерінде жасалғанын білдіреді.
 
 ## {heading({ifndef(data-p-pdf)}2. {/ifndef}Мақсатты кестені жасаңыз)[id=clickhouse_kafka_target_table]}
 

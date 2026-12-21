@@ -1,10 +1,10 @@
-# {heading(Создание кластера Spark)[id=tf_spark]}
+# {heading(Создание кластера Managed Spark)[id=tf_spark]}
 
 {ifdef(public)}
 {include(/ru/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-Вы можете автоматически развернуть кластер Cloud Spark и связанную с ним инфраструктуру в {var(data-p)} с помощью Terraform.
+Вы можете автоматически развернуть кластер Managed Spark и связанную с ним инфраструктуру в {var(data-p)} с помощью Terraform.
 Для этого опишите кластер и другие ресурсы в конфигурационных файлах и примените конфигурацию.
 
 При создании кластера используются:
@@ -137,7 +137,7 @@ resource "vkcs_dataplatform_cluster" "basic_spark" {
 
   {/cut}
 
-- `product_name` — имя сервиса Cloud Spark.
+- `product_name` — имя сервиса Managed Spark.
 
   {cut(Примеры указания product_name)}
 
@@ -146,7 +146,7 @@ resource "vkcs_dataplatform_cluster" "basic_spark" {
 
   {/cut}
 
-- `product_version` — версия сервиса Cloud Spark.
+- `product_version` — версия сервиса Managed Spark.
 
   {cut(Примеры указания product_version)}
 
@@ -172,9 +172,9 @@ resource "vkcs_dataplatform_cluster" "basic_spark" {
 
 Полное описание параметров — в [документации провайдера Terraform](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs/resources).
 
-## {heading(2. (Опционально) Определите сервис Cloud Spark через источник данных)[id=product]}
+## {heading(2. (Опционально) Определите сервис Managed Spark через источник данных)[id=product]}
 
-Создайте файл конфигурации Terraform `product.tf` c описанием сервиса Cloud Spark:
+Создайте файл конфигурации Terraform `product.tf` c описанием сервиса Managed Spark:
 
 ```hcl
 data "vkcs_dataplatform_product" "spark" {
@@ -227,9 +227,9 @@ resource "vkcs_networking_subnet" "db" {
 
 Полное описание параметров — в [документации провайдера Terraform](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs/resources).
 
-## {heading(4. (Опционально) Создайте файл с описанием базы данных для подключения к Cloud Spark)[id=db]}
+## {heading(4. (Опционально) Создайте файл с описанием базы данных для подключения к Managed Spark)[id=db]}
 
-Создайте файл конфигурации Terraform `db.tf` для описания базы данных, к которой подключается Cloud Spark:
+Создайте файл конфигурации Terraform `db.tf` для описания базы данных, к которой подключается Managed Spark:
 
 ```hcl
 resource "vkcs_db_instance" "db_instance" {
@@ -291,10 +291,10 @@ resource "vkcs_db_user" "postgres_user" {
 
 ## {heading(6. Проверьте применение конфигурации)[id=check_deployment]}
 
-Убедитесь, что кластер Spark создан:
+Убедитесь, что кластер Managed Spark создан:
 
 1. Перейдите в личный кабинет {var(data-p)}.
-1. Перейдите в раздел **Data Platform** → **Экземпляры сервисов**. Убедитесь, что кластер Spark создан и активен.
+1. Перейдите в раздел **Data Platform** → **Экземпляры сервисов**. Убедитесь, что кластер Managed Spark создан и активен.
 
 ## {heading(Удалите неиспользуемые ресурсы)[id=cleanup]}
 

@@ -20,7 +20,7 @@
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_full_desc]}
 
-{cut(Полный список разрешений, доступных в Cloud Spark)}
+{cut(Полный список разрешений, доступных в Managed Spark)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_spark_backups_viewhistory]}
 
@@ -72,7 +72,7 @@
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_infra_desc]}
 
-{cut(Список разрешений для администрирования инфраструктуры Cloud Spark)}
+{cut(Список разрешений для администрирования инфраструктуры Managed Spark)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_spark_backups_viewhistory]}
 
@@ -120,7 +120,7 @@
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_usage_desc]}
 
-{cut(Список разрешений для использования сервиса Cloud Spark)}
+{cut(Список разрешений для использования сервиса Managed Spark)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_spark_connections_list]}
 
@@ -138,7 +138,7 @@
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_audit_desc]}
 
-{cut(Список разрешений для аудита безопасности Cloud Spark)}
+{cut(Список разрешений для аудита безопасности Managed Spark)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_spark_instances_audit]}
 

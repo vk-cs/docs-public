@@ -1,7 +1,7 @@
 {
   "title": "Endpoints",
-  "shortDescription": "Endpoints for working with Cloud Spark",
-  "metaDescription": "Learn which endpoints Cloud Spark provides in VK Data Platform: Spark Connect for connecting from a Python script and Spark Service for viewing logs and running jobs",
+  "shortDescription": "Endpoints for working with Managed Spark",
+  "metaDescription": "Learn which endpoints Managed Spark provides in VK Data Platform: Spark Connect for connecting from a Python script and Spark Service for viewing logs and running jobs",
   "sectionTitle": "Endpoints",
   "weight": 2,
   "build": {

@@ -1,7 +1,7 @@
 {
   "title": "Тарифтеу",
   "shortDescription": "Сервисті тарифтеудің ерекшеліктері және құнын есептеу",
-  "metaDescription": "Flink VK Cloud: сервисті тарифтеудің ерекшеліктері, құнын есептеу",
+  "metaDescription": "Managed Flink VK Cloud: сервисті тарифтеудің ерекшеліктері, құнын есептеу",
   "sectionTitle": "Тарифтеу",
   "icon": "",
   "weight": 4,

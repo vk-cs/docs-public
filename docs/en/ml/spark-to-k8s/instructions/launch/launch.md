@@ -1,4 +1,4 @@
-To launch a job in a [created](/en/ml/spark-to-k8s/instructions/create) Cloud Spark cluster:
+To launch a job in a [created](/en/ml/spark-to-k8s/instructions/create) Managed Spark cluster:
 
 1. [Authenticate](/ru/ml/spark-to-k8s/ml-platform-library/authz "change-lang") in the Cloud ML Platform library.
 
@@ -22,11 +22,11 @@ To launch a job in a [created](/en/ml/spark-to-k8s/instructions/create) Cloud Sp
 
     {note:info}
 
-    By default, the Cloud Spark cluster has access to a bucket whose name is specified in the `s3_bucket_name` parameter. You can retrieve this name using the [get_clusters](/ru/ml/spark-to-k8s/ml-platform-library/library-reference/clusters#get_clusters "change-lang") method or in the **ML Platform → Spark in k8s** section of the VK Cloud management console on the Cloud Spark cluster properties page.
+    By default, the Managed Spark cluster has access to a bucket whose name is specified in the `s3_bucket_name` parameter. You can retrieve this name using the [get_clusters](/ru/ml/spark-to-k8s/ml-platform-library/library-reference/clusters#get_clusters "change-lang") method or in the **ML Platform → Spark in k8s** section of the VK Cloud management console on the Managed Spark cluster properties page.
 
     {/note}
 
-1. (Optional) [Grant](/ru/ml/spark-to-k8s/instructions/buckets "change-lang") the Cloud Spark cluster access to the additionally created buckets.
+1. (Optional) [Grant](/ru/ml/spark-to-k8s/instructions/buckets "change-lang") the Managed Spark cluster access to the additionally created buckets.
 1. (Optional) [Upload](/en/storage/s3/instructions/objects/upload-object) the necessary files and dependencies for the Spark job execution into the buckets.
 
     {cut(Python script example)}
@@ -46,7 +46,7 @@ To launch a job in a [created](/en/ml/spark-to-k8s/instructions/create) Cloud Sp
       {cut(Python script example)}
 
       ```python
-      # Get a list of Cloud Spark clusters
+      # Get a list of Managed Spark clusters
       clusters = mlp.get_clusters()
 
       # Set values for frequently used variables
@@ -110,7 +110,7 @@ To launch a job in a [created](/en/ml/spark-to-k8s/instructions/create) Cloud Sp
     
     {tab(File in Docker image)}
     
-    Specify the path to the application file embedded in the Docker image of the Cloud Spark cluster in the `main_app_file` field of the application manifest.
+    Specify the path to the application file embedded in the Docker image of the Managed Spark cluster in the `main_app_file` field of the application manifest.
 
     Python script example:
 

@@ -7,5 +7,5 @@
 {include(/en/_includes/_translated_by_ai.md)}
 
 {ifndef(data-p-pdf)}
-Key concepts and characteristics of the Cloud ClickHouse service.
+Key concepts and characteristics of the Managed ClickHouse service.
 {/ifndef}

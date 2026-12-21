@@ -6,7 +6,7 @@
 
 {include(/kz/_includes/_translated_by_ai.md)}
 
-TLS сертификатын мына сервистер үшін ауыстыруға болады: Cloud Trino, Cloud Airflow, Cloud ClickHouse, Cloud PostgreSQL, Redis, OpenSearch.
+TLS сертификатын мына сервистер үшін ауыстыруға болады: Managed Trino, Managed Airflow, Managed ClickHouse, Managed PostgreSQL, Managed Redis, Managed OpenSearch.
 
 ## {heading(Сертификаттар тізімін көру)[id=certificates_view]}
 

@@ -1,8 +1,8 @@
 {
-  "title": "Cloud Spark-пен жұмыс істеу әдістері",
-  "shortDescription": "Cloud Spark-пен жұмыс істеуге мүмкіндік беретін әдістер анықтамалығы",
-  "metaDescription": "Cloud Spark-пен жұмыс істеуге мүмкіндік беретін әдістер анықтамалығы.",
-  "sectionTitle": "Cloud Spark-пен жұмыс істеу әдістері",
+  "title": "Managed Spark-пен жұмыс істеу әдістері",
+  "shortDescription": "Managed Spark-пен жұмыс істеуге мүмкіндік беретін әдістер анықтамалығы",
+  "metaDescription": "Managed Spark-пен жұмыс істеуге мүмкіндік беретін әдістер анықтамалығы.",
+  "sectionTitle": "Managed Spark-пен жұмыс істеу әдістері",
   "icon": "",
   "weight": 3,
   "build": {

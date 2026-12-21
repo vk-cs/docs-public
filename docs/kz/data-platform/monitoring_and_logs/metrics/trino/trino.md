@@ -1,4 +1,4 @@
-# {heading(Cloud Trino)[id=trino_metrics]}
+# {heading(Managed Trino)[id=trino_metrics]}
 
 {include(/kz/_includes/_translated_by_ai_kz.md)}
 
@@ -6,13 +6,13 @@
 {include(/kz/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-Cloud Trino-да мониторинг үшін Prometheus форматындағы метрикалар жиналады: кластер күйі, компоненттер арасындағы өзара іс-қимыл, SQL-сұраныстар мен тапсырмаларды орындау нәтижелері, ресурстарды пайдалану. Әрбір метрика үшін дашбордта көрсетуге болатын панель автоматты түрде жасалады.
+Managed Trino-да мониторинг үшін Prometheus форматындағы метрикалар жиналады: кластер күйі, компоненттер арасындағы өзара іс-қимыл, SQL-сұраныстар мен тапсырмаларды орындау нәтижелері, ресурстарды пайдалану. Әрбір метрика үшін дашбордта көрсетуге болатын панель автоматты түрде жасалады.
 
-## {heading(Cloud Trino кластерінің жұмысшы тораптарының метрикалары)[id=trino_metrics_cluster_nodes]}
+## {heading(Managed Trino кластерінің жұмысшы тораптарының метрикалары)[id=trino_metrics_cluster_nodes]}
 
-Cloud Trino кластерінің жұмысшы тораптары метрикаларының тізімі {linkto(#tab_trino_metrics_cluster_nodes)[text=%number кестеде]} келтірілген.
+Managed Trino кластерінің жұмысшы тораптары метрикаларының тізімі {linkto(#tab_trino_metrics_cluster_nodes)[text=%number кестеде]} келтірілген.
 
-{caption({counter(table)[id=numb_tab_trino_metrics_cluster_nodes]} кесте — Cloud Trino кластерінің жұмысшы тораптарының метрикалары)[align=right;position=above;id=tab_trino_metrics_cluster_nodes;number={const(numb_tab_trino_metrics_cluster_nodes)}]}
+{caption({counter(table)[id=numb_tab_trino_metrics_cluster_nodes]} кесте — Managed Trino кластерінің жұмысшы тораптарының метрикалары)[align=right;position=above;id=tab_trino_metrics_cluster_nodes;number={const(numb_tab_trino_metrics_cluster_nodes)}]}
 [cols="2,1", options="header"]
 |===
 |Метрика атауы
@@ -31,9 +31,9 @@ Cloud Trino кластерінің жұмысшы тораптары метри�
 
 {/caption}
 
-## {heading(Cloud Trino компоненттері арасындағы HTTP-сұраулар метрикалары)[id=trino_metrics_http]}
+## {heading(Managed Trino компоненттері арасындағы HTTP-сұраулар метрикалары)[id=trino_metrics_http]}
 
-Cloud Trino жүйесінде Trino-ның келесі компоненттері арасындағы HTTP-сұраулар метрикалары жиналады:
+Managed Trino жүйесінде Trino-ның келесі компоненттері арасындағы HTTP-сұраулар метрикалары жиналады:
 - Discovery — тораптарды анықтауға арналған компонент.
 - Dynamic Store — кластердің динамикалық деректерін сақтау және басқару компоненті.
 - Exchange — кластер тораптары арасында деректер алмасуға арналған компонент.

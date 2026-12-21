@@ -1,8 +1,8 @@
 {
-  "title": "ClickHouse Data Lakehouse архитектурасында",
-  "shortDescription": "VK Cloud платформасындағы Data Lakehouse архитектурасындағы ClickHouse компонентінің мақсаты мен функциялары",
-  "metaDescription": "Data Lakehouse архитектурасындағы ClickHouse компонентінің мақсаты мен функциялары",
-  "sectionTitle": "ClickHouse",
+  "title": "Managed ClickHouse Data Lakehouse архитектурасында",
+  "shortDescription": "VK Cloud платформасындағы Data Lakehouse архитектурасындағы Managed ClickHouse компонентінің мақсаты мен функциялары",
+  "metaDescription": "Data Lakehouse архитектурасындағы Managed ClickHouse компонентінің мақсаты мен функциялары",
+  "sectionTitle": "Managed ClickHouse",
   "icon": "",
   "weight": 6,
   "build": {

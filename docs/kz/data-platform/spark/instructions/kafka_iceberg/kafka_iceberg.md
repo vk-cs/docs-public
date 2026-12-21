@@ -1,4 +1,4 @@
-# {heading(Cloud Kafka-дан Cloud Iceberg Metastore-ға оқиғаларды ағынды өңдеу конвейерін жасау)[id=kafka_iceberg]}
+# {heading(Managed Kafka-дан Managed Iceberg Metastore-ға оқиғаларды ағынды өңдеу конвейерін жасау)[id=kafka_iceberg]}
 
 {include(/kz/_includes/_translated_by_ai_kz.md)}
 
@@ -6,10 +6,10 @@
 {include(/kz/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-Cloud Spark, Cloud Kafka және Cloud Iceberg Metastore сервистері келесі мүмкіндіктері бар оқиғаларды ағынды өңдеу конвейерін жасауға мүмкіндік береді:
+Managed Spark, Managed Kafka және Managed Iceberg Metastore сервистері келесі мүмкіндіктері бар оқиғаларды ағынды өңдеу конвейерін жасауға мүмкіндік береді:
 1. Оқиғаларды нақты уақыт режимінде оқу.
 1. Деректерді JSON форматына түрлендіру.
-1. Нәтижелерді Cloud Iceberg Metastore-ға сақтау, S3-тегі бақылау нүктелері арқылы ақауға төзімділік пен ауысымдарды бақылауды қамтамасыз ету.
+1. Нәтижелерді Managed Iceberg Metastore-ға сақтау, S3-тегі бақылау нүктелері арқылы ақауға төзімділік пен ауысымдарды бақылауды қамтамасыз ету.
 
 Конвейер аналитика үшін өзекті деректерді минималды кешігумен — сағаттардың орнына бірнеше минут ішінде жеткізуді қамтамасыз етеді. Бұл бизнестің реакциясын жылдамдатады және аналитиктерге жаңа оқиғалар негізінде дашбордтарды жылдам құруға және мониторинг жүргізуге мүмкіндік береді.
 
@@ -24,7 +24,7 @@ Cloud Spark, Cloud Kafka және Cloud Iceberg Metastore сервистері �
 
 ## {heading(Жұмысты бастамас бұрын)[id=kafka_iceberg_preparation]}
 
-1. {linkto(../create#spark_create)[text=Cloud Spark]}, {linkto(../../../kafka/instructions/create#kafka_create)[text=Cloud Kafka]} және {linkto(../../../iceberg-metastore/instructions/create#iceberg_create)[text=Cloud Iceberg Metastore]} сервистерінің даналарын жайғаныңызға көз жеткізіңіз.
+1. {linkto(../create#spark_create)[text=Managed Spark]}, {linkto(../../../kafka/instructions/create#kafka_create)[text=Managed Kafka]} және {linkto(../../../iceberg-metastore/instructions/create#iceberg_create)[text=Managed Iceberg Metastore]} сервистерінің даналарын жайғаныңызға көз жеткізіңіз.
 1. Spark-ке қосылу үшін Spark-клиентті орнатыңыз. Екі тәсілдің бірін қолданыңыз:
 
     - Егер орнату `pip` арқылы қолжетімді болса, орындаңыз:
@@ -86,10 +86,10 @@ Cloud Spark, Cloud Kafka және Cloud Iceberg Metastore сервистері �
        └── README.md
     ```
 
-## {heading(Cloud Kafka ішінде хабарламалар жасау)[id=kafka_iceberg_messages_script]}
+## {heading(Managed Kafka ішінде хабарламалар жасау)[id=kafka_iceberg_messages_script]}
 
 Скрипт не істейді:
-1. Орта айнымалыларындағы деректерді пайдаланып Cloud Kafka-мен байланыс орнатады.
+1. Орта айнымалыларындағы деректерді пайдаланып Managed Kafka-мен байланыс орнатады.
 1. Топиктің бар-жоғын тексереді және ол болмаған жағдайда жасайды.
 1. Kafka-ға хабарламалар жіберетін KafkaProducer объектісін жасайды.
 1. Хабарлама үлгісін анықтайды.
@@ -193,8 +193,8 @@ Cloud Spark, Cloud Kafka және Cloud Iceberg Metastore сервистері �
 1. Тапсырманы іске қосу параметрлерін анықтайды:
     * тапсырма іске қосылатын орта айнымалылары;
     * тапсырманы баптауға арналған параметрлер;
-    * Cloud Kafka және Cloud Iceberg Metastore-ға қосылуға арналған JAR файлдары.
-1. Cloud Spark ішінде тапсырманы іске қосады.
+    * Managed Kafka және Managed Iceberg Metastore-ға қосылуға арналған JAR файлдары.
+1. Managed Spark ішінде тапсырманы іске қосады.
 
 Скриптті қосу үшін негізгі директория түбірінде `main.py` файлын жасап, оған келесі скриптті көшіріңіз:
 
@@ -288,17 +288,17 @@ if __name__ == "__main__":
     start_kafka_job(log, output_path)
 ```
 
-## {heading(Kafka-дан деректер ағынын оқу және Iceberg Metastore мен S3-ке жазуға арналған Spark тапсырмалары)[id=kafka_iceberg_spark_jobs_s3]}
+## {heading(Kafka-дан деректер ағынын оқу және Managed Iceberg Metastore мен S3-ке жазуға арналған Spark тапсырмалары)[id=kafka_iceberg_spark_jobs_s3]}
 
 Скрипттер не істейді:
 1. Kafka топигінен деректер ағынын алады.
 1. Көрсетілген уақыт аралығында хабарламалар санын есептейді.
 1. Деректерді JSON форматына түрлендіреді.
-1. Деректерді Iceberg Metastore және/немесе S3-ке жазады.
+1. Деректерді Managed Iceberg Metastore және/немесе S3-ке жазады.
 
 Скрипттерді қосу үшін `/jobs` директориясында:
-1. `.py` кеңейтімі бар файлдар жасаңыз. Мысалы: Iceberg Metastore-ға жазу үшін `kafka_iceberg.py` және S3-ке жазу үшін `kafka_job.py`.
-1. Iceberg Metastore-ға жазуға арналған скриптті тиісті файлға көшіріп қойыңыз (мысалда `kafka_iceberg.py`):
+1. `.py` кеңейтімі бар файлдар жасаңыз. Мысалы: Managed Iceberg Metastore-ға жазу үшін `kafka_iceberg.py` және S3-ке жазу үшін `kafka_job.py`.
+1. Managed Iceberg Metastore-ға жазуға арналған скриптті тиісті файлға көшіріп қойыңыз (мысалда `kafka_iceberg.py`):
 
     ```Python
     import os
@@ -466,7 +466,7 @@ JSON-нан бөлек, Spark деректерді келесі форматта
 
 ## {heading(Spark тапсырмаларының логтарын жинау)[id=kafka_iceberg_logs]}
 
-Скрипт консольге Cloud Spark жүйесіндегі барлық белсенді тапсырмалардың логтарын шығарады. Spark тапсырмаларының логтары кластерге қосылуды қажет етпей, Spark-клиент арқылы жиналады.
+Скрипт консольге Managed Spark жүйесіндегі барлық белсенді тапсырмалардың логтарын шығарады. Spark тапсырмаларының логтары кластерге қосылуды қажет етпей, Spark-клиент арқылы жиналады.
 
 Логтарды жинау үшін негізгі директория түбірінде:
 
@@ -519,4 +519,4 @@ JSON-нан бөлек, Spark деректерді келесі форматта
 
 {/note}
 
-Скриптті өз қажеттіліктеріңізге қарай өзгертіңіз. Мысалы, дәл қазір жұмыс істеп тұрған немесе Cloud Spark жүйесінде бұрын жұмыс істеген тапсырмалардың логтарын жинауды баптаңыз.
+Скриптті өз қажеттіліктеріңізге қарай өзгертіңіз. Мысалы, дәл қазір жұмыс істеп тұрған немесе Managed Spark жүйесінде бұрын жұмыс істеген тапсырмалардың логтарын жинауды баптаңыз.

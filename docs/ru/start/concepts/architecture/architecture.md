@@ -77,15 +77,15 @@
 
   - {linkto(../../../kubernetes#kubernetes)[text=Managed Containers]} — позволяет создавать и управлять кластерами Kubernetes, в которых можно запускать сервисы и приложения.
   - {linkto(../../../dbs/dbaas#dbaas-dbaas)[text=Cloud Databases]} — предоставляет масштабируемые СУБД: MySQL, PostgreSQL, ClickHouse, MongoDB, Redis, Tarantool, OpenSearch, Arenadata DB на базе Greenplum.
-  - {linkto(../../../ml/spark-to-k8s#mlspark)[text=Cloud Spark]} — обладает распределенной пакетной и потоковой обработки данных, работы с Machine Learning и аналитикой.
+  - {linkto(../../../ml/spark-to-k8s#mlspark)[text=Managed Spark]} — обладает распределенной пакетной и потоковой обработки данных, работы с Machine Learning и аналитикой.
   - {linkto(../../../ml/mlplatform#mlplatform)[text=Cloud ML Platform]} — поддерживает сервисы для полного цикла ML-разработки.
   - {linkto(../../../monitoring-services/alerting#alerting)[text=Cloud Alerting]} —  настраивает уведомления об изменении ключевых метрик сервисов {var(cloud)}.
   - {linkto(../../../monitoring-services/logging#logging)[text=Cloud Logging]} — агрегирует и анализирует логи сервисов в {var(cloud)}.
   - {linkto(../../../monitoring-services/monitoring#monitoring)[text=Cloud Monitoring]} — обеспечивает мониторинг метрик, специфичных для PaaS-сервисов, например, аналитика по подам K8s-контейнеров, статистика транзакций СУБД PostgreSQL.
   - {linkto(../../../computing/cloud-desktops#cloud-desktops)[text=Cloud Desktop]} — управляемые виртуальные рабочие места, доступные из любой точки мира.
-  - {linkto(../../../data-platform/kafka#kafka)[text=Cloud Kafka]} — обеспечивает обмен данными между разными модулями ИТ-систем в режиме реального времени.
-  - {linkto(../../../data-platform/flink#flink)[text=Cloud Flink]} — потоковая обработка и передача данных из источников в целевые системы.
-  - {linkto(../../../data-platform/trino#trino)[text=Cloud Trino]} — SQL-движок для обработки больших данных из удаленных источников.
+  - {linkto(../../../data-platform/kafka#kafka)[text=Managed Kafka]} — обеспечивает обмен данными между разными модулями ИТ-систем в режиме реального времени.
+  - {linkto(../../../data-platform/flink#flink)[text=Managed Flink]} — потоковая обработка и передача данных из источников в целевые системы.
+  - {linkto(../../../data-platform/trino#trino)[text=Managed Trino]} — SQL-движок для обработки больших данных из удаленных источников.
   - [Marketplace](../../../applications-and-services/marketplace) — позволяет быстро разворачивать среды веб-разработки и администрирования на базе виртуальных машин. Включает такие приложения, как: OpenVPN, VK Testers, Redash, Grafana, Milvus, Nexus, Joomla, WordPress и другие.
 
   {/cut}

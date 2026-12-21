@@ -1,7 +1,7 @@
 {
   "title": "Сыртқы Kafka кластерлерінен деректерді репликациялау",
   "shortDescription": "MirrorMaker компоненті арқылы сыртқы Kafka кластерлерінен деректерді репликациялауды баптау",
-  "metaDescription": "MirrorMaker көмегімен сыртқы Kafka кластерлерінен деректерді VK Data Platform Cloud Kafka-ның ағымдағы кластеріне репликациялауды баптаудың қадамдық нұсқаулығы",
+  "metaDescription": "MirrorMaker көмегімен сыртқы Kafka кластерлерінен деректерді VK Data Platform Managed Kafka-ның ағымдағы кластеріне репликациялауды баптаудың қадамдық нұсқаулығы",
   "sectionTitle": "Сыртқы Kafka кластерлерінен деректерді репликациялау",
   "icon": "",
   "weight": 6,

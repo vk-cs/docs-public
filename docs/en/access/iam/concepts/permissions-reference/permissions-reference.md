@@ -1122,19 +1122,19 @@ Provides access to view the state and parameters of ClickHouse databases.
 
 Flink component management.
 
-Allows configuring data stream processing tasks using the [Cloud Flink](/en/data-platform/flink/concepts/about) service.
+Allows configuring data stream processing tasks using the [Managed Flink](/en/data-platform/flink/concepts/about) service.
 
 ### dp_flink_delete
 
 Flink component deletion.
 
-Grants the right to stop and delete computational resources of the [Cloud Flink](/en/data-platform/flink/concepts/about) service.
+Grants the right to stop and delete computational resources of the [Managed Flink](/en/data-platform/flink/concepts/about) service.
 
 ### dp_flink_view
 
 Flink component view.
 
-Provides access to monitor data processing streams in the [Cloud Flink](/en/data-platform/flink/concepts/about) service.
+Provides access to monitor data processing streams in the [Managed Flink](/en/data-platform/flink/concepts/about) service.
 
 ### dp_postgres_modify
 
@@ -1194,37 +1194,37 @@ Provides access to view the status and resources of the Greenplum component data
 
 Iceberg Metastore management.
 
-Allows managing catalogs and table metadata in the Cloud Iceberg Metastore service.
+Allows managing catalogs and table metadata in the Managed Iceberg Metastore service.
 
 ### dp_iceberg_metastore_delete
 
 Iceberg Metastore deletion.
 
-Grants the right to clear catalogs and delete metadata in Cloud Iceberg Metastore.
+Grants the right to clear catalogs and delete metadata in Managed Iceberg Metastore.
 
 ### dp_iceberg_metastore_view
 
 Iceberg Metastore view.
 
-Provides access to view the structure and metadata of tables in Cloud Iceberg Metastore.
+Provides access to view the structure and metadata of tables in Managed Iceberg Metastore.
 
 ### dp_kafka_modify
 
 Kafka component management.
 
-Allows creating topics and configuring message broker parameters in the [Cloud Kafka](/en/data-platform/kafka/concepts/about) service.
+Allows creating topics and configuring message broker parameters in the [Managed Kafka](/en/data-platform/kafka/concepts/about) service.
 
 ### dp_kafka_delete
 
 Kafka component deletion.
 
-Grants the right to delete clusters and topics of the [Cloud Kafka](/en/data-platform/kafka/concepts/about) service.
+Grants the right to delete clusters and topics of the [Managed Kafka](/en/data-platform/kafka/concepts/about) service.
 
 ### dp_kafka_view
 
 Kafka component view.
 
-Provides access to monitor queues and data streams in the [Cloud Kafka](/en/data-platform/kafka/concepts/about) service.
+Provides access to monitor queues and data streams in the [Managed Kafka](/en/data-platform/kafka/concepts/about) service.
 
 ### dp_nifi_modify
 
@@ -1374,19 +1374,19 @@ Provides access to monitor the process of preparing and labeling training data.
 
 Trino component management.
 
-Allows configuring distributed SQL queries to various data sources in the [Cloud Trino](/en/data-platform/trino/concepts/about) service.
+Allows configuring distributed SQL queries to various data sources in the [Managed Trino](/en/data-platform/trino/concepts/about) service.
 
 ### dp_trino_delete
 
 Trino component deletion.
 
-Grants the right to delete computational resources of the [Cloud Trino](/en/data-platform/trino/concepts/about) service.
+Grants the right to delete computational resources of the [Managed Trino](/en/data-platform/trino/concepts/about) service.
 
 ### dp_trino_view
 
 Trino component view.
 
-Provides access to monitor query execution and status of the [Cloud Trino](/en/data-platform/trino/concepts/about) service.
+Provides access to monitor query execution and status of the [Managed Trino](/en/data-platform/trino/concepts/about) service.
 
 ### dp_tarantool_db_modify
 
@@ -1444,71 +1444,71 @@ Provides access to inventory isolated data platform services.
 
 ## Data Platform Kafka
 
-Permissions in the Data Platform [Cloud Kafka](/en/data-platform/kafka/concepts/about) service.
+Permissions in the Data Platform [Managed Kafka](/en/data-platform/kafka/concepts/about) service.
 
 ### dp_kafka_instances_list
 
 View list of Kafka instances.
 
-Allows viewing the list of instances in the [Cloud Kafka](/en/data-platform/kafka/concepts/about) service.
+Allows viewing the list of instances in the [Managed Kafka](/en/data-platform/kafka/concepts/about) service.
 
 ### dp_kafka_instances_view
 
 View Kafka instance properties.
 
-Allows viewing properties of instances in the [Cloud Kafka](/en/data-platform/kafka/concepts/about) service.
+Allows viewing properties of instances in the [Managed Kafka](/en/data-platform/kafka/concepts/about) service.
 
 ### dp_kafka_instances_create
 
 Create Kafka instance.
 
-Allows creating instances in the [Cloud Kafka](/en/data-platform/kafka/concepts/about) service.
+Allows creating instances in the [Managed Kafka](/en/data-platform/kafka/concepts/about) service.
 
 ### dp_kafka_instances_delete
 
 Delete Kafka instance.
 
-Allows deleting instances from the [Cloud Kafka](/en/data-platform/kafka/concepts/about) service.
+Allows deleting instances from the [Managed Kafka](/en/data-platform/kafka/concepts/about) service.
 
 ### dp_kafka_instances_reboot
 
 Reboot Kafka instance.
 
-Allows rebooting instances in the [Cloud Kafka](/en/data-platform/kafka/concepts/about) service.
+Allows rebooting instances in the [Managed Kafka](/en/data-platform/kafka/concepts/about) service.
 
 ### dp_kafka_instances_change
 
 Manage Kafka scaling.
 
-Allows scaling an instance in the [Cloud Kafka](/en/data-platform/kafka/concepts/about) service vertically or horizontally. Any change in CPU/RAM count is permitted.
+Allows scaling an instance in the [Managed Kafka](/en/data-platform/kafka/concepts/about) service vertically or horizontally. Any change in CPU/RAM count is permitted.
 
 ### dp_kafka_instances_scaledisk
 
 Increase Kafka disk.
 
-Allows increasing the disk volume of an instance in the [Cloud Kafka](/en/data-platform/kafka/concepts/about) service.
+Allows increasing the disk volume of an instance in the [Managed Kafka](/en/data-platform/kafka/concepts/about) service.
 
 ### dp_kafka_instances_maintenance
 
 Manage Kafka maintenance settings.
 
-Allows modifying cluster maintenance settings in [Cloud Kafka](/en/data-platform/kafka/concepts/about): backup time, operation schedule, etc.
+Allows modifying cluster maintenance settings in [Managed Kafka](/en/data-platform/kafka/concepts/about): backup time, operation schedule, etc.
 
 ### dp_kafka_instances_versionupdate
 
 Update Kafka version.
 
-Allows updating the Apache Kafka product version in a [Cloud Kafka](/en/data-platform/kafka/concepts/about) instance.
+Allows updating the Apache Kafka product version in a [Managed Kafka](/en/data-platform/kafka/concepts/about) instance.
 
 ### dp_kafka_instances_audit
 
-Allows viewing instance events in the [Cloud Kafka](/en/data-platform/kafka/concepts/about) service.
+Allows viewing instance events in the [Managed Kafka](/en/data-platform/kafka/concepts/about) service.
 
 ### dp_kafka_instances_cenisecontrol
 
 Manage Kafka CeniseControl settings.
 
-Allows modifying the CeniseControl tool settings for managing high-load clusters in the [Cloud Kafka](/en/data-platform/kafka/concepts/about) service.
+Allows modifying the CeniseControl tool settings for managing high-load clusters in the [Managed Kafka](/en/data-platform/kafka/concepts/about) service.
 
 ### dp_kafka_mirrormaker_list
 
@@ -1562,29 +1562,29 @@ Allows viewing event logs of a Kafka instance.
 
 View list of Kafka users.
 
-Allows viewing the list of users in the [Cloud Kafka](/en/data-platform/kafka/concepts/about) service.
+Allows viewing the list of users in the [Managed Kafka](/en/data-platform/kafka/concepts/about) service.
 
 ### dp_kafka_users_create
 
 Add Kafka user.
 
-Allows adding users to the [Cloud Kafka](/en/data-platform/kafka/concepts/about) service.
+Allows adding users to the [Managed Kafka](/en/data-platform/kafka/concepts/about) service.
 
 ### dp_kafka_users_delete
 
 Delete Kafka user.
 
-Allows deleting users from the [Cloud Kafka](/en/data-platform/kafka/concepts/about) service.
+Allows deleting users from the [Managed Kafka](/en/data-platform/kafka/concepts/about) service.
 
 ### dp_kafka_users_update
 
 Edit Kafka user.
 
-Allows modifying user data in the [Cloud Kafka](/en/data-platform/kafka/concepts/about) service.
+Allows modifying user data in the [Managed Kafka](/en/data-platform/kafka/concepts/about) service.
 
 ## Data Platform ClickHouse
 
-Permissions in the Data Platform Cloud ClickHouse service.
+Permissions in the Data Platform Managed ClickHouse service.
 
 ### dp_clickhouse_instances_list
 
@@ -1780,125 +1780,125 @@ Allows viewing event logs of a ClickHouse instance.
 
 ## Data Platform Redis
 
-Actions in the Data Platform Redis component.
+Actions in the Data Platform Managed Redis service.
 
 ### dp_redis_instances_list
 
 View list of Redis instances.
 
-Allows viewing the list of Redis instances.
+Allows viewing the list of Managed Redis instances.
 
 ### dp_redis_instances_view
 
 View Redis instance properties.
 
-Allows viewing properties of a Redis instance.
+Allows viewing properties of a Managed Redis instance.
 
 ### dp_redis_instances_create
 
 Create Redis instance.
 
-Allows creating Redis instances.
+Allows creating Managed Redis instances.
 
 ### dp_redis_instances_delete
 
 Delete Redis instance.
 
-Allows deleting Redis instances.
+Allows deleting Managed Redis instances.
 
 ### dp_redis_instances_reboot
 
 Reboot Redis instance.
 
-Allows rebooting Redis instances.
+Allows rebooting Managed Redis instances.
 
 ### dp_redis_instances_change
 
 Manage Redis scaling.
 
-Allows scaling Redis instances vertically or horizontally. Permits any change in CPU/RAM count.
+Allows scaling Managed Redis instances vertically or horizontally. Permits any change in CPU/RAM count.
 
 ### dp_redis_instances_scaledisk
 
 Increase Redis disk.
 
-Allows increasing disks of a Redis instance.
+Allows increasing disks of a Managed Redis instance.
 
 ### dp_redis_instances_maintenance
 
 Manage Redis maintenance settings.
 
-Allows modifying instance maintenance settings in Redis: backup time, operation schedule, etc.
+Allows modifying instance maintenance settings in Managed Redis: backup time, operation schedule, etc.
 
 ### dp_redis_instances_versionupdate
 
 Update Redis version.
 
-Allows updating the Redis DBMS version in an instance.
+Allows updating the Managed Redis DBMS version in an instance.
 
 ### dp_redis_instances_audit
 
 View Redis instance events.
 
-Allows viewing events of a Redis instance.
+Allows viewing events of a Managed Redis instance.
 
 ### dp_redis_settings_list
 
 View Redis settings.
 
-Allows viewing Redis DBMS settings.
+Allows viewing Managed Redis DBMS settings.
 
 ### dp_redis_settings_change
 
 Manage Redis settings.
 
-Allows modifying Redis DBMS settings.
+Allows modifying Managed Redis DBMS settings.
 
 ### dp_redis_settings_viewhistory
 
 View Redis change history.
 
-Allows viewing the history of Redis DBMS setting changes.
+Allows viewing the history of Managed Redis DBMS setting changes.
 
 ### dp_redis_users_list
 
 View list of Redis users.
 
-Allows viewing the list of Redis users.
+Allows viewing the list of Managed Redis users.
 
 ### dp_redis_users_create
 
 Add Redis user.
 
-Allows adding Redis users.
+Allows adding Managed Redis users.
 
 ### dp_redis_users_delete
 
 Delete Redis user.
 
-Allows deleting Redis users.
+Allows deleting Managed Redis users.
 
 ### dp_redis_users_update
 
 Edit Redis user.
 
-Allows modifying Redis user data.
+Allows modifying Managed Redis user data.
 
 ### dp_redis_monitoring_view
 
 View Redis monitoring metrics.
 
-Allows viewing Redis monitoring data.
+Allows viewing Managed Redis monitoring data.
 
 ### dp_redis_logs_view
 
 View Redis instance logs.
 
-Allows viewing event logs of Redis instances.
+Allows viewing event logs of Managed Redis instances.
 
 ## Data Platform Airflow
 
-Actions in the Data Platform Cloud Airflow service.
+Actions in the Data Platform Managed Airflow service.
 
 ### dp_airflow_instances_list
 
@@ -2254,97 +2254,97 @@ Allows viewing event logs of NiFi.
 
 ## Data Platform OpenSearch
 
-Actions in the Data Platform OpenSearch search service.
+Actions in the Data Platform Managed OpenSearch service.
 
 ### dp_opensearch_instances_list
 
 View list of OpenSearch instances.
 
-Allows viewing the list of OpenSearch instances.
+Allows viewing the list of Managed OpenSearch instances.
 
 ### dp_opensearch_instances_view
 
 View OpenSearch instance properties.
 
-Allows viewing properties of OpenSearch instances.
+Allows viewing properties of Managed OpenSearch instances.
 
 ### dp_opensearch_instances_create
 
 Create OpenSearch instance.
 
-Allows creating OpenSearch instances.
+Allows creating Managed OpenSearch instances.
 
 ### dp_opensearch_instances_delete
 
 Delete OpenSearch instance.
 
-Allows deleting OpenSearch instances.
+Allows deleting Managed OpenSearch instances.
 
 ### dp_opensearch_instances_reboot
 
 Reboot OpenSearch instance.
 
-Allows rebooting OpenSearch instances.
+Allows rebooting Managed OpenSearch instances.
 
 ### dp_opensearch_instances_change
 
 Manage OpenSearch scaling.
 
-Allows managing vertical or horizontal scaling of an OpenSearch instance. Any change in CPU/RAM count is permitted.
+Allows managing vertical or horizontal scaling of a Managed OpenSearch instance. Any change in CPU/RAM count is permitted.
 
 ### dp_opensearch_instances_scaledisk
 
 Increase OpenSearch disk.
 
-Allows increasing the volume of disks in an OpenSearch instance.
+Allows increasing the volume of disks in a Managed OpenSearch instance.
 
 ### dp_opensearch_instances_maintenance
 
 Manage OpenSearch maintenance settings.
 
-Allows modifying instance maintenance settings in OpenSearch: backup schedule, operation schedule, etc.
+Allows modifying instance maintenance settings in Managed OpenSearch: backup schedule, operation schedule, etc.
 
 ### dp_opensearch_instances_versionupdate
 
 Update OpenSearch version.
 
-Allows updating the OpenSearch product version in an instance.
+Allows updating the Managed OpenSearch product version in an instance.
 
 ### dp_opensearch_instances_audit
 
 View OpenSearch instance events.
 
-Allows viewing events of an OpenSearch instance.
+Allows viewing events of a Managed OpenSearch instance.
 
 ### dp_opensearch_settings_list
 
 View OpenSearch settings.
 
-Allows viewing OpenSearch settings.
+Allows viewing Managed OpenSearch settings.
 
 ### dp_opensearch_settings_change
 
 Manage OpenSearch settings.
 
-Allows modifying OpenSearch settings.
+Allows modifying Managed OpenSearch settings.
 
 ### dp_opensearch_settings_viewhistory
 
 View OpenSearch change history.
 
-Allows viewing the history of OpenSearch setting changes.
+Allows viewing the history of Managed OpenSearch setting changes.
 
 ### dp_opensearch_monitoring_view
 
 View OpenSearch monitoring metrics.
 
-Allows viewing OpenSearch monitoring metrics.
+Allows viewing Managed OpenSearch monitoring metrics.
 
 ### dp_opensearch_logs_view
 
 View OpenSearch instance logs.
 
-Allows viewing event logs of OpenSearch.
+Allows viewing event logs of Managed OpenSearch.
 
 ## Data Platform PostgreSQL
 

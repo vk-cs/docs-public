@@ -1,7 +1,7 @@
 {
   "title": "Extensions",
-  "shortDescription": "Description of available Cloud ClickHouse extensions",
-  "metaDescription": "Learn about VK Data Platform Cloud ClickHouse extensions: a country reference for code validation, data enrichment, and regional analytics.",
+  "shortDescription": "Description of available Managed ClickHouse extensions",
+  "metaDescription": "Learn about VK Data Platform Managed ClickHouse extensions: a country reference for code validation, data enrichment, and regional analytics.",
   "sectionTitle": "Extensions",
   "icon": "",
   "weight": 2,

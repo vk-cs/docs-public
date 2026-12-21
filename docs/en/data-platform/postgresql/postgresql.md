@@ -1,4 +1,4 @@
-# {heading(Cloud PostgreSQL)[id=postgresql]}
+# {heading(Managed PostgreSQL)[id=postgresql]}
 
 {ifdef(public)}
 {include(/en/_includes/_dp-unavailable.md)}

@@ -1,4 +1,4 @@
-# {heading(Cloud Trino)[id=trino]}
+# {heading(Managed Trino)[id=trino]}
 
 {include(/kz/_includes/_translated_by_ai_kz.md)}
 
@@ -7,5 +7,5 @@
 {/ifdef}
 
 {ifndef(data-p-pdf)}
-Cloud Trino — бұл әртүрлі дереккөздерде орналасқан үлкен көлемдегі деректерді өңдеуге арналған жоғары өнімді таратылған SQL-қозғалтқыш.
+Managed Trino — бұл әртүрлі дереккөздерде орналасқан үлкен көлемдегі деректерді өңдеуге арналған жоғары өнімді таратылған SQL-қозғалтқыш.
 {/ifndef}

@@ -1,7 +1,7 @@
 {
   "title": "About the service",
-  "shortDescription": "Information about the OpenSearch service",
-  "metaDescription": "OpenSearch in VK Data Platform: information about the service",
+  "shortDescription": "Information about the Managed OpenSearch service",
+  "metaDescription": "Managed OpenSearch in VK Data Platform: information about the service",
   "sectionTitle": "About the service",
   "weight": 1,
   "build": {

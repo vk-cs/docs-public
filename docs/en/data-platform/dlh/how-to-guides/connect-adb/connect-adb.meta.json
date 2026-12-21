@@ -1,7 +1,7 @@
 {
-  "title": "Connecting ClickHouse as an analytical DB",
-  "shortDescription": "How to deploy a ClickHouse service instance as an analytical DB for the Data Lakehouse service",
-  "metaDescription": "How to deploy a ClickHouse service instance.",
+  "title": "Connecting Managed ClickHouse as an analytical DB",
+  "shortDescription": "How to deploy a Managed ClickHouse service instance as an analytical DB for the Data Lakehouse service",
+  "metaDescription": "How to deploy a Managed ClickHouse service instance.",
   "sectionTitle": "Connecting an analytical DB",
   "icon": "",
   "weight": 1,

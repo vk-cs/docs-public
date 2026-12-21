@@ -1,7 +1,7 @@
 {
   "title": "Ошибка при подключение к Spark через SparkSession",
   "shortDescription": "",
-  "metaDescription": "Узнайте почему при подключение к Cloud Spark VK Data Platform через SparkSession возникает ошибка и как ее исправить",
+  "metaDescription": "Узнайте почему при подключение к Managed Spark VK Data Platform через SparkSession возникает ошибка и как ее исправить",
   "sectionTitle": "Ошибка при подключение к Spark через SparkSession",
   "weight": 6,
   "build": {

@@ -1,7 +1,7 @@
 {
   "title": "Сервис данысның данасына қосылу",
-  "shortDescription": "TLS арқылы Kafka CLI көмегімен Cloud Kafka данасына қалай қосылу",
-  "metaDescription": "VK Data Platform платформасында TLS арқылы Kafka CLI көмегімен Cloud Kafka данасына қосылу: қосылу жолын алу және клиентті баптау",
+  "shortDescription": "TLS арқылы Kafka CLI көмегімен Managed Kafka данасына қалай қосылу",
+  "metaDescription": "VK Data Platform платформасында TLS арқылы Kafka CLI көмегімен Managed Kafka данасына қосылу: қосылу жолын алу және клиентті баптау",
   "sectionTitle": "Сервис данасына қосылу",
   "build": {
     "for": [

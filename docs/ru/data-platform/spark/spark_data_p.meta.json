@@ -1,8 +1,8 @@
 {
-  "title": "Cloud Spark",
+  "title": "Managed Spark",
   "shortDescription": "Сервис на базе Apache Spark для распределенной обработки больших данных",
-  "metaDescription": "Работа с сервисом Cloud Spark на платформе VK Data Platform: параметры экземпляра сервиса, создание экземпляра и работа с ним, тарификация",
-  "sectionTitle": "Cloud Spark",
+  "metaDescription": "Работа с сервисом Managed Spark на платформе VK Data Platform: параметры экземпляра сервиса, создание экземпляра и работа с ним, тарификация",
+  "sectionTitle": "Managed Spark",
   "icon": "",
   "weight": 3,
   "build": {

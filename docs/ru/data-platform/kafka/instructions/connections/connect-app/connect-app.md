@@ -1,6 +1,6 @@
 # {heading(Из кода приложения)[id=kafka_connect-app]}
 
-Для подключения к развернутому экземпляру Cloud Kafka из кода приложения используйте клиентскую библиотеку для своего языка программирования. Ниже приведены примеры для Java, Scala, Python, Go, C / C++, .NET и Node.js.
+Для подключения к развернутому экземпляру Managed Kafka из кода приложения используйте клиентскую библиотеку для своего языка программирования. Ниже приведены примеры для Java, Scala, Python, Go, C / C++, .NET и Node.js.
 
 ## {heading(Подготовка к подключению)[id=kafka_connect-preparation]}
 
@@ -8,13 +8,13 @@
 
 Дальнейшие действия зависят от языка программирования:
 
-- {linkto(#kafka_connect-java)[text=Java]}
-- {linkto(#kafka_connect-scala)[text=Scala]}
-- {linkto(#kafka_connect-python)[text=Python]}
-- {linkto(#kafka_connect-go)[text=Go]}
-- {linkto(#kafka_connect-c)[text=C / C++]}
-- {linkto(#kafka_connect-dotnet)[text=.NET]}
-- {linkto(#kafka_connect-node)[text=Node.js]}
+- {linkto(#kafka_connect-java)[text=Java]},
+- {linkto(#kafka_connect-scala)[text=Scala]},
+- {linkto(#kafka_connect-python)[text=Python]},
+- {linkto(#kafka_connect-go)[text=Go]},
+- {linkto(#kafka_connect-c)[text=C / C++]},
+- {linkto(#kafka_connect-dotnet)[text=.NET]},
+- {linkto(#kafka_connect-node)[text=Node.js]}.
 
 ## {heading(Java)[id=kafka_connect-java]}
 
@@ -115,7 +115,7 @@
 
    {include(../../../../_includes/_kafka.md)[tags=connection-values]}
 
-1. Запустите класс `CheckKafka` средствами своей IDE или системы сборки. Если программа выводит сведения о брокерах без ошибки, клиент подключился к Cloud Kafka.
+1. Запустите класс `CheckKafka` средствами своей IDE или системы сборки. Если программа выводит сведения о брокерах без ошибки, клиент подключился к Managed Kafka.
 
 ## {heading(Scala)[id=kafka_connect-scala]}
 
@@ -208,7 +208,7 @@
    $ sbt "runMain CheckKafka"
    ```
 
-   Если программа выводит сведения о брокерах без ошибки, клиент подключился к Cloud Kafka.
+   Если программа выводит сведения о брокерах без ошибки, клиент подключился к Managed Kafka.
 
 ## {heading(Python)[id=kafka_connect-python]}
 
@@ -277,7 +277,7 @@
    $ python check.py
    ```
 
-   Если скрипт выводит число брокеров больше нуля без ошибки, клиент подключился к Cloud Kafka.
+   Если скрипт выводит число брокеров больше нуля без ошибки, клиент подключился к Managed Kafka.
 
 ## {heading(Go)[id=kafka_connect-go]}
 
@@ -425,7 +425,7 @@
    $ go run .
    ```
 
-   Если программа выводит число брокеров больше нуля без ошибки, клиент подключился к Cloud Kafka.
+   Если программа выводит число брокеров больше нуля без ошибки, клиент подключился к Managed Kafka.
 
 ## {heading(C / C++)[id=kafka_connect-c]}
 
@@ -559,7 +559,7 @@
    $ ./check
    ```
 
-   Если программа выводит число брокеров больше нуля без ошибки, клиент подключился к Cloud Kafka.
+   Если программа выводит число брокеров больше нуля без ошибки, клиент подключился к Managed Kafka.
 
 ## {heading(.NET)[id=kafka_connect-dotnet]}
 
@@ -641,7 +641,7 @@
    $ dotnet run
    ```
 
-   Если приложение выводит число брокеров больше нуля без ошибки, клиент подключился к Cloud Kafka.
+   Если приложение выводит число брокеров больше нуля без ошибки, клиент подключился к Managed Kafka.
 
 ## {heading(Node.js)[id=kafka_connect-node]}
 
@@ -676,7 +676,7 @@
        await admin.connect();
        try {
            await admin.listTopics({ timeout: 10000 });
-           console.log("Подключение к Cloud Kafka установлено");
+           console.log("Подключение к Managed Kafka установлено");
        } finally {
            await admin.disconnect();
        }
@@ -712,7 +712,7 @@
        await admin.connect();
        try {
            await admin.listTopics({ timeout: 10000 });
-           console.log("Подключение к Cloud Kafka установлено");
+           console.log("Подключение к Managed Kafka установлено");
        } finally {
            await admin.disconnect();
        }
@@ -736,4 +736,4 @@
    $ node check.cjs
    ```
 
-   Если скрипт выводит сообщение об установленном подключении без ошибки, клиент подключился к Cloud Kafka.
+   Если скрипт выводит сообщение об установленном подключении без ошибки, клиент подключился к Managed Kafka.

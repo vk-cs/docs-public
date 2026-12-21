@@ -1,7 +1,7 @@
 {
   "title": "Kafka CLI и kcat",
   "shortDescription": "Настройка утилит и проверка подключения с TLS или без TLS",
-  "metaDescription": "Подключение к Cloud Kafka в {var(data-p)} через Kafka CLI и kcat: подготовка параметров, настройка TLS или подключения без TLS и проверка доступа",
+  "metaDescription": "Подключение к Managed Kafka в {var(data-p)} через Kafka CLI и kcat: подготовка параметров, настройка TLS или подключения без TLS и проверка доступа",
   "sectionTitle": "Kafka CLI и kcat",
   "build": {
     "for": [

@@ -5,5 +5,5 @@
 {/ifdef}
 
 {ifndef(data-p-pdf)}
-Basic concepts and characteristics of the Cloud Trino service.
+Basic concepts and characteristics of the Managed Trino service.
 {/ifndef}

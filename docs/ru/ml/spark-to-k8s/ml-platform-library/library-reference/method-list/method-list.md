@@ -1,6 +1,6 @@
 # {heading(Список доступных методов)[id=mlspark-library-reference-method-list]}
 
-## {heading(Работа с кластерами Cloud Spark)[id=mlspark-library-reference-method-list-clusters]}
+## {heading(Работа с кластерами Managed Spark)[id=mlspark-library-reference-method-list-clusters]}
 
 - {linkto(../clusters#mlspark-library-reference-clusters-get_clusters)[text=get_clusters]}
 - {linkto(../clusters#mlspark-library-reference-clusters-get_cluster_info)[text=get_cluster_info]}

@@ -1,7 +1,7 @@
 {
   "title": "Troubleshooting",
-  "shortDescription": "Description and troubleshooting of issues you may encounter when working with Cloud Spark",
-  "metaDescription": "Learn how to troubleshoot possible issues when working with Cloud Spark on VK Data Platform",
+  "shortDescription": "Description and troubleshooting of issues you may encounter when working with Managed Spark",
+  "metaDescription": "Learn how to troubleshoot possible issues when working with Managed Spark on VK Data Platform",
   "sectionTitle": "Troubleshooting",
   "weight": 4,
   "build": {

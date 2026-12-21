@@ -2,7 +2,7 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-These methods allow you to manage job execution on a Cloud Spark cluster:
+These methods allow you to manage job execution on a Managed Spark cluster:
 
 - create, run, and delete jobs;
 - get the list of current cluster jobs, job logs, and detailed job information;
@@ -10,7 +10,7 @@ These methods allow you to manage job execution on a Cloud Spark cluster:
 
 ## {heading(get_default_manifest)[id=mlspark-library-reference-spark-jobs-get_default_manifest]}
 
-Get an example of a standard SparkApplication manifest with a job description for a Cloud Spark cluster and, if necessary, assign a name to this job.
+Get an example of a standard SparkApplication manifest with a job description for a Managed Spark cluster and, if necessary, assign a name to this job.
 
 Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-library-authz)[text=Learn more about token roles]}.
 
@@ -26,21 +26,21 @@ Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-libr
 
 (required)
 |`str`
-|Cloud Spark cluster ID.
+|Managed Spark cluster ID.
 
-You can get the list of Cloud Spark clusters and their IDs using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+You can get the list of Managed Spark clusters and their IDs using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
 |`job_name`
 
 (optional)
 |`str`
-|Unique job name for the Cloud Spark cluster.
+|Unique job name for the Managed Spark cluster.
 
 If the argument is omitted, the default value is used: `None`.
 |===
 
 {note:warn}
 
-The job name in a Cloud Spark cluster must be unique. Running jobs with identical names will result in an error.
+The job name in a Managed Spark cluster must be unique. Running jobs with identical names will result in an error.
 
 {cut(How to rename a job)}
 
@@ -113,7 +113,7 @@ When working in a production environment, do not operate with tokens in plain te
 
 ### {heading(Manifest configuration examples)[id=mlspark-library-reference-spark-jobs-get_default_manifest-examples]}
 
-{cut(How to specify the main application executable file to run on the Cloud Spark cluster)}
+{cut(How to specify the main application executable file to run on the Managed Spark cluster)}
 
 Run the Python script:
 
@@ -263,7 +263,7 @@ For more information about Spark configuration parameters, see the [official doc
 
 ## {heading(get_manifest_from_yaml_file)[id=mlspark-library-reference-spark-jobs-get_manifest_from_yaml_file]}
 
-Get a SparkApplication manifest with a job description for a Cloud Spark cluster from a YAML file.
+Get a SparkApplication manifest with a job description for a Managed Spark cluster from a YAML file.
 
 Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-library-authz)[text=Learn more about token roles]}.
 
@@ -399,7 +399,7 @@ When working in a production environment, do not operate with tokens in plain te
 
 ## {heading(spark_submit_job)[id=mlspark-library-reference-spark-jobs-spark_submit_job]}
 
-Submit a job to the Cloud Spark cluster.
+Submit a job to the Managed Spark cluster.
 
 Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-library-authz)[text=Learn more about token roles]}.
 
@@ -415,9 +415,9 @@ Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-libr
 
 (required)
 |`str`
-|Cloud Spark cluster ID.
+|Managed Spark cluster ID.
 
-You can get the list of Cloud Spark clusters and their IDs using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+You can get the list of Managed Spark clusters and their IDs using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
 
 |`manifest`
 
@@ -431,7 +431,7 @@ The object can be obtained using the [get_default_manifest](#mlspark-library-ref
 
 (optional)
 |`str`
-|Local path to the file with Python code that is passed to the Cloud Spark cluster for execution.
+|Local path to the file with Python code that is passed to the Managed Spark cluster for execution.
 
 If the argument is omitted, the default value is used: `None`
 |===
@@ -503,7 +503,7 @@ When working in a production environment, do not operate with tokens in plain te
 
 ## {heading(spark_jobs_list)[id=mlspark-library-reference-spark-jobs-spark_jobs_list]}
 
-Get the list of all jobs of the Cloud Spark cluster.
+Get the list of all jobs of the Managed Spark cluster.
 
 Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-library-authz)[text=Learn more about token roles]}.
 
@@ -519,14 +519,14 @@ Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-libr
 
 (required)
 |`str`
-|Cloud Spark cluster ID.
+|Managed Spark cluster ID.
 
-You can get the list of Cloud Spark clusters and their IDs using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+You can get the list of Managed Spark clusters and their IDs using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
 |===
 
 ### {heading(Return value)[id=mlspark-library-reference-spark-jobs-spark_jobs_list-result]}
 
-A list of objects of the `K8sSparkJobInfo` class with information about the Cloud Spark cluster jobs.
+A list of objects of the `K8sSparkJobInfo` class with information about the Managed Spark cluster jobs.
 
 {include(/en/_includes/_spark_job_info.md)}
 
@@ -571,7 +571,7 @@ When working in a production environment, do not operate with tokens in plain te
    print(jobs_list)
    ```
 
-   A list of all Cloud Spark cluster jobs will be output. Example output in case of success:
+   A list of all Managed Spark cluster jobs will be output. Example output in case of success:
 
    ```txt
    job_name: pi-spark-job, status: SUBMITTED, created_at: 2024-07-04T15:08:08.536636+00:00 ui_url: https://k8s-XXXX.ml.msk.vkcs.cloud/pi-spark-job/jobs/
@@ -598,9 +598,9 @@ Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-libr
 
 (required)
 |`str`
-|Cloud Spark cluster ID.
+|Managed Spark cluster ID.
 
-The list of Cloud Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
 
 |`job_name`
 
@@ -702,9 +702,9 @@ Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-libr
 
 (required)
 |`str`
-|Cloud Spark cluster ID.
+|Managed Spark cluster ID.
 
-The list of Cloud Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
 
 |`job_name`
 
@@ -778,7 +778,7 @@ When working in a production environment, do not handle tokens in plain form. Us
 
 ## {heading(describe_spark_job)[id=mlspark-library-reference-spark-jobs-describe_spark_job]}
 
-Get information about a SparkApplication application running on a Cloud Spark cluster to execute the job with the specified name.
+Get information about a SparkApplication application running on a Managed Spark cluster to execute the job with the specified name.
 
 Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-library-authz)[text=More about token roles]}.
 
@@ -794,9 +794,9 @@ Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-libr
 
 (required)
 |`str`
-|Cloud Spark cluster ID.
+|Managed Spark cluster ID.
 
-The list of Cloud Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
 
 |`job_name`
 
@@ -809,7 +809,7 @@ Spark job names can be obtained using the [spark_jobs_list](#mlspark-library-ref
 
 ### {heading(Return value)[id=mlspark-library-reference-spark-jobs-describe_spark_job-result]}
 
-An object of the `K8sSparkApplication` class with detailed information about the SparkApplication application running on a Cloud Spark cluster to execute the job.
+An object of the `K8sSparkApplication` class with detailed information about the SparkApplication application running on a Managed Spark cluster to execute the job.
 
 ### {heading(Method signature and usage example)[id=mlspark-library-reference-spark-jobs-describe_spark_job-signature]}
 
@@ -865,7 +865,7 @@ When working in a production environment, do not handle tokens in plain form. Us
    print(app_description)
    ```
 
-   Detailed information about the application running on the Cloud Spark cluster to execute the Spark job `pi-spark-job-4` will be displayed. Example of a partial output:
+   Detailed information about the application running on the Managed Spark cluster to execute the Spark job `pi-spark-job-4` will be displayed. Example of a partial output:
 
    ```txt
    apiVersion: sparkoperator.k8s.io/v1beta2
@@ -912,9 +912,9 @@ Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-libr
 
 (required)
 |`str`
-|Cloud Spark cluster ID.
+|Managed Spark cluster ID.
 
-The list of Cloud Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
 
 |`job_name`
 
@@ -987,7 +987,7 @@ When working in a production environment, do not handle tokens in plain form. Us
 
 ## {heading(spark_events)[id=mlspark-library-reference-spark-jobs-spark_events]}
 
-Get the list of events of a Cloud Spark cluster.
+Get the list of events of a Managed Spark cluster.
 
 Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-library-authz)[text=More about token roles]}.
 
@@ -1003,14 +1003,14 @@ Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-libr
 
 (required)
 |`str`
-|Cloud Spark cluster ID.
+|Managed Spark cluster ID.
 
-The list of Cloud Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
 |===
 
 ### {heading(Return value)[id=mlspark-library-reference-spark-jobs-spark_events-result]}
 
-An object of the `K8sSparkEventsList` class with the list of events of the Cloud Spark cluster.
+An object of the `K8sSparkEventsList` class with the list of events of the Managed Spark cluster.
 
 ### {heading(Method signature and usage example)[id=mlspark-library-reference-spark-jobs-spark_events-signature]}
 
@@ -1053,7 +1053,7 @@ When working in a production environment, do not handle tokens in plain form. Us
    print(events)
    ```
 
-   Information about the events of the Cloud Spark cluster will be displayed, which can be used to search for errors and assess the current state of the cluster. Example of a partial output:
+   Information about the events of the Managed Spark cluster will be displayed, which can be used to search for errors and assess the current state of the cluster. Example of a partial output:
 
    ```txt
    2024/07/05 07:09:26 Job=pi-spark-job-5-driver NORMAL Pod Successfully assigned default/pi-spark-job-5-driver to oa-spark-k8s-3-working-group-1

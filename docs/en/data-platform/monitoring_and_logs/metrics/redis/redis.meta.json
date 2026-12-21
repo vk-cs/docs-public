@@ -1,8 +1,8 @@
 {
-  "title": "Cloud Redis",
+  "title": "Managed Redis",
   "shortDescription": "",
-  "metaDescription": "Learn which Redis metrics in Prometheus format are collected and displayed on dashboards for monitoring Cloud Redis instances in VK Data Platform.",
-  "sectionTitle": "Cloud Redis",
+  "metaDescription": "Learn which Managed Redis metrics in Prometheus format are collected and displayed on dashboards for monitoring Managed Redis instances in VK Data Platform.",
+  "sectionTitle": "Managed Redis",
   "weight": 2,
   "build": {
     "for": [

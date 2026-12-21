@@ -5,5 +5,5 @@
 {/ifdef}
 
 {ifndef(data-p-pdf)}
-Basic concepts and characteristics of the Cloud Iceberg Metastore service.
+Basic concepts and characteristics of the Managed Iceberg Metastore service.
 {/ifndef}

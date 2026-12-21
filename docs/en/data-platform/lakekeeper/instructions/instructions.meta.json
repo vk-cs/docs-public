@@ -1,7 +1,7 @@
 {
   "title": "Step-by-step instructions",
   "shortDescription": "Creating a service instance and managing its components",
-  "metaDescription": "Step-by-step instructions for working with Lakekeeper VK Data Platform: creating and managing an instance",
+  "metaDescription": "Step-by-step instructions for working with Managed LakeKeeper VK Data Platform: creating and managing an instance",
   "sectionTitle": "Step-by-step instructions",
   "weight": 3,
   "build": {

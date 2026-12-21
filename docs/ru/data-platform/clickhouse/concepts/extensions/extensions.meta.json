@@ -1,7 +1,7 @@
 {
   "title": "Расширения",
-  "shortDescription": "Описание доступных расширений Cloud ClickHouse",
-  "metaDescription": "Узнайте о расширениях Cloud ClickHouse VK Data Platform: справочник стран для валидации кодов, обогащения данных и аналитики по регионам.",
+  "shortDescription": "Описание доступных расширений Managed ClickHouse",
+  "metaDescription": "Узнайте о расширениях Managed ClickHouse VK Data Platform: справочник стран для валидации кодов, обогащения данных и аналитики по регионам.",
   "sectionTitle": "Расширения",
   "icon": "",
   "weight": 2,

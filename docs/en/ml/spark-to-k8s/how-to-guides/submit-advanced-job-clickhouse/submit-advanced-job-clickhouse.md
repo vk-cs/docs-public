@@ -67,7 +67,7 @@ As an example, an application that executes an SQL query against a ClickHouse de
 
    {/note}
 
-1. [Create](../../instructions/create) a Cloud Spark cluster.
+1. [Create](../../instructions/create) a Managed Spark cluster.
 
    Select the cluster parameters at your discretion.
 
@@ -187,7 +187,7 @@ All mentioned environment variables [will be set up later](#mlspark-htg-advanced
 
    {/note}
 
-When submitting a Spark job, the paths to the files uploaded to the bucket will be specified. The Cloud Spark cluster already has access to objects from this bucket, no additional configuration is needed.
+When submitting a Spark job, the paths to the files uploaded to the bucket will be specified. The Managed Spark cluster already has access to objects from this bucket, no additional configuration is needed.
 
 ## {heading(3. Send the Spark job to the cluster)[id=mlspark-htg-advanced-send-to-cluster]}
 

@@ -1,7 +1,7 @@
 {
-  "title": "Kafka-дан Cloud ClickHouse-қа деректерді жүктеу",
+  "title": "Kafka-дан Managed ClickHouse-қа деректерді жүктеу",
   "shortDescription": "Kafka топигінен хабарламаларды мақсатты кестеге қалай жүктеу",
-  "metaDescription": "VK Data Platform-тағы Kafka қозғалтқышы бар кесте мен материалдандырылған көрініс арқылы Kafka-дан Cloud ClickHouse-қа деректерді жүктеуді қалай баптау керектігін біліңіз",
+  "metaDescription": "VK Data Platform-тағы Kafka қозғалтқышы бар кесте мен материалдандырылған көрініс арқылы Kafka-дан Managed ClickHouse-қа деректерді жүктеуді қалай баптау керектігін біліңіз",
   "sectionTitle": "Kafka-дан деректерді жүктеу",
   "weight": 1,
   "uuid": "67ca0fda-5711-4aae-b01c-c65bf42848a7",

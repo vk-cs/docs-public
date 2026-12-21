@@ -2,7 +2,7 @@
 
 {include(/kz/_includes/_translated_by_ai.md)}
 
-Бұл әдістер Cloud Spark кластерінде тапсырмалардың орындалуын басқаруға мүмкіндік береді:
+Бұл әдістер Managed Spark кластерінде тапсырмалардың орындалуын басқаруға мүмкіндік береді:
 
 - тапсырмаларды жасауға, іске қосуға және жоюға;
 - кластердің ағымдағы тапсырмаларының тізімін, тапсырма логтарын және тапсырмалар туралы толық ақпаратты алуға;
@@ -10,7 +10,7 @@
 
 ## {heading(get_default_manifest)[id=mlspark-library-reference-spark-jobs-get_default_manifest]}
 
-Cloud Spark кластеріне арналған тапсырма сипаттамасы бар SparkApplication түрінің стандартты манифесінің мысалын алу және қажет болған жағдайда осы тапсырмаға атау беру.
+Managed Spark кластеріне арналған тапсырма сипаттамасы бар SparkApplication түрінің стандартты манифесінің мысалын алу және қажет болған жағдайда осы тапсырмаға атау беру.
 
 Токеннің қажетті рөлі: `Администратор` немесе `Пользователь`. {linkto(../../authz#mlspark-library-authz)[text=Токен рөлдері туралы толығырақ]}.
 
@@ -26,21 +26,21 @@ Cloud Spark кластеріне арналған тапсырма сипатт�
 
 (міндетті)
 |`str`
-|Cloud Spark кластерінің идентификаторы.
+|Managed Spark кластерінің идентификаторы.
 
-Cloud Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады.
+Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады.
 |`job_name`
 
 (міндетті емес)
 |`str`
-|Cloud Spark кластеріне арналған бірегей тапсырма атауы.
+|Managed Spark кластеріне арналған бірегей тапсырма атауы.
 
 Аргумент болмаған жағдайда әдепкі мән пайдаланылады: `None`.
 |===
 
 {note:warn}
 
-Cloud Spark кластеріндегі тапсырма атауы бірегей болуы керек. Бірдей атаулары бар тапсырмаларды іске қосу қате туындатады.
+Managed Spark кластеріндегі тапсырма атауы бірегей болуы керек. Бірдей атаулары бар тапсырмаларды іске қосу қате туындатады.
 
 {cut(Тапсырманы қалай қайта атауға болады)}
 
@@ -113,7 +113,7 @@ Production-ортада токендерді ашық түрде қолданб�
 
 ### {heading(Манифесті баптау мысалдары)[id=mlspark-library-reference-spark-jobs-get_default_manifest-examples]}
 
-{cut(Cloud Spark кластерінде іске қосу үшін қолданбаның негізгі орындалатын файлын қалай көрсетуге болады)}
+{cut(Managed Spark кластерінде іске қосу үшін қолданбаның негізгі орындалатын файлын қалай көрсетуге болады)}
 
 Python скриптін орындаңыз:
 
@@ -263,7 +263,7 @@ Spark баптау параметрлері туралы көбірек ақпа
 
 ## {heading(get_manifest_from_yaml_file)[id=mlspark-library-reference-spark-jobs-get_manifest_from_yaml_file]}
 
-YAML форматындағы файлдан Cloud Spark кластеріне арналған тапсырма сипаттамасы бар SparkApplication түріндегі манифесті алу.
+YAML форматындағы файлдан Managed Spark кластеріне арналған тапсырма сипаттамасы бар SparkApplication түріндегі манифесті алу.
 
 Токеннің қажетті рөлі: `Администратор` немесе `Пользователь`. {linkto(../../authz#mlspark-library-authz)[text=Токен рөлдері туралы толығырақ]}.
 
@@ -399,7 +399,7 @@ Production-ортада токендерді ашық түрде қолданб�
 
 ## {heading(spark_submit_job)[id=mlspark-library-reference-spark-jobs-spark_submit_job]}
 
-Cloud Spark кластеріне тапсырма жіберу.
+Managed Spark кластеріне тапсырма жіберу.
 
 Токеннің қажетті рөлі: `Администратор` немесе `Пользователь`. {linkto(../../authz#mlspark-library-authz)[text=Токен рөлдері туралы толығырақ]}.
 
@@ -415,9 +415,9 @@ Cloud Spark кластеріне тапсырма жіберу.
 
 (міндетті)
 |`str`
-|Cloud Spark кластерінің идентификаторы.
+|Managed Spark кластерінің идентификаторы.
 
-Cloud Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады.
+Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады.
 
 |`manifest`
 
@@ -431,7 +431,7 @@ Cloud Spark кластерлерінің тізімін және олардың 
 
 (міндетті емес)
 |`str`
-|Орындау үшін Cloud Spark кластеріне берілетін Python коды бар файлға жергілікті жол.
+|Орындау үшін Managed Spark кластеріне берілетін Python коды бар файлға жергілікті жол.
 
 Аргумент болмаған жағдайда әдепкі мән пайдаланылады: `None`
 |===
@@ -503,7 +503,7 @@ Production-ортада токендерді ашық түрде қолданб�
 
 ## {heading(spark_jobs_list)[id=mlspark-library-reference-spark-jobs-spark_jobs_list]}
 
-Cloud Spark кластерінің барлық тапсырмаларының тізімін алу.
+Managed Spark кластерінің барлық тапсырмаларының тізімін алу.
 
 Токеннің қажетті рөлі: `Администратор` немесе `Пользователь`. {linkto(../../authz#mlspark-library-authz)[text=Токен рөлдері туралы толығырақ]}.
 
@@ -519,14 +519,14 @@ Cloud Spark кластерінің барлық тапсырмаларының �
 
 (міндетті)
 |`str`
-|Cloud Spark кластерінің идентификаторы.
+|Managed Spark кластерінің идентификаторы.
 
-Cloud Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады.
+Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады.
 |===
 
 ### {heading(Қайтарылатын мән)[id=mlspark-library-reference-spark-jobs-spark_jobs_list-result]}
 
-Cloud Spark кластері тапсырмалары туралы ақпараты бар `K8sSparkJobInfo` класы нысандарының тізімі.
+Managed Spark кластері тапсырмалары туралы ақпараты бар `K8sSparkJobInfo` класы нысандарының тізімі.
 
 {include(/kz/_includes/_spark_job_info.md)}
 
@@ -571,7 +571,7 @@ Production-ортада токендерді ашық түрде қолданб�
    print(jobs_list)
    ```
 
-   Cloud Spark кластерінің барлық тапсырмаларының тізімі шығарылады. Сәтті орындалған жағдайда шығару мысалы:
+   Managed Spark кластерінің барлық тапсырмаларының тізімі шығарылады. Сәтті орындалған жағдайда шығару мысалы:
 
    ```txt
    job_name: pi-spark-job, status: SUBMITTED, created_at: 2024-07-04T15:08:08.536636+00:00 ui_url: https://k8s-XXXX.ml.msk.vkcs.cloud/pi-spark-job/jobs/
@@ -598,9 +598,9 @@ Production-ортада токендерді ашық түрде қолданб�
 
 (міндетті)
 |`str`
-|Cloud Spark кластерінің идентификаторы.
+|Managed Spark кластерінің идентификаторы.
 
-Cloud Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады.
+Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады.
 
 |`job_name`
 
@@ -702,9 +702,9 @@ Production-ортада токендерді ашық түрде қолданб�
 
 (міндетті)
 |`str`
-|Cloud Spark кластерінің идентификаторы.
+|Managed Spark кластерінің идентификаторы.
 
-Cloud Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады.
+Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады.
 
 |`job_name`
 
@@ -778,7 +778,7 @@ Production-ортада токендерді ашық түрде қолданб�
 
 ## {heading(describe_spark_job)[id=mlspark-library-reference-spark-jobs-describe_spark_job]}
 
-Көрсетілген атауы бар тапсырманы орындау үшін Cloud Spark кластерінде іске қосылған SparkApplication түріндегі қолданба туралы ақпарат алу.
+Көрсетілген атауы бар тапсырманы орындау үшін Managed Spark кластерінде іске қосылған SparkApplication түріндегі қолданба туралы ақпарат алу.
 
 Токеннің қажетті рөлі: `Администратор` немесе `Пользователь`. {linkto(../../authz#mlspark-library-authz)[text=Токен рөлдері туралы толығырақ]}.
 
@@ -794,9 +794,9 @@ Production-ортада токендерді ашық түрде қолданб�
 
 (міндетті)
 |`str`
-|Cloud Spark кластерінің идентификаторы.
+|Managed Spark кластерінің идентификаторы.
 
-Cloud Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады.
+Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады.
 
 |`job_name`
 
@@ -809,7 +809,7 @@ Spark тапсырмаларының атауларын [spark_jobs_list](#mlspa
 
 ### {heading(Қайтарылатын мән)[id=mlspark-library-reference-spark-jobs-describe_spark_job-result]}
 
-Тапсырманы орындау үшін Cloud Spark кластерінде іске қосылған SparkApplication түріндегі қолданба туралы толық ақпараты бар `K8sSparkApplication` класының нысаны.
+Тапсырманы орындау үшін Managed Spark кластерінде іске қосылған SparkApplication түріндегі қолданба туралы толық ақпараты бар `K8sSparkApplication` класының нысаны.
 
 ### {heading(Әдіс сигнатурасы және пайдалану мысалы)[id=mlspark-library-reference-spark-jobs-describe_spark_job-signature]}
 
@@ -865,7 +865,7 @@ Production-ортада токендерді ашық түрде қолданб�
    print(app_description)
    ```
 
-   `pi-spark-job-4` Spark тапсырмасын орындау үшін Cloud Spark кластерінде іске қосылған қолданба туралы толық ақпарат шығарылады. Шығарылымның бір бөлігінің мысалы:
+   `pi-spark-job-4` Spark тапсырмасын орындау үшін Managed Spark кластерінде іске қосылған қолданба туралы толық ақпарат шығарылады. Шығарылымның бір бөлігінің мысалы:
 
    ```txt
    apiVersion: sparkoperator.k8s.io/v1beta2
@@ -911,9 +911,9 @@ Production-ортада токендерді ашық түрде қолданб�
 
 (міндетті)
 |`str`
-|Cloud Spark кластерінің идентификаторы.
+|Managed Spark кластерінің идентификаторы.
 
-Cloud Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады.
+Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады.
 
 |`job_name`
 
@@ -986,7 +986,7 @@ Production-ортада токендерді ашық түрде қолданб�
 
 ## {heading(spark_events)[id=mlspark-library-reference-spark-jobs-spark_events]}
 
-Cloud Spark кластері оқиғаларының тізімін алу.
+Managed Spark кластері оқиғаларының тізімін алу.
 
 Токеннің қажетті рөлі: `Администратор` немесе `Пользователь`. {linkto(../../authz#mlspark-library-authz)[text=Токен рөлдері туралы толығырақ]}.
 
@@ -1002,14 +1002,14 @@ Cloud Spark кластері оқиғаларының тізімін алу.
 
 (міндетті)
 |`str`
-|Cloud Spark кластерінің идентификаторы.
+|Managed Spark кластерінің идентификаторы.
 
-Cloud Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады.
+Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады.
 |===
 
 ### {heading(Қайтарылатын мән)[id=mlspark-library-reference-spark-jobs-spark_events-result]}
 
-Cloud Spark кластері оқиғаларының тізімі бар `K8sSparkEventsList` класының нысаны.
+Managed Spark кластері оқиғаларының тізімі бар `K8sSparkEventsList` класының нысаны.
 
 ### {heading(Әдіс сигнатурасы және пайдалану мысалы)[id=mlspark-library-reference-spark-jobs-spark_events-signature]}
 
@@ -1052,7 +1052,7 @@ Production-ортада токендерді ашық түрде қолданб�
    print(events)
    ```
 
-   Қателерді іздеуге және кластердің ағымдағы күйін бағалауға пайдалануға болатын Cloud Spark кластері оқиғалары туралы ақпарат шығарылады. Шығарылымның бір бөлігінің мысалы:
+   Қателерді іздеуге және кластердің ағымдағы күйін бағалауға пайдалануға болатын Managed Spark кластері оқиғалары туралы ақпарат шығарылады. Шығарылымның бір бөлігінің мысалы:
 
    ```txt
    2024/07/05 07:09:26 Job=pi-spark-job-5-driver NORMAL Pod Successfully assigned default/pi-spark-job-5-driver to oa-spark-k8s-3-working-group-1

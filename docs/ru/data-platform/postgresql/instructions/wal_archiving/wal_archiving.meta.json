@@ -1,7 +1,7 @@
 {
   "title": "Управление архивацией WAL",
-  "shortDescription": "Как временно отключить и возобновить архивацию WAL в Cloud PostgreSQL",
-  "metaDescription": "Узнайте, как отключить и снова включить архивацию WAL в настройках экземпляра Cloud PostgreSQL VK Data Platform и когда создать полную резервную копию.",
+  "shortDescription": "Как временно отключить и возобновить архивацию WAL в Managed PostgreSQL",
+  "metaDescription": "Узнайте, как отключить и снова включить архивацию WAL в настройках экземпляра Managed PostgreSQL VK Data Platform и когда создать полную резервную копию.",
   "sectionTitle": "Управление архивацией WAL",
   "weight": 3,
   "build": {

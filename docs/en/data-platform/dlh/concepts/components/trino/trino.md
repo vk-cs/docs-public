@@ -1,4 +1,4 @@
-# {heading(Cloud Trino in Data Lakehouse architecture)[id=dlh_trino]}
+# {heading(Managed Trino in Data Lakehouse architecture)[id=dlh_trino]}
 
 {ifdef(public)}
 {include(/en/_includes/_dp-unavailable.md)}
@@ -6,12 +6,12 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-{linkto(../../../../trino/concepts/about#trino_info)[text=Cloud Trino]} is a massively parallel analytical SQL engine for processing large volumes of data from various sources. It allows you to:
+{linkto(../../../../trino/concepts/about#trino_info)[text=Managed Trino]} is a massively parallel analytical SQL engine for processing large volumes of data from various sources. It allows you to:
 
 - run SQL read queries in parallel from multiple sources and storage systems;
 - organize ETL and ELT pipelines without using specialized services in the DLH architecture.
 
-Cloud Trino makes it possible to move analytical workloads from expensive-to-maintain and hard-to-scale {linkto(../../compare/dwh#dlh_dwh)[text=enterprise data warehouses]} (for example, based on Greenplum) to cheaper {linkto(../../compare/data-lake#dlh_data-lake)[text=data lakes]} and {linkto(../../compare/dlh#dlh_dlh)[text=DLH]}.
+Managed Trino makes it possible to move analytical workloads from expensive-to-maintain and hard-to-scale {linkto(../../compare/dwh#dlh_dwh)[text=enterprise data warehouses]} (for example, based on Greenplum) to cheaper {linkto(../../compare/data-lake#dlh_data-lake)[text=data lakes]} and {linkto(../../compare/dlh#dlh_dlh)[text=DLH]}.
 
 In the {linkto(../../architecture#dlh_architecture)[text=Data Lakehouse architecture]}, the component performs the following functions:
 

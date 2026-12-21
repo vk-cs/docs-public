@@ -23,7 +23,7 @@
 1. Click **Create instance**.
 1. At the **Configuration** step:
 
-   1. Select the `Cloud Kafka` service type.
+   1. Select the `Managed Kafka` service type.
    1. Select the required service version.
    1. Select the service instance configuration:
 
@@ -47,7 +47,7 @@
    1. (Optional) Specify an IP address for the service instance from the subnet. To do this, disable **Automatic IP assignment**. By default, the instance is assigned an IP address automatically.
    {/ifndef}
    {ifdef(public)}
-   1. Select a Kubernetes cluster. A [worker node](/en/kubernetes/k8s/concepts/architecture#k8s-architecture-topology) will be added to this cluster in the [Managed Containers](/en/kubernetes/k8s) service to host the Cloud Kafka instance.
+   1. Select a Kubernetes cluster. A [worker node](/en/kubernetes/k8s/concepts/architecture#k8s-architecture-topology) will be added to this cluster in the [Managed Containers](/en/kubernetes/k8s) service to host the Managed Kafka instance.
 
       If the required cluster is not listed:
 
@@ -82,7 +82,7 @@
 
             To create a fault-tolerant cluster, the number of nodes must be greater than `1`.
 
-         - The **security.protocol** protocol used for authentication in Cloud Kafka:
+         - The **security.protocol** protocol used for authentication in Managed Kafka:
 
             - `ALL`: connections both with SSL/TLS encryption and without encryption.
             - `SASL_SSL`: connections with SSL/TLS encryption only.
@@ -90,8 +90,8 @@
 
       1. (Optional) Select and configure additional components. To do this, enable **Install** and specify the number of CPUs and RAM. The following options are available:
 
-         - Install **Kafka Bridge** to work with Cloud Kafka through the REST API.
-         - Install **Kafka UI** to work with Cloud Kafka through a graphical interface.
+         - Install **Kafka Bridge** to work with Managed Kafka through the REST API.
+         - Install **Kafka UI** to work with Managed Kafka through a graphical interface.
 
       {ifndef(public)}
       1. Select one or three availability zones where the cluster nodes will be deployed. Kafka brokers will be distributed across the selected zones automatically.
@@ -130,7 +130,7 @@
       Users can only be managed through the {ifdef(public)}{var(cloud)}{/ifdef}{ifndef(public)}{var(data-p)}{/ifndef} management console.
       {/note}
 
-      You can create multiple users for Cloud Kafka, but at least one must have the `Cluster owner` role.
+      You can create multiple users for Managed Kafka, but at least one must have the `Cluster owner` role.
 
    1. Create or generate an administrator password.
 
@@ -147,7 +147,7 @@
    1. (Optional) To add more users, click **Add account**.
    1. Click **Create**.
 
-      Wait for the operation to complete. Creating a Cloud Kafka instance may take a long time.
+      Wait for the operation to complete. Creating a Managed Kafka instance may take a long time.
 
 {/tab}
 

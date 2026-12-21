@@ -6,7 +6,7 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-Cloud ClickHouse extensions supplement the basic DBMS functionality without changing the instance configuration. They can be {linkto(../../instructions/manage#clickhouse_extensions)[text=enabled or disabled]} at any time.
+Managed ClickHouse extensions supplement the basic DBMS functionality without changing the instance configuration. They can be {linkto(../../instructions/manage#clickhouse_extensions)[text=enabled or disabled]} at any time.
 
 ## {heading(Country data reference)[id=clickhouse_extension_countries]}
 

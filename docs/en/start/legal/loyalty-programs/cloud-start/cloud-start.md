@@ -77,7 +77,7 @@ The Participant undertakes to comply with the terms of use of the VK Cloud platf
 
 ## 4\. Restrictions on the Application of Special Conditions:
 
-4.1. Special conditions in the form of the ability to pay with bonus points apply exclusively to the following services: Cloud Servers, VK Object Storage, Managed Containers, Cloud Databases (MySQL, PostgreSQL, MongoDB, Redis, ClickHouse), Cloud ML Platform, Cloud Spark, Cloud Kafka, Cloud Trino, Cloud Flink, Vision, Voice, Cloud Backup. Payment for the use of other Services is made by the Customer under general conditions based on the prices specified in the Organizer's Price List [https://cloud.vk.ru/pricelist](https://cloud.vk.ru/pricelist).
+4.1. Special conditions in the form of the ability to pay with bonus points apply exclusively to the following services: Cloud Servers, VK Object Storage, Managed Containers, Cloud Databases (MySQL, PostgreSQL, MongoDB, Redis, ClickHouse), Cloud ML Platform, Managed Spark, Managed Kafka, Managed Trino, Managed Flink, Vision, Voice, Cloud Backup. Payment for the use of other Services is made by the Customer under general conditions based on the prices specified in the Organizer's Price List [https://cloud.vk.ru/pricelist](https://cloud.vk.ru/pricelist).
 
 For the avoidance of doubt, bonus points cannot be used to pay for services and products whose exclusive rights belong to third parties (partners of the Organizer), including, but not limited to, licensed products, products available in the VK Cloud Platform Application Store, the CDN service, the Cloud GPU service, and other services and products not explicitly listed in the first paragraph of this clause.
 

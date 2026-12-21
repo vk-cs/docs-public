@@ -4,16 +4,16 @@
 
 ![Сервис архитектурасы](./assets/components_scheme.png)
 
-Cloud Spark сервисі келесі компоненттерді қамтиды:
+Managed Spark сервисі келесі компоненттерді қамтиды:
 
-- [Cloud Spark кластері](#mlspark-concepts-architecture-cluster_spark);
+- [Managed Spark кластері](#mlspark-concepts-architecture-cluster_spark);
 - [Docker Registry бар виртуалды машина](#mlspark-concepts-architecture-vm_docker_registry);
 - [VK Object Storage](#mlspark-concepts-architecture-object_storage);
 - [Cloud ML Platform сервисі](#mlspark-concepts-architecture-service_ml_platform).
 
-## {heading(Cloud Spark кластері)[id=mlspark-concepts-architecture-cluster_spark]}
+## {heading(Managed Spark кластері)[id=mlspark-concepts-architecture-cluster_spark]}
 
-Cloud Spark кластері — Managed Containers сервисі негізінде өрістетілген K8s кластері. Кластер құрамына мыналар кіреді:
+Managed Spark кластері — Managed Containers сервисі негізінде өрістетілген K8s кластері. Кластер құрамына мыналар кіреді:
 
 - Spark Driver процесі іске қосылған master-түйін. Бұл процесс пайдаланушы қолданбасын *тапсырмаларға* (орындау бірліктеріне) бөледі және оларды параллель орындау үшін worker-түйіндерге таратады.
 - Саны пайдаланушы қолданбасының қажеттіліктеріне байланысты берілген шектерде өзгеретін worker-түйіндер. Пайдаланушы қолданбасы іске қосылған кезде worker-түйіндерде Spark Executor процесі іске қосылады, ол Spark Driver процесінен келетін тапсырмаларды орындайды және нәтижені Spark Driver-ға қайтарады.
@@ -24,19 +24,19 @@ Cloud Spark кластері — Managed Containers сервисі негізі�
 
 ## {heading(Docker Registry бар ВМ)[id=mlspark-concepts-architecture-vm_docker_registry]}
 
-[Docker Registry](/kz/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-registry) ішінде әдепкі бойынша пайдаланылатын контейнердің Docker-бейнесі сақталады, оған Cloud Spark кластерін өрістетуге және онда пайдаланушы қолданбаларын іске қосуға арналған кітапханалар, тәуелділіктер және баптаулар кіреді.
+[Docker Registry](/kz/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-registry) ішінде әдепкі бойынша пайдаланылатын контейнердің Docker-бейнесі сақталады, оған Managed Spark кластерін өрістетуге және онда пайдаланушы қолданбаларын іске қосуға арналған кітапханалар, тәуелділіктер және баптаулар кіреді.
 
 Қажет болған жағдайда пайдаланушы Docker Registry-ге өз Docker-бейнелерін жүктеп, кейін оларды сервисте пайдалана алады.
 
 ## {heading(VK Object Storage)[id=mlspark-concepts-architecture-object_storage]}
 
-[VK Object Storage](/kz/storage/s3) — S3 қолдауы бар {var(cloud)} платформасының объектілік қоймасы. Cloud Spark сервисін өрістету кезінде сервиспен біріктірілген [бакет](/kz/storage/s3/concepts/about#s3-concepts-about-bucket) автоматты түрде жасалады. Ол әдепкі бойынша Spark History Server үшін логтарды сақтау, тәуелділіктерді, пайдаланушы қолданбаларының коды бар файлдарды және пайдаланушы тапсырмаларын орындауға қажетті басқа артефактілерді жүктеу үшін пайдаланылады.
+[VK Object Storage](/kz/storage/s3) — S3 қолдауы бар {var(cloud)} платформасының объектілік қоймасы. Managed Spark сервисін өрістету кезінде сервиспен біріктірілген [бакет](/kz/storage/s3/concepts/about#s3-concepts-about-bucket) автоматты түрде жасалады. Ол әдепкі бойынша Spark History Server үшін логтарды сақтау, тәуелділіктерді, пайдаланушы қолданбаларының коды бар файлдарды және пайдаланушы тапсырмаларын орындауға қажетті басқа артефактілерді жүктеу үшін пайдаланылады.
 
-Cloud Spark сервисіне қосымша бакеттерді де қосуға болады.
+Managed Spark сервисіне қосымша бакеттерді де қосуға болады.
 
 ## {heading(Cloud ML Platform сервисі)[id=mlspark-concepts-architecture-service_ml_platform]}
 
-Cloud ML Platform сервисі Cloud Spark кластерімен жұмыс істеу әдістерін ұсынатын [кіріктірілген Python-кітапхананы](../../ml-platform-library) қамтиды. Кітапхананы пайдалану мыналарға мүмкіндік береді:
+Cloud ML Platform сервисі Managed Spark кластерімен жұмыс істеу әдістерін ұсынатын [кіріктірілген Python-кітапхананы](../../ml-platform-library) қамтиды. Кітапхананы пайдалану мыналарға мүмкіндік береді:
 
 - Кластердің параметрлері мен күйі туралы ақпарат алып, оның жұмысын басқаруға.
 - SparkApplication түріндегі пайдалануға дайын манифестерді алып, оларды өз қолданбаларыңызға бейімдеуге.

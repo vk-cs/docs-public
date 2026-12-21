@@ -207,13 +207,13 @@
                         <mxPoint as="offset"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="83" value="&lt;span style=&quot;color: rgb(63, 63, 63); font-family: &amp;quot;VK Sans Display&amp;quot;; font-size: 16px; background-color: rgb(255, 255, 255);&quot;&gt;&lt;b&gt;Cloud Trino&lt;/b&gt;&lt;/span&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+                <mxCell id="83" value="&lt;span style=&quot;color: rgb(63, 63, 63); font-family: &amp;quot;VK Sans Display&amp;quot;; font-size: 16px; background-color: rgb(255, 255, 255);&quot;&gt;&lt;b&gt;Managed Trino&lt;/b&gt;&lt;/span&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
                     <mxGeometry x="786" y="689" width="110" height="30" as="geometry"/>
                 </mxCell>
                 <mxCell id="84" value="&lt;span style=&quot;font-size: 16px;&quot;&gt;Driver&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;arcsize=12;fillColor=#F6F7F9;spacing=0;spacingTop=12;spacingBottom=12;arcSize=12;absoluteArcSize=1;" parent="1" vertex="1">
                     <mxGeometry x="509" y="724.25" width="200" height="30" as="geometry"/>
                 </mxCell>
-                <mxCell id="86" value="&lt;span style=&quot;color: rgb(63, 63, 63); font-family: &amp;quot;VK Sans Display&amp;quot;; font-size: 16px; background-color: rgb(255, 255, 255);&quot;&gt;&lt;b&gt;Cloud Spark&lt;/b&gt;&lt;/span&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+                <mxCell id="86" value="&lt;span style=&quot;color: rgb(63, 63, 63); font-family: &amp;quot;VK Sans Display&amp;quot;; font-size: 16px; background-color: rgb(255, 255, 255);&quot;&gt;&lt;b&gt;Managed Spark&lt;/b&gt;&lt;/span&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
                     <mxGeometry x="549" y="688" width="120" height="30" as="geometry"/>
                 </mxCell>
                 <mxCell id="88" value="" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#7C8A9A;strokeWidth=1;fontColor=#212121;fillColor=none;dashed=1;arcSize=12;absoluteArcSize=1;" parent="1" vertex="1">

@@ -138,7 +138,7 @@ Only for Standalone and Standalone as part of {var(cloud)}.
 1. Click the name of the desired instance.
 1. On the instance page, go to the **Credentials** tab.
 1. Click the **Add account** button.
-1. In the window that opens, set the username for accessing the Cloud PostgreSQL instance.
+1. In the window that opens, set the username for accessing the Managed PostgreSQL instance.
 1. Select a role:
 
    {include(../../../_includes/_data_p.md)[tags=roles_db]}

@@ -1,4 +1,4 @@
-# {heading(Cloud Redis)[id=redis_metrics]}
+# {heading(Managed Redis)[id=redis_metrics]}
 
 {ifdef(public)}
 {include(/en/_includes/_dp-unavailable.md)}
@@ -6,9 +6,9 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-In the Cloud Redis service, metrics are collected in Prometheus format. A panel is automatically created for each metric, which can be displayed on a dashboard. The list of metrics is given in {linkto(#redis_tab_metrics)[text=table %number]}.
+In the Managed Redis service, metrics are collected in Prometheus format. A panel is automatically created for each metric, which can be displayed on a dashboard. The list of metrics is given in {linkto(#redis_tab_metrics)[text=table %number]}.
 
-{caption(Table {counter(table)[id=numb_redis_tab_metrics]} — Redis metrics)[align=right;position=above;id=redis_tab_metrics;number={const(numb_redis_tab_metrics)}]}
+{caption(Table {counter(table)[id=numb_redis_tab_metrics]} — Managed Redis metrics)[align=right;position=above;id=redis_tab_metrics;number={const(numb_redis_tab_metrics)}]}
 [cols="1,1", options="header"]
 |===
 |Metric name

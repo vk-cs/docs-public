@@ -1,7 +1,7 @@
 {
   "title": "Қызмет данасын жасау",
-  "shortDescription": "Қажетті конфигурациядағы Redis данасын қалай жасауға болады",
-  "metaDescription": "VK Data Platform-та қажетті конфигурациядағы Redis сервисінің данасын қалай жасауға болады",
+  "shortDescription": "Қажетті конфигурациядағы Managed Redis данасын қалай жасауға болады",
+  "metaDescription": "VK Data Platform-та қажетті конфигурациядағы Managed Redis сервисінің данасын қалай жасауға болады",
   "sectionTitle": "Қызмет данасын жасау",
   "weight": 1,
   "build": {

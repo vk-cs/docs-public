@@ -1,10 +1,10 @@
-# {heading(Cloud Airflow)[id=dlh_airflow]}
+# {heading(Managed Airflow)[id=dlh_airflow]}
 
 {ifdef(public)}
 {include(/ru/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-{linkto(../../../../airflow/concepts/about#airflow_info)[text=Cloud Airflow]} – это оркестратор потоков данных и инструмент управления запуском процессов ETL и ELT для высокопроизводительных, масштабируемых приложений реального времени. Опционально включается в архитектуру DLH при необходимости интеграции хранилища с источниками данных по {linkto(../../architecture#dlh_data_processing_models)[text=PULL-модели]}.
+{linkto(../../../../airflow/concepts/about#airflow_info)[text=Managed Airflow]} – это оркестратор потоков данных и инструмент управления запуском процессов ETL и ELT для высокопроизводительных, масштабируемых приложений реального времени. Опционально включается в архитектуру DLH при необходимости интеграции хранилища с источниками данных по {linkto(../../architecture#dlh_data_processing_models)[text=PULL-модели]}.
 
 Компонент выполняет следующие функции:
 
@@ -12,4 +12,4 @@
 - Интеграция источников неструктурированных данных напрямую с S3-хранилищем в режиме файлового обмена.
 - Создание графика выполнения периодических операций IN или OUT.
 - Мониторинг выполнения ETL- и ELT-процессов и рассылка диагностических сообщений.
-- Чтение данных из S3-хранилища через API компонента {linkto(../iceberg#dlh_iceberg)[text=Cloud Iceberg Metastore]}.
+- Чтение данных из S3-хранилища через API компонента {linkto(../iceberg#dlh_iceberg)[text=Managed Iceberg Metastore]}.

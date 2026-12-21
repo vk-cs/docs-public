@@ -1,7 +1,7 @@
 {
   "title": "Просмотр интерактивных логов",
   "shortDescription": "Как смотреть интерактивные логи Spark-задач",
-  "metaDescription": "Узнайте, как просматривать интерактивные логи выполнения Spark-задач для сервиса Cloud Spark в VK Data Platfrom",
+  "metaDescription": "Узнайте, как просматривать интерактивные логи выполнения Spark-задач для сервиса Managed Spark в VK Data Platfrom",
   "sectionTitle": "Просмотр интерактивных логов",
   "weight": 3,
   "build": {

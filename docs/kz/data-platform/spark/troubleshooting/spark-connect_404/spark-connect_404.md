@@ -8,7 +8,7 @@
 
 ## {heading(Мәселе)[id=spark_connect_404_problem]}
 
-Клиенттің `localhost` мекенжайынан Spark кластеріне сұрауларды проксилайтын SSH-туннель арқылы Spark Connect-ке қосылған кезде қате пайда болады:
+Клиенттің `localhost` мекенжайынан Managed Spark кластеріне сұрауларды проксилайтын SSH-туннель арқылы Spark Connect-ке қосылған кезде қате пайда болады:
 
 ```console
 404 unimplemented

@@ -22,7 +22,7 @@ Only project participants with the `Project Owner` and `Project Co-Owner` roles 
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_full_desc]}
 
-{cut(Full list of permissions available in Redis)}
+{cut(Full list of permissions available in Managed Redis)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_redis_backups_viewhistory]}
 
@@ -76,7 +76,7 @@ Only project participants with the `Project Owner` and `Project Co-Owner` roles 
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_infra_desc]}
 
-{cut(List of permissions for Redis infrastructure administration)}
+{cut(List of permissions for Managed Redis infrastructure administration)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_redis_backups_viewhistory]}
 
@@ -126,7 +126,7 @@ Only project participants with the `Project Owner` and `Project Co-Owner` roles 
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_usage_desc]}
 
-{cut(List of permissions for using the Redis service)}
+{cut(List of permissions for using the Managed Redis service)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_redis_instances_list]}
 
@@ -146,7 +146,7 @@ Only project participants with the `Project Owner` and `Project Co-Owner` roles 
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_audit_desc]}
 
-{cut(List of permissions for Redis security audit)}
+{cut(List of permissions for Managed Redis security audit)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_redis_instances_audit]}
 

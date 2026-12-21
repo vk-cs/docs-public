@@ -19,13 +19,13 @@
 1. View the information on the tabs of the instance page:
 
    - **General information** — instance parameters and main endpoints.
-   - **Architecture** — Lakekeeper nodes and their specifications.
+   - **Architecture** — Managed LakeKeeper nodes and their specifications.
    - **Monitoring** — viewing instance metrics.
    - **Settings** — viewing and editing the service configuration.
 
      To view the description of a specific parameter, click its name.
 
-   - **Maintenance** — viewing and managing Lakekeeper maintenance settings.
+   - **Maintenance** — viewing and managing Managed LakeKeeper maintenance settings.
 
 {/tab}
 

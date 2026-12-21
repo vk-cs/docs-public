@@ -1,7 +1,7 @@
 {
   "title": "Logging in Standalone",
   "shortDescription": "How to view the logs of a service instance in Standalone",
-  "metaDescription": "Learn how to view and work with the logs of a deployed Cloud Trino service instance in the Standalone version of VK Data Platform",
+  "metaDescription": "Learn how to view and work with the logs of a deployed Managed Trino service instance in the Standalone version of VK Data Platform",
   "sectionTitle": "Logging in Standalone",
   "build": {
     "for": [

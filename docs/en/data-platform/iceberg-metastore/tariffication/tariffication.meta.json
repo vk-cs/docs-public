@@ -1,7 +1,7 @@
 {
   "title": "Tariffication",
   "shortDescription": "Tariffication specifics of the service and cost calculation",
-  "metaDescription": "Cloud Iceberg Metastore: tariffication specifics of the service, cost calculation",
+  "metaDescription": "Managed Iceberg Metastore: tariffication specifics of the service, cost calculation",
   "sectionTitle": "Tariffication",
   "icon": "",
   "weight": 4,

@@ -1,8 +1,8 @@
 {
-  "title": "Cloud PostgreSQL",
+  "title": "Managed PostgreSQL",
   "shortDescription": "Действия с экземпляром, которые фиксирует аудит",
-  "metaDescription": "Узнайте, какие действия с экземпляром Cloud PostgreSQL фиксирует сервис аудита VK Data Platform и какие поля содержат события.",
-  "sectionTitle": "Cloud PostgreSQL",
+  "metaDescription": "Узнайте, какие действия с экземпляром Managed PostgreSQL фиксирует сервис аудита VK Data Platform и какие поля содержат события.",
+  "sectionTitle": "Managed PostgreSQL",
   "weight": 2,
   "build": {
     "for": [

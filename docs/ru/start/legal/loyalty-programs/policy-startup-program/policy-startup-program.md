@@ -75,7 +75,7 @@
 
 5.1.2. Ограничения применения специальных условий в рамках VK Cloud
 
-- Специальные условия распространяются на следующие Сервисы VK Cloud: Cloud Servers, Cloud Storage, Managed Kubernetes, Cloud Databases (MySQL, PostgreSQL, ClickHouse), Cloud Spark, Cloud Trino, Cloud ML Platform, Cloud Backup.
+- Специальные условия распространяются на следующие Сервисы VK Cloud: Cloud Servers, Cloud Storage, Managed Kubernetes, Cloud Databases (MySQL, PostgreSQL, ClickHouse), Managed Spark, Managed Trino, Cloud ML Platform, Cloud Backup.
 
   Оплата использования иных Сервисов осуществляется Пользователем на общих условиях на основании цен, указанных в Прайс-листе.
 

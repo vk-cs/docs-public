@@ -247,9 +247,9 @@ Allows changing the internal load balancer IP address and endpoint ports of NiFi
 
 ### {heading(dp_opensearch_backups_viewhistory)[id=dp_opensearch_backups_viewhistory]}
 
-Name in the management console: `Viewing the change history of OpenSearch backups`.
+Name in the management console: `Viewing the change history of Managed OpenSearch backups`.
 
-Allows viewing the change history of OpenSearch backups.
+Allows viewing the change history of Managed OpenSearch backups.
 
 {/includetag}
 
@@ -257,9 +257,9 @@ Allows viewing the change history of OpenSearch backups.
 
 ### {heading(dp_opensearch_connections_install)[id=dp_opensearch_connections_install]}
 
-Name in the management console: `Installing OpenSearch connections`.
+Name in the management console: `Installing Managed OpenSearch connections`.
 
-Allows installing OpenSearch connections.
+Allows installing Managed OpenSearch connections.
 
 {/includetag}
 
@@ -267,9 +267,9 @@ Allows installing OpenSearch connections.
 
 ### {heading(dp_opensearch_connections_list)[id=dp_opensearch_connections_list]}
 
-Name in the management console: `Viewing the list of OpenSearch connections`.
+Name in the management console: `Viewing the list of Managed OpenSearch connections`.
 
-Allows viewing the list of OpenSearch connections.
+Allows viewing the list of Managed OpenSearch connections.
 
 {/includetag}
 
@@ -277,9 +277,9 @@ Allows viewing the list of OpenSearch connections.
 
 ### {heading(dp_opensearch_connections_uninstall)[id=dp_opensearch_connections_uninstall]}
 
-Name in the management console: `Removing OpenSearch connections`.
+Name in the management console: `Removing Managed OpenSearch connections`.
 
-Allows removing OpenSearch connections.
+Allows removing Managed OpenSearch connections.
 
 {/includetag}
 
@@ -287,9 +287,9 @@ Allows removing OpenSearch connections.
 
 ### {heading(dp_opensearch_connections_update)[id=dp_opensearch_connections_update]}
 
-Name in the management console: `Updating OpenSearch connections`.
+Name in the management console: `Updating Managed OpenSearch connections`.
 
-Allows updating OpenSearch connections.
+Allows updating Managed OpenSearch connections.
 
 {/includetag}
 
@@ -297,9 +297,9 @@ Allows updating OpenSearch connections.
 
 ### {heading(dp_opensearch_connections_viewhistory)[id=dp_opensearch_connections_viewhistory]}
 
-Name in the management console: `Viewing the change history of OpenSearch settings`.
+Name in the management console: `Viewing the change history of Managed OpenSearch settings`.
 
-Allows viewing the change history of OpenSearch connection settings.
+Allows viewing the change history of Managed OpenSearch connection settings.
 
 {/includetag}
 
@@ -307,9 +307,9 @@ Allows viewing the change history of OpenSearch connection settings.
 
 ### {heading(dp_opensearch_extensions_viewhistory)[id=dp_opensearch_extensions_viewhistory]}
 
-Name in the management console: `Viewing the change history of OpenSearch extensions`.
+Name in the management console: `Viewing the change history of Managed OpenSearch extensions`.
 
-Allows viewing the change history of OpenSearch extensions.
+Allows viewing the change history of Managed OpenSearch extensions.
 
 {/includetag}
 
@@ -317,9 +317,9 @@ Allows viewing the change history of OpenSearch extensions.
 
 ### {heading(dp_opensearch_innerips_change)[id=dp_opensearch_innerips_change]}
 
-Name in the management console: `Editing the internal load balancer IP and endpoint ports of OpenSearch`.
+Name in the management console: `Editing the internal load balancer IP and endpoint ports of Managed OpenSearch`.
 
-Allows changing the internal load balancer IP address and endpoint ports of OpenSearch.
+Allows changing the internal load balancer IP address and endpoint ports of Managed OpenSearch.
 
 {/includetag}
 
@@ -327,9 +327,9 @@ Allows changing the internal load balancer IP address and endpoint ports of Open
 
 ### {heading(dp_redis_backups_viewhistory)[id=dp_redis_backups_viewhistory]}
 
-Name in the management console: `Viewing the change history of Redis backups`.
+Name in the management console: `Viewing the change history of Managed Redis backups`.
 
-Allows viewing the change history of Redis backups.
+Allows viewing the change history of Managed Redis backups.
 
 {/includetag}
 
@@ -337,9 +337,9 @@ Allows viewing the change history of Redis backups.
 
 ### {heading(dp_redis_innerips_change)[id=dp_redis_innerips_change]}
 
-Name in the management console: `Editing the internal load balancer IP and endpoint ports of Redis`.
+Name in the management console: `Editing the internal load balancer IP and endpoint ports of Managed Redis`.
 
-Allows changing the internal load balancer IP address and endpoint ports of Redis.
+Allows changing the internal load balancer IP address and endpoint ports of Managed Redis.
 
 {/includetag}
 
@@ -489,7 +489,7 @@ Allows viewing the change history of Trino connection settings.
 
 Name in the management console: `Viewing Kafka (legacy) instance events`.
 
-Allows viewing events in the Cloud Kafka service instance.
+Allows viewing events in the Managed Kafka service instance.
 
 {/includetag}
 
@@ -499,7 +499,7 @@ Allows viewing events in the Cloud Kafka service instance.
 
 Name in the management console: `Managing Kafka (legacy) scaling`.
 
-Allows scaling the Cloud Kafka service instance vertically or horizontally. Any change in the number of CPU/RAM is allowed.
+Allows scaling the Managed Kafka service instance vertically or horizontally. Any change in the number of CPU/RAM is allowed.
 
 {/includetag}
 
@@ -509,7 +509,7 @@ Allows scaling the Cloud Kafka service instance vertically or horizontally. Any 
 
 Name in the management console: `Creating a Kafka (legacy) instance`.
 
-Allows creating Cloud Kafka service instances.
+Allows creating Managed Kafka service instances.
 
 {/includetag}
 
@@ -519,7 +519,7 @@ Allows creating Cloud Kafka service instances.
 
 Name in the management console: `Managing Kafka (legacy) CruiseControl settings`.
 
-Allows changing the settings of the CruiseControl tool used to manage highly loaded clusters in the Cloud Kafka service.
+Allows changing the settings of the CruiseControl tool used to manage highly loaded clusters in the Managed Kafka service.
 
 {/includetag}
 
@@ -529,7 +529,7 @@ Allows changing the settings of the CruiseControl tool used to manage highly loa
 
 Name in the management console: `Deleting a Kafka (legacy) instance`.
 
-Allows deleting Cloud Kafka service instances.
+Allows deleting Managed Kafka service instances.
 
 {/includetag}
 
@@ -539,7 +539,7 @@ Allows deleting Cloud Kafka service instances.
 
 Name in the management console: `Viewing the list of Kafka (legacy) instances`.
 
-Allows viewing the list of Cloud Kafka service instances.
+Allows viewing the list of Managed Kafka service instances.
 
 {/includetag}
 
@@ -549,7 +549,7 @@ Allows viewing the list of Cloud Kafka service instances.
 
 Name in the management console: `Managing Kafka (legacy) maintenance settings`.
 
-Allows changing the maintenance settings of the Cloud Kafka cluster: backup time, operation schedule, etc.
+Allows changing the maintenance settings of the Managed Kafka cluster: backup time, operation schedule, etc.
 
 {/includetag}
 
@@ -559,7 +559,7 @@ Allows changing the maintenance settings of the Cloud Kafka cluster: backup time
 
 Name in the management console: `Rebooting a Kafka (legacy) instance`.
 
-Allows rebooting Cloud Kafka service instances.
+Allows rebooting Managed Kafka service instances.
 
 {/includetag}
 
@@ -569,7 +569,7 @@ Allows rebooting Cloud Kafka service instances.
 
 Name in the management console: `Increasing Kafka (legacy) disk size`.
 
-Allows increasing the disk size in the Cloud Kafka service instance.
+Allows increasing the disk size in the Managed Kafka service instance.
 
 {/includetag}
 
@@ -589,7 +589,7 @@ Allows changing the name or description of Kafka (legacy).
 
 Name in the management console: `Updating the Kafka (legacy) product version`.
 
-Allows updating the Apache Kafka product version in the Cloud Kafka service instance.
+Allows updating the Apache Kafka product version in the Managed Kafka service instance.
 
 {/includetag}
 
@@ -599,7 +599,7 @@ Allows updating the Apache Kafka product version in the Cloud Kafka service inst
 
 Name in the management console: `Viewing Kafka (legacy) instance properties`.
 
-Allows viewing the properties of Cloud Kafka service instances.
+Allows viewing the properties of Managed Kafka service instances.
 
 {/includetag}
 
@@ -609,7 +609,7 @@ Allows viewing the properties of Cloud Kafka service instances.
 
 Name in the management console: `Viewing Kafka (legacy) instance logs`.
 
-Allows viewing the event logs of the Cloud Kafka service instance.
+Allows viewing the event logs of the Managed Kafka service instance.
 
 {/includetag}
 
@@ -689,7 +689,7 @@ Allows viewing the change history of Kafka settings.
 
 Name in the management console: `Adding a Kafka (legacy) user`.
 
-Allows adding users to the Cloud Kafka service.
+Allows adding users to the Managed Kafka service.
 
 {/includetag}
 
@@ -699,7 +699,7 @@ Allows adding users to the Cloud Kafka service.
 
 Name in the management console: `Deleting a Kafka (legacy) user`.
 
-Allows deleting users from the Cloud Kafka service.
+Allows deleting users from the Managed Kafka service.
 
 {/includetag}
 
@@ -709,7 +709,7 @@ Allows deleting users from the Cloud Kafka service.
 
 Name in the management console: `Viewing the list of Kafka (legacy) users`.
 
-Allows viewing the list of Cloud Kafka service users.
+Allows viewing the list of Managed Kafka service users.
 
 {/includetag}
 
@@ -719,7 +719,7 @@ Allows viewing the list of Cloud Kafka service users.
 
 Name in the management console: `Editing a Kafka (legacy) user`.
 
-Allows changing the data of a Cloud Kafka service user.
+Allows changing the data of a Managed Kafka service user.
 
 {/includetag}
 
@@ -909,7 +909,7 @@ Allows changing the internal load balancer IP address and endpoint ports of Clic
 
 Name in the management console: `Viewing ClickHouse instance events`.
 
-Allows viewing Cloud ClickHouse instance events.
+Allows viewing Managed ClickHouse instance events.
 
 {/includetag}
 
@@ -919,7 +919,7 @@ Allows viewing Cloud ClickHouse instance events.
 
 Name in the management console: `Managing ClickHouse scaling`.
 
-Allows scaling the Cloud ClickHouse instance vertically or horizontally. Allows any change in the number of CPU/RAM.
+Allows scaling the Managed ClickHouse instance vertically or horizontally. Allows any change in the number of CPU/RAM.
 
 {/includetag}
 
@@ -929,7 +929,7 @@ Allows scaling the Cloud ClickHouse instance vertically or horizontally. Allows 
 
 Name in the management console: `Creating a ClickHouse instance`.
 
-Allows creating Cloud ClickHouse instances.
+Allows creating Managed ClickHouse instances.
 
 {/includetag}
 
@@ -939,7 +939,7 @@ Allows creating Cloud ClickHouse instances.
 
 Name in the management console: `Deleting a ClickHouse instance`.
 
-Allows deleting Cloud ClickHouse instances.
+Allows deleting Managed ClickHouse instances.
 
 {/includetag}
 
@@ -969,7 +969,7 @@ Allows canceling a query to the ClickHouse database.
 
 Name in the management console: `Viewing the list of ClickHouse instances`.
 
-Allows viewing the list of Cloud ClickHouse instances.
+Allows viewing the list of Managed ClickHouse instances.
 
 {/includetag}
 
@@ -989,7 +989,7 @@ Allows getting the list of running queries to the ClickHouse database.
 
 Name in the management console: `Managing ClickHouse maintenance settings`.
 
-Allows changing the maintenance settings of the Cloud ClickHouse instance: backup time, operation schedule, etc.
+Allows changing the maintenance settings of the Managed ClickHouse instance: backup time, operation schedule, etc.
 
 {/includetag}
 
@@ -999,7 +999,7 @@ Allows changing the maintenance settings of the Cloud ClickHouse instance: backu
 
 Name in the management console: `Rebooting a ClickHouse instance`.
 
-Allows rebooting Cloud ClickHouse instances.
+Allows rebooting Managed ClickHouse instances.
 
 {/includetag}
 
@@ -1009,7 +1009,7 @@ Allows rebooting Cloud ClickHouse instances.
 
 Name in the management console: `Increasing ClickHouse disk size`.
 
-Allows increasing the disk size of the Cloud ClickHouse instance.
+Allows increasing the disk size of the Managed ClickHouse instance.
 
 {/includetag}
 
@@ -1039,7 +1039,7 @@ Allows updating the ClickHouse DBMS version in the instance.
 
 Name in the management console: `Viewing ClickHouse instance properties`.
 
-Allows viewing the properties of the Cloud ClickHouse instance.
+Allows viewing the properties of the Managed ClickHouse instance.
 
 {/includetag}
 
@@ -1059,7 +1059,7 @@ Allows viewing the change history of the ClickHouse instance.
 
 Name in the management console: `Viewing ClickHouse instance logs`.
 
-Allows viewing the event logs of the Cloud ClickHouse instance.
+Allows viewing the event logs of the Managed ClickHouse instance.
 
 {/includetag}
 
@@ -1069,7 +1069,7 @@ Allows viewing the event logs of the Cloud ClickHouse instance.
 
 Name in the management console: `Viewing ClickHouse monitoring metrics`.
 
-Allows viewing Cloud ClickHouse monitoring metrics.
+Allows viewing Managed ClickHouse monitoring metrics.
 
 {/includetag}
 
@@ -1109,7 +1109,7 @@ Allows viewing the change history of ClickHouse DBMS settings.
 
 Name in the management console: `Adding a ClickHouse user`.
 
-Allows adding Cloud ClickHouse users.
+Allows adding Managed ClickHouse users.
 
 {/includetag}
 
@@ -1119,7 +1119,7 @@ Allows adding Cloud ClickHouse users.
 
 Name in the management console: `Deleting a ClickHouse user`.
 
-Allows deleting Cloud ClickHouse users.
+Allows deleting Managed ClickHouse users.
 
 {/includetag}
 
@@ -1129,7 +1129,7 @@ Allows deleting Cloud ClickHouse users.
 
 Name in the management console: `Viewing the list of ClickHouse users`.
 
-Allows viewing the list of Cloud ClickHouse users.
+Allows viewing the list of Managed ClickHouse users.
 
 {/includetag}
 
@@ -1139,7 +1139,7 @@ Allows viewing the list of Cloud ClickHouse users.
 
 Name in the management console: `Editing a ClickHouse user`.
 
-Allows changing the data of Cloud ClickHouse users.
+Allows changing the data of Managed ClickHouse users.
 
 {/includetag}
 
@@ -1157,9 +1157,9 @@ Allows viewing the change history of ClickHouse user accounts.
 
 ### {heading(dp_redis_instances_audit)[id=dp_redis_instances_audit]}
 
-Name in the management console: `Viewing Redis instance events`.
+Name in the management console: `Viewing Managed Redis instance events`.
 
-Allows viewing Redis instance events.
+Allows viewing Managed Redis instance events.
 
 {/includetag}
 
@@ -1167,9 +1167,9 @@ Allows viewing Redis instance events.
 
 ### {heading(dp_redis_instances_change)[id=dp_redis_instances_change]}
 
-Name in the management console: `Managing Redis scaling`.
+Name in the management console: `Managing Managed Redis scaling`.
 
-Allows scaling Redis instances vertically or horizontally. Allows any change in the number of CPU/RAM.
+Allows scaling Managed Redis instances vertically or horizontally. Allows any change in the number of CPU/RAM.
 
 {/includetag}
 
@@ -1177,9 +1177,9 @@ Allows scaling Redis instances vertically or horizontally. Allows any change in 
 
 ### {heading(dp_redis_instances_create)[id=dp_redis_instances_create]}
 
-Name in the management console: `Creating a Redis instance`.
+Name in the management console: `Creating a Managed Redis instance`.
 
-Allows creating Redis instances.
+Allows creating Managed Redis instances.
 
 {/includetag}
 
@@ -1187,9 +1187,9 @@ Allows creating Redis instances.
 
 ### {heading(dp_redis_instances_delete)[id=dp_redis_instances_delete]}
 
-Name in the management console: `Deleting a Redis instance`.
+Name in the management console: `Deleting a Managed Redis instance`.
 
-Allows deleting Redis instances.
+Allows deleting Managed Redis instances.
 
 {/includetag}
 
@@ -1197,9 +1197,9 @@ Allows deleting Redis instances.
 
 ### {heading(dp_redis_instances_list)[id=dp_redis_instances_list]}
 
-Name in the management console: `Viewing the list of Redis instances`.
+Name in the management console: `Viewing the list of Managed Redis instances`.
 
-Allows viewing the list of Redis instances.
+Allows viewing the list of Managed Redis instances.
 
 {/includetag}
 
@@ -1207,9 +1207,9 @@ Allows viewing the list of Redis instances.
 
 ### {heading(dp_redis_instances_maintenance)[id=dp_redis_instances_maintenance]}
 
-Name in the management console: `Managing Redis maintenance settings`.
+Name in the management console: `Managing Managed Redis maintenance settings`.
 
-Allows changing the maintenance settings of the Redis instance: backup time, operation schedule, etc.
+Allows changing the maintenance settings of the Managed Redis instance: backup time, operation schedule, etc.
 
 {/includetag}
 
@@ -1217,9 +1217,9 @@ Allows changing the maintenance settings of the Redis instance: backup time, ope
 
 ### {heading(dp_redis_instances_reboot)[id=dp_redis_instances_reboot]}
 
-Name in the management console: `Rebooting a Redis instance`.
+Name in the management console: `Rebooting a Managed Redis instance`.
 
-Allows rebooting Redis instances.
+Allows rebooting Managed Redis instances.
 
 {/includetag}
 
@@ -1227,9 +1227,9 @@ Allows rebooting Redis instances.
 
 ### {heading(dp_redis_instances_scaledisk)[id=dp_redis_instances_scaledisk]}
 
-Name in the management console: `Increasing Redis disk size`.
+Name in the management console: `Increasing Managed Redis disk size`.
 
-Allows increasing the disk size of the Redis instance.
+Allows increasing the disk size of the Managed Redis instance.
 
 {/includetag}
 
@@ -1237,9 +1237,9 @@ Allows increasing the disk size of the Redis instance.
 
 ### {heading(dp_redis_instances_updateinfo)[id=dp_redis_instances_updateinfo]}
 
-Name in the management console: `Editing the name or description of Redis`.
+Name in the management console: `Editing the name or description of Managed Redis`.
 
-Allows changing the name or description of Redis.
+Allows changing the name or description of Managed Redis.
 
 {/includetag}
 
@@ -1247,9 +1247,9 @@ Allows changing the name or description of Redis.
 
 ### {heading(dp_redis_instances_versionupdate)[id=dp_redis_instances_versionupdate]}
 
-Name in the management console: `Updating the Redis product version`.
+Name in the management console: `Updating the Managed Redis product version`.
 
-Allows updating the Redis DBMS version in the instance.
+Allows updating the Managed Redis DBMS version in the instance.
 
 {/includetag}
 
@@ -1257,9 +1257,9 @@ Allows updating the Redis DBMS version in the instance.
 
 ### {heading(dp_redis_instances_view)[id=dp_redis_instances_view]}
 
-Name in the management console: `Viewing Redis instance properties`.
+Name in the management console: `Viewing Managed Redis instance properties`.
 
-Allows viewing Redis instance properties.
+Allows viewing Managed Redis instance properties.
 
 {/includetag}
 
@@ -1267,9 +1267,9 @@ Allows viewing Redis instance properties.
 
 ### {heading(dp_redis_instances_viewhistory)[id=dp_redis_instances_viewhistory]}
 
-Name in the management console: `Viewing the change history of the Redis instance`.
+Name in the management console: `Viewing the change history of the Managed Redis instance`.
 
-Allows viewing the change history of the Redis instance.
+Allows viewing the change history of the Managed Redis instance.
 
 {/includetag}
 
@@ -1277,9 +1277,9 @@ Allows viewing the change history of the Redis instance.
 
 ### {heading(dp_redis_logs_view)[id=dp_redis_logs_view]}
 
-Name in the management console: `Viewing Redis instance logs`.
+Name in the management console: `Viewing Managed Redis instance logs`.
 
-Allows viewing the event logs of Redis instances.
+Allows viewing the event logs of Managed Redis instances.
 
 {/includetag}
 
@@ -1287,9 +1287,9 @@ Allows viewing the event logs of Redis instances.
 
 ### {heading(dp_redis_monitoring_view)[id=dp_redis_monitoring_view]}
 
-Name in the management console: `Viewing Redis monitoring metrics`.
+Name in the management console: `Viewing Managed Redis monitoring metrics`.
 
-Allows viewing Redis monitoring metrics.
+Allows viewing Managed Redis monitoring metrics.
 
 {/includetag}
 
@@ -1297,9 +1297,9 @@ Allows viewing Redis monitoring metrics.
 
 ### {heading(dp_redis_settings_change)[id=dp_redis_settings_change]}
 
-Name in the management console: `Managing Redis product settings`.
+Name in the management console: `Managing Managed Redis product settings`.
 
-Allows changing Redis DBMS settings.
+Allows changing Managed Redis DBMS settings.
 
 {/includetag}
 
@@ -1307,9 +1307,9 @@ Allows changing Redis DBMS settings.
 
 ### {heading(dp_redis_settings_list)[id=dp_redis_settings_list]}
 
-Name in the management console: `Viewing Redis product settings`.
+Name in the management console: `Viewing Managed Redis product settings`.
 
-Allows viewing Redis DBMS settings.
+Allows viewing Managed Redis DBMS settings.
 
 {/includetag}
 
@@ -1317,9 +1317,9 @@ Allows viewing Redis DBMS settings.
 
 ### {heading(dp_redis_settings_viewhistory)[id=dp_redis_settings_viewhistory]}
 
-Name in the management console: `Viewing the change history of Redis`.
+Name in the management console: `Viewing the change history of Managed Redis`.
 
-Allows viewing the change history of Redis DBMS settings.
+Allows viewing the change history of Managed Redis DBMS settings.
 
 {/includetag}
 
@@ -1327,9 +1327,9 @@ Allows viewing the change history of Redis DBMS settings.
 
 ### {heading(dp_redis_users_create)[id=dp_redis_users_create]}
 
-Name in the management console: `Adding a Redis user`.
+Name in the management console: `Adding a Managed Redis user`.
 
-Allows adding Redis users.
+Allows adding Managed Redis users.
 
 {/includetag}
 
@@ -1337,9 +1337,9 @@ Allows adding Redis users.
 
 ### {heading(dp_redis_users_delete)[id=dp_redis_users_delete]}
 
-Name in the management console: `Deleting a Redis user`.
+Name in the management console: `Deleting a Managed Redis user`.
 
-Allows deleting Redis users.
+Allows deleting Managed Redis users.
 
 {/includetag}
 
@@ -1347,9 +1347,9 @@ Allows deleting Redis users.
 
 ### {heading(dp_redis_users_list)[id=dp_redis_users_list]}
 
-Name in the management console: `Viewing the list of Redis users`.
+Name in the management console: `Viewing the list of Managed Redis users`.
 
-Allows viewing the list of Redis users.
+Allows viewing the list of Managed Redis users.
 
 {/includetag}
 
@@ -1357,9 +1357,9 @@ Allows viewing the list of Redis users.
 
 ### {heading(dp_redis_users_update)[id=dp_redis_users_update]}
 
-Name in the management console: `Editing a Redis user`.
+Name in the management console: `Editing a Managed Redis user`.
 
-Allows changing the data of Redis users.
+Allows changing the data of Managed Redis users.
 
 {/includetag}
 
@@ -1367,9 +1367,9 @@ Allows changing the data of Redis users.
 
 ### {heading(dp_redis_users_viewhistory)[id=dp_redis_users_viewhistory]}
 
-Name in the management console: `Viewing the change history of Redis user accounts`.
+Name in the management console: `Viewing the change history of Managed Redis user accounts`.
 
-Allows viewing the change history of Redis user accounts.
+Allows viewing the change history of Managed Redis user accounts.
 
 {/includetag}
 
@@ -1917,9 +1917,9 @@ Allows viewing the change history of NiFi user accounts.
 
 ### {heading(dp_opensearch_instances_audit)[id=dp_opensearch_instances_audit]}
 
-Name in the management console: `Viewing OpenSearch instance events`.
+Name in the management console: `Viewing Managed OpenSearch instance events`.
 
-Allows viewing OpenSearch instance events.
+Allows viewing Managed OpenSearch instance events.
 
 {/includetag}
 
@@ -1927,9 +1927,9 @@ Allows viewing OpenSearch instance events.
 
 ### {heading(dp_opensearch_instances_change)[id=dp_opensearch_instances_change]}
 
-Name in the management console: `Managing OpenSearch scaling`.
+Name in the management console: `Managing Managed OpenSearch scaling`.
 
-Allows managing vertical or horizontal scaling of the OpenSearch instance. Any change in the number of CPU/RAM is allowed.
+Allows managing vertical or horizontal scaling of the Managed OpenSearch instance. Any change in the number of CPU/RAM is allowed.
 
 {/includetag}
 
@@ -1937,9 +1937,9 @@ Allows managing vertical or horizontal scaling of the OpenSearch instance. Any c
 
 ### {heading(dp_opensearch_instances_create)[id=dp_opensearch_instances_create]}
 
-Name in the management console: `Creating an OpenSearch instance`.
+Name in the management console: `Creating a Managed OpenSearch instance`.
 
-Allows creating OpenSearch instances.
+Allows creating Managed OpenSearch instances.
 
 {/includetag}
 
@@ -1947,9 +1947,9 @@ Allows creating OpenSearch instances.
 
 ### {heading(dp_opensearch_instances_delete)[id=dp_opensearch_instances_delete]}
 
-Name in the management console: `Deleting an OpenSearch instance`.
+Name in the management console: `Deleting a Managed OpenSearch instance`.
 
-Allows deleting OpenSearch instances.
+Allows deleting Managed OpenSearch instances.
 
 {/includetag}
 
@@ -1957,9 +1957,9 @@ Allows deleting OpenSearch instances.
 
 ### {heading(dp_opensearch_instances_list)[id=dp_opensearch_instances_list]}
 
-Name in the management console: `Viewing the list of OpenSearch instances`.
+Name in the management console: `Viewing the list of Managed OpenSearch instances`.
 
-Allows viewing the list of OpenSearch instances.
+Allows viewing the list of Managed OpenSearch instances.
 
 {/includetag}
 
@@ -1967,9 +1967,9 @@ Allows viewing the list of OpenSearch instances.
 
 ### {heading(dp_opensearch_instances_maintenance)[id=dp_opensearch_instances_maintenance]}
 
-Name in the management console: `Managing OpenSearch maintenance settings`.
+Name in the management console: `Managing Managed OpenSearch maintenance settings`.
 
-Allows changing the maintenance settings of the OpenSearch instance: backup schedule, operation schedule, etc.
+Allows changing the maintenance settings of the Managed OpenSearch instance: backup schedule, operation schedule, etc.
 
 {/includetag}
 
@@ -1977,9 +1977,9 @@ Allows changing the maintenance settings of the OpenSearch instance: backup sche
 
 ### {heading(dp_opensearch_instances_reboot)[id=dp_opensearch_instances_reboot]}
 
-Name in the management console: `Rebooting an OpenSearch instance`.
+Name in the management console: `Rebooting a Managed OpenSearch instance`.
 
-Allows rebooting OpenSearch instances.
+Allows rebooting Managed OpenSearch instances.
 
 {/includetag}
 
@@ -1987,9 +1987,9 @@ Allows rebooting OpenSearch instances.
 
 ### {heading(dp_opensearch_instances_scaledisk)[id=dp_opensearch_instances_scaledisk]}
 
-Name in the management console: `Increasing OpenSearch disk size`.
+Name in the management console: `Increasing Managed OpenSearch disk size`.
 
-Allows increasing the disk size of the OpenSearch instance.
+Allows increasing the disk size of the Managed OpenSearch instance.
 
 {/includetag}
 
@@ -1997,9 +1997,9 @@ Allows increasing the disk size of the OpenSearch instance.
 
 ### {heading(dp_opensearch_instances_updateinfo)[id=dp_opensearch_instances_updateinfo]}
 
-Name in the management console: `Editing the name or description of OpenSearch`.
+Name in the management console: `Editing the name or description of Managed OpenSearch`.
 
-Allows changing the name or description of OpenSearch.
+Allows changing the name or description of Managed OpenSearch.
 
 {/includetag}
 
@@ -2007,9 +2007,9 @@ Allows changing the name or description of OpenSearch.
 
 ### {heading(dp_opensearch_instances_versionupdate)[id=dp_opensearch_instances_versionupdate]}
 
-Name in the management console: `Updating the OpenSearch product version`.
+Name in the management console: `Updating the Managed OpenSearch product version`.
 
-Allows updating the OpenSearch product version in the instance.
+Allows updating the Managed OpenSearch product version in the instance.
 
 {/includetag}
 
@@ -2017,9 +2017,9 @@ Allows updating the OpenSearch product version in the instance.
 
 ### {heading(dp_opensearch_instances_view)[id=dp_opensearch_instances_view]}
 
-Name in the management console: `Viewing OpenSearch instance properties`.
+Name in the management console: `Viewing Managed OpenSearch instance properties`.
 
-Allows viewing the properties of OpenSearch instances.
+Allows viewing the properties of Managed OpenSearch instances.
 
 {/includetag}
 
@@ -2027,9 +2027,9 @@ Allows viewing the properties of OpenSearch instances.
 
 ### {heading(dp_opensearch_instances_viewhistory)[id=dp_opensearch_instances_viewhistory]}
 
-Name in the management console: `Viewing the change history of the OpenSearch instance`.
+Name in the management console: `Viewing the change history of the Managed OpenSearch instance`.
 
-Allows viewing the change history of the OpenSearch instance.
+Allows viewing the change history of the Managed OpenSearch instance.
 
 {/includetag}
 
@@ -2037,9 +2037,9 @@ Allows viewing the change history of the OpenSearch instance.
 
 ### {heading(dp_opensearch_logs_view)[id=dp_opensearch_logs_view]}
 
-Name in the management console: `Viewing OpenSearch instance logs`.
+Name in the management console: `Viewing Managed OpenSearch instance logs`.
 
-Allows viewing OpenSearch event logs.
+Allows viewing Managed OpenSearch event logs.
 
 {/includetag}
 
@@ -2047,9 +2047,9 @@ Allows viewing OpenSearch event logs.
 
 ### {heading(dp_opensearch_monitoring_view)[id=dp_opensearch_monitoring_view]}
 
-Name in the management console: `Viewing OpenSearch monitoring metrics`.
+Name in the management console: `Viewing Managed OpenSearch monitoring metrics`.
 
-Allows viewing OpenSearch monitoring metrics.
+Allows viewing Managed OpenSearch monitoring metrics.
 
 {/includetag}
 
@@ -2057,9 +2057,9 @@ Allows viewing OpenSearch monitoring metrics.
 
 ### {heading(dp_opensearch_settings_change)[id=dp_opensearch_settings_change]}
 
-Name in the management console: `Managing OpenSearch product settings`.
+Name in the management console: `Managing Managed OpenSearch product settings`.
 
-Allows changing OpenSearch settings.
+Allows changing Managed OpenSearch settings.
 
 {/includetag}
 
@@ -2067,9 +2067,9 @@ Allows changing OpenSearch settings.
 
 ### {heading(dp_opensearch_settings_list)[id=dp_opensearch_settings_list]}
 
-Name in the management console: `Viewing OpenSearch product settings`.
+Name in the management console: `Viewing Managed OpenSearch product settings`.
 
-Allows viewing OpenSearch settings.
+Allows viewing Managed OpenSearch settings.
 
 {/includetag}
 
@@ -2077,9 +2077,9 @@ Allows viewing OpenSearch settings.
 
 ### {heading(dp_opensearch_settings_viewhistory)[id=dp_opensearch_settings_viewhistory]}
 
-Name in the management console: `Viewing the change history of OpenSearch`.
+Name in the management console: `Viewing the change history of Managed OpenSearch`.
 
-Allows viewing the change history of OpenSearch settings.
+Allows viewing the change history of Managed OpenSearch settings.
 
 {/includetag}
 
@@ -2087,9 +2087,9 @@ Allows viewing the change history of OpenSearch settings.
 
 ### {heading(dp_opensearch_users_viewhistory)[id=dp_opensearch_users_viewhistory]}
 
-Name in the management console: `Viewing the change history of OpenSearch user accounts`.
+Name in the management console: `Viewing the change history of Managed OpenSearch user accounts`.
 
-Allows viewing the change history of OpenSearch user accounts.
+Allows viewing the change history of Managed OpenSearch user accounts.
 
 {/includetag}
 
@@ -2349,7 +2349,7 @@ Allows changing the internal load balancer IP address and endpoint ports of Trin
 
 Name in the management console: `Viewing Trino instance events`.
 
-Allows viewing Cloud Trino instance events.
+Allows viewing Managed Trino instance events.
 
 {/includetag}
 
@@ -2359,7 +2359,7 @@ Allows viewing Cloud Trino instance events.
 
 Name in the management console: `Managing Trino scaling`.
 
-Allows managing vertical or horizontal scaling of the Cloud Trino instance. Any change in the number of CPU/RAM is allowed.
+Allows managing vertical or horizontal scaling of the Managed Trino instance. Any change in the number of CPU/RAM is allowed.
 
 {/includetag}
 
@@ -2369,7 +2369,7 @@ Allows managing vertical or horizontal scaling of the Cloud Trino instance. Any 
 
 Name in the management console: `Creating a Trino instance`.
 
-Allows creating Cloud Trino instances.
+Allows creating Managed Trino instances.
 
 {/includetag}
 
@@ -2379,7 +2379,7 @@ Allows creating Cloud Trino instances.
 
 Name in the management console: `Deleting a Trino instance`.
 
-Allows deleting Cloud Trino instances.
+Allows deleting Managed Trino instances.
 
 {/includetag}
 
@@ -2399,7 +2399,7 @@ Allows executing SQL queries to the Trino database. The database username and pa
 
 Name in the management console: `Viewing the list of Trino instances`.
 
-Allows viewing the list of Cloud Trino instances.
+Allows viewing the list of Managed Trino instances.
 
 {/includetag}
 
@@ -2409,7 +2409,7 @@ Allows viewing the list of Cloud Trino instances.
 
 Name in the management console: `Managing Trino maintenance settings`.
 
-Allows changing the maintenance settings of the Cloud Trino instance: backup time, operation schedule, etc.
+Allows changing the maintenance settings of the Managed Trino instance: backup time, operation schedule, etc.
 
 {/includetag}
 
@@ -2419,7 +2419,7 @@ Allows changing the maintenance settings of the Cloud Trino instance: backup tim
 
 Name in the management console: `Rebooting a Trino instance`.
 
-Allows rebooting Cloud Trino instances.
+Allows rebooting Managed Trino instances.
 
 {/includetag}
 
@@ -2429,7 +2429,7 @@ Allows rebooting Cloud Trino instances.
 
 Name in the management console: `Increasing Trino disk size`.
 
-Allows increasing the disk size of the Cloud Trino instance.
+Allows increasing the disk size of the Managed Trino instance.
 
 {/includetag}
 
@@ -2439,7 +2439,7 @@ Allows increasing the disk size of the Cloud Trino instance.
 
 Name in the management console: `Access to the Trino service UI`.
 
-Allows getting access to the Cloud Trino graphical interface.
+Allows getting access to the Managed Trino graphical interface.
 
 {/includetag}
 
@@ -2459,7 +2459,7 @@ Allows changing the name or description of Trino.
 
 Name in the management console: `Updating the Trino product version`.
 
-Allows updating the Trino product version in the Cloud Trino instance.
+Allows updating the Trino product version in the Managed Trino instance.
 
 {/includetag}
 
@@ -2469,7 +2469,7 @@ Allows updating the Trino product version in the Cloud Trino instance.
 
 Name in the management console: `Viewing Trino instance properties`.
 
-Allows viewing the properties of Cloud Trino instances.
+Allows viewing the properties of Managed Trino instances.
 
 {/includetag}
 
@@ -2489,7 +2489,7 @@ Allows viewing the change history of the Trino instance.
 
 Name in the management console: `Viewing Trino instance logs`.
 
-Allows viewing Cloud Trino event logs.
+Allows viewing Managed Trino event logs.
 
 {/includetag}
 
@@ -2499,7 +2499,7 @@ Allows viewing Cloud Trino event logs.
 
 Name in the management console: `Viewing Trino monitoring metrics`.
 
-Allows viewing Cloud Trino monitoring metrics.
+Allows viewing Managed Trino monitoring metrics.
 
 {/includetag}
 
@@ -2539,7 +2539,7 @@ Allows viewing the change history of Trino product settings.
 
 Name in the management console: `Adding a Trino user`.
 
-Allows adding Cloud Trino users.
+Allows adding Managed Trino users.
 
 {/includetag}
 
@@ -2549,7 +2549,7 @@ Allows adding Cloud Trino users.
 
 Name in the management console: `Deleting a Trino user`.
 
-Allows deleting Cloud Trino users.
+Allows deleting Managed Trino users.
 
 {/includetag}
 
@@ -2559,7 +2559,7 @@ Allows deleting Cloud Trino users.
 
 Name in the management console: `Viewing the list of Trino users`.
 
-Allows viewing the list of Cloud Trino users.
+Allows viewing the list of Managed Trino users.
 
 {/includetag}
 
@@ -2569,7 +2569,7 @@ Allows viewing the list of Cloud Trino users.
 
 Name in the management console: `Editing a Trino user`.
 
-Allows changing the data of Cloud Trino users.
+Allows changing the data of Managed Trino users.
 
 {/includetag}
 
@@ -2587,9 +2587,9 @@ Allows viewing the change history of Trino user accounts.
 
 ### {heading(dp_airflowatom_backups_viewhistory)[id=dp_airflowatom_backups_viewhistory]}
 
-Name in the management console: `Viewing the change history of Cloud Airflow backups`.
+Name in the management console: `Viewing the change history of Managed Airflow backups`.
 
-Allows viewing the change history of Cloud Airflow backups.
+Allows viewing the change history of Managed Airflow backups.
 
 {/includetag}
 
@@ -2597,9 +2597,9 @@ Allows viewing the change history of Cloud Airflow backups.
 
 ### {heading(dp_airflowatom_connections_install)[id=dp_airflowatom_connections_install]}
 
-Name in the management console: `Installing Cloud Airflow connections`.
+Name in the management console: `Installing Managed Airflow connections`.
 
-Allows installing Cloud Airflow connections.
+Allows installing Managed Airflow connections.
 
 {/includetag}
 
@@ -2607,9 +2607,9 @@ Allows installing Cloud Airflow connections.
 
 ### {heading(dp_airflowatom_connections_list)[id=dp_airflowatom_connections_list]}
 
-Name in the management console: `Viewing the list of Cloud Airflow connections`.
+Name in the management console: `Viewing the list of Managed Airflow connections`.
 
-Allows viewing the list of Cloud Airflow connections.
+Allows viewing the list of Managed Airflow connections.
 
 {/includetag}
 
@@ -2617,9 +2617,9 @@ Allows viewing the list of Cloud Airflow connections.
 
 ### {heading(dp_airflowatom_connections_uninstall)[id=dp_airflowatom_connections_uninstall]}
 
-Name in the management console: `Removing Cloud Airflow connections`.
+Name in the management console: `Removing Managed Airflow connections`.
 
-Allows removing Cloud Airflow connections.
+Allows removing Managed Airflow connections.
 
 {/includetag}
 
@@ -2627,9 +2627,9 @@ Allows removing Cloud Airflow connections.
 
 ### {heading(dp_airflowatom_connections_update)[id=dp_airflowatom_connections_update]}
 
-Name in the management console: `Updating Cloud Airflow connections`.
+Name in the management console: `Updating Managed Airflow connections`.
 
-Allows updating Cloud Airflow connections.
+Allows updating Managed Airflow connections.
 
 {/includetag}
 
@@ -2637,9 +2637,9 @@ Allows updating Cloud Airflow connections.
 
 ### {heading(dp_airflowatom_connections_viewhistory)[id=dp_airflowatom_connections_viewhistory]}
 
-Name in the management console: `Viewing the change history of Cloud Airflow settings`.
+Name in the management console: `Viewing the change history of Managed Airflow settings`.
 
-Allows viewing the change history of Cloud Airflow connection settings.
+Allows viewing the change history of Managed Airflow connection settings.
 
 {/includetag}
 
@@ -2647,9 +2647,9 @@ Allows viewing the change history of Cloud Airflow connection settings.
 
 ### {heading(dp_airflowatom_extensions_viewhistory)[id=dp_airflowatom_extensions_viewhistory]}
 
-Name in the management console: `Viewing the change history of Cloud Airflow extensions`.
+Name in the management console: `Viewing the change history of Managed Airflow extensions`.
 
-Allows viewing the change history of Cloud Airflow extensions.
+Allows viewing the change history of Managed Airflow extensions.
 
 {/includetag}
 
@@ -2657,9 +2657,9 @@ Allows viewing the change history of Cloud Airflow extensions.
 
 ### {heading(dp_airflowatom_innerips_change)[id=dp_airflowatom_innerips_change]}
 
-Name in the management console: `Editing the internal load balancer IP and endpoint ports of Cloud Airflow`.
+Name in the management console: `Editing the internal load balancer IP and endpoint ports of Managed Airflow`.
 
-Allows changing the internal load balancer IP address and endpoint ports of Cloud Airflow.
+Allows changing the internal load balancer IP address and endpoint ports of Managed Airflow.
 
 {/includetag}
 
@@ -2667,9 +2667,9 @@ Allows changing the internal load balancer IP address and endpoint ports of Clou
 
 ### {heading(dp_airflowatom_instances_audit)[id=dp_airflowatom_instances_audit]}
 
-Name in the management console: `Viewing Cloud Airflow instance events`.
+Name in the management console: `Viewing Managed Airflow instance events`.
 
-Allows viewing Cloud Airflow instance events.
+Allows viewing Managed Airflow instance events.
 
 {/includetag}
 
@@ -2677,9 +2677,9 @@ Allows viewing Cloud Airflow instance events.
 
 ### {heading(dp_airflowatom_instances_change)[id=dp_airflowatom_instances_change]}
 
-Name in the management console: `Managing Cloud Airflow scaling`.
+Name in the management console: `Managing Managed Airflow scaling`.
 
-Allows managing the scaling of Cloud Airflow instances.
+Allows managing the scaling of Managed Airflow instances.
 
 {/includetag}
 
@@ -2687,9 +2687,9 @@ Allows managing the scaling of Cloud Airflow instances.
 
 ### {heading(dp_airflowatom_instances_create)[id=dp_airflowatom_instances_create]}
 
-Name in the management console: `Creating a Cloud Airflow instance`.
+Name in the management console: `Creating a Managed Airflow instance`.
 
-Allows creating Cloud Airflow instances.
+Allows creating Managed Airflow instances.
 
 {/includetag}
 
@@ -2697,9 +2697,9 @@ Allows creating Cloud Airflow instances.
 
 ### {heading(dp_airflowatom_instances_delete)[id=dp_airflowatom_instances_delete]}
 
-Name in the management console: `Deleting a Cloud Airflow instance`.
+Name in the management console: `Deleting a Managed Airflow instance`.
 
-Allows deleting Cloud Airflow instances.
+Allows deleting Managed Airflow instances.
 
 {/includetag}
 
@@ -2707,9 +2707,9 @@ Allows deleting Cloud Airflow instances.
 
 ### {heading(dp_airflowatom_instances_list)[id=dp_airflowatom_instances_list]}
 
-Name in the management console: `Viewing the list of Cloud Airflow instances`.
+Name in the management console: `Viewing the list of Managed Airflow instances`.
 
-Allows viewing the list of Cloud Airflow instances.
+Allows viewing the list of Managed Airflow instances.
 
 {/includetag}
 
@@ -2717,9 +2717,9 @@ Allows viewing the list of Cloud Airflow instances.
 
 ### {heading(dp_airflowatom_instances_maintenance)[id=dp_airflowatom_instances_maintenance]}
 
-Name in the management console: `Managing Cloud Airflow maintenance settings`.
+Name in the management console: `Managing Managed Airflow maintenance settings`.
 
-Allows managing the maintenance settings of Cloud Airflow instances.
+Allows managing the maintenance settings of Managed Airflow instances.
 
 {/includetag}
 
@@ -2727,9 +2727,9 @@ Allows managing the maintenance settings of Cloud Airflow instances.
 
 ### {heading(dp_airflowatom_instances_reboot)[id=dp_airflowatom_instances_reboot]}
 
-Name in the management console: `Rebooting a Cloud Airflow instance`.
+Name in the management console: `Rebooting a Managed Airflow instance`.
 
-Allows rebooting Cloud Airflow instances.
+Allows rebooting Managed Airflow instances.
 
 {/includetag}
 
@@ -2737,9 +2737,9 @@ Allows rebooting Cloud Airflow instances.
 
 ### {heading(dp_airflowatom_instances_scaledisk)[id=dp_airflowatom_instances_scaledisk]}
 
-Name in the management console: `Increasing Cloud Airflow disk size`.
+Name in the management console: `Increasing Managed Airflow disk size`.
 
-Allows increasing the disk size of Cloud Airflow instances.
+Allows increasing the disk size of Managed Airflow instances.
 
 {/includetag}
 
@@ -2747,9 +2747,9 @@ Allows increasing the disk size of Cloud Airflow instances.
 
 ### {heading(dp_airflowatom_instances_ui)[id=dp_airflowatom_instances_ui]}
 
-Name in the management console: `Access to the Cloud Airflow product UI`.
+Name in the management console: `Access to the Managed Airflow product UI`.
 
-Allows getting access to the Cloud Airflow graphical interface.
+Allows getting access to the Managed Airflow graphical interface.
 
 {/includetag}
 
@@ -2767,9 +2767,9 @@ Allows changing the name or description of Airflow.
 
 ### {heading(dp_airflowatom_instances_versionupdate)[id=dp_airflowatom_instances_versionupdate]}
 
-Name in the management console: `Updating the Cloud Airflow product version`.
+Name in the management console: `Updating the Managed Airflow product version`.
 
-Allows updating the Cloud Airflow product version.
+Allows updating the Managed Airflow product version.
 
 {/includetag}
 
@@ -2777,9 +2777,9 @@ Allows updating the Cloud Airflow product version.
 
 ### {heading(dp_airflowatom_instances_view)[id=dp_airflowatom_instances_view]}
 
-Name in the management console: `Viewing Cloud Airflow instance properties`.
+Name in the management console: `Viewing Managed Airflow instance properties`.
 
-Allows viewing the properties of the Cloud Airflow instance.
+Allows viewing the properties of the Managed Airflow instance.
 
 {/includetag}
 
@@ -2787,9 +2787,9 @@ Allows viewing the properties of the Cloud Airflow instance.
 
 ### {heading(dp_airflowatom_instances_viewhistory)[id=dp_airflowatom_instances_viewhistory]}
 
-Name in the management console: `Viewing the change history of the Cloud Airflow instance`.
+Name in the management console: `Viewing the change history of the Managed Airflow instance`.
 
-Allows viewing the change history of the Cloud Airflow instance.
+Allows viewing the change history of the Managed Airflow instance.
 
 {/includetag}
 
@@ -2797,9 +2797,9 @@ Allows viewing the change history of the Cloud Airflow instance.
 
 ### {heading(dp_airflowatom_logs_view)[id=dp_airflowatom_logs_view]}
 
-Name in the management console: `Viewing Cloud Airflow instance logs`.
+Name in the management console: `Viewing Managed Airflow instance logs`.
 
-Allows viewing the event logs of the Cloud Airflow instance.
+Allows viewing the event logs of the Managed Airflow instance.
 
 {/includetag}
 
@@ -2807,9 +2807,9 @@ Allows viewing the event logs of the Cloud Airflow instance.
 
 ### {heading(dp_airflowatom_monitoring_view)[id=dp_airflowatom_monitoring_view]}
 
-Name in the management console: `Viewing Cloud Airflow monitoring metrics`.
+Name in the management console: `Viewing Managed Airflow monitoring metrics`.
 
-Allows viewing Cloud Airflow monitoring metrics.
+Allows viewing Managed Airflow monitoring metrics.
 
 {/includetag}
 
@@ -2817,9 +2817,9 @@ Allows viewing Cloud Airflow monitoring metrics.
 
 ### {heading(dp_airflowatom_users_viewhistory)[id=dp_airflowatom_users_viewhistory]}
 
-Name in the management console: `Viewing the change history of Cloud Airflow user accounts`.
+Name in the management console: `Viewing the change history of Managed Airflow user accounts`.
 
-Allows viewing the change history of Cloud Airflow user accounts.
+Allows viewing the change history of Managed Airflow user accounts.
 
 {/includetag}
 
@@ -2827,9 +2827,9 @@ Allows viewing the change history of Cloud Airflow user accounts.
 
 ### {heading(dp_cloudpostgres_backups_create)[id=dp_cloudpostgres_backups_create]}
 
-Name in the management console: `Starting Cloud PostgreSQL backup manually`.
+Name in the management console: `Starting Managed PostgreSQL backup manually`.
 
-Allows starting Cloud PostgreSQL backup manually.
+Allows starting Managed PostgreSQL backup manually.
 
 {/includetag}
 
@@ -2837,9 +2837,9 @@ Allows starting Cloud PostgreSQL backup manually.
 
 ### {heading(dp_cloudpostgres_backups_download)[id=dp_cloudpostgres_backups_download]}
 
-Name in the management console: `Downloading a Cloud PostgreSQL backup`.
+Name in the management console: `Downloading a Managed PostgreSQL backup`.
 
-Allows downloading a Cloud PostgreSQL backup.
+Allows downloading a Managed PostgreSQL backup.
 
 {/includetag}
 
@@ -2847,9 +2847,9 @@ Allows downloading a Cloud PostgreSQL backup.
 
 ### {heading(dp_cloudpostgres_backups_list)[id=dp_cloudpostgres_backups_list]}
 
-Name in the management console: `Viewing the list of Cloud PostgreSQL backups`.
+Name in the management console: `Viewing the list of Managed PostgreSQL backups`.
 
-Allows viewing the list of Cloud PostgreSQL backups.
+Allows viewing the list of Managed PostgreSQL backups.
 
 {/includetag}
 
@@ -2857,9 +2857,9 @@ Allows viewing the list of Cloud PostgreSQL backups.
 
 ### {heading(dp_cloudpostgres_backups_restore)[id=dp_cloudpostgres_backups_restore]}
 
-Name in the management console: `Restoring from a Cloud PostgreSQL backup to a new cluster`.
+Name in the management console: `Restoring from a Managed PostgreSQL backup to a new cluster`.
 
-Allows restoring Cloud PostgreSQL from a backup to a new cluster.
+Allows restoring Managed PostgreSQL from a backup to a new cluster.
 
 {/includetag}
 
@@ -2867,9 +2867,9 @@ Allows restoring Cloud PostgreSQL from a backup to a new cluster.
 
 ### {heading(dp_cloudpostgres_backups_viewhistory)[id=dp_cloudpostgres_backups_viewhistory]}
 
-Name in the management console: `Viewing the change history of Cloud PostgreSQL backups`.
+Name in the management console: `Viewing the change history of Managed PostgreSQL backups`.
 
-Allows viewing the change history of Cloud PostgreSQL backups.
+Allows viewing the change history of Managed PostgreSQL backups.
 
 {/includetag}
 
@@ -2877,9 +2877,9 @@ Allows viewing the change history of Cloud PostgreSQL backups.
 
 ### {heading(dp_cloudpostgres_databases_create)[id=dp_cloudpostgres_databases_create]}
 
-Name in the management console: `Creating a new Cloud PostgreSQL database`.
+Name in the management console: `Creating a new Managed PostgreSQL database`.
 
-Allows creating a new Cloud PostgreSQL database.
+Allows creating a new Managed PostgreSQL database.
 
 {/includetag}
 
@@ -2887,9 +2887,9 @@ Allows creating a new Cloud PostgreSQL database.
 
 ### {heading(dp_cloudpostgres_databases_delete)[id=dp_cloudpostgres_databases_delete]}
 
-Name in the management console: `Deleting a Cloud PostgreSQL database`.
+Name in the management console: `Deleting a Managed PostgreSQL database`.
 
-Allows deleting a Cloud PostgreSQL database.
+Allows deleting a Managed PostgreSQL database.
 
 {/includetag}
 
@@ -2897,9 +2897,9 @@ Allows deleting a Cloud PostgreSQL database.
 
 ### {heading(dp_cloudpostgres_databases_view)[id=dp_cloudpostgres_databases_view]}
 
-Name in the management console: `Viewing the list of Cloud PostgreSQL databases`.
+Name in the management console: `Viewing the list of Managed PostgreSQL databases`.
 
-Allows viewing the list of Cloud PostgreSQL databases.
+Allows viewing the list of Managed PostgreSQL databases.
 
 {/includetag}
 
@@ -2907,9 +2907,9 @@ Allows viewing the list of Cloud PostgreSQL databases.
 
 ### {heading(dp_cloudpostgres_extensions_install)[id=dp_cloudpostgres_extensions_install]}
 
-Name in the management console: `Installing a Cloud PostgreSQL extension`.
+Name in the management console: `Installing a Managed PostgreSQL extension`.
 
-Allows installing Cloud PostgreSQL extensions.
+Allows installing Managed PostgreSQL extensions.
 
 {/includetag}
 
@@ -2917,9 +2917,9 @@ Allows installing Cloud PostgreSQL extensions.
 
 ### {heading(dp_cloudpostgres_extensions_list)[id=dp_cloudpostgres_extensions_list]}
 
-Name in the management console: `Viewing the list of Cloud PostgreSQL extensions`.
+Name in the management console: `Viewing the list of Managed PostgreSQL extensions`.
 
-Allows viewing the list of Cloud PostgreSQL extensions.
+Allows viewing the list of Managed PostgreSQL extensions.
 
 {/includetag}
 
@@ -2927,9 +2927,9 @@ Allows viewing the list of Cloud PostgreSQL extensions.
 
 ### {heading(dp_cloudpostgres_extensions_uninstall)[id=dp_cloudpostgres_extensions_uninstall]}
 
-Name in the management console: `Removing a Cloud PostgreSQL extension`.
+Name in the management console: `Removing a Managed PostgreSQL extension`.
 
-Allows removing Cloud PostgreSQL extensions.
+Allows removing Managed PostgreSQL extensions.
 
 {/includetag}
 
@@ -2937,9 +2937,9 @@ Allows removing Cloud PostgreSQL extensions.
 
 ### {heading(dp_cloudpostgres_extensions_viewhistory)[id=dp_cloudpostgres_extensions_viewhistory]}
 
-Name in the management console: `Viewing the change history of Cloud PostgreSQL extensions`.
+Name in the management console: `Viewing the change history of Managed PostgreSQL extensions`.
 
-Allows viewing the change history of Cloud PostgreSQL extensions.
+Allows viewing the change history of Managed PostgreSQL extensions.
 
 {/includetag}
 
@@ -2947,9 +2947,9 @@ Allows viewing the change history of Cloud PostgreSQL extensions.
 
 ### {heading(dp_cloudpostgres_innerips_change)[id=dp_cloudpostgres_innerips_change]}
 
-Name in the management console: `Editing the internal load balancer IP and endpoint ports of Cloud PostgreSQL`.
+Name in the management console: `Editing the internal load balancer IP and endpoint ports of Managed PostgreSQL`.
 
-Allows changing the internal load balancer IP address and endpoint ports of Cloud PostgreSQL.
+Allows changing the internal load balancer IP address and endpoint ports of Managed PostgreSQL.
 
 {/includetag}
 
@@ -2957,9 +2957,9 @@ Allows changing the internal load balancer IP address and endpoint ports of Clou
 
 ### {heading(dp_cloudpostgres_instances_audit)[id=dp_cloudpostgres_instances_audit]}
 
-Name in the management console: `Viewing Cloud PostgreSQL instance events`.
+Name in the management console: `Viewing Managed PostgreSQL instance events`.
 
-Allows viewing Cloud PostgreSQL instance events.
+Allows viewing Managed PostgreSQL instance events.
 
 {/includetag}
 
@@ -2967,9 +2967,9 @@ Allows viewing Cloud PostgreSQL instance events.
 
 ### {heading(dp_cloudpostgres_instances_change)[id=dp_cloudpostgres_instances_change]}
 
-Name in the management console: `Managing Cloud PostgreSQL scaling`.
+Name in the management console: `Managing Managed PostgreSQL scaling`.
 
-Allows managing the scaling of Cloud PostgreSQL instances.
+Allows managing the scaling of Managed PostgreSQL instances.
 
 {/includetag}
 
@@ -2977,9 +2977,9 @@ Allows managing the scaling of Cloud PostgreSQL instances.
 
 ### {heading(dp_cloudpostgres_instances_create)[id=dp_cloudpostgres_instances_create]}
 
-Name in the management console: `Creating a Cloud PostgreSQL instance`.
+Name in the management console: `Creating a Managed PostgreSQL instance`.
 
-Allows creating Cloud PostgreSQL instances.
+Allows creating Managed PostgreSQL instances.
 
 {/includetag}
 
@@ -2987,9 +2987,9 @@ Allows creating Cloud PostgreSQL instances.
 
 ### {heading(dp_cloudpostgres_instances_delete)[id=dp_cloudpostgres_instances_delete]}
 
-Name in the management console: `Deleting a Cloud PostgreSQL instance`.
+Name in the management console: `Deleting a Managed PostgreSQL instance`.
 
-Allows deleting Cloud PostgreSQL instances.
+Allows deleting Managed PostgreSQL instances.
 
 {/includetag}
 
@@ -2997,9 +2997,9 @@ Allows deleting Cloud PostgreSQL instances.
 
 ### {heading(dp_cloudpostgres_instances_execsql)[id=dp_cloudpostgres_instances_execsql]}
 
-Name in the management console: `Executing SQL queries to the Cloud PostgreSQL database`.
+Name in the management console: `Executing SQL queries to the Managed PostgreSQL database`.
 
-Allows executing SQL queries to the Cloud PostgreSQL database. The database username and password are used for the connection.
+Allows executing SQL queries to the Managed PostgreSQL database. The database username and password are used for the connection.
 
 {/includetag}
 
@@ -3007,9 +3007,9 @@ Allows executing SQL queries to the Cloud PostgreSQL database. The database user
 
 ### {heading(dp_cloudpostgres_instances_killquery)[id=dp_cloudpostgres_instances_killquery]}
 
-Name in the management console: `"Cancel" a query to the Cloud PostgreSQL database`.
+Name in the management console: `"Cancel" a query to the Managed PostgreSQL database`.
 
-Allows canceling a query to the Cloud PostgreSQL database.
+Allows canceling a query to the Managed PostgreSQL database.
 
 {/includetag}
 
@@ -3017,9 +3017,9 @@ Allows canceling a query to the Cloud PostgreSQL database.
 
 ### {heading(dp_cloudpostgres_instances_list)[id=dp_cloudpostgres_instances_list]}
 
-Name in the management console: `Viewing the list of Cloud PostgreSQL instances`.
+Name in the management console: `Viewing the list of Managed PostgreSQL instances`.
 
-Allows viewing the list of Cloud PostgreSQL instances.
+Allows viewing the list of Managed PostgreSQL instances.
 
 {/includetag}
 
@@ -3027,9 +3027,9 @@ Allows viewing the list of Cloud PostgreSQL instances.
 
 ### {heading(dp_cloudpostgres_instances_listqueries)[id=dp_cloudpostgres_instances_listqueries]}
 
-Name in the management console: `Getting the list of running queries to the Cloud PostgreSQL database`.
+Name in the management console: `Getting the list of running queries to the Managed PostgreSQL database`.
 
-Allows getting the list of running queries to the Cloud PostgreSQL database.
+Allows getting the list of running queries to the Managed PostgreSQL database.
 
 {/includetag}
 
@@ -3037,9 +3037,9 @@ Allows getting the list of running queries to the Cloud PostgreSQL database.
 
 ### {heading(dp_cloudpostgres_instances_maintenance)[id=dp_cloudpostgres_instances_maintenance]}
 
-Name in the management console: `Managing Cloud PostgreSQL maintenance settings`.
+Name in the management console: `Managing Managed PostgreSQL maintenance settings`.
 
-Allows managing the maintenance settings of Cloud PostgreSQL instances.
+Allows managing the maintenance settings of Managed PostgreSQL instances.
 
 {/includetag}
 
@@ -3047,9 +3047,9 @@ Allows managing the maintenance settings of Cloud PostgreSQL instances.
 
 ### {heading(dp_cloudpostgres_instances_reboot)[id=dp_cloudpostgres_instances_reboot]}
 
-Name in the management console: `Rebooting a Cloud PostgreSQL instance`.
+Name in the management console: `Rebooting a Managed PostgreSQL instance`.
 
-Allows rebooting Cloud PostgreSQL instances.
+Allows rebooting Managed PostgreSQL instances.
 
 {/includetag}
 
@@ -3057,9 +3057,9 @@ Allows rebooting Cloud PostgreSQL instances.
 
 ### {heading(dp_cloudpostgres_instances_scaledisk)[id=dp_cloudpostgres_instances_scaledisk]}
 
-Name in the management console: `Increasing Cloud PostgreSQL disk size`.
+Name in the management console: `Increasing Managed PostgreSQL disk size`.
 
-Allows increasing the disk size of Cloud PostgreSQL instances.
+Allows increasing the disk size of Managed PostgreSQL instances.
 
 {/includetag}
 
@@ -3067,9 +3067,9 @@ Allows increasing the disk size of Cloud PostgreSQL instances.
 
 ### {heading(dp_cloudpostgres_instances_updateinfo)[id=dp_cloudpostgres_instances_updateinfo]}
 
-Name in the management console: `Editing the name or description of Cloud PostgreSQL`.
+Name in the management console: `Editing the name or description of Managed PostgreSQL`.
 
-Allows changing the name or description of Cloud PostgreSQL.
+Allows changing the name or description of Managed PostgreSQL.
 
 {/includetag}
 
@@ -3077,9 +3077,9 @@ Allows changing the name or description of Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_instances_versionupdate)[id=dp_cloudpostgres_instances_versionupdate]}
 
-Name in the management console: `Updating the Cloud PostgreSQL product version`.
+Name in the management console: `Updating the Managed PostgreSQL product version`.
 
-Allows updating the Cloud PostgreSQL product version.
+Allows updating the Managed PostgreSQL product version.
 
 {/includetag}
 
@@ -3087,9 +3087,9 @@ Allows updating the Cloud PostgreSQL product version.
 
 ### {heading(dp_cloudpostgres_instances_view)[id=dp_cloudpostgres_instances_view]}
 
-Name in the management console: `Viewing Cloud PostgreSQL instance properties`.
+Name in the management console: `Viewing Managed PostgreSQL instance properties`.
 
-Allows viewing the properties of the Cloud PostgreSQL instance.
+Allows viewing the properties of the Managed PostgreSQL instance.
 
 {/includetag}
 
@@ -3097,9 +3097,9 @@ Allows viewing the properties of the Cloud PostgreSQL instance.
 
 ### {heading(dp_cloudpostgres_instances_viewhistory)[id=dp_cloudpostgres_instances_viewhistory]}
 
-Name in the management console: `Viewing the change history of the Cloud PostgreSQL instance`.
+Name in the management console: `Viewing the change history of the Managed PostgreSQL instance`.
 
-Allows viewing the change history of the Cloud PostgreSQL instance.
+Allows viewing the change history of the Managed PostgreSQL instance.
 
 {/includetag}
 
@@ -3107,9 +3107,9 @@ Allows viewing the change history of the Cloud PostgreSQL instance.
 
 ### {heading(dp_cloudpostgres_logs_view)[id=dp_cloudpostgres_logs_view]}
 
-Name in the management console: `Viewing Cloud PostgreSQL instance logs`.
+Name in the management console: `Viewing Managed PostgreSQL instance logs`.
 
-Allows viewing the event logs of the Cloud PostgreSQL instance.
+Allows viewing the event logs of the Managed PostgreSQL instance.
 
 {/includetag}
 
@@ -3117,9 +3117,9 @@ Allows viewing the event logs of the Cloud PostgreSQL instance.
 
 ### {heading(dp_cloudpostgres_monitoring_view)[id=dp_cloudpostgres_monitoring_view]}
 
-Name in the management console: `Viewing Cloud PostgreSQL monitoring metrics`.
+Name in the management console: `Viewing Managed PostgreSQL monitoring metrics`.
 
-Allows viewing Cloud PostgreSQL monitoring metrics.
+Allows viewing Managed PostgreSQL monitoring metrics.
 
 {/includetag}
 
@@ -3127,9 +3127,9 @@ Allows viewing Cloud PostgreSQL monitoring metrics.
 
 ### {heading(dp_cloudpostgres_settings_change)[id=dp_cloudpostgres_settings_change]}
 
-Name in the management console: `Managing Cloud PostgreSQL product settings`.
+Name in the management console: `Managing Managed PostgreSQL product settings`.
 
-Allows managing Cloud PostgreSQL product settings.
+Allows managing Managed PostgreSQL product settings.
 
 {/includetag}
 
@@ -3137,9 +3137,9 @@ Allows managing Cloud PostgreSQL product settings.
 
 ### {heading(dp_cloudpostgres_settings_list)[id=dp_cloudpostgres_settings_list]}
 
-Name in the management console: `Viewing Cloud PostgreSQL product settings`.
+Name in the management console: `Viewing Managed PostgreSQL product settings`.
 
-Allows viewing Cloud PostgreSQL product settings.
+Allows viewing Managed PostgreSQL product settings.
 
 {/includetag}
 
@@ -3147,9 +3147,9 @@ Allows viewing Cloud PostgreSQL product settings.
 
 ### {heading(dp_cloudpostgres_settings_viewhistory)[id=dp_cloudpostgres_settings_viewhistory]}
 
-Name in the management console: `Viewing the change history of Cloud PostgreSQL`.
+Name in the management console: `Viewing the change history of Managed PostgreSQL`.
 
-Allows viewing the change history of Cloud PostgreSQL settings.
+Allows viewing the change history of Managed PostgreSQL settings.
 
 {/includetag}
 
@@ -3157,9 +3157,9 @@ Allows viewing the change history of Cloud PostgreSQL settings.
 
 ### {heading(dp_cloudpostgres_users_create)[id=dp_cloudpostgres_users_create]}
 
-Name in the management console: `Adding a Cloud PostgreSQL user`.
+Name in the management console: `Adding a Managed PostgreSQL user`.
 
-Allows adding Cloud PostgreSQL users.
+Allows adding Managed PostgreSQL users.
 
 {/includetag}
 
@@ -3167,9 +3167,9 @@ Allows adding Cloud PostgreSQL users.
 
 ### {heading(dp_cloudpostgres_users_delete)[id=dp_cloudpostgres_users_delete]}
 
-Name in the management console: `Deleting a Cloud PostgreSQL user`.
+Name in the management console: `Deleting a Managed PostgreSQL user`.
 
-Allows deleting Cloud PostgreSQL users.
+Allows deleting Managed PostgreSQL users.
 
 {/includetag}
 
@@ -3177,9 +3177,9 @@ Allows deleting Cloud PostgreSQL users.
 
 ### {heading(dp_cloudpostgres_users_list)[id=dp_cloudpostgres_users_list]}
 
-Name in the management console: `Viewing the list of Cloud PostgreSQL users`.
+Name in the management console: `Viewing the list of Managed PostgreSQL users`.
 
-Allows viewing the list of Cloud PostgreSQL users.
+Allows viewing the list of Managed PostgreSQL users.
 
 {/includetag}
 
@@ -3187,9 +3187,9 @@ Allows viewing the list of Cloud PostgreSQL users.
 
 ### {heading(dp_cloudpostgres_users_update)[id=dp_cloudpostgres_users_update]}
 
-Name in the management console: `Editing a Cloud PostgreSQL user`.
+Name in the management console: `Editing a Managed PostgreSQL user`.
 
-Allows changing the data of Cloud PostgreSQL users.
+Allows changing the data of Managed PostgreSQL users.
 
 {/includetag}
 
@@ -3197,9 +3197,9 @@ Allows changing the data of Cloud PostgreSQL users.
 
 ### {heading(dp_cloudpostgres_users_viewhistory)[id=dp_cloudpostgres_users_viewhistory]}
 
-Name in the management console: `Viewing the change history of Cloud PostgreSQL user accounts`.
+Name in the management console: `Viewing the change history of Managed PostgreSQL user accounts`.
 
-Allows viewing the change history of Cloud PostgreSQL user accounts.
+Allows viewing the change history of Managed PostgreSQL user accounts.
 
 {/includetag}
 
@@ -3217,9 +3217,9 @@ Allows managing the Connection Store connection catalog.
 
 ### {heading(dp_flinkatom_backups_viewhistory)[id=dp_flinkatom_backups_viewhistory]}
 
-Name in the management console: `Viewing the change history of Cloud Flink backups`.
+Name in the management console: `Viewing the change history of Managed Flink backups`.
 
-Allows viewing the change history of Cloud Flink backups.
+Allows viewing the change history of Managed Flink backups.
 
 {/includetag}
 
@@ -3227,9 +3227,9 @@ Allows viewing the change history of Cloud Flink backups.
 
 ### {heading(dp_flinkatom_connections_install)[id=dp_flinkatom_connections_install]}
 
-Name in the management console: `Installing Cloud Flink connections`.
+Name in the management console: `Installing Managed Flink connections`.
 
-Allows installing Cloud Flink connections.
+Allows installing Managed Flink connections.
 
 {/includetag}
 
@@ -3237,9 +3237,9 @@ Allows installing Cloud Flink connections.
 
 ### {heading(dp_flinkatom_connections_list)[id=dp_flinkatom_connections_list]}
 
-Name in the management console: `Viewing the list of Cloud Flink connections`.
+Name in the management console: `Viewing the list of Managed Flink connections`.
 
-Allows viewing the list of Cloud Flink connections.
+Allows viewing the list of Managed Flink connections.
 
 {/includetag}
 
@@ -3247,9 +3247,9 @@ Allows viewing the list of Cloud Flink connections.
 
 ### {heading(dp_flinkatom_connections_uninstall)[id=dp_flinkatom_connections_uninstall]}
 
-Name in the management console: `Removing Cloud Flink connections`.
+Name in the management console: `Removing Managed Flink connections`.
 
-Allows removing Cloud Flink connections.
+Allows removing Managed Flink connections.
 
 {/includetag}
 
@@ -3257,9 +3257,9 @@ Allows removing Cloud Flink connections.
 
 ### {heading(dp_flinkatom_connections_update)[id=dp_flinkatom_connections_update]}
 
-Name in the management console: `Updating Cloud Flink connections`.
+Name in the management console: `Updating Managed Flink connections`.
 
-Allows updating Cloud Flink connections.
+Allows updating Managed Flink connections.
 
 {/includetag}
 
@@ -3267,9 +3267,9 @@ Allows updating Cloud Flink connections.
 
 ### {heading(dp_flinkatom_connections_viewhistory)[id=dp_flinkatom_connections_viewhistory]}
 
-Name in the management console: `Viewing the change history of Cloud Flink settings`.
+Name in the management console: `Viewing the change history of Managed Flink settings`.
 
-Allows viewing the change history of Cloud Flink connection settings.
+Allows viewing the change history of Managed Flink connection settings.
 
 {/includetag}
 
@@ -3277,9 +3277,9 @@ Allows viewing the change history of Cloud Flink connection settings.
 
 ### {heading(dp_flinkatom_extensions_install)[id=dp_flinkatom_extensions_install]}
 
-Name in the management console: `Installing a Cloud Flink extension`.
+Name in the management console: `Installing a Managed Flink extension`.
 
-Allows installing Cloud Flink extensions.
+Allows installing Managed Flink extensions.
 
 {/includetag}
 
@@ -3287,9 +3287,9 @@ Allows installing Cloud Flink extensions.
 
 ### {heading(dp_flinkatom_extensions_list)[id=dp_flinkatom_extensions_list]}
 
-Name in the management console: `Viewing the list of Cloud Flink extensions`.
+Name in the management console: `Viewing the list of Managed Flink extensions`.
 
-Allows viewing the list of Cloud Flink extensions.
+Allows viewing the list of Managed Flink extensions.
 
 {/includetag}
 
@@ -3297,9 +3297,9 @@ Allows viewing the list of Cloud Flink extensions.
 
 ### {heading(dp_flinkatom_extensions_uninstall)[id=dp_flinkatom_extensions_uninstall]}
 
-Name in the management console: `Removing a Cloud Flink extension`.
+Name in the management console: `Removing a Managed Flink extension`.
 
-Allows removing Cloud Flink extensions.
+Allows removing Managed Flink extensions.
 
 {/includetag}
 
@@ -3307,9 +3307,9 @@ Allows removing Cloud Flink extensions.
 
 ### {heading(dp_flinkatom_extensions_viewhistory)[id=dp_flinkatom_extensions_viewhistory]}
 
-Name in the management console: `Viewing the change history of Cloud Flink extensions`.
+Name in the management console: `Viewing the change history of Managed Flink extensions`.
 
-Allows viewing the change history of Cloud Flink extensions.
+Allows viewing the change history of Managed Flink extensions.
 
 {/includetag}
 
@@ -3317,9 +3317,9 @@ Allows viewing the change history of Cloud Flink extensions.
 
 ### {heading(dp_flinkatom_innerips_change)[id=dp_flinkatom_innerips_change]}
 
-Name in the management console: `Editing the internal load balancer IP and endpoint ports of Cloud Flink`.
+Name in the management console: `Editing the internal load balancer IP and endpoint ports of Managed Flink`.
 
-Allows changing the internal load balancer IP address and endpoint ports of Cloud Flink.
+Allows changing the internal load balancer IP address and endpoint ports of Managed Flink.
 
 {/includetag}
 
@@ -3327,9 +3327,9 @@ Allows changing the internal load balancer IP address and endpoint ports of Clou
 
 ### {heading(dp_flinkatom_instances_audit)[id=dp_flinkatom_instances_audit]}
 
-Name in the management console: `Viewing Cloud Flink instance events`.
+Name in the management console: `Viewing Managed Flink instance events`.
 
-Allows viewing Cloud Flink instance events.
+Allows viewing Managed Flink instance events.
 
 {/includetag}
 
@@ -3337,9 +3337,9 @@ Allows viewing Cloud Flink instance events.
 
 ### {heading(dp_flinkatom_instances_change)[id=dp_flinkatom_instances_change]}
 
-Name in the management console: `Managing Cloud Flink scaling`.
+Name in the management console: `Managing Managed Flink scaling`.
 
-Allows managing the scaling of Cloud Flink instances.
+Allows managing the scaling of Managed Flink instances.
 
 {/includetag}
 
@@ -3347,9 +3347,9 @@ Allows managing the scaling of Cloud Flink instances.
 
 ### {heading(dp_flinkatom_instances_create)[id=dp_flinkatom_instances_create]}
 
-Name in the management console: `Creating a Cloud Flink instance`.
+Name in the management console: `Creating a Managed Flink instance`.
 
-Allows creating Cloud Flink instances.
+Allows creating Managed Flink instances.
 
 {/includetag}
 
@@ -3357,9 +3357,9 @@ Allows creating Cloud Flink instances.
 
 ### {heading(dp_flinkatom_instances_delete)[id=dp_flinkatom_instances_delete]}
 
-Name in the management console: `Deleting a Cloud Flink instance`.
+Name in the management console: `Deleting a Managed Flink instance`.
 
-Allows deleting Cloud Flink instances.
+Allows deleting Managed Flink instances.
 
 {/includetag}
 
@@ -3367,9 +3367,9 @@ Allows deleting Cloud Flink instances.
 
 ### {heading(dp_flinkatom_instances_killquery)[id=dp_flinkatom_instances_killquery]}
 
-Name in the management console: `"Cancel" a query to Cloud Flink`.
+Name in the management console: `"Cancel" a query to Managed Flink`.
 
-Allows canceling a query to Cloud Flink.
+Allows canceling a query to Managed Flink.
 
 {/includetag}
 
@@ -3377,9 +3377,9 @@ Allows canceling a query to Cloud Flink.
 
 ### {heading(dp_flinkatom_instances_list)[id=dp_flinkatom_instances_list]}
 
-Name in the management console: `Viewing the list of Cloud Flink instances`.
+Name in the management console: `Viewing the list of Managed Flink instances`.
 
-Allows viewing the list of Cloud Flink instances.
+Allows viewing the list of Managed Flink instances.
 
 {/includetag}
 
@@ -3387,9 +3387,9 @@ Allows viewing the list of Cloud Flink instances.
 
 ### {heading(dp_flinkatom_instances_listqueries)[id=dp_flinkatom_instances_listqueries]}
 
-Name in the management console: `Getting the list of running queries to Cloud Flink`.
+Name in the management console: `Getting the list of running queries to Managed Flink`.
 
-Allows getting the list of running queries to Cloud Flink.
+Allows getting the list of running queries to Managed Flink.
 
 {/includetag}
 
@@ -3397,9 +3397,9 @@ Allows getting the list of running queries to Cloud Flink.
 
 ### {heading(dp_flinkatom_instances_maintenance)[id=dp_flinkatom_instances_maintenance]}
 
-Name in the management console: `Managing Cloud Flink maintenance settings`.
+Name in the management console: `Managing Managed Flink maintenance settings`.
 
-Allows managing the maintenance settings of Cloud Flink instances.
+Allows managing the maintenance settings of Managed Flink instances.
 
 {/includetag}
 
@@ -3407,9 +3407,9 @@ Allows managing the maintenance settings of Cloud Flink instances.
 
 ### {heading(dp_flinkatom_instances_reboot)[id=dp_flinkatom_instances_reboot]}
 
-Name in the management console: `Rebooting a Cloud Flink instance`.
+Name in the management console: `Rebooting a Managed Flink instance`.
 
-Allows rebooting Cloud Flink instances.
+Allows rebooting Managed Flink instances.
 
 {/includetag}
 
@@ -3417,9 +3417,9 @@ Allows rebooting Cloud Flink instances.
 
 ### {heading(dp_flinkatom_instances_scaledisk)[id=dp_flinkatom_instances_scaledisk]}
 
-Name in the management console: `Increasing Cloud Flink disk size`.
+Name in the management console: `Increasing Managed Flink disk size`.
 
-Allows increasing the disk size of Cloud Flink instances.
+Allows increasing the disk size of Managed Flink instances.
 
 {/includetag}
 
@@ -3437,9 +3437,9 @@ Allows changing the name or description of Flink.
 
 ### {heading(dp_flinkatom_instances_versionupdate)[id=dp_flinkatom_instances_versionupdate]}
 
-Name in the management console: `Updating the Cloud Flink product version`.
+Name in the management console: `Updating the Managed Flink product version`.
 
-Allows updating the Cloud Flink product version.
+Allows updating the Managed Flink product version.
 
 {/includetag}
 
@@ -3447,9 +3447,9 @@ Allows updating the Cloud Flink product version.
 
 ### {heading(dp_flinkatom_instances_view)[id=dp_flinkatom_instances_view]}
 
-Name in the management console: `Viewing Cloud Flink instance properties`.
+Name in the management console: `Viewing Managed Flink instance properties`.
 
-Allows viewing the properties of the Cloud Flink instance.
+Allows viewing the properties of the Managed Flink instance.
 
 {/includetag}
 
@@ -3457,9 +3457,9 @@ Allows viewing the properties of the Cloud Flink instance.
 
 ### {heading(dp_flinkatom_instances_viewhistory)[id=dp_flinkatom_instances_viewhistory]}
 
-Name in the management console: `Viewing the change history of the Cloud Flink instance`.
+Name in the management console: `Viewing the change history of the Managed Flink instance`.
 
-Allows viewing the change history of the Cloud Flink instance.
+Allows viewing the change history of the Managed Flink instance.
 
 {/includetag}
 
@@ -3467,9 +3467,9 @@ Allows viewing the change history of the Cloud Flink instance.
 
 ### {heading(dp_flinkatom_logs_view)[id=dp_flinkatom_logs_view]}
 
-Name in the management console: `Viewing Cloud Flink instance logs`.
+Name in the management console: `Viewing Managed Flink instance logs`.
 
-Allows viewing the event logs of the Cloud Flink instance.
+Allows viewing the event logs of the Managed Flink instance.
 
 {/includetag}
 
@@ -3477,9 +3477,9 @@ Allows viewing the event logs of the Cloud Flink instance.
 
 ### {heading(dp_flinkatom_monitoring_view)[id=dp_flinkatom_monitoring_view]}
 
-Name in the management console: `Viewing Cloud Flink monitoring metrics`.
+Name in the management console: `Viewing Managed Flink monitoring metrics`.
 
-Allows viewing Cloud Flink monitoring metrics.
+Allows viewing Managed Flink monitoring metrics.
 
 {/includetag}
 
@@ -3487,9 +3487,9 @@ Allows viewing Cloud Flink monitoring metrics.
 
 ### {heading(dp_flinkatom_settings_change)[id=dp_flinkatom_settings_change]}
 
-Name in the management console: `Managing Cloud Flink product settings`.
+Name in the management console: `Managing Managed Flink product settings`.
 
-Allows managing Cloud Flink product settings.
+Allows managing Managed Flink product settings.
 
 {/includetag}
 
@@ -3497,9 +3497,9 @@ Allows managing Cloud Flink product settings.
 
 ### {heading(dp_flinkatom_settings_list)[id=dp_flinkatom_settings_list]}
 
-Name in the management console: `Viewing Cloud Flink product settings`.
+Name in the management console: `Viewing Managed Flink product settings`.
 
-Allows viewing Cloud Flink product settings.
+Allows viewing Managed Flink product settings.
 
 {/includetag}
 
@@ -3507,9 +3507,9 @@ Allows viewing Cloud Flink product settings.
 
 ### {heading(dp_flinkatom_settings_viewhistory)[id=dp_flinkatom_settings_viewhistory]}
 
-Name in the management console: `Viewing the change history of Cloud Flink`.
+Name in the management console: `Viewing the change history of Managed Flink`.
 
-Allows viewing the change history of Cloud Flink settings.
+Allows viewing the change history of Managed Flink settings.
 
 {/includetag}
 
@@ -3517,9 +3517,9 @@ Allows viewing the change history of Cloud Flink settings.
 
 ### {heading(dp_flinkatom_users_create)[id=dp_flinkatom_users_create]}
 
-Name in the management console: `Adding a Cloud Flink user`.
+Name in the management console: `Adding a Managed Flink user`.
 
-Allows adding Cloud Flink users.
+Allows adding Managed Flink users.
 
 {/includetag}
 
@@ -3527,9 +3527,9 @@ Allows adding Cloud Flink users.
 
 ### {heading(dp_flinkatom_users_delete)[id=dp_flinkatom_users_delete]}
 
-Name in the management console: `Deleting a Cloud Flink user`.
+Name in the management console: `Deleting a Managed Flink user`.
 
-Allows deleting Cloud Flink users.
+Allows deleting Managed Flink users.
 
 {/includetag}
 
@@ -3537,9 +3537,9 @@ Allows deleting Cloud Flink users.
 
 ### {heading(dp_flinkatom_users_list)[id=dp_flinkatom_users_list]}
 
-Name in the management console: `Viewing the list of Cloud Flink users`.
+Name in the management console: `Viewing the list of Managed Flink users`.
 
-Allows viewing the list of Cloud Flink users.
+Allows viewing the list of Managed Flink users.
 
 {/includetag}
 
@@ -3547,9 +3547,9 @@ Allows viewing the list of Cloud Flink users.
 
 ### {heading(dp_flinkatom_users_update)[id=dp_flinkatom_users_update]}
 
-Name in the management console: `Editing a Cloud Flink user`.
+Name in the management console: `Editing a Managed Flink user`.
 
-Allows changing the data of Cloud Flink users.
+Allows changing the data of Managed Flink users.
 
 {/includetag}
 
@@ -3557,9 +3557,9 @@ Allows changing the data of Cloud Flink users.
 
 ### {heading(dp_flinkatom_users_viewhistory)[id=dp_flinkatom_users_viewhistory]}
 
-Name in the management console: `Viewing the change history of Cloud Flink user accounts`.
+Name in the management console: `Viewing the change history of Managed Flink user accounts`.
 
-Allows viewing the change history of Cloud Flink user accounts.
+Allows viewing the change history of Managed Flink user accounts.
 
 {/includetag}
 
@@ -4247,9 +4247,9 @@ Allows viewing the change history of JupyterHub user accounts.
 
 ### {heading(dp_kafkaatom_connections_install)[id=dp_kafkaatom_connections_install]}
 
-Name in the management console: `Installing Cloud Kafka connections`.
+Name in the management console: `Installing Managed Kafka connections`.
 
-Allows installing Cloud Kafka connections.
+Allows installing Managed Kafka connections.
 
 {/includetag}
 
@@ -4257,9 +4257,9 @@ Allows installing Cloud Kafka connections.
 
 ### {heading(dp_kafkaatom_connections_list)[id=dp_kafkaatom_connections_list]}
 
-Name in the management console: `Viewing the list of Cloud Kafka connections`.
+Name in the management console: `Viewing the list of Managed Kafka connections`.
 
-Allows viewing the list of Cloud Kafka connections.
+Allows viewing the list of Managed Kafka connections.
 
 {/includetag}
 
@@ -4267,9 +4267,9 @@ Allows viewing the list of Cloud Kafka connections.
 
 ### {heading(dp_kafkaatom_connections_uninstall)[id=dp_kafkaatom_connections_uninstall]}
 
-Name in the management console: `Removing Cloud Kafka connections`.
+Name in the management console: `Removing Managed Kafka connections`.
 
-Allows removing Cloud Kafka connections.
+Allows removing Managed Kafka connections.
 
 {/includetag}
 
@@ -4277,9 +4277,9 @@ Allows removing Cloud Kafka connections.
 
 ### {heading(dp_kafkaatom_connections_update)[id=dp_kafkaatom_connections_update]}
 
-Name in the management console: `Updating Cloud Kafka connections`.
+Name in the management console: `Updating Managed Kafka connections`.
 
-Allows updating Cloud Kafka connections.
+Allows updating Managed Kafka connections.
 
 {/includetag}
 
@@ -4287,9 +4287,9 @@ Allows updating Cloud Kafka connections.
 
 ### {heading(dp_kafkaatom_connections_viewhistory)[id=dp_kafkaatom_connections_viewhistory]}
 
-Name in the management console: `Viewing the change history of Cloud Kafka settings`.
+Name in the management console: `Viewing the change history of Managed Kafka settings`.
 
-Allows viewing the change history of Cloud Kafka connection settings.
+Allows viewing the change history of Managed Kafka connection settings.
 
 {/includetag}
 
@@ -4297,9 +4297,9 @@ Allows viewing the change history of Cloud Kafka connection settings.
 
 ### {heading(dp_kafkaatom_innerips_change)[id=dp_kafkaatom_innerips_change]}
 
-Name in the management console: `Editing the internal load balancer IP and endpoint ports of Cloud Kafka`.
+Name in the management console: `Editing the internal load balancer IP and endpoint ports of Managed Kafka`.
 
-Allows changing the internal load balancer IP address and endpoint ports of Cloud Kafka.
+Allows changing the internal load balancer IP address and endpoint ports of Managed Kafka.
 
 {/includetag}
 
@@ -4307,9 +4307,9 @@ Allows changing the internal load balancer IP address and endpoint ports of Clou
 
 ### {heading(dp_kafkaatom_instances_audit)[id=dp_kafkaatom_instances_audit]}
 
-Name in the management console: `Viewing Cloud Kafka instance events`.
+Name in the management console: `Viewing Managed Kafka instance events`.
 
-Allows viewing Cloud Kafka instance events.
+Allows viewing Managed Kafka instance events.
 
 {/includetag}
 
@@ -4317,9 +4317,9 @@ Allows viewing Cloud Kafka instance events.
 
 ### {heading(dp_kafkaatom_instances_change)[id=dp_kafkaatom_instances_change]}
 
-Name in the management console: `Managing Cloud Kafka scaling`.
+Name in the management console: `Managing Managed Kafka scaling`.
 
-Allows managing the scaling of Cloud Kafka instances.
+Allows managing the scaling of Managed Kafka instances.
 
 {/includetag}
 
@@ -4327,9 +4327,9 @@ Allows managing the scaling of Cloud Kafka instances.
 
 ### {heading(dp_kafkaatom_instances_create)[id=dp_kafkaatom_instances_create]}
 
-Name in the management console: `Creating a Cloud Kafka instance`.
+Name in the management console: `Creating a Managed Kafka instance`.
 
-Allows creating Cloud Kafka instances.
+Allows creating Managed Kafka instances.
 
 {/includetag}
 
@@ -4337,9 +4337,9 @@ Allows creating Cloud Kafka instances.
 
 ### {heading(dp_kafkaatom_instances_cruisecontrol)[id=dp_kafkaatom_instances_cruisecontrol]}
 
-Name in the management console: `Managing Cloud Kafka CruiseControl settings`.
+Name in the management console: `Managing Managed Kafka CruiseControl settings`.
 
-Allows changing the settings of the CruiseControl tool used to manage highly loaded clusters in the Cloud Kafka service.
+Allows changing the settings of the CruiseControl tool used to manage highly loaded clusters in the Managed Kafka service.
 
 {/includetag}
 
@@ -4347,9 +4347,9 @@ Allows changing the settings of the CruiseControl tool used to manage highly loa
 
 ### {heading(dp_kafkaatom_instances_delete)[id=dp_kafkaatom_instances_delete]}
 
-Name in the management console: `Deleting a Cloud Kafka instance`.
+Name in the management console: `Deleting a Managed Kafka instance`.
 
-Allows deleting Cloud Kafka instances.
+Allows deleting Managed Kafka instances.
 
 {/includetag}
 
@@ -4357,9 +4357,9 @@ Allows deleting Cloud Kafka instances.
 
 ### {heading(dp_kafkaatom_instances_list)[id=dp_kafkaatom_instances_list]}
 
-Name in the management console: `Viewing the list of Cloud Kafka instances`.
+Name in the management console: `Viewing the list of Managed Kafka instances`.
 
-Allows viewing the list of Cloud Kafka instances.
+Allows viewing the list of Managed Kafka instances.
 
 {/includetag}
 
@@ -4367,9 +4367,9 @@ Allows viewing the list of Cloud Kafka instances.
 
 ### {heading(dp_kafkaatom_instances_maintenance)[id=dp_kafkaatom_instances_maintenance]}
 
-Name in the management console: `Managing Cloud Kafka maintenance settings`.
+Name in the management console: `Managing Managed Kafka maintenance settings`.
 
-Allows managing the maintenance settings of Cloud Kafka instances.
+Allows managing the maintenance settings of Managed Kafka instances.
 
 {/includetag}
 
@@ -4377,9 +4377,9 @@ Allows managing the maintenance settings of Cloud Kafka instances.
 
 ### {heading(dp_kafkaatom_instances_reboot)[id=dp_kafkaatom_instances_reboot]}
 
-Name in the management console: `Rebooting a Cloud Kafka instance`.
+Name in the management console: `Rebooting a Managed Kafka instance`.
 
-Allows rebooting Cloud Kafka instances.
+Allows rebooting Managed Kafka instances.
 
 {/includetag}
 
@@ -4387,9 +4387,9 @@ Allows rebooting Cloud Kafka instances.
 
 ### {heading(dp_kafkaatom_instances_scaledisk)[id=dp_kafkaatom_instances_scaledisk]}
 
-Name in the management console: `Increasing Cloud Kafka disk size`.
+Name in the management console: `Increasing Managed Kafka disk size`.
 
-Allows increasing the disk size of Cloud Kafka instances.
+Allows increasing the disk size of Managed Kafka instances.
 
 {/includetag}
 
@@ -4397,9 +4397,9 @@ Allows increasing the disk size of Cloud Kafka instances.
 
 ### {heading(dp_kafkaatom_instances_ui)[id=dp_kafkaatom_instances_ui]}
 
-Name in the management console: `Access to the Cloud Kafka product UI`.
+Name in the management console: `Access to the Managed Kafka product UI`.
 
-Allows getting access to the Cloud Kafka graphical interface.
+Allows getting access to the Managed Kafka graphical interface.
 
 {/includetag}
 
@@ -4407,9 +4407,9 @@ Allows getting access to the Cloud Kafka graphical interface.
 
 ### {heading(dp_kafkaatom_instances_updateinfo)[id=dp_kafkaatom_instances_updateinfo]}
 
-Name in the management console: `Editing the name or description of Cloud Kafka`.
+Name in the management console: `Editing the name or description of Managed Kafka`.
 
-Allows changing the name or description of Cloud Kafka.
+Allows changing the name or description of Managed Kafka.
 
 {/includetag}
 
@@ -4417,9 +4417,9 @@ Allows changing the name or description of Cloud Kafka.
 
 ### {heading(dp_kafkaatom_instances_versionupdate)[id=dp_kafkaatom_instances_versionupdate]}
 
-Name in the management console: `Updating the Cloud Kafka product version`.
+Name in the management console: `Updating the Managed Kafka product version`.
 
-Allows updating the Cloud Kafka product version.
+Allows updating the Managed Kafka product version.
 
 {/includetag}
 
@@ -4427,9 +4427,9 @@ Allows updating the Cloud Kafka product version.
 
 ### {heading(dp_kafkaatom_instances_view)[id=dp_kafkaatom_instances_view]}
 
-Name in the management console: `Viewing Cloud Kafka instance properties`.
+Name in the management console: `Viewing Managed Kafka instance properties`.
 
-Allows viewing the properties of the Cloud Kafka instance.
+Allows viewing the properties of the Managed Kafka instance.
 
 {/includetag}
 
@@ -4437,9 +4437,9 @@ Allows viewing the properties of the Cloud Kafka instance.
 
 ### {heading(dp_kafkaatom_instances_viewhistory)[id=dp_kafkaatom_instances_viewhistory]}
 
-Name in the management console: `Viewing the change history of the Cloud Kafka instance`.
+Name in the management console: `Viewing the change history of the Managed Kafka instance`.
 
-Allows viewing the change history of the Cloud Kafka instance.
+Allows viewing the change history of the Managed Kafka instance.
 
 {/includetag}
 
@@ -4447,9 +4447,9 @@ Allows viewing the change history of the Cloud Kafka instance.
 
 ### {heading(dp_kafkaatom_logs_view)[id=dp_kafkaatom_logs_view]}
 
-Name in the management console: `Viewing Cloud Kafka instance logs`.
+Name in the management console: `Viewing Managed Kafka instance logs`.
 
-Allows viewing the event logs of the Cloud Kafka instance.
+Allows viewing the event logs of the Managed Kafka instance.
 
 {/includetag}
 
@@ -4457,9 +4457,9 @@ Allows viewing the event logs of the Cloud Kafka instance.
 
 ### {heading(dp_kafkaatom_mirrormaker_create)[id=dp_kafkaatom_mirrormaker_create]}
 
-Name in the management console: `Creating a new Cloud Kafka mirror connection`.
+Name in the management console: `Creating a new Managed Kafka mirror connection`.
 
-Allows creating Cloud Kafka mirror connections.
+Allows creating Managed Kafka mirror connections.
 
 {/includetag}
 
@@ -4467,9 +4467,9 @@ Allows creating Cloud Kafka mirror connections.
 
 ### {heading(dp_kafkaatom_mirrormaker_delete)[id=dp_kafkaatom_mirrormaker_delete]}
 
-Name in the management console: `Deleting a Cloud Kafka mirror connection`.
+Name in the management console: `Deleting a Managed Kafka mirror connection`.
 
-Allows deleting Cloud Kafka mirror connections.
+Allows deleting Managed Kafka mirror connections.
 
 {/includetag}
 
@@ -4477,9 +4477,9 @@ Allows deleting Cloud Kafka mirror connections.
 
 ### {heading(dp_kafkaatom_mirrormaker_list)[id=dp_kafkaatom_mirrormaker_list]}
 
-Name in the management console: `List of Cloud Kafka mirror connections`.
+Name in the management console: `List of Managed Kafka mirror connections`.
 
-Allows viewing the list of Cloud Kafka mirror connections.
+Allows viewing the list of Managed Kafka mirror connections.
 
 {/includetag}
 
@@ -4487,9 +4487,9 @@ Allows viewing the list of Cloud Kafka mirror connections.
 
 ### {heading(dp_kafkaatom_monitoring_view)[id=dp_kafkaatom_monitoring_view]}
 
-Name in the management console: `Viewing Cloud Kafka monitoring metrics`.
+Name in the management console: `Viewing Managed Kafka monitoring metrics`.
 
-Allows viewing Cloud Kafka monitoring metrics.
+Allows viewing Managed Kafka monitoring metrics.
 
 {/includetag}
 
@@ -4497,9 +4497,9 @@ Allows viewing Cloud Kafka monitoring metrics.
 
 ### {heading(dp_kafkaatom_settings_change)[id=dp_kafkaatom_settings_change]}
 
-Name in the management console: `Managing Cloud Kafka product settings`.
+Name in the management console: `Managing Managed Kafka product settings`.
 
-Allows managing Cloud Kafka product settings.
+Allows managing Managed Kafka product settings.
 
 {/includetag}
 
@@ -4507,9 +4507,9 @@ Allows managing Cloud Kafka product settings.
 
 ### {heading(dp_kafkaatom_settings_list)[id=dp_kafkaatom_settings_list]}
 
-Name in the management console: `Viewing Cloud Kafka product settings`.
+Name in the management console: `Viewing Managed Kafka product settings`.
 
-Allows viewing Cloud Kafka product settings.
+Allows viewing Managed Kafka product settings.
 
 {/includetag}
 
@@ -4517,9 +4517,9 @@ Allows viewing Cloud Kafka product settings.
 
 ### {heading(dp_kafkaatom_settings_viewhistory)[id=dp_kafkaatom_settings_viewhistory]}
 
-Name in the management console: `Viewing the change history of Cloud Kafka`.
+Name in the management console: `Viewing the change history of Managed Kafka`.
 
-Allows viewing the change history of Cloud Kafka settings.
+Allows viewing the change history of Managed Kafka settings.
 
 {/includetag}
 
@@ -4527,9 +4527,9 @@ Allows viewing the change history of Cloud Kafka settings.
 
 ### {heading(dp_kafkaatom_users_create)[id=dp_kafkaatom_users_create]}
 
-Name in the management console: `Adding a Cloud Kafka user`.
+Name in the management console: `Adding a Managed Kafka user`.
 
-Allows adding Cloud Kafka users.
+Allows adding Managed Kafka users.
 
 {/includetag}
 
@@ -4537,9 +4537,9 @@ Allows adding Cloud Kafka users.
 
 ### {heading(dp_kafkaatom_users_delete)[id=dp_kafkaatom_users_delete]}
 
-Name in the management console: `Deleting a Cloud Kafka user`.
+Name in the management console: `Deleting a Managed Kafka user`.
 
-Allows deleting Cloud Kafka users.
+Allows deleting Managed Kafka users.
 
 {/includetag}
 
@@ -4547,9 +4547,9 @@ Allows deleting Cloud Kafka users.
 
 ### {heading(dp_kafkaatom_users_list)[id=dp_kafkaatom_users_list]}
 
-Name in the management console: `Viewing the list of Cloud Kafka users`.
+Name in the management console: `Viewing the list of Managed Kafka users`.
 
-Allows viewing the list of Cloud Kafka users.
+Allows viewing the list of Managed Kafka users.
 
 {/includetag}
 
@@ -4557,9 +4557,9 @@ Allows viewing the list of Cloud Kafka users.
 
 ### {heading(dp_kafkaatom_users_update)[id=dp_kafkaatom_users_update]}
 
-Name in the management console: `Editing a Cloud Kafka user`.
+Name in the management console: `Editing a Managed Kafka user`.
 
-Allows changing the data of Cloud Kafka users.
+Allows changing the data of Managed Kafka users.
 
 {/includetag}
 
@@ -4567,9 +4567,9 @@ Allows changing the data of Cloud Kafka users.
 
 ### {heading(dp_kafkaatom_users_viewhistory)[id=dp_kafkaatom_users_viewhistory]}
 
-Name in the management console: `Viewing the change history of Cloud Kafka user accounts`.
+Name in the management console: `Viewing the change history of Managed Kafka user accounts`.
 
-Allows viewing the change history of Cloud Kafka user accounts.
+Allows viewing the change history of Managed Kafka user accounts.
 
 {/includetag}
 
@@ -4577,9 +4577,9 @@ Allows viewing the change history of Cloud Kafka user accounts.
 
 ### {heading(dp_lakekeeper_backups_viewhistory)[id=dp_lakekeeper_backups_viewhistory]}
 
-Name in the management console: `Viewing the change history of Lakekeeper backups`.
+Name in the management console: `Viewing the change history of Managed LakeKeeper backups`.
 
-Allows viewing the change history of Lakekeeper backups.
+Allows viewing the change history of Managed LakeKeeper backups.
 
 {/includetag}
 
@@ -4587,9 +4587,9 @@ Allows viewing the change history of Lakekeeper backups.
 
 ### {heading(dp_lakekeeper_connections_install)[id=dp_lakekeeper_connections_install]}
 
-Name in the management console: `Installing Lakekeeper connections`.
+Name in the management console: `Installing Managed LakeKeeper connections`.
 
-Allows installing Lakekeeper connections.
+Allows installing Managed LakeKeeper connections.
 
 {/includetag}
 
@@ -4597,9 +4597,9 @@ Allows installing Lakekeeper connections.
 
 ### {heading(dp_lakekeeper_connections_list)[id=dp_lakekeeper_connections_list]}
 
-Name in the management console: `Viewing the list of Lakekeeper connections`.
+Name in the management console: `Viewing the list of Managed LakeKeeper connections`.
 
-Allows viewing the list of Lakekeeper connections.
+Allows viewing the list of Managed LakeKeeper connections.
 
 {/includetag}
 
@@ -4607,9 +4607,9 @@ Allows viewing the list of Lakekeeper connections.
 
 ### {heading(dp_lakekeeper_connections_uninstall)[id=dp_lakekeeper_connections_uninstall]}
 
-Name in the management console: `Removing Lakekeeper connections`.
+Name in the management console: `Removing Managed LakeKeeper connections`.
 
-Allows removing Lakekeeper connections.
+Allows removing Managed LakeKeeper connections.
 
 {/includetag}
 
@@ -4617,9 +4617,9 @@ Allows removing Lakekeeper connections.
 
 ### {heading(dp_lakekeeper_connections_update)[id=dp_lakekeeper_connections_update]}
 
-Name in the management console: `Updating Lakekeeper connections`.
+Name in the management console: `Updating Managed LakeKeeper connections`.
 
-Allows updating Lakekeeper connections.
+Allows updating Managed LakeKeeper connections.
 
 {/includetag}
 
@@ -4627,9 +4627,9 @@ Allows updating Lakekeeper connections.
 
 ### {heading(dp_lakekeeper_connections_viewhistory)[id=dp_lakekeeper_connections_viewhistory]}
 
-Name in the management console: `Viewing the change history of Lakekeeper settings`.
+Name in the management console: `Viewing the change history of Managed LakeKeeper settings`.
 
-Allows viewing the change history of Lakekeeper connection settings.
+Allows viewing the change history of Managed LakeKeeper connection settings.
 
 {/includetag}
 
@@ -4637,9 +4637,9 @@ Allows viewing the change history of Lakekeeper connection settings.
 
 ### {heading(dp_lakekeeper_extensions_viewhistory)[id=dp_lakekeeper_extensions_viewhistory]}
 
-Name in the management console: `Viewing the change history of Lakekeeper extensions`.
+Name in the management console: `Viewing the change history of Managed LakeKeeper extensions`.
 
-Allows viewing the change history of Lakekeeper extensions.
+Allows viewing the change history of Managed LakeKeeper extensions.
 
 {/includetag}
 
@@ -4647,9 +4647,9 @@ Allows viewing the change history of Lakekeeper extensions.
 
 ### {heading(dp_lakekeeper_innerips_change)[id=dp_lakekeeper_innerips_change]}
 
-Name in the management console: `Editing the internal load balancer IP and endpoint ports of Lakekeeper`.
+Name in the management console: `Editing the internal load balancer IP and endpoint ports of Managed LakeKeeper`.
 
-Allows changing the internal load balancer IP address and endpoint ports of Lakekeeper.
+Allows changing the internal load balancer IP address and endpoint ports of Managed LakeKeeper.
 
 {/includetag}
 
@@ -4657,9 +4657,9 @@ Allows changing the internal load balancer IP address and endpoint ports of Lake
 
 ### {heading(dp_lakekeeper_instances_audit)[id=dp_lakekeeper_instances_audit]}
 
-Name in the management console: `Viewing Lakekeeper instance events`.
+Name in the management console: `Viewing Managed LakeKeeper instance events`.
 
-Allows viewing Lakekeeper instance events.
+Allows viewing Managed LakeKeeper instance events.
 
 {/includetag}
 
@@ -4667,9 +4667,9 @@ Allows viewing Lakekeeper instance events.
 
 ### {heading(dp_lakekeeper_instances_change)[id=dp_lakekeeper_instances_change]}
 
-Name in the management console: `Managing Lakekeeper scaling`.
+Name in the management console: `Managing Managed LakeKeeper scaling`.
 
-Allows managing the scaling of Lakekeeper instances.
+Allows managing the scaling of Managed LakeKeeper instances.
 
 {/includetag}
 
@@ -4677,9 +4677,9 @@ Allows managing the scaling of Lakekeeper instances.
 
 ### {heading(dp_lakekeeper_instances_create)[id=dp_lakekeeper_instances_create]}
 
-Name in the management console: `Creating a Lakekeeper instance`.
+Name in the management console: `Creating a Managed LakeKeeper instance`.
 
-Allows creating Lakekeeper instances.
+Allows creating Managed LakeKeeper instances.
 
 {/includetag}
 
@@ -4687,9 +4687,9 @@ Allows creating Lakekeeper instances.
 
 ### {heading(dp_lakekeeper_instances_delete)[id=dp_lakekeeper_instances_delete]}
 
-Name in the management console: `Deleting a Lakekeeper instance`.
+Name in the management console: `Deleting a Managed LakeKeeper instance`.
 
-Allows deleting Lakekeeper instances.
+Allows deleting Managed LakeKeeper instances.
 
 {/includetag}
 
@@ -4697,9 +4697,9 @@ Allows deleting Lakekeeper instances.
 
 ### {heading(dp_lakekeeper_instances_list)[id=dp_lakekeeper_instances_list]}
 
-Name in the management console: `Viewing the list of Lakekeeper instances`.
+Name in the management console: `Viewing the list of Managed LakeKeeper instances`.
 
-Allows viewing the list of Lakekeeper instances.
+Allows viewing the list of Managed LakeKeeper instances.
 
 {/includetag}
 
@@ -4707,9 +4707,9 @@ Allows viewing the list of Lakekeeper instances.
 
 ### {heading(dp_lakekeeper_instances_maintenance)[id=dp_lakekeeper_instances_maintenance]}
 
-Name in the management console: `Managing Lakekeeper maintenance settings`.
+Name in the management console: `Managing Managed LakeKeeper maintenance settings`.
 
-Allows managing the maintenance settings of Lakekeeper instances.
+Allows managing the maintenance settings of Managed LakeKeeper instances.
 
 {/includetag}
 
@@ -4717,9 +4717,9 @@ Allows managing the maintenance settings of Lakekeeper instances.
 
 ### {heading(dp_lakekeeper_instances_reboot)[id=dp_lakekeeper_instances_reboot]}
 
-Name in the management console: `Rebooting a Lakekeeper instance`.
+Name in the management console: `Rebooting a Managed LakeKeeper instance`.
 
-Allows rebooting Lakekeeper instances.
+Allows rebooting Managed LakeKeeper instances.
 
 {/includetag}
 
@@ -4727,9 +4727,9 @@ Allows rebooting Lakekeeper instances.
 
 ### {heading(dp_lakekeeper_instances_scaledisk)[id=dp_lakekeeper_instances_scaledisk]}
 
-Name in the management console: `Increasing Lakekeeper disk size`.
+Name in the management console: `Increasing Managed LakeKeeper disk size`.
 
-Allows increasing the disk size of Lakekeeper instances.
+Allows increasing the disk size of Managed LakeKeeper instances.
 
 {/includetag}
 
@@ -4737,9 +4737,9 @@ Allows increasing the disk size of Lakekeeper instances.
 
 ### {heading(dp_lakekeeper_instances_updateinfo)[id=dp_lakekeeper_instances_updateinfo]}
 
-Name in the management console: `Editing the name or description of Lakekeeper`.
+Name in the management console: `Editing the name or description of Managed LakeKeeper`.
 
-Allows changing the name or description of Lakekeeper.
+Allows changing the name or description of Managed LakeKeeper.
 
 {/includetag}
 
@@ -4747,9 +4747,9 @@ Allows changing the name or description of Lakekeeper.
 
 ### {heading(dp_lakekeeper_instances_versionupdate)[id=dp_lakekeeper_instances_versionupdate]}
 
-Name in the management console: `Updating the Lakekeeper product version`.
+Name in the management console: `Updating the Managed LakeKeeper product version`.
 
-Allows updating the Lakekeeper product version.
+Allows updating the Managed LakeKeeper product version.
 
 {/includetag}
 
@@ -4757,9 +4757,9 @@ Allows updating the Lakekeeper product version.
 
 ### {heading(dp_lakekeeper_instances_view)[id=dp_lakekeeper_instances_view]}
 
-Name in the management console: `Viewing Lakekeeper instance properties`.
+Name in the management console: `Viewing Managed LakeKeeper instance properties`.
 
-Allows viewing the properties of the Lakekeeper instance.
+Allows viewing the properties of the Managed LakeKeeper instance.
 
 {/includetag}
 
@@ -4767,9 +4767,9 @@ Allows viewing the properties of the Lakekeeper instance.
 
 ### {heading(dp_lakekeeper_instances_viewhistory)[id=dp_lakekeeper_instances_viewhistory]}
 
-Name in the management console: `Viewing the change history of the Lakekeeper instance`.
+Name in the management console: `Viewing the change history of the Managed LakeKeeper instance`.
 
-Allows viewing the change history of the Lakekeeper instance.
+Allows viewing the change history of the Managed LakeKeeper instance.
 
 {/includetag}
 
@@ -4777,9 +4777,9 @@ Allows viewing the change history of the Lakekeeper instance.
 
 ### {heading(dp_lakekeeper_logs_view)[id=dp_lakekeeper_logs_view]}
 
-Name in the management console: `Viewing Lakekeeper instance logs`.
+Name in the management console: `Viewing Managed LakeKeeper instance logs`.
 
-Allows viewing the event logs of the Lakekeeper instance.
+Allows viewing the event logs of the Managed LakeKeeper instance.
 
 {/includetag}
 
@@ -4787,9 +4787,9 @@ Allows viewing the event logs of the Lakekeeper instance.
 
 ### {heading(dp_lakekeeper_monitoring_view)[id=dp_lakekeeper_monitoring_view]}
 
-Name in the management console: `Viewing Lakekeeper monitoring metrics`.
+Name in the management console: `Viewing Managed LakeKeeper monitoring metrics`.
 
-Allows viewing Lakekeeper monitoring metrics.
+Allows viewing Managed LakeKeeper monitoring metrics.
 
 {/includetag}
 
@@ -4797,9 +4797,9 @@ Allows viewing Lakekeeper monitoring metrics.
 
 ### {heading(dp_lakekeeper_rbac_create)[id=dp_lakekeeper_rbac_create]}
 
-Name in the management console: `Adding a Lakekeeper user role`.
+Name in the management console: `Adding a Managed LakeKeeper user role`.
 
-Allows adding Lakekeeper user roles.
+Allows adding Managed LakeKeeper user roles.
 
 {/includetag}
 
@@ -4807,9 +4807,9 @@ Allows adding Lakekeeper user roles.
 
 ### {heading(dp_lakekeeper_rbac_delete)[id=dp_lakekeeper_rbac_delete]}
 
-Name in the management console: `Deleting a Lakekeeper user role`.
+Name in the management console: `Deleting a Managed LakeKeeper user role`.
 
-Allows deleting Lakekeeper user roles.
+Allows deleting Managed LakeKeeper user roles.
 
 {/includetag}
 
@@ -4817,9 +4817,9 @@ Allows deleting Lakekeeper user roles.
 
 ### {heading(dp_lakekeeper_rbac_list)[id=dp_lakekeeper_rbac_list]}
 
-Name in the management console: `Viewing Lakekeeper user roles`.
+Name in the management console: `Viewing Managed LakeKeeper user roles`.
 
-Allows viewing Lakekeeper user roles.
+Allows viewing Managed LakeKeeper user roles.
 
 {/includetag}
 
@@ -4827,9 +4827,9 @@ Allows viewing Lakekeeper user roles.
 
 ### {heading(dp_lakekeeper_settings_change)[id=dp_lakekeeper_settings_change]}
 
-Name in the management console: `Managing Lakekeeper product settings`.
+Name in the management console: `Managing Managed LakeKeeper product settings`.
 
-Allows managing Lakekeeper product settings.
+Allows managing Managed LakeKeeper product settings.
 
 {/includetag}
 
@@ -4837,9 +4837,9 @@ Allows managing Lakekeeper product settings.
 
 ### {heading(dp_lakekeeper_settings_list)[id=dp_lakekeeper_settings_list]}
 
-Name in the management console: `Viewing Lakekeeper product settings`.
+Name in the management console: `Viewing Managed LakeKeeper product settings`.
 
-Allows viewing Lakekeeper product settings.
+Allows viewing Managed LakeKeeper product settings.
 
 {/includetag}
 
@@ -4847,9 +4847,9 @@ Allows viewing Lakekeeper product settings.
 
 ### {heading(dp_lakekeeper_settings_viewhistory)[id=dp_lakekeeper_settings_viewhistory]}
 
-Name in the management console: `Viewing the change history of Lakekeeper`.
+Name in the management console: `Viewing the change history of Managed LakeKeeper`.
 
-Allows viewing the change history of Lakekeeper settings.
+Allows viewing the change history of Managed LakeKeeper settings.
 
 {/includetag}
 
@@ -4857,9 +4857,9 @@ Allows viewing the change history of Lakekeeper settings.
 
 ### {heading(dp_lakekeeper_users_viewhistory)[id=dp_lakekeeper_users_viewhistory]}
 
-Name in the management console: `Viewing the change history of Lakekeeper user accounts`.
+Name in the management console: `Viewing the change history of Managed LakeKeeper user accounts`.
 
-Allows viewing the change history of Lakekeeper user accounts.
+Allows viewing the change history of Managed LakeKeeper user accounts.
 
 {/includetag}
 

@@ -1,7 +1,7 @@
 {
   "title": "Сервис данасын жасау",
-  "shortDescription": "Cloud ClickHouse данасын қажетті конфигурацияда қалай жасауға болады",
-  "metaDescription": "VK Data Platform жүйесінде Cloud ClickHouse сервис данасын қажетті конфигурацияда қалай жасауға болатынын біліңіз",
+  "shortDescription": "Managed ClickHouse данасын қажетті конфигурацияда қалай жасауға болады",
+  "metaDescription": "VK Data Platform жүйесінде Managed ClickHouse сервис данасын қажетті конфигурацияда қалай жасауға болатынын біліңіз",
   "sectionTitle": "Сервис данасын жасау",
   "icon": "",
   "weight": 1,

@@ -7,5 +7,5 @@
 {/ifdef}
 
 {ifndef(data-p-pdf)}
-Cloud ClickHouse сервисінің негізгі ұғымдары мен сипаттамалары.
+Managed ClickHouse сервисінің негізгі ұғымдары мен сипаттамалары.
 {/ifndef}

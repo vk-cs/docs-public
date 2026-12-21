@@ -6,7 +6,7 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-The Cloud Trino service instance can only be accessed via TLS using the web interface and third-party clients, such as DBeaver.
+The Managed Trino service instance can only be accessed via TLS using the web interface and third-party clients, such as DBeaver.
 
 {include(../../../_includes/_connect.md)[tags=connect-secure]}
 
@@ -27,7 +27,7 @@ The Cloud Trino service instance can only be accessed via TLS using the web inte
 
    {include(../../../_includes/_connect.md)[tags=browsers-action]}
    
-1. Enter the login and password of the Cloud Trino account.
+1. Enter the login and password of the Managed Trino account.
 
    {ifndef(public)}
    {note:info}
@@ -49,8 +49,8 @@ The Cloud Trino service instance can only be accessed via TLS using the web inte
    1. In the window that opens, select the `Trino` service.
    1. In the **Connect by** field, select `URL`.
    1. Paste the copied URL into the **JDBC URL** field.
-   1. {ifndef(public)}(For Standalone in {var(cloud)} only){/ifndef} Enter the login of the Cloud Trino account in the **Username** field.
-   1. {ifndef(public)}(For Standalone in {var(cloud)} only){/ifndef} Enter the password of the Cloud Trino account in the **Password** field.
+   1. {ifndef(public)}(For Standalone in {var(cloud)} only){/ifndef} Enter the login of the Managed Trino account in the **Username** field.
+   1. {ifndef(public)}(For Standalone in {var(cloud)} only){/ifndef} Enter the password of the Managed Trino account in the **Password** field.
    {ifndef(public)}
    1. (For Standalone only) Add the `externalAuthentication=true` parameter to the URL in the **JDBC URL** field. Example:
    
@@ -74,7 +74,7 @@ The Cloud Trino service instance can only be accessed via TLS using the web inte
 
 In Standalone, identity and access management is performed via the CIAM system. For more information, see the [official CIAM documentation](https://docs.tech.vk.ru/ciam).
 
-To connect to Cloud Trino from a script or CLI client, create a service user account and obtain a CIAM token.
+To connect to Managed Trino from a script or CLI client, create a service user account and obtain a CIAM token.
 
 ### {heading(Creating a service user)[id=trino_service_user_create]}
 
@@ -90,7 +90,7 @@ To connect to Cloud Trino from a script or CLI client, create a service user acc
 
 ### {heading(Obtaining a CIAM token)[id=trino_m2m_token]}
 
-To connect to Cloud Trino without a login and password, obtain a CIAM token. To do this, send a `POST` request to the CIAM token endpoint:
+To connect to Managed Trino without a login and password, obtain a CIAM token. To do this, send a `POST` request to the CIAM token endpoint:
 
 ```bash
 ACCESS_TOKEN=$(curl -k -X POST ${<LK_UI_URL>}/iam/hydra/oauth2/token \
@@ -123,7 +123,7 @@ trino --debug \
 Here:
 
 - `<CLIENT_ID>` — the ID of the service user.
-- `<TRINO_URL>` — the address of the Cloud Trino instance.
+- `<TRINO_URL>` — the address of the Managed Trino instance.
 - `<ACCESS_TOKEN>` — the CIAM token obtained earlier.
 
 ### {heading(Connecting via a Python script)[id=trino_connect-python]}
@@ -176,8 +176,8 @@ Here:
 - `<CLIENT_ID>` — the ID of the service user.
 - `<CLIENT_SECRET>` — the secret of the service user.
 - `<TRINO_APP_ID>` — the ID of the service instance. It is displayed on the **General information** tab in the **Instance ID** field.
-- `<TRINO_URL>` — the address of the Cloud Trino instance.
-- `<TRINO_PORT>` — the port of the Cloud Trino instance.
+- `<TRINO_URL>` — the address of the Managed Trino instance.
+- `<TRINO_PORT>` — the port of the Managed Trino instance.
 
 ### {heading(Deleting a service user)[id=trino_service_user_delete]}
 

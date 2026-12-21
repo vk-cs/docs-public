@@ -24,7 +24,7 @@ Unstructured data is saved to S3 storage from various sources in different data 
 
 In their "raw" form, such data is unsuitable for daily analytics in BI systems, but can be used for rapid testing of new business hypotheses using machine learning algorithms or other Data Science methods.
 
-To organize full access of analytical services to Data Lakehouse data, you need to annotate and catalog the information about the objects in the S3 storage in one of the commonly accepted open formats (for example, using the {linkto(../components/iceberg#dlh_iceberg)[text=Cloud Iceberg Metastore]} service). Then, a SQL query execution engine based on {linkto(../components/trino#dlh_trino)[text=Cloud Trino]} or {linkto(../components/spark#dlh_spark)[text=Cloud Spark]} is connected to the annotated data via an API interface to organize end-to-end real-time event streaming.
+To organize full access of analytical services to Data Lakehouse data, you need to annotate and catalog the information about the objects in the S3 storage in one of the commonly accepted open formats (for example, using the {linkto(../components/iceberg#dlh_iceberg)[text=Managed Iceberg Metastore]} service). Then, a SQL query execution engine based on {linkto(../components/trino#dlh_trino)[text=Managed Trino]} or {linkto(../components/spark#dlh_spark)[text=Managed Spark]} is connected to the annotated data via an API interface to organize end-to-end real-time event streaming.
 
 Thus, Data Lakehouse allows you to use business analytics tools directly on the source data, increasing their relevance as well as reducing the latency and costs associated with the need to perform ETL operations.
 

@@ -6,15 +6,15 @@
 {include(/kz/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-Cloud Spark қызметінде Apache Spark 3.5.1 нұсқасы қолданылады.
+Managed Spark қызметінде Apache Spark 3.5.1 нұсқасы қолданылады.
 
 ## {heading(3.5.1 нұсқасының мүмкіндіктері)[id=spark_version_features]}
 
-Apache Spark 3.5.1 нұсқасы негізіндегі Cloud Spark-та қолжетімді:
+Apache Spark 3.5.1 нұсқасы негізіндегі Managed Spark-та қолжетімді:
 
-- {linkto(../endpoints#spark-endpoints-connect)[text=Spark Connect эндпоинт]} арқылы Spark кластеріне қосу — Jupyter Notebook немесе IDE-ден Sparkпен жұмыс істеу, кодты жол бойынша орындау.
+- {linkto(../endpoints#spark-endpoints-connect)[text=Spark Connect эндпоинт]} арқылы Managed Spark кластеріне қосу — Jupyter Notebook немесе IDE-ден Sparkпен жұмыс істеу, кодты жол бойынша орындау.
 - Kubernetes-те орналастырылған басқарылатын Sparkjobs контейнерлерінде тапсырмаларды орындау. Контейнер ресурстарын масштабтауға болады.
-- Cloud Iceberg Metastore немесе сыртқы Iceberg Metastore-ге қосылулар арқылы Iceberg-кестелермен жұмыс істеу.
+- Managed Iceberg Metastore немесе сыртқы Iceberg Metastore-ге қосылулар арқылы Iceberg-кестелермен жұмыс істеу.
 - {var(s3)} немесе сыртқы S3-ке қосылулар арқылы S3-үйлесімді сақтау ортарына деректерді оқу және жазу.
 - PostgreSQL дерекқорларына қосу.
 - {linkto(../endpoints#spark-endpoints-service)[text=Spark History Server]}-де тапсырмалардың орындалуының интерактивті логтарын көру.

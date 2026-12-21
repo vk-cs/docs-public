@@ -78,7 +78,7 @@ For the purposes of these Rules, a month of participation in the Program means a
 
 5.1.2. Restrictions on the application of special conditions within VK Cloud
 
-- The special conditions apply to the following VK Cloud Services: Cloud Servers, Cloud Storage, Managed Kubernetes, Cloud Databases (MySQL, PostgreSQL, ClickHouse), Cloud Spark, Cloud Trino, Cloud ML Platform, Cloud Backup.
+- The special conditions apply to the following VK Cloud Services: Cloud Servers, Cloud Storage, Managed Kubernetes, Cloud Databases (MySQL, PostgreSQL, ClickHouse), Managed Spark, Managed Trino, Cloud ML Platform, Cloud Backup.
 
   Payment for the use of other Services is made by the User on general terms based on the prices specified in the Price List.
 

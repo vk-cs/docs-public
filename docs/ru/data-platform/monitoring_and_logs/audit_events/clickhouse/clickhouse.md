@@ -1,6 +1,6 @@
-# {heading(Cloud ClickHouse)[id=clickhouse-audit-events]}
+# {heading(Managed ClickHouse)[id=clickhouse-audit-events]}
 
-Cloud ClickHouse отправляет в сервис аудита события выполнения SQL-запросов и подключения пользователей. Остальные события отображаются на вкладке {linkto(../../logs_standalone#logs-standalone)[text=Логирование]}.
+Managed ClickHouse отправляет в сервис аудита события выполнения SQL-запросов и подключения пользователей. Остальные события отображаются на вкладке {linkto(../../logs_standalone#logs-standalone)[text=Логирование]}.
 
 ## {heading(Выполнение SQL-запросов)[id=clickhouse-audit-events-queries]}
 

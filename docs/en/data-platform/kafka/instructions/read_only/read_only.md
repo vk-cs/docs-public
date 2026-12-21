@@ -6,7 +6,7 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-If less than 10% of free space remains on the disk of at least one Cloud Kafka broker, {var(data-p)} automatically switches the instance to read-only mode. This prevents disk overflow and helps maintain cluster operability. When attempting to publish messages, an error will occur and writing to topics will fail.
+If less than 10% of free space remains on the disk of at least one Managed Kafka broker, {var(data-p)} automatically switches the instance to read-only mode. This prevents disk overflow and helps maintain cluster operability. When attempting to publish messages, an error will occur and writing to topics will fail.
 
 In read-only mode:
 

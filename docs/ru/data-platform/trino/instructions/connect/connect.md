@@ -4,7 +4,7 @@
 {include(/ru/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-Подключиться к экземпляру сервиса Cloud Trino можно только по TLS с помощью веб-интерфейса и сторонних клиентов, например DBeaver.
+Подключиться к экземпляру сервиса Managed Trino можно только по TLS с помощью веб-интерфейса и сторонних клиентов, например DBeaver.
 
 {include(../../../_includes/_connect.md)[tags=connect-secure]}
 
@@ -25,7 +25,7 @@
 
    {include(../../../_includes/_connect.md)[tags=browsers-action]}
    
-1. Введите логин и пароль учетной записи Cloud Trino.
+1. Введите логин и пароль учетной записи Managed Trino.
 
    {ifndef(public)}
    {note:info}
@@ -47,8 +47,8 @@
    1. В открывшемся окне выберите сервис `Trino`.
    1. В поле **Connect by** выберите `URL`.
    1. Вставьте скопированный URL-адрес в поле **JDBC URL**.
-   1. {ifndef(public)}(Только для Standalone в {var(cloud)}){/ifndef} Укажите логин учетной записи Cloud Trino в поле **Username**.
-   1. {ifndef(public)}(Только для Standalone в {var(cloud)}){/ifndef} Укажите пароль учетной записи Cloud Trino в поле **Password**.
+   1. {ifndef(public)}(Только для Standalone в {var(cloud)}){/ifndef} Укажите логин учетной записи Managed Trino в поле **Username**.
+   1. {ifndef(public)}(Только для Standalone в {var(cloud)}){/ifndef} Укажите пароль учетной записи Managed Trino в поле **Password**.
    {ifndef(public)}
    1. (Только для Standalone) Добавьте в URL-адрес в поле **JDBC URL** параметр `externalAuthentication=true`. Пример: 
    
@@ -71,7 +71,7 @@
 
 В Standalone управление идентификацией и доступом выполняется через систему CIAM. Подробнее — в [официальной документации CIAM](https://docs.tech.vk.ru/ciam).
 
-Для подключения к Cloud Trino из скрипта или CLI-клиента создайте учетную запись сервисного пользователя и получите CIAM-токен.
+Для подключения к Managed Trino из скрипта или CLI-клиента создайте учетную запись сервисного пользователя и получите CIAM-токен.
 
 ### {heading(Создание сервисного пользователя)[id=trino_service_user_create]}
 
@@ -87,7 +87,7 @@
 
 ### {heading(Получение токена CIAM)[id=trino_m2m_token]}
 
-Для подключения к Cloud Trino без логина и пароля получите CIAM-токен. Для этого отправьте запрос `POST` к эндпоинту получения токена CIAM:
+Для подключения к Managed Trino без логина и пароля получите CIAM-токен. Для этого отправьте запрос `POST` к эндпоинту получения токена CIAM:
 
 ```bash
 ACCESS_TOKEN=$(curl -k -X POST ${<LK_UI_URL>}/iam/hydra/oauth2/token \
@@ -120,7 +120,7 @@ trino --debug \
 Здесь:
 
 - `<CLIENT_ID>` — ID сервисного пользователя.
-- `<TRINO_URL>` — адрес экземпляра Cloud Trino.
+- `<TRINO_URL>` — адрес экземпляра Managed Trino.
 - `<ACCESS_TOKEN>` — CIAM-токен, полученный ранее.
 
 ### {heading(Подключение через Python-скрипт)[id=trino_connect-python]}
@@ -173,8 +173,8 @@ for row in rows:
 - `<CLIENT_ID>` — ID сервисного пользователя.
 - `<CLIENT_SECRET>` — секрет сервисного пользователя.
 - `<TRINO_APP_ID>` — ID экземпляра сервиса. Отображается на вкладке **Общая информация** в поле **ID экземпляра**.
-- `<TRINO_URL>` — адрес экземпляра Cloud Trino.
-- `<TRINO_PORT>` — порт экземпляра Cloud Trino.
+- `<TRINO_URL>` — адрес экземпляра Managed Trino.
+- `<TRINO_PORT>` — порт экземпляра Managed Trino.
 
 ### {heading(Удаление сервисного пользователя)[id=trino_service_user_delete]}
 

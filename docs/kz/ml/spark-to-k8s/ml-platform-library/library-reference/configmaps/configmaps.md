@@ -2,7 +2,7 @@
 
 {include(/kz/_includes/_translated_by_ai.md)}
 
-Бұл әдістер Cloud Spark кластерінің жұмысын қамтамасыз ететін Managed Containers кластерінің [ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/) (конфигурация карталарымен) жұмыс істеуге мүмкіндік береді. Олар конфигурациялық деректерді: орта айнымалыларын, пәрмен жолы аргументтерін немесе конфигурация файлдарын сақтау үшін пайдаланылады. ConfigMap қолдану нақты орындау ортасына тәуелді конфигурациялық деректер баптауын қолданба кодынан бөлуге мүмкіндік береді. Бұл сіздің Spark қолданбаларыңызды кодты орындау орталары арасында тасымалдауды жеңілдетеді.
+Бұл әдістер Managed Spark кластерінің жұмысын қамтамасыз ететін Managed Containers кластерінің [ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/) (конфигурация карталарымен) жұмыс істеуге мүмкіндік береді. Олар конфигурациялық деректерді: орта айнымалыларын, пәрмен жолы аргументтерін немесе конфигурация файлдарын сақтау үшін пайдаланылады. ConfigMap қолдану нақты орындау ортасына тәуелді конфигурациялық деректер баптауын қолданба кодынан бөлуге мүмкіндік береді. Бұл сіздің Spark қолданбаларыңызды кодты орындау орталары арасында тасымалдауды жеңілдетеді.
 
 {note:warn}
 
@@ -28,15 +28,15 @@ ConfigMap класы сақталатын деректердің құпиялы�
 
 (міндетті)
 |`str`
-|Cloud Spark кластерінің идентификаторы.
+|Managed Spark кластерінің идентификаторы.
 
-Cloud Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
+Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
 
 |`configmap_yaml_path`
 
 (міндетті)
 |`str`
-|Cloud Spark кластеріне беру керек манифесті бар YAML-файлға жол
+|Managed Spark кластеріне беру керек манифесті бар YAML-файлға жол
 
 |`namespace`
 
@@ -84,7 +84,7 @@ create_configmap_from_yaml(cluster_id: str,
 
 {/cut}
 
-{cut(Cloud Spark кластеріне арналған қолданба коды бар манифест мысалы)}
+{cut(Managed Spark кластеріне арналған қолданба коды бар манифест мысалы)}
 
 ```yaml
 apiVersion: v1
@@ -207,9 +207,9 @@ namespace: default
 
 (міндетті)
 |`str`
-|Cloud Spark кластерінің идентификаторы.
+|Managed Spark кластерінің идентификаторы.
 
-Cloud Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
+Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
 |`namespace`
 
 (міндетті емес)
@@ -285,9 +285,9 @@ production-ортада токендермен ашық түрде жұмыс і
 
 (міндетті)
 |`str`
-|Cloud Spark кластерінің идентификаторы.
+|Managed Spark кластерінің идентификаторы.
 
-Cloud Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
+Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
 |`configmap_name`
 
 (міндетті)
@@ -391,9 +391,9 @@ production-ортада токендермен ашық түрде жұмыс і
 
 (міндетті)
 |`str`
-|Cloud Spark кластерінің идентификаторы.
+|Managed Spark кластерінің идентификаторы.
 
-Cloud Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
+Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
 |`configmap_name`
 
 (міндетті)
@@ -453,6 +453,6 @@ production-ортада токендермен ашық түрде жұмыс і
       namespace='default')
    ```
 
-   Көрсетілген атауы бар ConfigMap Cloud Spark кластерінен жойылады. Мұны [list_configmaps](#mlspark-library-reference-configmaps-list_configmaps) әдісі арқылы тексеруге болады.
+   Көрсетілген атауы бар ConfigMap Managed Spark кластерінен жойылады. Мұны [list_configmaps](#mlspark-library-reference-configmaps-list_configmaps) әдісі арқылы тексеруге болады.
 
 {/cut}

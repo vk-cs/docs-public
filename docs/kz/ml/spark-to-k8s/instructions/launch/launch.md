@@ -2,7 +2,7 @@
 
 {include(/kz/_includes/_translated_by_ai.md)}
 
-{linkto(../create#mlspark-instructions-create)[text=Құрылған]} Cloud Spark кластерінде тапсырманы іске қосу үшін:
+{linkto(../create#mlspark-instructions-create)[text=Құрылған]} Managed Spark кластерінде тапсырманы іске қосу үшін:
 
 1. Cloud ML Platform кітапханасында {linkto(../../ml-platform-library/authz#mlspark-library-authz)[text=авторизациядан өтіңіз]}.
 
@@ -26,11 +26,11 @@
 
     {note:info}
 
-    Әдепкі бойынша Cloud Spark кластері аты `s3_bucket_name` параметрінде көрсетілген бакетке қолжетімділікке ие. Бұл атауды {linkto(../../ml-platform-library/library-reference/clusters#mlspark-library-reference-clusters-get_clusters)[text=get_clusters]} әдісі арқылы немесе {var(cloud)} жеке кабинетінің **ML Platform → Spark в k8s** бөлімінде Cloud Spark кластері қасиеттері бетінде алуға болады.
+    Әдепкі бойынша Managed Spark кластері аты `s3_bucket_name` параметрінде көрсетілген бакетке қолжетімділікке ие. Бұл атауды {linkto(../../ml-platform-library/library-reference/clusters#mlspark-library-reference-clusters-get_clusters)[text=get_clusters]} әдісі арқылы немесе {var(cloud)} жеке кабинетінің **ML Platform → Spark в k8s** бөлімінде Managed Spark кластері қасиеттері бетінде алуға болады.
 
     {/note}
 
-1. (Опционалды) Қосымша жасалған бакеттерге Cloud Spark кластеріне {linkto(../../instructions/buckets#mlspark-instructions-buckets)[text=қолжетімділік беріңіз]}.
+1. (Опционалды) Қосымша жасалған бакеттерге Managed Spark кластеріне {linkto(../../instructions/buckets#mlspark-instructions-buckets)[text=қолжетімділік беріңіз]}.
 1. (Опционалды) Spark тапсырмасын орындау үшін қажет файлдар мен тәуелділіктерді бакеттерге [жүктеңіз](/kz/storage/s3/instructions/objects/upload-object).
 
     {cut(Python скриптінің мысалы)}
@@ -50,7 +50,7 @@
       {cut(Python скриптінің мысалы)}
 
       ```python
-      #Получить список кластеров Cloud Spark
+      #Получить список кластеров Managed Spark
       clusters = mlp.get_clusters()
 
       #Задать значения для часто используемых переменных
@@ -113,7 +113,7 @@
 
     {tab(Файл в Docker-образе)}
 
-    Қолданба манифестінің `main_app_file` өрісінде Cloud Spark кластерінің Docker-образына кірістірілген қолданба файлына жолды көрсетіңіз.
+    Қолданба манифестінің `main_app_file` өрісінде Managed Spark кластерінің Docker-образына кірістірілген қолданба файлына жолды көрсетіңіз.
 
     Python скриптінің мысалы:
 

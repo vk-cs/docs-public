@@ -5,5 +5,5 @@
 {/ifdef}
 
 {ifndef(data-p-pdf)}
-Основные понятия и характеристики сервиса Cloud Trino.
+Основные понятия и характеристики сервиса Managed Trino.
 {/ifndef}

@@ -5,5 +5,5 @@
 {/ifdef}
 
 {ifndef(data-p-pdf)}
-Basic concepts and characteristics of the Cloud PostgreSQL service.
+Basic concepts and characteristics of the Managed PostgreSQL service.
 {/ifndef}

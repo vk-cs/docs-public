@@ -16,10 +16,10 @@ The choice of tools depends on the selected {linkto(../concepts/architecture#dlh
 |Tools
 
 |PULL model
-|{linkto(../concepts/components/airflow#dlh_airflow)[text=Cloud Airflow]}, {linkto(../concepts/components/spark#dlh_spark)[text=Cloud Spark]} (batch processing), {linkto(../concepts/components/trino#dlh_trino)[text=Cloud Trino]}
+|{linkto(../concepts/components/airflow#dlh_airflow)[text=Managed Airflow]}, {linkto(../concepts/components/spark#dlh_spark)[text=Managed Spark]} (batch processing), {linkto(../concepts/components/trino#dlh_trino)[text=Managed Trino]}
 
 |PUSH model
-|{linkto(../concepts/components/spark#dlh_spark)[text=Cloud Spark]} (stream processing)
+|{linkto(../concepts/components/spark#dlh_spark)[text=Managed Spark]} (stream processing)
 
 |===
 
@@ -48,15 +48,15 @@ For more details on the specifics of the PUSH model, see the {linkto(../concepts
 
 {/cut}
 
-{cut(What is the main difference between Cloud Spark and Cloud Trino?)}
+{cut(What is the main difference between Managed Spark and Managed Trino?)}
 
 The main difference lies in their purpose and the way they process data.
 
 [cols="1,1,1", options="header"]
 |===
 |Criterion
-|Cloud Spark
-|Cloud Trino
+|Managed Spark
+|Managed Trino
 
 |Data processing model
 |PULL model (batch processing), PUSH model (stream processing, micro-batches)
@@ -80,6 +80,6 @@ The main difference lies in their purpose and the way they process data.
 
 |===
 
-In the Data Lakehouse, the {linkto(../concepts/components/spark#dlh_spark)[text=Cloud Spark]} and {linkto(../concepts/components/trino#dlh_trino)[text=Cloud Trino]} components complement each other: Spark prepares the data, while Trino provides fast access to it.
+In the Data Lakehouse, the {linkto(../concepts/components/spark#dlh_spark)[text=Managed Spark]} and {linkto(../concepts/components/trino#dlh_trino)[text=Managed Trino]} components complement each other: Spark prepares the data, while Trino provides fast access to it.
 
 {/cut}

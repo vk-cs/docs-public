@@ -5,5 +5,5 @@
 {/ifdef}
 
 {ifndef(data-p-pdf)}
-Basic concepts and characteristics of the Spark service.
+Basic concepts and characteristics of the Managed Spark service.
 {/ifndef}

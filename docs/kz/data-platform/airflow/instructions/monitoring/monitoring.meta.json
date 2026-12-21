@@ -1,7 +1,7 @@
 {
   "title": "Мониторинг",
   "shortDescription": "Метрикаларды жинау және көру",
-  "metaDescription": "VK Data Platform платформасындағы Cloud Airflow қызметінің орналастырылған даналарының жұмыс метрикаларын қалай көруді біліңіз",
+  "metaDescription": "VK Data Platform платформасындағы Managed Airflow қызметінің орналастырылған даналарының жұмыс метрикаларын қалай көруді біліңіз",
   "sectionTitle": "Мониторинг",
   "weight": 6,
   "build": {

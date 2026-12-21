@@ -19,14 +19,14 @@
 1. Review the information on the instance page tabs:
 
    - **General information** — instance parameters and main endpoints.
-   - **Architecture** — Cloud Airflow nodes and their specifications.
+   - **Architecture** — Managed Airflow nodes and their specifications.
    - **Credentials** — viewing and managing user accounts.
    - **Settings** — viewing and editing the service configuration.
 
      To view the description of a specific parameter, click its name.
 
    - **Connections** — viewing connections to data sources.
-   - **Maintenance** — viewing and managing Cloud Airflow maintenance parameters.
+   - **Maintenance** — viewing and managing Managed Airflow maintenance parameters.
 
 {/tab}
 
@@ -160,7 +160,7 @@ Only for Standalone and Standalone as part of {var(cloud)}.
 1. Click the instance name.
 1. Go to the **Credentials** tab.
 1. Click **Add account**.
-1. In the window that opens, set the username for accessing the Cloud Airflow instance.
+1. In the window that opens, set the username for accessing the Managed Airflow instance.
 1. Select a role for the account:
 
    {include(../../../_includes/_airflow.md)[tags=roles_airflow]}

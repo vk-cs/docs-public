@@ -5,5 +5,5 @@
 {/ifdef}
 
 {ifndef(data-p-pdf)}
-Основные понятия и характеристики сервиса Cloud PostgreSQL.
+Основные понятия и характеристики сервиса Managed PostgreSQL.
 {/ifndef}

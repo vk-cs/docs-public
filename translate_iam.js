@@ -94,14 +94,14 @@ const namePatterns = [
 // Order matters: longer names first
 const productNames = [
   'Kafka (legacy)',
-  'Cloud PostgreSQL',
+  'Managed PostgreSQL',
   'Cloud Monitoring',
   'Cloud Logging',
   'Cloud Audit',
-  'Cloud Flink',
-  'Cloud Kafka',
-  'Cloud Airflow',
-  'Cloud Trino',
+  'Managed Flink',
+  'Managed Kafka',
+  'Managed Airflow',
+  'Managed Trino',
   'Iceberg Metastore',
 ];
 
@@ -268,8 +268,8 @@ const patterns = [
   { match: /Позволяет просматривать события сервиса IAM и собственные действия пользователя\./, result: 'Allows viewing events of the IAM service and the user own actions.' },
   { match: /Позволяет просматривать события биллинга и собственные действия пользователя, а также выгружать эти данные\./, result: 'Allows viewing billing events and the user own actions, and exporting this data.' },
   { match: /Позволяет просматривать события сервиса и собственные действия пользователя, а также выгружать эти данные\./, result: 'Allows viewing service events and the user own actions, as well as exporting this data.' },
-  // Cloud ClickHouse specific (multi-sentence)
-  { match: /Позволяет масштабировать инстанс Cloud ClickHouse вертикально или горизонтально\. Позволяет любое изменение количества CPU\/RAM\./, result: 'Allows scaling the Cloud ClickHouse instance vertically or horizontally. Any changes to the number of CPUs/RAM are allowed.' },
+  // Managed ClickHouse specific (multi-sentence)
+  { match: /Позволяет масштабировать инстанс Managed ClickHouse вертикально или горизонтально\. Позволяет любое изменение количества CPU\/RAM\./, result: 'Allows scaling the Managed ClickHouse instance vertically or horizontally. Any changes to the number of CPUs/RAM are allowed.' },
   { match: /Позволяет масштабировать инстанс (.+) вертикально или горизонтально\. Позволяет любое изменение количества CPU\/RAM\./, tmpl: 'Allows scaling the %s instance vertically or horizontally. Any changes to the number of CPUs/RAM are allowed.' },
   { match: /Позволяет просматривать историю изменений настроек Kafka\./, result: 'Allows viewing the change history of Kafka settings.' },
   { match: /Позволяет просматривать историю изменений расширений Trino\./, result: 'Allows viewing the change history of Trino extensions.' },
@@ -292,7 +292,7 @@ const patterns = [
   { match: /Позволяет изменять данные пользователя сервиса (Cloud .+)\./, tmpl: 'Allows changing %s service user data.' },
   { match: /Позволяет просматривать историю изменения учетных записей (Cloud .+)\./, tmpl: 'Allows viewing the change history of %s accounts.' },
   { match: /Позволяет просматривать историю изменения учетных записей\./, tmpl: 'Allows viewing the change history of %s accounts.' },
-  { match: /Позволяет добавлять роли пользователей (Lakekeeper)\./, tmpl: 'Allows adding %s user roles.' },
+  { match: /Позволяет добавлять роли пользователей (Managed LakeKeeper)\./, tmpl: 'Allows adding %s user roles.' },
   // Backup patterns
   { match: /Позволяет запускать резервное копирование (Cloud .+) вручную\./, tmpl: 'Allows manually starting %s backup.' },
   // Name patterns

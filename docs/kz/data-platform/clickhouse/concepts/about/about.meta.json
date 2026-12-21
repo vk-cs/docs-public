@@ -1,7 +1,7 @@
 {
   "title": "Сервис туралы",
-  "shortDescription": "Cloud ClickHouse сервисіне шолу",
-  "metaDescription": "VK Data Platform жүйесінде Cloud ClickHouse қалай пайдаланылатынын біліңіз",
+  "shortDescription": "Managed ClickHouse сервисіне шолу",
+  "metaDescription": "VK Data Platform жүйесінде Managed ClickHouse қалай пайдаланылатынын біліңіз",
   "sectionTitle": "Сервис туралы",
   "weight": 0,
   "uuid": "c686b842-15e3-4797-b9a4-27519863e3c2",

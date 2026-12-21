@@ -1,8 +1,8 @@
-# {heading(Cloud PostgreSQL)[id=postgresql-audit-events]}
+# {heading(Managed PostgreSQL)[id=postgresql-audit-events]}
 
-VK Data Platform отправляет в сервис аудита события управления экземпляром Cloud PostgreSQL, приведенные в {linkto(#tab_postgresql_audit_events)[text=таблице %number]}.
+VK Data Platform отправляет в сервис аудита события управления экземпляром Managed PostgreSQL, приведенные в {linkto(#tab_postgresql_audit_events)[text=таблице %number]}.
 
-{caption(Таблица {counter(table)[id=numb_tab_postgresql_audit_events]} — События аудита Cloud PostgreSQL)[align=right;position=above;id=tab_postgresql_audit_events;number={const(numb_tab_postgresql_audit_events)}]}
+{caption(Таблица {counter(table)[id=numb_tab_postgresql_audit_events]} — События аудита Managed PostgreSQL)[align=right;position=above;id=tab_postgresql_audit_events;number={const(numb_tab_postgresql_audit_events)}]}
 
 [cols="2,1,2", options="header"]
 |===
@@ -44,7 +44,7 @@ VK Data Platform отправляет в сервис аудита событи�
 
 |`update-application-settings`
 |Настройки кластера
-|Изменение настроек Cloud PostgreSQL
+|Изменение настроек Managed PostgreSQL
 
 |`update-application-maintenance`
 |Обслуживание кластера
@@ -139,7 +139,7 @@ VK Data Platform отправляет в сервис аудита событи�
 - `subject.user_id` — ID пользователя, который инициировал действие.
 - `subject.project_id` — ID проекта.
 - `labels.cluster_id` — ID кластера, к которому относится событие.
-- `labels.product_name` — название сервиса. Для Cloud PostgreSQL значение `cloudpostgres`.
+- `labels.product_name` — название сервиса. Для Managed PostgreSQL значение `cloudpostgres`.
 - `labels.product_version` — версия сервиса.
 - `request_id` — ID запроса, связанного с событием.
 - `timestamp` — время события.

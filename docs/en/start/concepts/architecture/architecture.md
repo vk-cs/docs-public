@@ -79,15 +79,15 @@ You rent virtual resources hosted in VK {linkto(#architecture-az)[text=data cent
 
   - {linkto(../../../kubernetes#kubernetes)[text=Managed Containers]} — allows you to create and manage Kubernetes clusters in which you can run services and applications.
   - {linkto(../../../dbs/dbaas#dbaas-dbaas)[text=Cloud Databases]} — provides scalable DBMSs: MySQL, PostgreSQL, ClickHouse, MongoDB, Redis, Tarantool, OpenSearch, Arenadata DB based on Greenplum.
-  - {linkto(../../../ml/spark-to-k8s#mlspark)[text=Cloud Spark]} — offers distributed batch and stream data processing, Machine Learning, and analytics capabilities.
+  - {linkto(../../../ml/spark-to-k8s#mlspark)[text=Managed Spark]} — offers distributed batch and stream data processing, Machine Learning, and analytics capabilities.
   - {linkto(../../../ml/mlplatform#mlplatform)[text=Cloud ML Platform]} — supports services for the full ML development cycle.
   - {linkto(../../../monitoring-services/alerting#alerting)[text=Cloud Alerting]} — configures notifications about changes in key metrics of {var(cloud)} services.
   - {linkto(../../../monitoring-services/logging#logging)[text=Cloud Logging]} — aggregates and analyzes logs of services in {var(cloud)}.
   - {linkto(../../../monitoring-services/monitoring#monitoring)[text=Cloud Monitoring]} — provides monitoring of metrics specific to PaaS services, for example, analytics on K8s container pods, PostgreSQL DBMS transaction statistics.
   - {linkto(../../../computing/cloud-desktops#cloud-desktops)[text=Cloud Desktop]} — managed virtual workstations accessible from anywhere in the world.
-  - {linkto(../../../data-platform/kafka#kafka)[text=Cloud Kafka]} — provides real-time data exchange between different modules of IT systems.
-  - {linkto(../../../data-platform/flink#flink)[text=Cloud Flink]} — stream processing and transfer of data from sources to target systems.
-  - {linkto(../../../data-platform/trino#trino)[text=Cloud Trino]} — an SQL engine for processing big data from remote sources.
+  - {linkto(../../../data-platform/kafka#kafka)[text=Managed Kafka]} — provides real-time data exchange between different modules of IT systems.
+  - {linkto(../../../data-platform/flink#flink)[text=Managed Flink]} — stream processing and transfer of data from sources to target systems.
+  - {linkto(../../../data-platform/trino#trino)[text=Managed Trino]} — an SQL engine for processing big data from remote sources.
   - [Marketplace](../../../applications-and-services/marketplace) — allows you to quickly deploy web development and administration environments based on virtual machines. It includes applications such as OpenVPN, VK Testers, Redash, Grafana, Milvus, Nexus, Joomla, WordPress, and others.
 
   {/cut}

@@ -1,7 +1,7 @@
 {
   "title": "Сервис туралы",
-  "shortDescription": "Cloud Airflow сервисінің негізгі ұғымдары мен қолданылу салалары",
-  "metaDescription": "Cloud Airflow сервисінің негізгі ұғымдары мен қолданылу салалары",
+  "shortDescription": "Managed Airflow сервисінің негізгі ұғымдары мен қолданылу салалары",
+  "metaDescription": "Managed Airflow сервисінің негізгі ұғымдары мен қолданылу салалары",
   "sectionTitle": "Сервис туралы",
   "icon": "",
   "weight": 1,

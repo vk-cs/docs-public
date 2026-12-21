@@ -1,7 +1,7 @@
 {
   "title": "Тұжырымдамалар",
-  "shortDescription": "VK Data Platform ішіндегі Flink сервисі қалай құрылған: функционалдық ерекшеліктері мен ішкі архитектурасы",
-  "metaDescription": "VK Data Platform ішіндегі Flink сервисі қалай құрылған: функционалдық ерекшеліктері мен ішкі архитектурасы",
+  "shortDescription": "VK Data Platform ішіндегі Managed Flink сервисі қалай құрылған: функционалдық ерекшеліктері мен ішкі архитектурасы",
+  "metaDescription": "VK Data Platform ішіндегі Managed Flink сервисі қалай құрылған: функционалдық ерекшеліктері мен ішкі архитектурасы",
   "sectionTitle": "Тұжырымдамалар",
   "icon": "",
   "weight": 2,

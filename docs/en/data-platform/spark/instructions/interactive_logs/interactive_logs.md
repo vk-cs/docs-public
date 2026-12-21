@@ -6,7 +6,7 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-Cloud Spark provides viewing of interactive logs with detailed information about Spark job execution in text or JSON format.
+Managed Spark provides viewing of interactive logs with detailed information about Spark job execution in text or JSON format.
 
 {note:warn}
 Logs are displayed only for completed Spark jobs, including those with errors, if the `job.delete` job deletion function is not used in their code.
@@ -15,7 +15,7 @@ Logs are displayed only for completed Spark jobs, including those with errors, i
 To view interactive logs:
 
 1. Go to the **Data Platform** → **Service Instances** section.
-1. Click on the name of the Cloud Spark service instance.
+1. Click on the name of the Managed Spark service instance.
 1. On the **General Information** tab, copy the URL from the **Spark Service** field.
 1. Follow the copied URL. The History Server will open — a web interface for visualizing events of completed Spark jobs.
 1. Find the job of interest by its `App Name` value and click on its App ID.

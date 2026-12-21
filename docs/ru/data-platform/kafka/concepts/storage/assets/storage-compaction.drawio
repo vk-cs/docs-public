@@ -1,0 +1,65 @@
+<mxfile host="Electron" agent="docs">
+  <diagram name="Компакция лога по ключам" id="kafka-storage-compaction">
+    <mxGraphModel dx="1163" dy="614" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="700" pageHeight="400" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="background" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="330" width="660" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="before" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;fillColor=#E4E8FF;verticalAlign=top;spacing=0;spacingTop=14;spacingLeft=6;spacingRight=6;fontStyle=1;fontColor=#252629;fontSize=12;arcSize=12;absoluteArcSize=1;" value="До компакции" vertex="1">
+          <mxGeometry height="300" width="240" x="40" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="after" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;fillColor=#E4E8FF;verticalAlign=top;spacing=0;spacingTop=14;spacingLeft=6;spacingRight=6;fontStyle=1;fontColor=#252629;fontSize=12;arcSize=12;absoluteArcSize=1;" value="После компакции" vertex="1">
+          <mxGeometry height="300" width="240" x="400" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k1 → v1" vertex="1">
+          <mxGeometry height="34" width="190" x="65" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k2 → v1" vertex="1">
+          <mxGeometry height="34" width="190" x="65" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k1 → v2" vertex="1">
+          <mxGeometry height="34" width="190" x="65" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k3 → v1" vertex="1">
+          <mxGeometry height="34" width="190" x="65" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="b5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k2 → маркер удаления" vertex="1">
+          <mxGeometry height="34" width="190" x="65" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="b6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=#7876FF;strokeWidth=2;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k1 → v3" vertex="1">
+          <mxGeometry height="34" width="190" x="65" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=#7876FF;strokeWidth=2;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k3 → v1" vertex="1">
+          <mxGeometry height="34" width="190" x="425" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k2 → маркер удаления" vertex="1">
+          <mxGeometry height="34" width="190" x="425" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=#7876FF;strokeWidth=2;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k1 → v3" vertex="1">
+          <mxGeometry height="34" width="190" x="425" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="l0" parent="1" style="text;html=1;align=right;verticalAlign=middle;fontFamily=VK Sans Display;fontSize=11;fontColor=#252629;" vertex="1" value="0"><mxGeometry height="18" width="16" x="44" y="113" as="geometry" /></mxCell>
+        <mxCell id="l1" parent="1" style="text;html=1;align=right;verticalAlign=middle;fontFamily=VK Sans Display;fontSize=11;fontColor=#252629;" vertex="1" value="1"><mxGeometry height="18" width="16" x="44" y="153" as="geometry" /></mxCell>
+        <mxCell id="l2" parent="1" style="text;html=1;align=right;verticalAlign=middle;fontFamily=VK Sans Display;fontSize=11;fontColor=#252629;" vertex="1" value="2"><mxGeometry height="18" width="16" x="44" y="193" as="geometry" /></mxCell>
+        <mxCell id="l3" parent="1" style="text;html=1;align=right;verticalAlign=middle;fontFamily=VK Sans Display;fontSize=11;fontColor=#252629;" vertex="1" value="3"><mxGeometry height="18" width="16" x="44" y="233" as="geometry" /></mxCell>
+        <mxCell id="l4" parent="1" style="text;html=1;align=right;verticalAlign=middle;fontFamily=VK Sans Display;fontSize=11;fontColor=#252629;" vertex="1" value="4"><mxGeometry height="18" width="16" x="44" y="273" as="geometry" /></mxCell>
+        <mxCell id="l5" parent="1" style="text;html=1;align=right;verticalAlign=middle;fontFamily=VK Sans Display;fontSize=11;fontColor=#252629;" vertex="1" value="5"><mxGeometry height="18" width="16" x="44" y="313" as="geometry" /></mxCell>
+        <mxCell id="r0" parent="1" style="text;html=1;align=right;verticalAlign=middle;fontFamily=VK Sans Display;fontSize=11;fontColor=#252629;" vertex="1" value="0"><mxGeometry height="18" width="16" x="404" y="113" as="geometry" /></mxCell>
+        <mxCell id="r1" parent="1" style="text;html=1;align=right;verticalAlign=middle;fontFamily=VK Sans Display;fontSize=11;fontColor=#252629;" vertex="1" value="1"><mxGeometry height="18" width="16" x="404" y="153" as="geometry" /></mxCell>
+        <mxCell id="r2" parent="1" style="text;html=1;align=right;verticalAlign=middle;fontFamily=VK Sans Display;fontSize=11;fontColor=#252629;" vertex="1" value="2"><mxGeometry height="18" width="16" x="404" y="193" as="geometry" /></mxCell>
+        <mxCell id="r3" parent="1" style="text;html=1;align=right;verticalAlign=middle;fontFamily=VK Sans Display;fontSize=11;fontColor=#252629;" vertex="1" value="3"><mxGeometry height="18" width="16" x="404" y="233" as="geometry" /></mxCell>
+        <mxCell id="r4" parent="1" style="text;html=1;align=right;verticalAlign=middle;fontFamily=VK Sans Display;fontSize=11;fontColor=#252629;" vertex="1" value="4"><mxGeometry height="18" width="16" x="404" y="273" as="geometry" /></mxCell>
+        <mxCell id="r5" parent="1" style="text;html=1;align=right;verticalAlign=middle;fontFamily=VK Sans Display;fontSize=11;fontColor=#252629;" vertex="1" value="5"><mxGeometry height="18" width="16" x="404" y="313" as="geometry" /></mxCell>
+        <mxCell id="compact-arrow" edge="1" parent="1" style="endArrow=open;startArrow=none;endSize=4;startSize=4;html=1;fontFamily=VK Sans Display;fontColor=#252629;rounded=1;strokeColor=#252629;endFill=0;strokeWidth=2;arcSize=8;fontSize=12;labelBackgroundColor=#FFFFFF;textOpacity=70;verticalAlign=middle;spacing=8;" value="компакция" vertex="1">
+          <mxGeometry relative="1" y="9" as="geometry">
+            <mxPoint y="-2" as="offset" />
+            <mxPoint x="288" y="210" as="sourcePoint" />
+            <mxPoint x="392" y="210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

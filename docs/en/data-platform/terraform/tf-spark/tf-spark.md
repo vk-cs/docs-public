@@ -1,4 +1,4 @@
-# {heading(Creating a Spark cluster)[id=tf_spark]}
+# {heading(Creating a Managed Spark cluster)[id=tf_spark]}
 
 {ifdef(public)}
 {include(/en/_includes/_dp-unavailable.md)}
@@ -6,7 +6,7 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-You can automatically deploy a Cloud Spark cluster and its associated infrastructure in {var(data-p)} using Terraform.
+You can automatically deploy a Managed Spark cluster and its associated infrastructure in {var(data-p)} using Terraform.
 To do this, describe the cluster and other resources in configuration files and apply the configuration.
 
 The cluster creation uses:
@@ -139,7 +139,7 @@ Here:
 
   {/cut}
 
-- `product_name` — the name of the Cloud Spark service.
+- `product_name` — the name of the Managed Spark service.
 
   {cut(Examples of specifying product_name)}
 
@@ -148,7 +148,7 @@ Here:
 
   {/cut}
 
-- `product_version` — the version of the Cloud Spark service.
+- `product_version` — the version of the Managed Spark service.
 
   {cut(Examples of specifying product_version)}
 
@@ -174,9 +174,9 @@ Here:
 
 For a full description of the parameters, see the [Terraform provider documentation](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs/resources).
 
-## {heading(2. (Optional) Define the Cloud Spark service via a data source)[id=product]}
+## {heading(2. (Optional) Define the Managed Spark service via a data source)[id=product]}
 
-Create a Terraform configuration file `product.tf` with a description of the Cloud Spark service:
+Create a Terraform configuration file `product.tf` with a description of the Managed Spark service:
 
 ```hcl
 data "vkcs_dataplatform_product" "spark" {
@@ -229,9 +229,9 @@ resource "vkcs_networking_subnet" "db" {
 
 For a full description of the parameters, see the [Terraform provider documentation](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs/resources).
 
-## {heading(4. (Optional) Create a file with the database description for connecting to Cloud Spark)[id=db]}
+## {heading(4. (Optional) Create a file with the database description for connecting to Managed Spark)[id=db]}
 
-Create a Terraform configuration file `db.tf` to describe the database that Cloud Spark connects to:
+Create a Terraform configuration file `db.tf` to describe the database that Managed Spark connects to:
 
 ```hcl
 resource "vkcs_db_instance" "db_instance" {
@@ -293,10 +293,10 @@ For a full description of the parameters, see the [Terraform provider documentat
 
 ## {heading(Verify the configuration application)[id=check_deployment]}
 
-Make sure that the Spark cluster has been created:
+Make sure that the Managed Spark cluster has been created:
 
 1. Go to the {var(data-p)} management console.
-1. Go to the **Data Platform** → **Service Instances** section. Make sure that the Spark cluster has been created and is active.
+1. Go to the **Data Platform** → **Service Instances** section. Make sure that the Managed Spark cluster has been created and is active.
 
 ## {heading(Delete unused resources)[id=cleanup]}
 

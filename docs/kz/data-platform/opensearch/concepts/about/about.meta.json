@@ -1,7 +1,7 @@
 {
   "title": "Қызмет туралы",
-  "shortDescription": "OpenSearch қызметі туралы ақпарат",
-  "metaDescription": "VK Data Platform-тағы OpenSearch: қызмет туралы ақпарат",
+  "shortDescription": "Managed OpenSearch қызметі туралы ақпарат",
+  "metaDescription": "VK Data Platform-тағы Managed OpenSearch: қызмет туралы ақпарат",
   "sectionTitle": "Қызмет туралы",
   "weight": 1,
   "build": {

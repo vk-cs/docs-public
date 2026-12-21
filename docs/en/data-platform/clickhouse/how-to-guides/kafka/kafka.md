@@ -1,4 +1,4 @@
-# {heading(Loading data from Kafka into Cloud ClickHouse)[id=clickhouse_kafka]}
+# {heading(Loading data from Kafka into Managed ClickHouse)[id=clickhouse_kafka]}
 
 {ifdef(public)}
 {include(/en/_includes/_dp-unavailable.md)}
@@ -6,12 +6,12 @@
 
 {include(/en/_includes/_translated_by_ai.md)}
 
-Cloud ClickHouse uses a table with the Kafka engine and a materialized view to read messages from Kafka topics. For details about the Kafka engine, see the [official ClickHouse documentation](https://clickhouse.com/docs/en/integrations/kafka/kafka-table-engine).
+Managed ClickHouse uses a table with the Kafka engine and a materialized view to read messages from Kafka topics. For details about the Kafka engine, see the [official ClickHouse documentation](https://clickhouse.com/docs/en/integrations/kafka/kafka-table-engine).
 
 ## {heading(Preparation)[id=clickhouse_kafka_preparation]}
 
-1. {linkto(../../instructions/manage#clickhouse_add_connect)[text=Add a Kafka connection]} to the Cloud ClickHouse instance. Remember the connection name: you will need it when creating a table with the Kafka engine.
-1. {linkto(../../connections/connect#clickhouse_connect)[text=Connect to the Cloud ClickHouse instance]}.
+1. {linkto(../../instructions/manage#clickhouse_add_connect)[text=Add a Kafka connection]} to the Managed ClickHouse instance. Remember the connection name: you will need it when creating a table with the Kafka engine.
+1. {linkto(../../connections/connect#clickhouse_connect)[text=Connect to the Managed ClickHouse instance]}.
 
 ## {heading({ifndef(data-p-pdf)}1. {/ifndef}Create a table with the Kafka engine)[id=clickhouse_kafka_proxy_table]}
 
@@ -29,10 +29,10 @@ Cloud ClickHouse uses a table with the Kafka engine and a materialized view to r
 
    Where:
 
-   - `<DB_NAME>` is the database name specified when creating the Cloud ClickHouse instance;
+   - `<DB_NAME>` is the database name specified when creating the Managed ClickHouse instance;
    - `<CONNECTION_NAME>` is the name of the Kafka connection created during the preparatory step.
 
-1. Check the SQL query result: for each Cloud ClickHouse cluster node, the `status` column must contain `0`, and the `error` column must be empty. This means that the table was created on all cluster nodes.
+1. Check the SQL query result: for each Managed ClickHouse cluster node, the `status` column must contain `0`, and the `error` column must be empty. This means that the table was created on all cluster nodes.
 
 ## {heading({ifndef(data-p-pdf)}2. {/ifndef}Create a target table)[id=clickhouse_kafka_target_table]}
 

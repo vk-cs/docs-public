@@ -1,8 +1,8 @@
 {
-  "title": "Spark на платформе VK Data Platform",
+  "title": "Managed Spark на платформе VK Data Platform",
   "shortDescription": "Сервис на базе Apache Spark для распределенной обработки больших данных",
-  "metaDescription": "Работа с сервисом Spark на платформе VK Data Platform: параметры экземпляра сервиса, создание экземпляра и работа с ним, тарификация",
-  "sectionTitle": "Spark на платформе VK Data Platform",
+  "metaDescription": "Работа с сервисом Managed Spark на платформе VK Data Platform: параметры экземпляра сервиса, создание экземпляра и работа с ним, тарификация",
+  "sectionTitle": "Managed Spark на платформе VK Data Platform",
   "icon": "",
   "weight": 3,
   "build": {

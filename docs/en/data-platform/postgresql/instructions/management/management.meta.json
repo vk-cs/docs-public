@@ -1,7 +1,7 @@
 {
   "title": "Working with a service instance",
   "shortDescription": "How to manage a service instance in a project",
-  "metaDescription": "Learn how to manage PostgreSQL service instances in VK Data Platform: view component statuses, perform scaling, work with extensions, and more.",
+  "metaDescription": "Learn how to manage Managed PostgreSQL service instances in VK Data Platform: view component statuses, perform scaling, work with extensions, and more.",
   "sectionTitle": "Working with a service instance",
   "weight": 2,
   "build": {

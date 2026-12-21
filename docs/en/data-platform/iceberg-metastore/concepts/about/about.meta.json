@@ -1,7 +1,7 @@
 {
   "title": "About the service",
-  "shortDescription": "Overview of the Cloud Iceberg Metastore service",
-  "metaDescription": "Cloud Iceberg Metastore in VK Cloud: service overview",
+  "shortDescription": "Overview of the Managed Iceberg Metastore service",
+  "metaDescription": "Managed Iceberg Metastore in VK Cloud: service overview",
   "sectionTitle": "About the service",
   "icon": "",
   "weight": 1,

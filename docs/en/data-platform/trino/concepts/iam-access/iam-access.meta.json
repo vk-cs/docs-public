@@ -1,7 +1,7 @@
 {
   "title": "Access management",
-  "shortDescription": "How Cloud Trino uses IAM to distribute access rights among project members, examples of role models",
-  "metaDescription": "Learn how access control between project members is configured using IAM in the Cloud Trino service from VK Cloud: the impact of basic roles on access to service components and examples of role models with individual permissions.",
+  "shortDescription": "How Managed Trino uses IAM to distribute access rights among project members, examples of role models",
+  "metaDescription": "Learn how access control between project members is configured using IAM in the Managed Trino service from VK Cloud: the impact of basic roles on access to service components and examples of role models with individual permissions.",
   "sectionTitle": "Access management",
   "icon": "",
   "weight": 4,

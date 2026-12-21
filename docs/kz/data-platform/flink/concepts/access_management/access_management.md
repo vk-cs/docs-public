@@ -22,7 +22,7 @@
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_full_desc]}
 
-{cut(Cloud Flink-те қолжетімді рұқсаттардың толық тізімі)}
+{cut(Managed Flink-те қолжетімді рұқсаттардың толық тізімі)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_flinkatom_backups_viewhistory]}
 
@@ -94,7 +94,7 @@
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_infra_desc]}
 
-{cut(Cloud Flink инфрақұрылымын әкімшіліктеруге арналған рұқсаттар тізімі)}
+{cut(Managed Flink инфрақұрылымын әкімшіліктеруге арналған рұқсаттар тізімі)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_flinkatom_backups_viewhistory]}
 
@@ -162,7 +162,7 @@
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_usage_desc]}
 
-{cut(Cloud Flink сервисін пайдалануға арналған рұқсаттар тізімі)}
+{cut(Managed Flink сервисін пайдалануға арналған рұқсаттар тізімі)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_flinkatom_connections_list]}
 
@@ -186,7 +186,7 @@
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_audit_desc]}
 
-{cut(Cloud Flink қауіпсіздігін аудиттеуге арналған рұқсаттар тізімі)}
+{cut(Managed Flink қауіпсіздігін аудиттеуге арналған рұқсаттар тізімі)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_flinkatom_instances_audit]}
 

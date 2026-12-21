@@ -1,7 +1,7 @@
 {
   "title": "Қызмет экземплярын жасау",
-  "shortDescription": "Cloud PostgreSQL экземплярын қажетті конфигурацияда қалай жасауға болады",
-  "metaDescription": "VK Data Platform жүйесінде Cloud PostgreSQL қызметі экземплярын қажетті конфигурацияда қалай жасауға болады",
+  "shortDescription": "Managed PostgreSQL экземплярын қажетті конфигурацияда қалай жасауға болады",
+  "metaDescription": "VK Data Platform жүйесінде Managed PostgreSQL қызметі экземплярын қажетті конфигурацияда қалай жасауға болады",
   "sectionTitle": "Қызмет экземплярын жасау",
   "weight": 1,
   "build": {

@@ -9,5 +9,5 @@
 {include(../../../_includes/_monitoring_sa.md)[tags=monitoring_info]}
 
 {note:info}
-You can view the list of collected metrics in the {linkto(../../../monitoring_and_logs/metrics/kafka#kafka_metrics)[text=Cloud Kafka Metrics Reference]} section.
+You can view the list of collected metrics in the {linkto(../../../monitoring_and_logs/metrics/kafka#kafka_metrics)[text=Managed Kafka Metrics Reference]} section.
 {/note}

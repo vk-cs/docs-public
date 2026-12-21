@@ -1,4 +1,4 @@
-To interact with Cloud Spark clusters, the Cloud ML Platform Python library is used. When working with the library, most actions require authorization using a token.
+To interact with Managed Spark clusters, the Cloud ML Platform Python library is used. When working with the library, most actions require authorization using a token.
 
 The library supports two types of tokens:
 

@@ -1,16 +1,16 @@
-# {heading(Cloud Trino)[id=trino_metrics]}
+# {heading(Managed Trino)[id=trino_metrics]}
 
 {ifdef(public)}
 {include(/ru/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-В Cloud Trino собираются метрики в формате Prometheus для мониторинга: состояния кластера, взаимодействия между компонентами, результатов выполнения SQL-запросов и задач, использования ресурсов. Для каждой метрики автоматически создается панель, которую можно отобразить на дашборде.
+В Managed Trino собираются метрики в формате Prometheus для мониторинга: состояния кластера, взаимодействия между компонентами, результатов выполнения SQL-запросов и задач, использования ресурсов. Для каждой метрики автоматически создается панель, которую можно отобразить на дашборде.
 
-## {heading(Метрики рабочих нод кластера Cloud Trino)[id=trino_metrics_cluster_nodes]}
+## {heading(Метрики рабочих нод кластера Managed Trino)[id=trino_metrics_cluster_nodes]}
 
-Список метрик рабочих нод кластера Cloud Trino перечислен в {linkto(#tab_trino_metrics_cluster_nodes)[text=таблице %number]}.
+Список метрик рабочих нод кластера Managed Trino перечислен в {linkto(#tab_trino_metrics_cluster_nodes)[text=таблице %number]}.
 
-{caption(Таблица {counter(table)[id=numb_tab_trino_metrics_cluster_nodes]} — Метрики рабочих нод кластера Cloud Trino)[align=right;position=above;id=tab_trino_metrics_cluster_nodes;number={const(numb_tab_trino_metrics_cluster_nodes)}]}
+{caption(Таблица {counter(table)[id=numb_tab_trino_metrics_cluster_nodes]} — Метрики рабочих нод кластера Managed Trino)[align=right;position=above;id=tab_trino_metrics_cluster_nodes;number={const(numb_tab_trino_metrics_cluster_nodes)}]}
 [cols="2,1", options="header"]
 |===
 |Имя метрики
@@ -29,9 +29,9 @@
 
 {/caption}
 
-## {heading(Метрики HTTP-запросов между компонентами Cloud Trino)[id=trino_metrics_http]}
+## {heading(Метрики HTTP-запросов между компонентами Managed Trino)[id=trino_metrics_http]}
 
-В Cloud Trino собираются метрики HTTP-запросов между следующими компонентами Trino:
+В Managed Trino собираются метрики HTTP-запросов между следующими компонентами Trino:
 - Discovery — компонент для обнаружения нод.
 - Dynamic Store — компонент для хранения и управления динамическими данными кластера.
 - Exchange — компонент для обмена данными между нодами кластера.

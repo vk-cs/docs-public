@@ -1,7 +1,7 @@
 {
   "title": "Working with a Service Instance",
   "shortDescription": "How to manage a service instance in a project",
-  "metaDescription": "Learn how to manage Redis service instances in VK Data Platform: view component statuses, perform scaling, work with extensions, and more",
+  "metaDescription": "Learn how to manage Managed Redis service instances in VK Data Platform: view component statuses, perform scaling, work with extensions, and more",
   "sectionTitle": "Working with a Service Instance",
   "weight": 2,
   "build": {

@@ -1,8 +1,8 @@
 {
-  "title": "Creating an ETL pipeline for processing CSV files from S3 into Cloud Iceberg Metastore",
-  "shortDescription": "How to create an ETL pipeline for processing CSV files from S3 into Cloud Iceberg Metastore",
-  "metaDescription": "Learn how to create an ETL pipeline in VK Data Platform for processing CSV files from S3 into Cloud Iceberg Metastore using Cloud Spark",
-  "sectionTitle": "Creating an ETL pipeline for processing CSV files from S3 into Cloud Iceberg Metastore",
+  "title": "Creating an ETL pipeline for processing CSV files from S3 into Managed Iceberg Metastore",
+  "shortDescription": "How to create an ETL pipeline for processing CSV files from S3 into Managed Iceberg Metastore",
+  "metaDescription": "Learn how to create an ETL pipeline in VK Data Platform for processing CSV files from S3 into Managed Iceberg Metastore using Managed Spark",
+  "sectionTitle": "Creating an ETL pipeline for processing CSV files from S3 into Managed Iceberg Metastore",
   "weight": 6,
   "build": {
     "for": [

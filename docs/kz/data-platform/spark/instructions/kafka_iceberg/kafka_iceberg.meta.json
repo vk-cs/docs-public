@@ -1,8 +1,8 @@
 {
-  "title": "Cloud Kafka-дан Cloud Iceberg Metastore-ға оқиғаларды ағындық өңдеуге арналған конвейер жасау",
-  "shortDescription": "Cloud Kafka-дан Cloud Iceberg Metastore-ға оқиғаларды ағындық өңдеуге арналған конвейерді қалай жасауға болады",
-  "metaDescription": "Cloud Spark көмегімен VK Data Platform платформасында Cloud Kafka-дан Cloud Iceberg Metastore-ға оқиғаларды ағындық өңдеуге арналған конвейерді қалай жасауға болатынын біліңіз",
-  "sectionTitle": "Cloud Kafka-дан Cloud Iceberg Metastore-ға оқиғаларды ағындық өңдеуге арналған конвейер жасау",
+  "title": "Managed Kafka-дан Managed Iceberg Metastore-ға оқиғаларды ағындық өңдеуге арналған конвейер жасау",
+  "shortDescription": "Managed Kafka-дан Managed Iceberg Metastore-ға оқиғаларды ағындық өңдеуге арналған конвейерді қалай жасауға болады",
+  "metaDescription": "Managed Spark көмегімен VK Data Platform платформасында Managed Kafka-дан Managed Iceberg Metastore-ға оқиғаларды ағындық өңдеуге арналған конвейерді қалай жасауға болатынын біліңіз",
+  "sectionTitle": "Managed Kafka-дан Managed Iceberg Metastore-ға оқиғаларды ағындық өңдеуге арналған конвейер жасау",
   "weight": 4,
   "build": {
     "for": [

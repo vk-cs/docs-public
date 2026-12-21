@@ -5,5 +5,5 @@
 {/ifdef}
 
 {ifndef(data-p-pdf)}
-Основные понятия и характеристики сервиса Cloud ClickHouse.
+Основные понятия и характеристики сервиса Managed ClickHouse.
 {/ifndef}

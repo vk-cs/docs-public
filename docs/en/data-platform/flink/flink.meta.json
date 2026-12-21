@@ -1,8 +1,8 @@
 {
-  "title": "Cloud Flink",
+  "title": "Managed Flink",
   "shortDescription": "Stream processing and data transfer from sources to target systems",
   "metaDescription": "A service for creating and managing Apache Flink clusters in the VK Cloud infrastructure",
-  "sectionTitle": "Cloud Flink",
+  "sectionTitle": "Managed Flink",
   "icon": "",
   "isBeta": true,
   "weight": 7,

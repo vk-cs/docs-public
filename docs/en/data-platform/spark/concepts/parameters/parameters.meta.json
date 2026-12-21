@@ -1,8 +1,8 @@
 {
-  "title": "Spark instance parameters",
-  "shortDescription": "Description of Spark instance parameters",
-  "metaDescription": "Learn how to configure parameters for a Cloud Spark instance for settings and interaction with other services",
-  "sectionTitle": "Spark instance parameters",
+  "title": "Managed Spark instance parameters",
+  "shortDescription": "Description of Managed Spark instance parameters",
+  "metaDescription": "Learn how to configure parameters for a Managed Spark instance for settings and interaction with other services",
+  "sectionTitle": "Managed Spark instance parameters",
   "weight": 1,
   "build": {
     "for": [

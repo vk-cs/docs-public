@@ -1,4 +1,4 @@
-# {heading(Lakekeeper)[id=lakekeeper]}
+# {heading(Managed LakeKeeper)[id=lakekeeper]}
 
 {include(/kz/_includes/_translated_by_ai_kz.md)}
 

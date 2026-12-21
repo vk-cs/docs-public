@@ -1,7 +1,7 @@
 {
   "title": "Сервис архитектурасы",
-  "shortDescription": "Cloud Kafka сервисі әртүрлі деңгейлерде қалай құрылған",
-  "metaDescription": "VK Data Platform: Cloud Kafka сервисінің хабарламаларды оқу / жазу деңгейіндегі және сервисті басқару деңгейіндегі архитектурасы",
+  "shortDescription": "Managed Kafka сервисі әртүрлі деңгейлерде қалай құрылған",
+  "metaDescription": "VK Data Platform: Managed Kafka сервисінің хабарламаларды оқу / жазу деңгейіндегі және сервисті басқару деңгейіндегі архитектурасы",
   "sectionTitle": "Сервис архитектурасы",
   "icon": "",
   "weight": 3,

@@ -1,8 +1,8 @@
 {
-  "title": "Redis",
+  "title": "Managed Redis",
   "shortDescription": "A NoSQL-type DBMS for storing data as key/value pairs",
-  "metaDescription": "Redis service for storing data in RAM as key/value pairs in the VK Data Platform infrastructure",
-  "sectionTitle": "Redis",
+  "metaDescription": "Managed Redis service for storing data in RAM as key/value pairs in the VK Data Platform infrastructure",
+  "sectionTitle": "Managed Redis",
   "build": {
     "for": [
       "data-p",

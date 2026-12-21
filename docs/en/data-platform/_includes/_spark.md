@@ -2,7 +2,7 @@
 
 Apache Spark is a service for distributed processing of large data. It consists of API interfaces for Java, Scala, Python, and R, as well as processing tools [Spark SQL](https://spark.apache.org/docs/latest/sql-programming-guide.html) for SQL, [Pandas API](https://spark.apache.org/docs/latest/api/python/getting_started/quickstart_ps.html), [MLlib](https://spark.apache.org/docs/latest/ml-guide.html) for machine learning, [GraphX](https://spark.apache.org/docs/latest/graphx-programming-guide.html) for graph processing, and [Structured Streaming](https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html) for stream processing. Most often, Spark is used as part of a Hadoop cluster.
 
-Cloud Spark is a solution based on [Apache Spark Operator](https://github.com/GoogleCloudPlatform/spark-on-k8s-operator) and [Managed Containers](/en/kubernetes/mk8s) from {var(cloud)}. It allows you to deploy Spark inside Kubernetes using an image from Docker Registry, without using a Hadoop cluster.
+Managed Spark is a solution based on [Apache Spark Operator](https://github.com/GoogleCloudPlatform/spark-on-k8s-operator) and {ifdef(public)}[Managed Containers](/en/kubernetes/mk8s){/ifdef}{ifndef(public)}Managed Containers{/ifndef} from {var(cloud)}. It allows you to deploy Spark inside Kubernetes using an image from Docker Registry, without using a Hadoop cluster.
 
 ## {heading(When to use this service)[id=use_cases]}
 
@@ -56,8 +56,8 @@ Cloud Spark is a solution based on [Apache Spark Operator](https://github.com/Go
    - `External S3` — connection to an external S3 object storage.
    - `S3 VK Cloud` — connection to {var(s3)} storage in the same project.
    - `PostgreSQL` — connection to a PostgreSQL database.
-   - `Iceberg Metastore with VK Cloud S3` — connection to a Cloud Iceberg Metastore instance in the same VK Cloud project.
-   - `Iceberg Metastore with external S3` — connection to an external Cloud Iceberg Metastore catalog.
+   - `Managed Iceberg Metastore with VK Cloud S3` — connection to a Managed Iceberg Metastore instance in the same VK Cloud project.
+   - `Iceberg Metastore with external S3` — connection to an external Iceberg Metastore catalog.
    
 1. Configure the connection parameters for the source:
 
@@ -69,8 +69,8 @@ Cloud Spark is a solution based on [Apache Spark Operator](https://github.com/Go
    - **Access Key**: unique key ID for storage access.
    - **Secret Key**: secret key for storage access.
    - **S3 URL**: URL address of your S3 storage.
-   - **S3 bucket path**: path to a previously created directory in the bucket that will be accessible to the Spark instance.
-   - **Bucket**: name of the bucket in S3 storage that the Spark instance will connect to.
+   - **S3 bucket path**: path to a previously created directory in the bucket that will be accessible to the Managed Spark instance.
+   - **Bucket**: name of the bucket in S3 storage that the Managed Spark instance will connect to.
    - **Region**: region where your S3 storage is located.
 
    {/tab}
@@ -78,8 +78,8 @@ Cloud Spark is a solution based on [Apache Spark Operator](https://github.com/Go
    {tab(S3 VK Cloud)}
 
    - **Internal S3 connection name**: set the connection name. The name can contain only uppercase and lowercase Latin letters, digits, and `_` characters.
-   - **S3 bucket path**: path to a previously created directory in the bucket that will be accessible to the Spark instance.
-   - **Bucket**: name of the {var(s3)} bucket that the Spark instance will connect to.
+   - **S3 bucket path**: path to a previously created directory in the bucket that will be accessible to the Managed Spark instance.
+   - **Bucket**: name of the {var(s3)} bucket that the Managed Spark instance will connect to.
    
    {/tab}
 
@@ -88,20 +88,20 @@ Cloud Spark is a solution based on [Apache Spark Operator](https://github.com/Go
    - **PostgreSQL**: set the connection name. The name can contain only uppercase and lowercase Latin letters, digits, and `_` characters.
    - **Username**: name of the database user account.
    - **DB hostname**: server address for the connection.
-   - **Database name**: name of the database that the Spark instance will connect to.
+   - **Database name**: name of the database that the Managed Spark instance will connect to.
    - **User password**: password of the database user account.
 
    {/tab}
 
-   {tab(Iceberg Metastore with VK Cloud S3)}
+   {tab(Managed Iceberg Metastore with VK Cloud S3)}
 
-   - **Internal Iceberg Metastore connection name**: set the connection name. The name can contain only uppercase and lowercase Latin letters, digits, and `_` characters.
+   - **Internal Managed Iceberg Metastore connection name**: set the connection name. The name can contain only uppercase and lowercase Latin letters, digits, and `_` characters.
    - **Iceberg DB hostname**: server address for the connection.
    - **Iceberg username**: name of the database user account.
    - **User password**: password of the database user account. 
-   - **S3 VK Cloud bucket name**: name of the {var(s3)} bucket that the Spark instance will connect to.
-   - **Catalog name to connect Spark to**: name of the catalog that the Spark instance will connect to by default.
-   - **Iceberg Metastore S3 bucket path**: path to a previously created directory in the bucket that will be accessible to the Spark instance.
+   - **S3 VK Cloud bucket name**: name of the {var(s3)} bucket that the Managed Spark instance will connect to.
+   - **Catalog name to connect Spark to**: name of the catalog that the Managed Spark instance will connect to by default.
+   - **Managed Iceberg Metastore S3 bucket path**: path to a previously created directory in the bucket that will be accessible to the Managed Spark instance.
 
    {/tab}
  
@@ -114,10 +114,10 @@ Cloud Spark is a solution based on [Apache Spark Operator](https://github.com/Go
    - **Access Key**: unique key ID for storage access.
    - **Secret Key**: secret key for storage access.
    - **S3 URL**: URL address of your S3 storage.
-   - **Your S3 service bucket name**: name of the bucket in S3 storage that the Spark instance will connect to.
+   - **Your S3 service bucket name**: name of the bucket in S3 storage that the Managed Spark instance will connect to.
    - **User password**: password of the database user account.
-   - **S3 bucket path**: path to a previously created directory in the bucket that will be accessible to the Spark instance.
-   - **Catalog name to connect Spark to**: name of the catalog that the Spark instance will connect to by default.
+   - **S3 bucket path**: path to a previously created directory in the bucket that will be accessible to the Managed Spark instance.
+   - **Catalog name to connect Spark to**: name of the catalog that the Managed Spark instance will connect to by default.
    
    {/tab}
 

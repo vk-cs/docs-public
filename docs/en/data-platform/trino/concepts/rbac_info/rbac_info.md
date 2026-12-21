@@ -6,13 +6,13 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-In Cloud Trino, user access is managed by rules for objects: catalogs, schemas, and tables. These rules define which SQL commands a user can execute.
+In Managed Trino, user access is managed by rules for objects: catalogs, schemas, and tables. These rules define which SQL commands a user can execute.
 
 ## {heading(How access rules are applied)[id=rbac_how_it_works]}
 
 - Rules are applied separately for catalogs, schemas, and tables. If rules are configured only for catalogs, access to schemas and tables will be granted to all users.
 - If there are no rules for an object type at all, access at that level is granted to all users.
-- If at least one rule is set for an object type, Cloud Trino applies the first matching rule from top to bottom; rules below are not considered. If there are no matches, access will be denied.
+- If at least one rule is set for an object type, Managed Trino applies the first matching rule from top to bottom; rules below are not considered. If there are no matches, access will be denied.
 
 ## {heading(Privileges required for SQL commands)[id=rbac_sql_permissions]}
 

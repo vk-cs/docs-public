@@ -6,12 +6,12 @@
 
 {include(/en/_includes/_translated_by_ai.md)}
 
-Cloud ClickHouse accepts connections over two protocols: TCP and HTTP. The connection to the service instance is protected with a self-signed TLS certificate.
+Managed ClickHouse accepts connections over two protocols: TCP and HTTP. The connection to the service instance is protected with a self-signed TLS certificate.
 
 The instructions provide examples of connecting using `clickhouse-client` (for connecting from a terminal) and drivers for Python, Java, C++, and Go (for connecting from application code).
 
 {note:info}
-The instructions apply to Cloud ClickHouse versions `24.3.18.7` and `25.3.14.14`.
+The instructions apply to Managed ClickHouse versions `24.3.18.7` and `25.3.14.14`.
 {/note}
 
 ## {heading(Preparing to connect)[id=clickhouse_connect-prepare]}
@@ -20,9 +20,9 @@ The instructions apply to Cloud ClickHouse versions `24.3.18.7` and `25.3.14.14`
 1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
 {/ifdef}
 
-1. Go to **Data Platform** → **Service instances**. Make sure that the required Cloud ClickHouse instance has the `Active` status.
+1. Go to **Data Platform** → **Service instances**. Make sure that the required Managed ClickHouse instance has the `Active` status.
 1. On the **General information** tab of the service instance, copy the host and port from the required connection string, depending on the protocol (TCP or HTTP) and whether TLS encryption is enabled.
-1. Prepare the database name, login, and password for the Cloud ClickHouse user account. This can be:
+1. Prepare the database name, login, and password for the Managed ClickHouse user account. This can be:
 
    - a user {linkto(../../instructions/create#clickhouse_create)[text=specified when creating the instance]};
    - an additional user {linkto(../../instructions/manage#clickhouse_add_admin)[text=added to the instance]} manually.
@@ -35,11 +35,11 @@ The following steps depend on the connection method:
 - {linkto(#clickhouse_connect-cpp)[text=C++]}
 - {linkto(#clickhouse_connect-go)[text=Go]}
 
-The Cloud ClickHouse version is displayed after each connection example is executed.
+The Managed ClickHouse version is displayed after each connection example is executed.
 
 ## {heading(clickhouse-client)[id=clickhouse_connect-clickhouse-client]}
 
-`clickhouse-client` allows you to connect to a Cloud ClickHouse instance over TCP. We recommend using a client of the same version as the instance. The minimum requirement is that the first two version numbers match: for an instance of version `24.3.18.7`, use client version `24.3.0.0` or higher; for version `25.3.14.14`, use client version `25.3.0.0` or higher.
+`clickhouse-client` allows you to connect to a Managed ClickHouse instance over TCP. We recommend using a client of the same version as the instance. The minimum requirement is that the first two version numbers match: for an instance of version `24.3.18.7`, use client version `24.3.0.0` or higher; for version `25.3.14.14`, use client version `25.3.0.0` or higher.
 
 1. Download the package of the required version:
 
@@ -85,7 +85,7 @@ To connect using Python, use the driver:
    $ pip install clickhouse-connect==1.6.0
    ```
 
-1. To connect to Cloud ClickHouse with TLS, run the command:
+1. To connect to Managed ClickHouse with TLS, run the command:
 
    ```python
    import clickhouse_connect
@@ -119,7 +119,7 @@ To connect using Python, use the driver:
    $ pip install clickhouse-driver==0.2.11
    ```
 
-1. To connect to Cloud ClickHouse with TLS, run the command:
+1. To connect to Managed ClickHouse with TLS, run the command:
 
    ```python
    from clickhouse_driver import Client
@@ -179,7 +179,7 @@ Recommended driver version — `0.9.8`. Minimum — `0.7.0`.
 
    {/tabs}
 
-1. To connect to Cloud ClickHouse with TLS, run the command:
+1. To connect to Managed ClickHouse with TLS, run the command:
 
    ```java
    import com.clickhouse.jdbc.ClickHouseDataSource;
@@ -221,7 +221,7 @@ Recommended library version — `2.6.0`.
    $ sudo make install
    ```
 
-1. To connect to Cloud ClickHouse with TLS, run the command:
+1. To connect to Managed ClickHouse with TLS, run the command:
 
    ```cpp
    #include <clickhouse/client.h>
@@ -266,7 +266,7 @@ Recommended driver version — `2.48.0`. Minimum — `2.0.0`.
    $ go get github.com/ClickHouse/clickhouse-go/v2@v2.48.0
    ```
 
-1. To connect to Cloud ClickHouse with TLS, run the command:
+1. To connect to Managed ClickHouse with TLS, run the command:
 
    ```go
    package main
@@ -310,7 +310,7 @@ Recommended driver version — `2.48.0`. Minimum — `2.0.0`.
    $ go get github.com/ClickHouse/clickhouse-go/v2@v2.48.0
    ```
 
-1. To connect to Cloud ClickHouse with TLS, run the command:
+1. To connect to Managed ClickHouse with TLS, run the command:
 
    ```go
    package main

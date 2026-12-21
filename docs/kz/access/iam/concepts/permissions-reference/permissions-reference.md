@@ -54,7 +54,7 @@
 
 ## {heading(Data Platform Kafka)[id=iam-permissions-dp-kafka]}
 
-VK Data Platform құрамындағы [Cloud Kafka](/kz/data-platform/kafka) сервисін басқару.
+VK Data Platform құрамындағы [Managed Kafka](/kz/data-platform/kafka) сервисін басқару.
 
 {include(/kz/_includes/_iam_permissions.md)[tags=dp_kafka_instances_audit]}
 

@@ -1,7 +1,7 @@
 {
   "title": "Error when working with the spark-submit script",
   "shortDescription": "",
-  "metaDescription": "Learn why an error occurs when working with the spark-submit script in Cloud Spark in VK Data Platform and how to fix it",
+  "metaDescription": "Learn why an error occurs when working with the spark-submit script in Managed Spark in VK Data Platform and how to fix it",
   "sectionTitle": "Error when working with the spark-submit script",
   "weight": 4,
   "build": {

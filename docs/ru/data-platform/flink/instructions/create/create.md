@@ -22,7 +22,7 @@
 1. Нажмите кнопку **Создать экземпляр**.
 1. На шаге **Конфигурация**:
 
-   1. Выберите тип сервиса `Cloud Flink`.
+   1. Выберите тип сервиса `Managed Flink`.
    1. Выберите нужную версию сервиса.
    1. Выберите конфигурацию экземпляра сервиса:
 
@@ -34,7 +34,7 @@
 1. На шаге **Параметры**:
 
    1. Задайте для экземпляра название и описание.
-   1. Выберите кластер Kubernetes. В этот кластер {ifdef(public)} [Managed Containers](/ru/kubernetes#kubernetes){/ifdef} будет добавлен {ifdef(public)} [worker-узел](/ru/kubernetes/k8s/concepts/architecture#k8s-architecture-topology){/ifdef} {ifndef(public)} worker-узел {/ifndef} для размещения экземпляра Cloud Flink.
+   1. Выберите кластер Kubernetes. В этот кластер {ifdef(public)} [Managed Containers](/ru/kubernetes#kubernetes){/ifdef} будет добавлен {ifdef(public)} [worker-узел](/ru/kubernetes/k8s/concepts/architecture#k8s-architecture-topology){/ifdef} {ifndef(public)} worker-узел {/ifndef} для размещения экземпляра Managed Flink.
 
       Если нужного кластера нет в списке:
 
@@ -56,7 +56,7 @@
 
       В конфигурации **Single** экземпляр будет развернут на одном узле.
 
-      Выберите {ifdef(public)} [тип виртуальной машины](/ru/computing/iaas/concepts/vm/flavor){/ifdef}{ifndef(public)} тип виртуальной машины{/ifndef}, на которой будет развернут Cloud Flink.
+      Выберите {ifdef(public)} [тип виртуальной машины](/ru/computing/iaas/concepts/vm/flavor){/ifdef}{ifndef(public)} тип виртуальной машины{/ifndef}, на которой будет развернут Managed Flink.
 
       {/tab}
 
@@ -70,7 +70,7 @@
 
       Выберите один из готовых шаблонов кластера. {ifdef(public)}[Шаблон конфигурации](/ru/computing/iaas/concepts/vm/flavor) и [тип диска](/ru/computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list){/ifdef} {ifndef(public)}Шаблон конфигурации и тип диска{/ifndef} для узлов кластера уже выбраны.
 
-      При выборе любого шаблона экземпляр Cloud Flink будет состоять из одного узла Job Manager и нескольких узлов Task Manager.
+      При выборе любого шаблона экземпляр Managed Flink будет состоять из одного узла Job Manager и нескольких узлов Task Manager.
 
       {/tab}
 
@@ -117,7 +117,7 @@
 
    1. Нажмите кнопку **Создать**.
 
-      Дождитесь завершения операции. Создание экземпляра Cloud Flink может занять до 40 минут.
+      Дождитесь завершения операции. Создание экземпляра Managed Flink может занять до 40 минут.
 
 {/tab}
 

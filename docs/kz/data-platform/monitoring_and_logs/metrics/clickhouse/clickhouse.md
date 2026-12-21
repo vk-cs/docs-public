@@ -1,4 +1,4 @@
-# {heading(Cloud ClickHouse)[id=clickhouse_metrics]}
+# {heading(Managed ClickHouse)[id=clickhouse_metrics]}
 
 {include(/kz/_includes/_translated_by_ai_kz.md)}
 
@@ -6,7 +6,7 @@
 {include(/kz/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-Cloud ClickHouse қызметінде метрикалар Prometheus пішімінде жиналады. Әр метрика үшін дашбордта көрсетуге болатын панель автоматты түрде жасалады.
+Managed ClickHouse қызметінде метрикалар Prometheus пішімінде жиналады. Әр метрика үшін дашбордта көрсетуге болатын панель автоматты түрде жасалады.
 
 ## {heading(ClickHouse түйіндерінің метрикалары)[id=clickhouse_metrics_instance]}
 

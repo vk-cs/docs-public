@@ -1,7 +1,7 @@
 {
-  "title": "Загрузка данных из Kafka в Cloud ClickHouse",
+  "title": "Загрузка данных из Kafka в Managed ClickHouse",
   "shortDescription": "Как загрузить сообщения из топика Kafka в целевую таблицу",
-  "metaDescription": "Узнайте, как настроить загрузку данных из Kafka в Cloud ClickHouse с помощью таблицы с движком Kafka и материализованного представления в VK Data Platform",
+  "metaDescription": "Узнайте, как настроить загрузку данных из Kafka в Managed ClickHouse с помощью таблицы с движком Kafka и материализованного представления в VK Data Platform",
   "sectionTitle": "Загрузка данных из Kafka",
   "weight": 1,
   "uuid": "67ca0fda-5711-4aae-b01c-c65bf42848a7",

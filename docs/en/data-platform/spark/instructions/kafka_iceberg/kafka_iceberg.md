@@ -1,4 +1,4 @@
-# {heading(Creating a pipeline for streaming event processing from Cloud Kafka to Cloud Iceberg Metastore)[id=kafka_iceberg]}
+# {heading(Creating a pipeline for streaming event processing from Managed Kafka to Managed Iceberg Metastore)[id=kafka_iceberg]}
 
 {ifdef(public)}
 {include(/en/_includes/_dp-unavailable.md)}
@@ -6,10 +6,10 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-The Cloud Spark, Cloud Kafka, and Cloud Iceberg Metastore services allow you to create a streaming event processing pipeline that can:
+The Managed Spark, Managed Kafka, and Managed Iceberg Metastore services allow you to create a streaming event processing pipeline that can:
 1. Read events in real time.
 1. Transform data into JSON format.
-1. Save the results to Cloud Iceberg Metastore, ensuring fault tolerance and offset control via checkpoints in S3.
+1. Save the results to Managed Iceberg Metastore, ensuring fault tolerance and offset control via checkpoints in S3.
 
 The pipeline delivers up-to-date data for analytics with minimal latency — minutes instead of hours. This speeds up business response and allows analysts to quickly build dashboards and perform monitoring based on fresh events.
 
@@ -24,7 +24,7 @@ The scripts from this instruction work with Python version 3.8 and higher.
 
 ## {heading(Before you start)[id=kafka_iceberg_preparation]}
 
-1. Make sure you have deployed instances of the services: {linkto(../create#spark_create)[text=Cloud Spark]}, {linkto(../../../kafka/instructions/create#kafka_create)[text=Cloud Kafka]} and {linkto(../../../iceberg-metastore/instructions/create#iceberg_create)[text=Cloud Iceberg Metastore]}.
+1. Make sure you have deployed instances of the services: {linkto(../create#spark_create)[text=Managed Spark]}, {linkto(../../../kafka/instructions/create#kafka_create)[text=Managed Kafka]} and {linkto(../../../iceberg-metastore/instructions/create#iceberg_create)[text=Managed Iceberg Metastore]}.
 1. Install the Spark client to connect to Spark. Use one of the two methods:
     
    - If installation via pip is available, run:
@@ -86,10 +86,10 @@ The scripts from this instruction work with Python version 3.8 and higher.
        └── README.md
    ```
 
-## {heading(Creating messages in Cloud Kafka)[id=kafka_iceberg_messages_script]}
+## {heading(Creating messages in Managed Kafka)[id=kafka_iceberg_messages_script]}
 
 What the script does:
-1. Establishes a connection to Cloud Kafka using the data from the environment variables.
+1. Establishes a connection to Managed Kafka using the data from the environment variables.
 1. Checks whether the topic exists and creates it if it does not.
 1. Creates a KafkaProducer that will send messages to Kafka.
 1. Defines the message template.
@@ -195,9 +195,9 @@ What the script does:
 
    - the environment variables in which the job will run;
    - the parameters for configuring the job;
-   - the JAR files for connecting to Cloud Kafka and Cloud Iceberg Metastore.
+   - the JAR files for connecting to Managed Kafka and Managed Iceberg Metastore.
      
-1. Runs the job in Cloud Spark.
+1. Runs the job in Managed Spark.
 
 To add the script, create a `main.py` file in the root of the main directory and copy the script into it:
 
@@ -292,17 +292,17 @@ if __name__ == "__main__":
     start_kafka_job(log, output_path)
 ```
 
-## {heading(Spark jobs for reading a data stream from Kafka and writing it to Iceberg Metastore and S3)[id=kafka_iceberg_spark_jobs_s3]}
+## {heading(Spark jobs for reading a data stream from Kafka and writing it to Managed Iceberg Metastore and S3)[id=kafka_iceberg_spark_jobs_s3]}
 
 What the scripts do:
 1. Receive a data stream from a Kafka topic.
 1. Count the number of messages within the specified time interval.
 1. Transform the data into JSON format.
-1. Write the data to Iceberg Metastore and/or S3.
+1. Write the data to Managed Iceberg Metastore and/or S3.
 
 To add the scripts, in the `/jobs` directory:
-1. Create files with the `.py` extension. Example: `kafka_iceberg.py` for writing to Iceberg Metastore and `kafka_job.py` for writing to S3.
-1. Copy and paste the script for writing to Iceberg Metastore into the corresponding file (`kafka_iceberg.py` in the example):
+1. Create files with the `.py` extension. Example: `kafka_iceberg.py` for writing to Managed Iceberg Metastore and `kafka_job.py` for writing to S3.
+1. Copy and paste the script for writing to Managed Iceberg Metastore into the corresponding file (`kafka_iceberg.py` in the example):
 
    ```Python
    import os
@@ -472,7 +472,7 @@ Besides JSON, Spark can transform the data into the following formats:
 
 ## {heading(Collecting Spark job logs)[id=kafka_iceberg_logs]}
 
-The script outputs the logs of all active Cloud Spark jobs to the console. Spark job logs are collected via the Spark client without the need to connect to the cluster.
+The script outputs the logs of all active Managed Spark jobs to the console. Spark job logs are collected via the Spark client without the need to connect to the cluster.
 
 To collect logs, in the root of the main directory:
 
@@ -523,4 +523,4 @@ To collect logs, in the root of the main directory:
 To delete jobs after retrieving their logs, add the `-d` flag when running the script.
 {/note}
 
-Modify the script to suit your needs. For example, configure log collection for jobs that are currently running or that ran previously in Cloud Spark.
+Modify the script to suit your needs. For example, configure log collection for jobs that are currently running or that ran previously in Managed Spark.

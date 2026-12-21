@@ -1,0 +1,163 @@
+<mxfile host="Electron" agent="docs">
+  <diagram name="Политики очистки лога" id="kafka-storage-cleanup-policies">
+    <mxGraphModel dx="707" dy="426" grid="1" gridSize="10" guides="1" tooltips="1" connect="0" arrows="1" fold="1" page="1" pageScale="1" pageWidth="780" pageHeight="552" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="background" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="532" width="760" x="10" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="card1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;fillColor=#E4E8FF;verticalAlign=top;spacing=0;spacingTop=12;spacingLeft=6;spacingRight=6;fontStyle=1;fontColor=#252629;fontSize=12;arcSize=12;absoluteArcSize=1;" value="delete" vertex="1">
+          <mxGeometry height="508" width="226" x="20" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=10;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=top;spacing=0;spacingTop=4;spacingLeft=8;spacingRight=8;fontColor=#252629;fontSize=12;" value="Сегмент 1" vertex="1">
+          <mxGeometry height="86" width="200" x="33" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="d1r1" parent="d1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=8;absoluteArcSize=1;fillColor=#E4E8FF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k2 → v1" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="d1r2" parent="d1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=8;absoluteArcSize=1;fillColor=#E4E8FF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k1 → v1" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=10;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=top;spacing=0;spacingTop=4;spacingLeft=8;spacingRight=8;fontColor=#252629;fontSize=12;" value="Сегмент 2" vertex="1">
+          <mxGeometry height="86" width="200" x="33" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="d2r1" parent="d2" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=8;absoluteArcSize=1;fillColor=#E4E8FF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k1 → v3" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="d2r2" parent="d2" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=8;absoluteArcSize=1;fillColor=#E4E8FF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k1 → v2" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=#7876FF;strokeWidth=2;arcSize=10;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=top;spacing=0;spacingTop=4;spacingLeft=8;spacingRight=8;fontColor=#252629;fontSize=12;" value="Активный сегмент" vertex="1">
+          <mxGeometry height="56" width="200" x="33" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="d3r1" parent="d3" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=8;absoluteArcSize=1;fillColor=#E4E8FF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k1 → v4" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" edge="1" parent="1" source="d3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endSize=6;strokeColor=#252629;strokeWidth=2;startSize=6;sourcePerimeterSpacing=4;fixedPointSpacing=1;targetPerimeterSpacing=4;" target="d4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="133" y="297.61" as="sourcePoint" />
+            <mxPoint x="133" y="346" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a1t" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontFamily=VK Sans Display;fontSize=11;fontColor=#252629;textOpacity=70;labelBackgroundColor=none;spacing=0;" value="&lt;span&gt;&lt;font style=&quot;font-size: 12px;&quot;&gt;очистка&lt;/font&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="18" width="60" x="140" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="d4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=10;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=top;spacing=0;spacingTop=4;spacingLeft=8;spacingRight=8;fontColor=#252629;fontSize=12;" value="Сегмент 2" vertex="1">
+          <mxGeometry height="86" width="200" x="33" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="d4r1" parent="d4" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=8;absoluteArcSize=1;fillColor=#E4E8FF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k1 → v3" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="d4r2" parent="d4" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=8;absoluteArcSize=1;fillColor=#E4E8FF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k1 → v2" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="d5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=#7876FF;strokeWidth=2;arcSize=10;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=top;spacing=0;spacingTop=4;spacingLeft=8;spacingRight=8;fontColor=#252629;fontSize=12;" value="Активный сегмент" vertex="1">
+          <mxGeometry height="56" width="200" x="33" y="444" as="geometry" />
+        </mxCell>
+        <mxCell id="d5r1" parent="d5" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=8;absoluteArcSize=1;fillColor=#E4E8FF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k1 → v4" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="card2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;fillColor=#E4E8FF;verticalAlign=top;spacing=0;spacingTop=12;spacingLeft=6;spacingRight=6;fontStyle=1;fontColor=#252629;fontSize=12;arcSize=12;absoluteArcSize=1;" value="compact" vertex="1">
+          <mxGeometry height="508" width="226" x="276" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=10;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=top;spacing=0;spacingTop=4;spacingLeft=8;spacingRight=8;fontColor=#252629;fontSize=12;" value="Сегмент 1" vertex="1">
+          <mxGeometry height="86" width="200" x="289" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c1r1" parent="c1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=8;absoluteArcSize=1;fillColor=#E4E8FF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k2 → v1" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c1r2" parent="c1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=8;absoluteArcSize=1;fillColor=#E4E8FF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k1 → v1" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=10;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=top;spacing=0;spacingTop=4;spacingLeft=8;spacingRight=8;fontColor=#252629;fontSize=12;" value="Сегмент 2" vertex="1">
+          <mxGeometry height="86" width="200" x="289" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="c2r1" parent="c2" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=8;absoluteArcSize=1;fillColor=#E4E8FF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k1 → v3" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c2r2" parent="c2" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=8;absoluteArcSize=1;fillColor=#E4E8FF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k1 → v2" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=#7876FF;strokeWidth=2;arcSize=10;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=top;spacing=0;spacingTop=4;spacingLeft=8;spacingRight=8;fontColor=#252629;fontSize=12;" value="Активный сегмент" vertex="1">
+          <mxGeometry height="56" width="200" x="289" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="c3r1" parent="c3" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=8;absoluteArcSize=1;fillColor=#E4E8FF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k1 → v4" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" edge="1" parent="1" source="c3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endSize=6;strokeColor=#252629;strokeWidth=2;sourcePerimeterSpacing=4;fixedPointSpacing=1;targetPerimeterSpacing=4;" target="c4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="389" y="322" as="sourcePoint" />
+            <mxPoint x="389" y="346" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a2t" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontFamily=VK Sans Display;fontSize=11;fontColor=#252629;textOpacity=70;labelBackgroundColor=none;spacing=0;" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;компакция&lt;/font&gt;" vertex="1">
+          <mxGeometry height="18" width="80" x="396" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=10;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=top;spacing=0;spacingTop=4;spacingLeft=8;spacingRight=8;fontColor=#252629;fontSize=12;" value="Закрытый сегмент" vertex="1">
+          <mxGeometry height="86" width="200" x="289" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="c4r1" parent="c4" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=8;absoluteArcSize=1;fillColor=#E4E8FF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k1 → v3" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c4r2" parent="c4" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=8;absoluteArcSize=1;fillColor=#E4E8FF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k2 → v1" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=#7876FF;strokeWidth=2;arcSize=10;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=top;spacing=0;spacingTop=4;spacingLeft=8;spacingRight=8;fontColor=#252629;fontSize=12;" value="Активный сегмент" vertex="1">
+          <mxGeometry height="56" width="200" x="289" y="444" as="geometry" />
+        </mxCell>
+        <mxCell id="c6r1" parent="c6" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=8;absoluteArcSize=1;fillColor=#E4E8FF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k1 → v4" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="card3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;fillColor=#E4E8FF;verticalAlign=top;spacing=0;spacingTop=12;spacingLeft=6;spacingRight=6;fontStyle=1;fontColor=#252629;fontSize=12;arcSize=12;absoluteArcSize=1;" value="delete,compact" vertex="1">
+          <mxGeometry height="508" width="226" x="532" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=10;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=top;spacing=0;spacingTop=4;spacingLeft=8;spacingRight=8;fontColor=#252629;fontSize=12;" value="Сегмент 1" vertex="1">
+          <mxGeometry height="86" width="200" x="545" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="b1r1" parent="b1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=8;absoluteArcSize=1;fillColor=#E4E8FF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k2 → v1" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="b1r2" parent="b1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=8;absoluteArcSize=1;fillColor=#E4E8FF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k1 → v1" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=10;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=top;spacing=0;spacingTop=4;spacingLeft=8;spacingRight=8;fontColor=#252629;fontSize=12;" value="Сегмент 2" vertex="1">
+          <mxGeometry height="86" width="200" x="545" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="b2r1" parent="b2" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=8;absoluteArcSize=1;fillColor=#E4E8FF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k1 → v3" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="b2r2" parent="b2" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=8;absoluteArcSize=1;fillColor=#E4E8FF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k1 → v2" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=#7876FF;strokeWidth=2;arcSize=10;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=top;spacing=0;spacingTop=4;spacingLeft=8;spacingRight=8;fontColor=#252629;fontSize=12;" value="Активный сегмент" vertex="1">
+          <mxGeometry height="56" width="200" x="545" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="b3r1" parent="b3" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=8;absoluteArcSize=1;fillColor=#E4E8FF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k1 → v4" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" edge="1" parent="1" source="b3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endSize=6;strokeColor=#252629;strokeWidth=2;sourcePerimeterSpacing=4;fixedPointSpacing=1;targetPerimeterSpacing=4;" target="b4">
+          <mxGeometry relative="1" x="0.3357" as="geometry">
+            <mxPoint x="645" y="322" as="sourcePoint" />
+            <mxPoint x="645" y="346" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a3t" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontFamily=VK Sans Display;fontSize=10;fontColor=#252629;textOpacity=70;labelBackgroundColor=none;spacing=0;" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;очистка&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 12px;&quot;&gt;и компакция&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="80" x="652" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=10;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=top;spacing=0;spacingTop=4;spacingLeft=8;spacingRight=8;fontColor=#252629;fontSize=12;" value="Сегмент 2" vertex="1">
+          <mxGeometry height="86" width="200" x="545" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="b4r1" parent="b4" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=8;absoluteArcSize=1;fillColor=#E4E8FF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k1 → v3" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="41" as="geometry" />
+        </mxCell>
+        <mxCell id="b5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=#7876FF;strokeWidth=2;arcSize=10;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=top;spacing=0;spacingTop=4;spacingLeft=8;spacingRight=8;fontColor=#252629;fontSize=12;" value="Активный сегмент" vertex="1">
+          <mxGeometry height="56" width="200" x="545" y="444" as="geometry" />
+        </mxCell>
+        <mxCell id="b5r1" parent="b5" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=8;absoluteArcSize=1;fillColor=#E4E8FF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="k1 → v4" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="26" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -25,8 +25,8 @@ postgres://<ЛОГИН>:<ПАРОЛЬ>@212.243.93.51:8001/<ИМЯ_БД>
 ```
 
 Here:
-- `<ЛОГИН>` — the administrator login for accessing Cloud Iceberg Metastore.
-- `<ПАРОЛЬ>` — the administrator password for accessing Cloud Iceberg Metastore.
+- `<ЛОГИН>` — the administrator login for accessing Managed Iceberg Metastore.
+- `<ПАРОЛЬ>` — the administrator password for accessing Managed Iceberg Metastore.
 - `<ИМЯ_БД>` — the name of the PostgresSQL database.
 
 {/tab}
@@ -125,7 +125,7 @@ Only for Standalone and Standalone as part of {var(cloud)}.
 
 1. Go to the **Credentials** tab.
 1. Click **Add account**.
-1. In the window that opens, set a login for accessing Cloud Iceberg Metastore.
+1. In the window that opens, set a login for accessing Managed Iceberg Metastore.
 
    {include(../../../_includes/_iceberg.md)[tags=login]}
 
@@ -288,7 +288,7 @@ Only for Standalone and Standalone as part of {var(cloud)}.
 
 1. Click the **Create** button.
 
-   A new Cloud Iceberg Metastore service instance will be created.
+   A new Managed Iceberg Metastore service instance will be created.
 
 {/tab}
 

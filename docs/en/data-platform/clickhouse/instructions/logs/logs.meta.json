@@ -2,7 +2,7 @@
   "title": "Logging",
   "sectionTitle": "Logging",
   "shortDescription": "How to view service instance logs",
-  "metaDescription": "View and filter Cloud ClickHouse instance logs in VK Data Platform: select event levels and time periods, view log entry details, and refresh logs.",
+  "metaDescription": "View and filter Managed ClickHouse instance logs in VK Data Platform: select event levels and time periods, view log entry details, and refresh logs.",
   "weight": 4,
   "uuid": "ba789cf6-797f-474a-9883-2343d35ad322",
   "build": {

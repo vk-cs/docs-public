@@ -1,8 +1,8 @@
 {
-  "title": "Cloud Kafka",
+  "title": "Managed Kafka",
   "shortDescription": "",
-  "metaDescription": "VK Data Platform ішіндегі Cloud Kafka сервисінің әрбір өрістетілген данасы үшін брокердің, Kafka координаторының, JVM және Kubernetes подының қандай метрикалары жиналатынын біліңіз",
-  "sectionTitle": "Cloud Kafka",
+  "metaDescription": "VK Data Platform ішіндегі Managed Kafka сервисінің әрбір өрістетілген данасы үшін брокердің, Kafka координаторының, JVM және Kubernetes подының қандай метрикалары жиналатынын біліңіз",
+  "sectionTitle": "Managed Kafka",
   "weight": 1,
   "build": {
     "for": [

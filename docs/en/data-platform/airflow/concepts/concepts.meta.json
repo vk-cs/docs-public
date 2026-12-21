@@ -1,7 +1,7 @@
 {
   "title": "Concepts",
-  "shortDescription": "How the Airflow service in VK Data Platform is structured: functional features and internal architecture",
-  "metaDescription": "How the Airflow service in VK Data Platform is structured: functional features and internal architecture",
+  "shortDescription": "How the Managed Airflow service in VK Data Platform is structured: functional features and internal architecture",
+  "metaDescription": "How the Managed Airflow service in VK Data Platform is structured: functional features and internal architecture",
   "sectionTitle": "Concepts",
   "icon": "",
   "weight": 2,

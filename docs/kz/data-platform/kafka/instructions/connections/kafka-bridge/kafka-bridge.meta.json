@@ -1,7 +1,7 @@
 {
   "title": "Kafka Bridge",
   "shortDescription": "Компонентті қосу, топиктерге қол жеткізуді баптау және REST API-ді тексеру",
-  "metaDescription": "{var(data-p)} ішіндегі Cloud Kafka-ға Kafka Bridge REST API арқылы қосылу: компонентті қосу, топиктерге қол жеткізуді баптау және API-ді тексеру",
+  "metaDescription": "{var(data-p)} ішіндегі Managed Kafka-ға Kafka Bridge REST API арқылы қосылу: компонентті қосу, топиктерге қол жеткізуді баптау және API-ді тексеру",
   "sectionTitle": "Kafka Bridge",
   "build": {
     "for": [

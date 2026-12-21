@@ -1,8 +1,8 @@
 {
-  "title": "Working with Cloud Spark clusters",
+  "title": "Working with Managed Spark clusters",
   "shortDescription": "",
-  "metaDescription": "List of Cloud ML Platform library methods for working with Cloud Spark clusters.",
-  "sectionTitle": "Working with Cloud Spark clusters",
+  "metaDescription": "List of Cloud ML Platform library methods for working with Managed Spark clusters.",
+  "sectionTitle": "Working with Managed Spark clusters",
   "icon": "",
   "weight": 2,
   "uuid": "16cb7483-b244-4bb2-ae5f-cc834ff44ce1",

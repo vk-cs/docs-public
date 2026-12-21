@@ -1,7 +1,7 @@
 {
   "title": "Version Support Policy",
   "shortDescription": "Information about current versions, support terms and update recommendations",
-  "metaDescription": "Learn about the Cloud Trino version support policy in VK Cloud: current and deprecated versions, release schedule, support terms, and update recommendations. Use the latest versions for stable operation, high security, and maximum performance of your service.",
+  "metaDescription": "Learn about the Managed Trino version support policy in VK Cloud: current and deprecated versions, release schedule, support terms, and update recommendations. Use the latest versions for stable operation, high security, and maximum performance of your service.",
   "sectionTitle": "Version Support Policy",
   "icon": "",
   "weight": 3,

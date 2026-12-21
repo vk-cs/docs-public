@@ -2,7 +2,7 @@
 
 {include(/en/_includes/_translated_by_ai.md)}
 
-Kafka Bridge is a Cloud Kafka component that provides a REST API for sending messages to topics and reading messages from topics over HTTP.
+Kafka Bridge is a Managed Kafka component that provides a REST API for sending messages to topics and reading messages from topics over HTTP.
 
 ## {heading(Prepare to connect)[id=kafka_connect-bridge-preparation]}
 

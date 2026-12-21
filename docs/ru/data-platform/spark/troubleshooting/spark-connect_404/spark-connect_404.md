@@ -6,7 +6,7 @@
 
 ## {heading(Проблема)[id=spark_connect_404_problem]}
 
-При подключении к Spark Connect по SSH-тунелю, который проксирует запросы с `localhost` клиента до кластера Spark, возникает ошибка:
+При подключении к Spark Connect по SSH-тунелю, который проксирует запросы с `localhost` клиента до кластера Managed Spark, возникает ошибка:
 
 ```console
 404 unimplemented

@@ -1,7 +1,7 @@
 {
   "title": "Концепции",
-  "shortDescription": "Основные понятия и характеристики сервиса Cloud ClickHouse",
-  "metaDescription": "Ознакомьтесь с основными понятиями и характеристиками сервиса Cloud ClickHouse в VK Data Platform: архитектура и модели доступа",
+  "shortDescription": "Основные понятия и характеристики сервиса Managed ClickHouse",
+  "metaDescription": "Ознакомьтесь с основными понятиями и характеристиками сервиса Managed ClickHouse в VK Data Platform: архитектура и модели доступа",
   "sectionTitle": "Концепции",
   "weight": 1,
   "uuid": "b79f363e-14c6-4e8a-9975-bc7fade78a90",

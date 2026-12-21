@@ -1,7 +1,7 @@
 {
   "title": "Spark нұсқасы",
-  "shortDescription": "Cloud Spark-тегі Apache Spark-тың ағымдағы нұсқасы және мүмкіндіктері",
-  "metaDescription": "VK Data Platform Cloud Spark-тегі Apache Spark-тың ағымдағы нұсқасы және қолжетімді мүмкіндіктер: Spark Connect, Iceberg, S3, Sparkjobs",
+  "shortDescription": "Managed Spark-тегі Apache Spark-тың ағымдағы нұсқасы және мүмкіндіктері",
+  "metaDescription": "VK Data Platform Managed Spark-тегі Apache Spark-тың ағымдағы нұсқасы және қолжетімді мүмкіндіктер: Spark Connect, Iceberg, S3, Sparkjobs",
   "sectionTitle": "Spark нұсқасы",
   "weight": 1,
   "build": {

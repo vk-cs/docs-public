@@ -1,8 +1,8 @@
 {
-  "title": "ClickHouse в архитектуре Data Lakehouse",
-  "shortDescription": "Назначение и функции компонента ClickHouse в архитектуре Data Lakehouse на платформе VK Cloud",
-  "metaDescription": "Назначение и функции компонента ClickHouse в архитектуре Data Lakehouse",
-  "sectionTitle": "ClickHouse",
+  "title": "Managed ClickHouse в архитектуре Data Lakehouse",
+  "shortDescription": "Назначение и функции компонента Managed ClickHouse в архитектуре Data Lakehouse на платформе VK Cloud",
+  "metaDescription": "Назначение и функции компонента Managed ClickHouse в архитектуре Data Lakehouse",
+  "sectionTitle": "Managed ClickHouse",
   "icon": "",
   "weight": 6,
   "uuid": "1d706c14-fdb4-4289-b9df-1dd5f6146cfb",

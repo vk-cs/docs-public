@@ -4,7 +4,7 @@
 
 Name in the Self-Service Portal: `View list of instances Kafka`.
 
-Allows viewing the list of instances of the Cloud Kafka.
+Allows viewing the list of instances of the Managed Kafka.
 
 {/includetag}
 
@@ -14,7 +14,7 @@ Allows viewing the list of instances of the Cloud Kafka.
 
 Name in the Self-Service Portal: `View instance properties Kafka`.
 
-Allows viewing instance properties of the Cloud Kafka.
+Allows viewing instance properties of the Managed Kafka.
 
 {/includetag}
 
@@ -24,7 +24,7 @@ Allows viewing instance properties of the Cloud Kafka.
 
 Name in the Self-Service Portal: `Create instance Kafka`.
 
-Allows creating instances of the Cloud Kafka.
+Allows creating instances of the Managed Kafka.
 
 {/includetag}
 
@@ -34,7 +34,7 @@ Allows creating instances of the Cloud Kafka.
 
 Name in the Self-Service Portal: `Delete instance Kafka`.
 
-Allows deleting instances of the Cloud Kafka.
+Allows deleting instances of the Managed Kafka.
 
 {/includetag}
 
@@ -44,7 +44,7 @@ Allows deleting instances of the Cloud Kafka.
 
 Name in the Self-Service Portal: `Reboot instance Kafka`.
 
-Allows rebooting instances of the Cloud Kafka.
+Allows rebooting instances of the Managed Kafka.
 
 {/includetag}
 
@@ -54,7 +54,7 @@ Allows rebooting instances of the Cloud Kafka.
 
 Name in the Self-Service Portal: `Manage scaling Kafka`.
 
-Allows scaling the instance of Cloud Kafka vertically or horizontally. Any change in the number of CPU/RAM is allowed.
+Allows scaling the instance of Managed Kafka vertically or horizontally. Any change in the number of CPU/RAM is allowed.
 
 {/includetag}
 
@@ -64,7 +64,7 @@ Allows scaling the instance of Cloud Kafka vertically or horizontally. Any chang
 
 Name in the Self-Service Portal: `Increase disk Kafka`.
 
-Allows increasing the disk volume in the instance of the Cloud Kafka service.
+Allows increasing the disk volume in the instance of the Managed Kafka service.
 
 {/includetag}
 
@@ -74,7 +74,7 @@ Allows increasing the disk volume in the instance of the Cloud Kafka service.
 
 Name in the Self-Service Portal: `Manage maintenance settings Kafka`.
 
-Allows changing the cluster maintenance settings of Cloud Kafka: backup time, operation schedule, etc.
+Allows changing the cluster maintenance settings of Managed Kafka: backup time, operation schedule, etc.
 
 {/includetag}
 
@@ -84,7 +84,7 @@ Allows changing the cluster maintenance settings of Cloud Kafka: backup time, op
 
 Name in the Self-Service Portal: `Update version Kafka`.
 
-Allows updating the product version Apache Kafka in the instance of the Cloud Kafka service.
+Allows updating the Apache Kafka product version in the Managed Kafka service instance.
 
 {/includetag}
 
@@ -94,7 +94,7 @@ Allows updating the product version Apache Kafka in the instance of the Cloud Ka
 
 Name in the Self-Service Portal: `View instance events Kafka`.
 
-Allows viewing events in the instance of the Cloud Kafka service.
+Allows viewing events in the instance of the Managed Kafka service.
 
 {/includetag}
 
@@ -104,7 +104,7 @@ Allows viewing events in the instance of the Cloud Kafka service.
 
 Name in the Self-Service Portal: `Manage CruiseControl settings Kafka`.
 
-Allows changing CruiseControl settings for managing high-load clusters in the Cloud Kafka.
+Allows changing CruiseControl settings for managing high-load clusters in the Managed Kafka.
 
 {/includetag}
 
@@ -114,7 +114,7 @@ Allows changing CruiseControl settings for managing high-load clusters in the Cl
 
 Name in the Self-Service Portal: `List mirror connections Kafka`.
 
-Allows getting the list of mirror connections Kafka.
+Allows getting the list of mirror connections Managed Kafka.
 
 {/includetag}
 
@@ -124,7 +124,7 @@ Allows getting the list of mirror connections Kafka.
 
 Name in the Self-Service Portal: `Create new mirror connection Kafka`.
 
-Allows creating a new mirror connection Kafka.
+Allows creating a new mirror connection Managed Kafka.
 
 {/includetag}
 
@@ -134,7 +134,7 @@ Allows creating a new mirror connection Kafka.
 
 Name in the Self-Service Portal: `Delete mirror connection Kafka`.
 
-Allows deleting a mirror connection Kafka.
+Allows deleting a mirror connection Managed Kafka.
 
 {/includetag}
 
@@ -144,7 +144,7 @@ Allows deleting a mirror connection Kafka.
 
 Name in the Self-Service Portal: `View settings Kafka`.
 
-Allows viewing the product settings Kafka.
+Allows viewing the product settings Managed Kafka.
 
 {/includetag}
 
@@ -154,7 +154,7 @@ Allows viewing the product settings Kafka.
 
 Name in the Self-Service Portal: `Manage settings Kafka`.
 
-Allows editing and resetting the settings Kafka.
+Allows editing and resetting the settings Managed Kafka.
 
 {/includetag}
 
@@ -164,7 +164,7 @@ Allows editing and resetting the settings Kafka.
 
 Name in the Self-Service Portal: `View change history Kafka`.
 
-Allows viewing the settings change history Kafka.
+Allows viewing the settings change history Managed Kafka.
 
 {/includetag}
 
@@ -174,7 +174,7 @@ Allows viewing the settings change history Kafka.
 
 Name in the Self-Service Portal: `View monitoring metrics Kafka`.
 
-Allows viewing monitoring metrics Kafka.
+Allows viewing monitoring metrics Managed Kafka.
 
 {/includetag}
 
@@ -184,7 +184,7 @@ Allows viewing monitoring metrics Kafka.
 
 Name in the Self-Service Portal: `View instance logs Kafka`.
 
-Allows viewing instance event logs of the Cloud Kafka.
+Allows viewing instance event logs of the Managed Kafka.
 
 {/includetag}
 
@@ -194,7 +194,7 @@ Allows viewing instance event logs of the Cloud Kafka.
 
 Name in the Self-Service Portal: `View list of users Kafka`.
 
-Allows viewing the list of users of the Cloud Kafka.
+Allows viewing the list of users of the Managed Kafka.
 
 {/includetag}
 
@@ -204,7 +204,7 @@ Allows viewing the list of users of the Cloud Kafka.
 
 Name in the Self-Service Portal: `Add user Kafka`.
 
-Allows adding users to the Cloud Kafka.
+Allows adding users to the Managed Kafka.
 
 {/includetag}
 
@@ -214,7 +214,7 @@ Allows adding users to the Cloud Kafka.
 
 Name in the Self-Service Portal: `Delete user Kafka`.
 
-Allows deleting users from the Cloud Kafka.
+Allows deleting users from the Managed Kafka.
 
 {/includetag}
 
@@ -224,7 +224,7 @@ Allows deleting users from the Cloud Kafka.
 
 Name in the Self-Service Portal: `Edit user Kafka`.
 
-Allows changing user data of the Cloud Kafka.
+Allows changing user data of the Managed Kafka.
 
 {/includetag}
 
@@ -234,7 +234,7 @@ Allows changing user data of the Cloud Kafka.
 
 Name in the Self-Service Portal: `Update instance information Kafka`.
 
-Allows updating instance information of the Kafka.
+Allows updating instance information of the Managed Kafka.
 
 {/includetag}
 
@@ -244,7 +244,7 @@ Allows updating instance information of the Kafka.
 
 Name in the Self-Service Portal: `View list of instances ClickHouse`.
 
-Allows viewing the list of instances Cloud ClickHouse.
+Allows viewing the list of instances Managed ClickHouse.
 
 {/includetag}
 
@@ -254,7 +254,7 @@ Allows viewing the list of instances Cloud ClickHouse.
 
 Name in the Self-Service Portal: `View instance properties ClickHouse`.
 
-Allows viewing instance properties Cloud ClickHouse.
+Allows viewing instance properties Managed ClickHouse.
 
 {/includetag}
 
@@ -264,7 +264,7 @@ Allows viewing instance properties Cloud ClickHouse.
 
 Name in the Self-Service Portal: `Create instance ClickHouse`.
 
-Allows creating instances Cloud ClickHouse.
+Allows creating instances Managed ClickHouse.
 
 {/includetag}
 
@@ -274,7 +274,7 @@ Allows creating instances Cloud ClickHouse.
 
 Name in the Self-Service Portal: `Delete instance ClickHouse`.
 
-Allows deleting instances Cloud ClickHouse.
+Allows deleting instances Managed ClickHouse.
 
 {/includetag}
 
@@ -284,7 +284,7 @@ Allows deleting instances Cloud ClickHouse.
 
 Name in the Self-Service Portal: `Reboot instance ClickHouse`.
 
-Allows rebooting instances Cloud ClickHouse.
+Allows rebooting instances Managed ClickHouse.
 
 {/includetag}
 
@@ -294,7 +294,7 @@ Allows rebooting instances Cloud ClickHouse.
 
 Name in the Self-Service Portal: `Manage scaling ClickHouse`.
 
-Allows scaling the instance Cloud ClickHouse vertically or horizontally. Allows any change in the number of CPU/RAM.
+Allows scaling the instance Managed ClickHouse vertically or horizontally. Allows any change in the number of CPU/RAM.
 
 {/includetag}
 
@@ -304,7 +304,7 @@ Allows scaling the instance Cloud ClickHouse vertically or horizontally. Allows 
 
 Name in the Self-Service Portal: `Increase disk ClickHouse`.
 
-Allows increasing the disk size in the instance Cloud ClickHouse.
+Allows increasing the disk size in the instance Managed ClickHouse.
 
 {/includetag}
 
@@ -314,7 +314,7 @@ Allows increasing the disk size in the instance Cloud ClickHouse.
 
 Name in the Self-Service Portal: `Manage maintenance settings ClickHouse`.
 
-Allows changing the instance maintenance settings of Cloud ClickHouse: backup time, operation schedule, etc.
+Allows changing the instance maintenance settings of Managed ClickHouse: backup time, operation schedule, etc.
 
 {/includetag}
 
@@ -324,7 +324,7 @@ Allows changing the instance maintenance settings of Cloud ClickHouse: backup ti
 
 Name in the Self-Service Portal: `Update version ClickHouse`.
 
-Allows updating the DBMS version ClickHouse in the instance.
+Allows updating the DBMS version Managed ClickHouse in the instance.
 
 {/includetag}
 
@@ -334,7 +334,7 @@ Allows updating the DBMS version ClickHouse in the instance.
 
 Name in the Self-Service Portal: `View instance events ClickHouse`.
 
-Allows viewing instance events Cloud ClickHouse.
+Allows viewing instance events Managed ClickHouse.
 
 {/includetag}
 
@@ -344,7 +344,7 @@ Allows viewing instance events Cloud ClickHouse.
 
 Name in the Self-Service Portal: `Execute SQL queries to DB ClickHouse`.
 
-Allows executing SQL queries to the DB ClickHouse. The database username and password are used for the connection.
+Allows executing SQL queries to the DB Managed ClickHouse. The database username and password are used for the connection.
 
 {/includetag}
 
@@ -354,7 +354,7 @@ Allows executing SQL queries to the DB ClickHouse. The database username and pas
 
 Name in the Self-Service Portal: `Get list of running queries to DB ClickHouse`.
 
-Allows getting the list of running queries to the DB ClickHouse.
+Allows getting the list of running queries to the DB Managed ClickHouse.
 
 {/includetag}
 
@@ -364,7 +364,7 @@ Allows getting the list of running queries to the DB ClickHouse.
 
 Name in the Self-Service Portal: `Cancel query to DB ClickHouse`.
 
-Allows canceling a query to the DB ClickHouse.
+Allows canceling a query to the DB Managed ClickHouse.
 
 {/includetag}
 
@@ -374,7 +374,7 @@ Allows canceling a query to the DB ClickHouse.
 
 Name in the Self-Service Portal: `View settings ClickHouse`.
 
-Allows viewing the DBMS settings ClickHouse.
+Allows viewing the DBMS settings Managed ClickHouse.
 
 {/includetag}
 
@@ -384,7 +384,7 @@ Allows viewing the DBMS settings ClickHouse.
 
 Name in the Self-Service Portal: `Manage settings ClickHouse`.
 
-Allows changing the DBMS settings ClickHouse.
+Allows changing the DBMS settings Managed ClickHouse.
 
 {/includetag}
 
@@ -394,7 +394,7 @@ Allows changing the DBMS settings ClickHouse.
 
 Name in the Self-Service Portal: `View change history ClickHouse`.
 
-Allows viewing the DBMS settings change history ClickHouse.
+Allows viewing the DBMS settings change history Managed ClickHouse.
 
 {/includetag}
 
@@ -404,7 +404,7 @@ Allows viewing the DBMS settings change history ClickHouse.
 
 Name in the Self-Service Portal: `View list of users ClickHouse`.
 
-Allows viewing the list of users Cloud ClickHouse.
+Allows viewing the list of users Managed ClickHouse.
 
 {/includetag}
 
@@ -414,7 +414,7 @@ Allows viewing the list of users Cloud ClickHouse.
 
 Name in the Self-Service Portal: `Add user ClickHouse`.
 
-Allows adding users Cloud ClickHouse.
+Allows adding users Managed ClickHouse.
 
 {/includetag}
 
@@ -424,7 +424,7 @@ Allows adding users Cloud ClickHouse.
 
 Name in the Self-Service Portal: `Delete user ClickHouse`.
 
-Allows deleting users Cloud ClickHouse.
+Allows deleting users Managed ClickHouse.
 
 {/includetag}
 
@@ -434,7 +434,7 @@ Allows deleting users Cloud ClickHouse.
 
 Name in the Self-Service Portal: `Edit user ClickHouse`.
 
-Allows changing user data Cloud ClickHouse.
+Allows changing user data Managed ClickHouse.
 
 {/includetag}
 
@@ -444,7 +444,7 @@ Allows changing user data Cloud ClickHouse.
 
 Name in the Self-Service Portal: `View list of databases ClickHouse`.
 
-Allows viewing the list of databases ClickHouse.
+Allows viewing the list of databases Managed ClickHouse.
 
 {/includetag}
 
@@ -454,7 +454,7 @@ Allows viewing the list of databases ClickHouse.
 
 Name in the Self-Service Portal: `Create new database ClickHouse`.
 
-Allows creating a new database ClickHouse.
+Allows creating a new database Managed ClickHouse.
 
 {/includetag}
 
@@ -464,7 +464,7 @@ Allows creating a new database ClickHouse.
 
 Name in the Self-Service Portal: `Delete database ClickHouse`.
 
-Allows deleting databases ClickHouse.
+Allows deleting databases Managed ClickHouse.
 
 {/includetag}
 
@@ -474,7 +474,7 @@ Allows deleting databases ClickHouse.
 
 Name in the Self-Service Portal: `View list of extensions ClickHouse`.
 
-Allows viewing the list of DBMS extensions ClickHouse.
+Allows viewing the list of DBMS extensions Managed ClickHouse.
 
 {/includetag}
 
@@ -484,7 +484,7 @@ Allows viewing the list of DBMS extensions ClickHouse.
 
 Name in the Self-Service Portal: `Install extension ClickHouse`.
 
-Allows installing DBMS extensions ClickHouse.
+Allows installing DBMS extensions Managed ClickHouse.
 
 {/includetag}
 
@@ -494,7 +494,7 @@ Allows installing DBMS extensions ClickHouse.
 
 Name in the Self-Service Portal: `Uninstall extension ClickHouse`.
 
-Allows uninstalling DBMS extensions ClickHouse.
+Allows uninstalling DBMS extensions Managed ClickHouse.
 
 {/includetag}
 
@@ -504,7 +504,7 @@ Allows uninstalling DBMS extensions ClickHouse.
 
 Name in the Self-Service Portal: `View list of backups ClickHouse`.
 
-Allows viewing the list of backups Cloud ClickHouse.
+Allows viewing the list of backups Managed ClickHouse.
 
 {/includetag}
 
@@ -514,7 +514,7 @@ Allows viewing the list of backups Cloud ClickHouse.
 
 Name in the Self-Service Portal: `Start backup ClickHouse`.
 
-Allows starting backup Cloud ClickHouse manually.
+Allows starting backup Managed ClickHouse manually.
 
 {/includetag}
 
@@ -524,7 +524,7 @@ Allows starting backup Cloud ClickHouse manually.
 
 Name in the Self-Service Portal: `Download backup ClickHouse`.
 
-Allows downloading a backup Cloud ClickHouse.
+Allows downloading a backup Managed ClickHouse.
 
 {/includetag}
 
@@ -534,7 +534,7 @@ Allows downloading a backup Cloud ClickHouse.
 
 Name in the Self-Service Portal: `Restore from backup ClickHouse to a new cluster`.
 
-Allows restoring the DB ClickHouse from a backup to a new cluster.
+Allows restoring the DB Managed ClickHouse from a backup to a new cluster.
 
 {/includetag}
 
@@ -544,7 +544,7 @@ Allows restoring the DB ClickHouse from a backup to a new cluster.
 
 Name in the Self-Service Portal: `View monitoring metrics ClickHouse`.
 
-Allows viewing monitoring metrics Cloud ClickHouse.
+Allows viewing monitoring metrics Managed ClickHouse.
 
 {/includetag}
 
@@ -554,7 +554,7 @@ Allows viewing monitoring metrics Cloud ClickHouse.
 
 Name in the Self-Service Portal: `View instance logs ClickHouse`.
 
-Allows viewing instance event logs Cloud ClickHouse.
+Allows viewing instance event logs Managed ClickHouse.
 
 {/includetag}
 
@@ -564,7 +564,7 @@ Allows viewing instance event logs Cloud ClickHouse.
 
 Name in the Self-Service Portal: `Update instance information ClickHouse`.
 
-Allows updating instance information of the ClickHouse.
+Allows updating instance information of the Managed ClickHouse.
 
 {/includetag}
 
@@ -574,7 +574,7 @@ Allows updating instance information of the ClickHouse.
 
 Name in the Self-Service Portal: `Change internal IP addresses ClickHouse`.
 
-Allows changing internal IP addresses of the service instance ClickHouse.
+Allows changing internal IP addresses of the service instance Managed ClickHouse.
 
 {/includetag}
 
@@ -584,7 +584,7 @@ Allows changing internal IP addresses of the service instance ClickHouse.
 
 Name in the Self-Service Portal: `View user history ClickHouse`.
 
-Allows viewing the user change history of the ClickHouse.
+Allows viewing the user change history of the Managed ClickHouse.
 
 {/includetag}
 
@@ -594,7 +594,7 @@ Allows viewing the user change history of the ClickHouse.
 
 Name in the Self-Service Portal: `View extension history ClickHouse`.
 
-Allows viewing the extension change history of the ClickHouse.
+Allows viewing the extension change history of the Managed ClickHouse.
 
 {/includetag}
 
@@ -604,7 +604,7 @@ Allows viewing the extension change history of the ClickHouse.
 
 Name in the Self-Service Portal: `View backup history ClickHouse`.
 
-Allows viewing the backup change history of the ClickHouse.
+Allows viewing the backup change history of the Managed ClickHouse.
 
 {/includetag}
 
@@ -614,7 +614,7 @@ Allows viewing the backup change history of the ClickHouse.
 
 Name in the Self-Service Portal: `View connection history ClickHouse`.
 
-Allows viewing the connection change history of the ClickHouse.
+Allows viewing the connection change history of the Managed ClickHouse.
 
 {/includetag}
 
@@ -624,7 +624,7 @@ Allows viewing the connection change history of the ClickHouse.
 
 Name in the Self-Service Portal: `View instance history ClickHouse`.
 
-Allows viewing the instance change history of the ClickHouse.
+Allows viewing the instance change history of the Managed ClickHouse.
 
 {/includetag}
 
@@ -634,7 +634,7 @@ Allows viewing the instance change history of the ClickHouse.
 
 Name in the Self-Service Portal: `View list of connections ClickHouse`.
 
-Allows viewing the list of service connections of the ClickHouse.
+Allows viewing the list of service connections of the Managed ClickHouse.
 
 {/includetag}
 
@@ -644,7 +644,7 @@ Allows viewing the list of service connections of the ClickHouse.
 
 Name in the Self-Service Portal: `Install connection ClickHouse`.
 
-Allows installing service connections of the ClickHouse.
+Allows installing service connections of the Managed ClickHouse.
 
 {/includetag}
 
@@ -654,7 +654,7 @@ Allows installing service connections of the ClickHouse.
 
 Name in the Self-Service Portal: `Uninstall connection ClickHouse`.
 
-Allows uninstalling service connections of the ClickHouse.
+Allows uninstalling service connections of the Managed ClickHouse.
 
 {/includetag}
 
@@ -664,7 +664,7 @@ Allows uninstalling service connections of the ClickHouse.
 
 Name in the Self-Service Portal: `Update connection ClickHouse`.
 
-Allows updating service connections of the ClickHouse.
+Allows updating service connections of the Managed ClickHouse.
 
 {/includetag}
 
@@ -674,7 +674,7 @@ Allows updating service connections of the ClickHouse.
 
 Name in the Self-Service Portal: `View list of instances Redis`.
 
-Allows viewing the list of instances Redis.
+Allows viewing the list of instances Managed Redis.
 
 {/includetag}
 
@@ -684,7 +684,7 @@ Allows viewing the list of instances Redis.
 
 Name in the Self-Service Portal: `View instance properties Redis`.
 
-Allows viewing instance properties Redis.
+Allows viewing instance properties Managed Redis.
 
 {/includetag}
 
@@ -694,7 +694,7 @@ Allows viewing instance properties Redis.
 
 Name in the Self-Service Portal: `Create instance Redis`.
 
-Allows creating instances Redis.
+Allows creating instances Managed Redis.
 
 {/includetag}
 
@@ -704,7 +704,7 @@ Allows creating instances Redis.
 
 Name in the Self-Service Portal: `Delete instance Redis`.
 
-Allows deleting instances Redis.
+Allows deleting instances Managed Redis.
 
 {/includetag}
 
@@ -714,7 +714,7 @@ Allows deleting instances Redis.
 
 Name in the Self-Service Portal: `Reboot instance Redis`.
 
-Allows rebooting instances Redis.
+Allows rebooting instances Managed Redis.
 
 {/includetag}
 
@@ -724,7 +724,7 @@ Allows rebooting instances Redis.
 
 Name in the Self-Service Portal: `Manage scaling Redis`.
 
-Allows scaling instances of Redis vertically or horizontally. Allows any change in the number of CPU/RAM.
+Allows scaling instances of Managed Redis vertically or horizontally. Allows any change in the number of CPU/RAM.
 
 {/includetag}
 
@@ -734,7 +734,7 @@ Allows scaling instances of Redis vertically or horizontally. Allows any change 
 
 Name in the Self-Service Portal: `Increase disk Redis`.
 
-Allows increasing the disk size of the instance Redis.
+Allows increasing the disk size of the instance Managed Redis.
 
 {/includetag}
 
@@ -744,7 +744,7 @@ Allows increasing the disk size of the instance Redis.
 
 Name in the Self-Service Portal: `Manage maintenance settings Redis`.
 
-Allows changing the instance maintenance settings of Redis: backup time, operation schedule, etc.
+Allows changing the instance maintenance settings of Managed Redis: backup time, operation schedule, etc.
 
 {/includetag}
 
@@ -754,7 +754,7 @@ Allows changing the instance maintenance settings of Redis: backup time, operati
 
 Name in the Self-Service Portal: `Update version Redis`.
 
-Allows updating the DBMS version Redis in the instance.
+Allows updating the Managed Redis DBMS version in the instance.
 
 {/includetag}
 
@@ -764,7 +764,7 @@ Allows updating the DBMS version Redis in the instance.
 
 Name in the Self-Service Portal: `View instance events Redis`.
 
-Allows viewing instance events Redis.
+Allows viewing instance events Managed Redis.
 
 {/includetag}
 
@@ -774,7 +774,7 @@ Allows viewing instance events Redis.
 
 Name in the Self-Service Portal: `View settings Redis`.
 
-Allows viewing the DBMS settings Redis.
+Allows viewing the Managed Redis DBMS settings.
 
 {/includetag}
 
@@ -784,7 +784,7 @@ Allows viewing the DBMS settings Redis.
 
 Name in the Self-Service Portal: `Manage settings Redis`.
 
-Allows changing the DBMS settings Redis.
+Allows changing the Managed Redis DBMS settings.
 
 {/includetag}
 
@@ -794,7 +794,7 @@ Allows changing the DBMS settings Redis.
 
 Name in the Self-Service Portal: `View change history Redis`.
 
-Allows viewing the DBMS settings change history Redis.
+Allows viewing the Managed Redis DBMS settings change history.
 
 {/includetag}
 
@@ -804,7 +804,7 @@ Allows viewing the DBMS settings change history Redis.
 
 Name in the Self-Service Portal: `View list of users Redis`.
 
-Allows viewing the list of users Redis.
+Allows viewing the list of users Managed Redis.
 
 {/includetag}
 
@@ -814,7 +814,7 @@ Allows viewing the list of users Redis.
 
 Name in the Self-Service Portal: `Add user Redis`.
 
-Allows adding users Redis.
+Allows adding users Managed Redis.
 
 {/includetag}
 
@@ -824,7 +824,7 @@ Allows adding users Redis.
 
 Name in the Self-Service Portal: `Delete user Redis`.
 
-Allows deleting users Redis.
+Allows deleting users Managed Redis.
 
 {/includetag}
 
@@ -834,7 +834,7 @@ Allows deleting users Redis.
 
 Name in the Self-Service Portal: `Edit user Redis`.
 
-Allows changing user data Redis.
+Allows changing user data Managed Redis.
 
 {/includetag}
 
@@ -844,7 +844,7 @@ Allows changing user data Redis.
 
 Name in the Self-Service Portal: `View monitoring metrics Redis`.
 
-Allows viewing monitoring metrics Redis.
+Allows viewing monitoring metrics Managed Redis.
 
 {/includetag}
 
@@ -854,7 +854,7 @@ Allows viewing monitoring metrics Redis.
 
 Name in the Self-Service Portal: `View instance logs Redis`.
 
-Allows viewing instance event logs Redis.
+Allows viewing instance event logs Managed Redis.
 
 {/includetag}
 
@@ -864,7 +864,7 @@ Allows viewing instance event logs Redis.
 
 Name in the Self-Service Portal: `Update instance information Redis`.
 
-Allows updating instance information of the Redis.
+Allows updating instance information of the Managed Redis.
 
 {/includetag}
 
@@ -874,7 +874,7 @@ Allows updating instance information of the Redis.
 
 Name in the Self-Service Portal: `Change internal IP addresses Redis`.
 
-Allows changing internal IP addresses of the service instance Redis.
+Allows changing internal IP addresses of the service instance Managed Redis.
 
 {/includetag}
 
@@ -884,7 +884,7 @@ Allows changing internal IP addresses of the service instance Redis.
 
 Name in the Self-Service Portal: `View user history Redis`.
 
-Allows viewing the user change history of the Redis.
+Allows viewing the user change history of the Managed Redis.
 
 {/includetag}
 
@@ -894,7 +894,7 @@ Allows viewing the user change history of the Redis.
 
 Name in the Self-Service Portal: `View backup history Redis`.
 
-Allows viewing the backup change history of the Redis.
+Allows viewing the backup change history of the Managed Redis.
 
 {/includetag}
 
@@ -904,7 +904,7 @@ Allows viewing the backup change history of the Redis.
 
 Name in the Self-Service Portal: `View instance history Redis`.
 
-Allows viewing the instance change history of the Redis.
+Allows viewing the instance change history of the Managed Redis.
 
 {/includetag}
 
@@ -1294,7 +1294,7 @@ Allows viewing the instance change history of the Jatoba.
 
 Name in the Self-Service Portal: `View list of instances Trino`.
 
-Allows viewing the list of instances Cloud Trino.
+Allows viewing the list of instances Managed Trino.
 
 {/includetag}
 
@@ -1304,7 +1304,7 @@ Allows viewing the list of instances Cloud Trino.
 
 Name in the Self-Service Portal: `View instance properties Trino`.
 
-Allows viewing instance properties Cloud Trino.
+Allows viewing instance properties Managed Trino.
 
 {/includetag}
 
@@ -1314,7 +1314,7 @@ Allows viewing instance properties Cloud Trino.
 
 Name in the Self-Service Portal: `Create instance Trino`.
 
-Allows creating instances Cloud Trino.
+Allows creating instances Managed Trino.
 
 {/includetag}
 
@@ -1324,7 +1324,7 @@ Allows creating instances Cloud Trino.
 
 Name in the Self-Service Portal: `Delete instance Trino`.
 
-Allows deleting instances Cloud Trino.
+Allows deleting instances Managed Trino.
 
 {/includetag}
 
@@ -1334,7 +1334,7 @@ Allows deleting instances Cloud Trino.
 
 Name in the Self-Service Portal: `Reboot instance Trino`.
 
-Allows rebooting instances Cloud Trino.
+Allows rebooting instances Managed Trino.
 
 {/includetag}
 
@@ -1344,7 +1344,7 @@ Allows rebooting instances Cloud Trino.
 
 Name in the Self-Service Portal: `Manage scaling Trino`.
 
-Allows managing vertical or horizontal scaling of the instance Cloud Trino. Any change in the number of CPU/RAM is allowed.
+Allows managing vertical or horizontal scaling of the instance Managed Trino. Any change in the number of CPU/RAM is allowed.
 
 {/includetag}
 
@@ -1354,7 +1354,7 @@ Allows managing vertical or horizontal scaling of the instance Cloud Trino. Any 
 
 Name in the Self-Service Portal: `Increase disk Trino`.
 
-Allows increasing the disk volume of the instance Cloud Trino.
+Allows increasing the disk volume of the instance Managed Trino.
 
 {/includetag}
 
@@ -1364,7 +1364,7 @@ Allows increasing the disk volume of the instance Cloud Trino.
 
 Name in the Self-Service Portal: `Manage maintenance settings Trino`.
 
-Allows changing the instance maintenance settings of Cloud Trino: backup time, operation schedule, etc.
+Allows changing the instance maintenance settings of Managed Trino: backup time, operation schedule, etc.
 
 {/includetag}
 
@@ -1374,7 +1374,7 @@ Allows changing the instance maintenance settings of Cloud Trino: backup time, o
 
 Name in the Self-Service Portal: `Update version Trino`.
 
-Allows updating the product version Trino in the instance Cloud Trino.
+Allows updating the product version Managed Trino in the instance Managed Trino.
 
 {/includetag}
 
@@ -1384,7 +1384,7 @@ Allows updating the product version Trino in the instance Cloud Trino.
 
 Name in the Self-Service Portal: `View instance events Trino`.
 
-Allows viewing instance events Cloud Trino.
+Allows viewing instance events Managed Trino.
 
 {/includetag}
 
@@ -1394,7 +1394,7 @@ Allows viewing instance events Cloud Trino.
 
 Name in the Self-Service Portal: `Execute SQL queries to DB Trino`.
 
-Allows executing SQL queries to the DB Trino. The database username and password are used for the connection.
+Allows executing SQL queries to the DB Managed Trino. The database username and password are used for the connection.
 
 {/includetag}
 
@@ -1404,7 +1404,7 @@ Allows executing SQL queries to the DB Trino. The database username and password
 
 Name in the Self-Service Portal: `Access service UI Trino`.
 
-Allows getting access to the graphical interface Cloud Trino.
+Allows getting access to the graphical interface Managed Trino.
 
 {/includetag}
 
@@ -1414,7 +1414,7 @@ Allows getting access to the graphical interface Cloud Trino.
 
 Name in the Self-Service Portal: `View settings Trino`.
 
-Allows viewing the product settings Trino.
+Allows viewing the product settings Managed Trino.
 
 {/includetag}
 
@@ -1424,7 +1424,7 @@ Allows viewing the product settings Trino.
 
 Name in the Self-Service Portal: `Manage settings Trino`.
 
-Allows changing the product settings Trino.
+Allows changing the product settings Managed Trino.
 
 {/includetag}
 
@@ -1434,7 +1434,7 @@ Allows changing the product settings Trino.
 
 Name in the Self-Service Portal: `View change history Trino`.
 
-Allows viewing the product settings change history Trino.
+Allows viewing the product settings change history Managed Trino.
 
 {/includetag}
 
@@ -1444,7 +1444,7 @@ Allows viewing the product settings change history Trino.
 
 Name in the Self-Service Portal: `View list of users Trino`.
 
-Allows viewing the list of users Cloud Trino.
+Allows viewing the list of users Managed Trino.
 
 {/includetag}
 
@@ -1454,7 +1454,7 @@ Allows viewing the list of users Cloud Trino.
 
 Name in the Self-Service Portal: `Add user Trino`.
 
-Allows adding users Cloud Trino.
+Allows adding users Managed Trino.
 
 {/includetag}
 
@@ -1464,7 +1464,7 @@ Allows adding users Cloud Trino.
 
 Name in the Self-Service Portal: `Delete user Trino`.
 
-Allows deleting users Cloud Trino.
+Allows deleting users Managed Trino.
 
 {/includetag}
 
@@ -1474,7 +1474,7 @@ Allows deleting users Cloud Trino.
 
 Name in the Self-Service Portal: `Edit user Trino`.
 
-Allows changing user data Cloud Trino.
+Allows changing user data Managed Trino.
 
 {/includetag}
 
@@ -1484,7 +1484,7 @@ Allows changing user data Cloud Trino.
 
 Name in the Self-Service Portal: `View list of extensions Trino`.
 
-Allows viewing the list of product extensions Trino.
+Allows viewing the list of product extensions Managed Trino.
 
 {/includetag}
 
@@ -1494,7 +1494,7 @@ Allows viewing the list of product extensions Trino.
 
 Name in the Self-Service Portal: `Install extension Trino`.
 
-Allows installing product extensions Trino.
+Allows installing product extensions Managed Trino.
 
 {/includetag}
 
@@ -1504,7 +1504,7 @@ Allows installing product extensions Trino.
 
 Name in the Self-Service Portal: `Uninstall extension Trino`.
 
-Allows uninstalling product extensions Trino.
+Allows uninstalling product extensions Managed Trino.
 
 {/includetag}
 
@@ -1514,7 +1514,7 @@ Allows uninstalling product extensions Trino.
 
 Name in the Self-Service Portal: `View monitoring metrics Trino`.
 
-Allows viewing monitoring metrics Cloud Trino.
+Allows viewing monitoring metrics Managed Trino.
 
 {/includetag}
 
@@ -1524,7 +1524,7 @@ Allows viewing monitoring metrics Cloud Trino.
 
 Name in the Self-Service Portal: `View instance logs Trino`.
 
-Allows viewing event logs Cloud Trino.
+Allows viewing event logs Managed Trino.
 
 {/includetag}
 
@@ -1534,7 +1534,7 @@ Allows viewing event logs Cloud Trino.
 
 Name in the Self-Service Portal: `Update instance information Trino`.
 
-Allows updating instance information of the Trino.
+Allows updating instance information of the Managed Trino.
 
 {/includetag}
 
@@ -1544,7 +1544,7 @@ Allows updating instance information of the Trino.
 
 Name in the Self-Service Portal: `Change internal IP addresses Trino`.
 
-Allows changing internal IP addresses of the service instance Trino.
+Allows changing internal IP addresses of the service instance Managed Trino.
 
 {/includetag}
 
@@ -1554,7 +1554,7 @@ Allows changing internal IP addresses of the service instance Trino.
 
 Name in the Self-Service Portal: `View user history Trino`.
 
-Allows viewing the user change history of the Trino.
+Allows viewing the user change history of the Managed Trino.
 
 {/includetag}
 
@@ -1564,7 +1564,7 @@ Allows viewing the user change history of the Trino.
 
 Name in the Self-Service Portal: `View extension history Trino`.
 
-Allows viewing the extension change history of the Trino.
+Allows viewing the extension change history of the Managed Trino.
 
 {/includetag}
 
@@ -1574,7 +1574,7 @@ Allows viewing the extension change history of the Trino.
 
 Name in the Self-Service Portal: `View backup history Trino`.
 
-Allows viewing the backup change history of the Trino.
+Allows viewing the backup change history of the Managed Trino.
 
 {/includetag}
 
@@ -1584,7 +1584,7 @@ Allows viewing the backup change history of the Trino.
 
 Name in the Self-Service Portal: `View connection history Trino`.
 
-Allows viewing the connection change history of the Trino.
+Allows viewing the connection change history of the Managed Trino.
 
 {/includetag}
 
@@ -1594,7 +1594,7 @@ Allows viewing the connection change history of the Trino.
 
 Name in the Self-Service Portal: `View instance history Trino`.
 
-Allows viewing the instance change history of the Trino.
+Allows viewing the instance change history of the Managed Trino.
 
 {/includetag}
 
@@ -1604,7 +1604,7 @@ Allows viewing the instance change history of the Trino.
 
 Name in the Self-Service Portal: `Update access rights Trino`.
 
-Allows updating access rights in the Trino.
+Allows updating access rights in the Managed Trino.
 
 {/includetag}
 
@@ -1614,7 +1614,7 @@ Allows updating access rights in the Trino.
 
 Name in the Self-Service Portal: `View access rights Trino`.
 
-Allows viewing access rights in the Trino.
+Allows viewing access rights in the Managed Trino.
 
 {/includetag}
 
@@ -1624,7 +1624,7 @@ Allows viewing access rights in the Trino.
 
 Name in the Self-Service Portal: `View access rights history Trino`.
 
-Allows viewing the access rights change history in the Trino.
+Allows viewing the access rights change history in the Managed Trino.
 
 {/includetag}
 
@@ -1634,7 +1634,7 @@ Allows viewing the access rights change history in the Trino.
 
 Name in the Self-Service Portal: `View list of connections Trino`.
 
-Allows viewing the list of service connections of the Trino.
+Allows viewing the list of service connections of the Managed Trino.
 
 {/includetag}
 
@@ -1644,7 +1644,7 @@ Allows viewing the list of service connections of the Trino.
 
 Name in the Self-Service Portal: `Install connection Trino`.
 
-Allows installing service connections of the Trino.
+Allows installing service connections of the Managed Trino.
 
 {/includetag}
 
@@ -1654,7 +1654,7 @@ Allows installing service connections of the Trino.
 
 Name in the Self-Service Portal: `Create access rights Trino`.
 
-Allows creating access rights in the Trino.
+Allows creating access rights in the Managed Trino.
 
 {/includetag}
 
@@ -1664,7 +1664,7 @@ Allows creating access rights in the Trino.
 
 Name in the Self-Service Portal: `Uninstall connection Trino`.
 
-Allows uninstalling service connections of the Trino.
+Allows uninstalling service connections of the Managed Trino.
 
 {/includetag}
 
@@ -1674,7 +1674,7 @@ Allows uninstalling service connections of the Trino.
 
 Name in the Self-Service Portal: `Update connection Trino`.
 
-Allows updating service connections of the Trino.
+Allows updating service connections of the Managed Trino.
 
 {/includetag}
 
@@ -2244,7 +2244,7 @@ Allows updating service connections of the Airflow Atom.
 
 Name in the Self-Service Portal: `View list of instances Iceberg Metastore`.
 
-Allows viewing the list of instances of the Iceberg Metastore.
+Allows viewing the list of instances of the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2254,7 +2254,7 @@ Allows viewing the list of instances of the Iceberg Metastore.
 
 Name in the Self-Service Portal: `View instance properties Iceberg Metastore`.
 
-Allows viewing instance properties of the Iceberg Metastore.
+Allows viewing instance properties of the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2264,7 +2264,7 @@ Allows viewing instance properties of the Iceberg Metastore.
 
 Name in the Self-Service Portal: `Create instance Iceberg Metastore`.
 
-Allows creating instances of the Iceberg Metastore.
+Allows creating instances of the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2274,7 +2274,7 @@ Allows creating instances of the Iceberg Metastore.
 
 Name in the Self-Service Portal: `Delete instance Iceberg Metastore`.
 
-Allows deleting instances of the Iceberg Metastore.
+Allows deleting instances of the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2284,7 +2284,7 @@ Allows deleting instances of the Iceberg Metastore.
 
 Name in the Self-Service Portal: `Reboot instance Iceberg Metastore`.
 
-Allows rebooting instances of the Iceberg Metastore.
+Allows rebooting instances of the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2294,7 +2294,7 @@ Allows rebooting instances of the Iceberg Metastore.
 
 Name in the Self-Service Portal: `Manage scaling Iceberg Metastore`.
 
-Allows scaling the instance of Iceberg Metastore vertically or horizontally.
+Allows scaling the instance of Managed Iceberg Metastore vertically or horizontally.
 
 {/includetag}
 
@@ -2304,7 +2304,7 @@ Allows scaling the instance of Iceberg Metastore vertically or horizontally.
 
 Name in the Self-Service Portal: `Increase disk Iceberg Metastore`.
 
-Allows increasing the disk size in the instance of the Iceberg Metastore.
+Allows increasing the disk size in the instance of the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2314,7 +2314,7 @@ Allows increasing the disk size in the instance of the Iceberg Metastore.
 
 Name in the Self-Service Portal: `Manage maintenance settings Iceberg Metastore`.
 
-Allows changing the instance maintenance settings of the Iceberg Metastore: backup time, operation schedule, etc.
+Allows changing the instance maintenance settings of the Managed Iceberg Metastore: backup time, operation schedule, etc.
 
 {/includetag}
 
@@ -2324,7 +2324,7 @@ Allows changing the instance maintenance settings of the Iceberg Metastore: back
 
 Name in the Self-Service Portal: `Update version Iceberg Metastore`.
 
-Allows updating the product version in the instance of the Iceberg Metastore.
+Allows updating the product version in the instance of the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2334,7 +2334,7 @@ Allows updating the product version in the instance of the Iceberg Metastore.
 
 Name in the Self-Service Portal: `View instance events Iceberg Metastore`.
 
-Allows viewing instance events of the Iceberg Metastore.
+Allows viewing instance events of the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2344,7 +2344,7 @@ Allows viewing instance events of the Iceberg Metastore.
 
 Name in the Self-Service Portal: `Execute SQL queries in Iceberg Metastore`.
 
-Allows executing SQL queries to the DB of the Iceberg Metastore.
+Allows executing SQL queries to the DB of the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2354,7 +2354,7 @@ Allows executing SQL queries to the DB of the Iceberg Metastore.
 
 Name in the Self-Service Portal: `Get list of running queries to DB Iceberg Metastore`.
 
-Allows getting the list of running queries to the DB of the Iceberg Metastore.
+Allows getting the list of running queries to the DB of the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2364,7 +2364,7 @@ Allows getting the list of running queries to the DB of the Iceberg Metastore.
 
 Name in the Self-Service Portal: `Cancel query to DB Iceberg Metastore`.
 
-Allows canceling a query to the DB of the Iceberg Metastore.
+Allows canceling a query to the DB of the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2374,7 +2374,7 @@ Allows canceling a query to the DB of the Iceberg Metastore.
 
 Name in the Self-Service Portal: `View settings Iceberg Metastore`.
 
-Allows viewing the service settings Iceberg Metastore.
+Allows viewing the service settings Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2384,7 +2384,7 @@ Allows viewing the service settings Iceberg Metastore.
 
 Name in the Self-Service Portal: `Manage settings Iceberg Metastore`.
 
-Allows changing the service settings Iceberg Metastore.
+Allows changing the service settings Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2394,7 +2394,7 @@ Allows changing the service settings Iceberg Metastore.
 
 Name in the Self-Service Portal: `View change history Iceberg Metastore`.
 
-Allows viewing the service settings change history Iceberg Metastore.
+Allows viewing the service settings change history Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2404,7 +2404,7 @@ Allows viewing the service settings change history Iceberg Metastore.
 
 Name in the Self-Service Portal: `View list of users Iceberg Metastore`.
 
-Allows viewing the list of users of the Iceberg Metastore.
+Allows viewing the list of users of the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2414,7 +2414,7 @@ Allows viewing the list of users of the Iceberg Metastore.
 
 Name in the Self-Service Portal: `Add user Iceberg Metastore`.
 
-Allows adding users to the Iceberg Metastore.
+Allows adding users to the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2424,7 +2424,7 @@ Allows adding users to the Iceberg Metastore.
 
 Name in the Self-Service Portal: `Delete user Iceberg Metastore`.
 
-Allows deleting users from the Iceberg Metastore.
+Allows deleting users from the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2434,7 +2434,7 @@ Allows deleting users from the Iceberg Metastore.
 
 Name in the Self-Service Portal: `Edit user Iceberg Metastore`.
 
-Allows changing user data of the Iceberg Metastore.
+Allows changing user data of the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2444,7 +2444,7 @@ Allows changing user data of the Iceberg Metastore.
 
 Name in the Self-Service Portal: `View list of databases Iceberg Metastore`.
 
-Allows viewing the list of databases of the Iceberg Metastore.
+Allows viewing the list of databases of the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2454,7 +2454,7 @@ Allows viewing the list of databases of the Iceberg Metastore.
 
 Name in the Self-Service Portal: `Create database Iceberg Metastore`.
 
-Allows creating databases in the Iceberg Metastore.
+Allows creating databases in the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2464,7 +2464,7 @@ Allows creating databases in the Iceberg Metastore.
 
 Name in the Self-Service Portal: `Delete database Iceberg Metastore`.
 
-Allows deleting databases from the Iceberg Metastore.
+Allows deleting databases from the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2474,7 +2474,7 @@ Allows deleting databases from the Iceberg Metastore.
 
 Name in the Self-Service Portal: `View list of extensions Iceberg Metastore`.
 
-Allows viewing the list of service extensions Iceberg Metastore.
+Allows viewing the list of service extensions Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2484,7 +2484,7 @@ Allows viewing the list of service extensions Iceberg Metastore.
 
 Name in the Self-Service Portal: `Install extension Iceberg Metastore`.
 
-Allows installing service extensions Iceberg Metastore.
+Allows installing service extensions Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2494,7 +2494,7 @@ Allows installing service extensions Iceberg Metastore.
 
 Name in the Self-Service Portal: `Uninstall extension Iceberg Metastore`.
 
-Allows uninstalling service extensions Iceberg Metastore.
+Allows uninstalling service extensions Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2504,7 +2504,7 @@ Allows uninstalling service extensions Iceberg Metastore.
 
 Name in the Self-Service Portal: `View list of backups Iceberg Metastore`.
 
-Allows viewing the list of backups of the Iceberg Metastore.
+Allows viewing the list of backups of the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2514,7 +2514,7 @@ Allows viewing the list of backups of the Iceberg Metastore.
 
 Name in the Self-Service Portal: `Start backup Iceberg Metastore`.
 
-Allows starting backup of the Iceberg Metastore manually.
+Allows starting backup of the Managed Iceberg Metastore manually.
 
 {/includetag}
 
@@ -2524,7 +2524,7 @@ Allows starting backup of the Iceberg Metastore manually.
 
 Name in the Self-Service Portal: `Download backup Iceberg Metastore`.
 
-Allows downloading a backup of the Iceberg Metastore.
+Allows downloading a backup of the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2534,7 +2534,7 @@ Allows downloading a backup of the Iceberg Metastore.
 
 Name in the Self-Service Portal: `Restore from backup Iceberg Metastore`.
 
-Allows restoring service data Iceberg Metastore from a backup.
+Allows restoring service data Managed Iceberg Metastore from a backup.
 
 {/includetag}
 
@@ -2544,7 +2544,7 @@ Allows restoring service data Iceberg Metastore from a backup.
 
 Name in the Self-Service Portal: `View monitoring metrics Iceberg Metastore`.
 
-Allows viewing monitoring metrics of the Iceberg Metastore.
+Allows viewing monitoring metrics of the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2554,7 +2554,7 @@ Allows viewing monitoring metrics of the Iceberg Metastore.
 
 Name in the Self-Service Portal: `View instance logs Iceberg Metastore`.
 
-Allows viewing instance event logs of the Iceberg Metastore.
+Allows viewing instance event logs of the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2564,7 +2564,7 @@ Allows viewing instance event logs of the Iceberg Metastore.
 
 Name in the Self-Service Portal: `Update instance information Iceberg Metastore`.
 
-Allows updating instance information of the Iceberg Metastore.
+Allows updating instance information of the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2574,7 +2574,7 @@ Allows updating instance information of the Iceberg Metastore.
 
 Name in the Self-Service Portal: `Change internal IP addresses Iceberg Metastore`.
 
-Allows changing internal IP addresses of the service instance Iceberg Metastore.
+Allows changing internal IP addresses of the service instance Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2584,7 +2584,7 @@ Allows changing internal IP addresses of the service instance Iceberg Metastore.
 
 Name in the Self-Service Portal: `View user history Iceberg Metastore`.
 
-Allows viewing the user change history of the Iceberg Metastore.
+Allows viewing the user change history of the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2594,7 +2594,7 @@ Allows viewing the user change history of the Iceberg Metastore.
 
 Name in the Self-Service Portal: `View extension history Iceberg Metastore`.
 
-Allows viewing the extension change history of the Iceberg Metastore.
+Allows viewing the extension change history of the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2604,7 +2604,7 @@ Allows viewing the extension change history of the Iceberg Metastore.
 
 Name in the Self-Service Portal: `View backup history Iceberg Metastore`.
 
-Allows viewing the backup change history of the Iceberg Metastore.
+Allows viewing the backup change history of the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2614,7 +2614,7 @@ Allows viewing the backup change history of the Iceberg Metastore.
 
 Name in the Self-Service Portal: `View instance history Iceberg Metastore`.
 
-Allows viewing the instance change history of the Iceberg Metastore.
+Allows viewing the instance change history of the Managed Iceberg Metastore.
 
 {/includetag}
 
@@ -2864,7 +2864,7 @@ Allows updating service connections of the NiFi.
 
 Name in the Self-Service Portal: `View list of instances OpenSearch`.
 
-Allows viewing the list of instances OpenSearch.
+Allows viewing the list of instances Managed OpenSearch.
 
 {/includetag}
 
@@ -2874,7 +2874,7 @@ Allows viewing the list of instances OpenSearch.
 
 Name in the Self-Service Portal: `View instance properties OpenSearch`.
 
-Allows viewing instance properties OpenSearch.
+Allows viewing instance properties Managed OpenSearch.
 
 {/includetag}
 
@@ -2884,7 +2884,7 @@ Allows viewing instance properties OpenSearch.
 
 Name in the Self-Service Portal: `Create instance OpenSearch`.
 
-Allows creating instances OpenSearch.
+Allows creating instances Managed OpenSearch.
 
 {/includetag}
 
@@ -2894,7 +2894,7 @@ Allows creating instances OpenSearch.
 
 Name in the Self-Service Portal: `Delete instance OpenSearch`.
 
-Allows deleting instances OpenSearch.
+Allows deleting instances Managed OpenSearch.
 
 {/includetag}
 
@@ -2904,7 +2904,7 @@ Allows deleting instances OpenSearch.
 
 Name in the Self-Service Portal: `Reboot instance OpenSearch`.
 
-Allows rebooting instances OpenSearch.
+Allows rebooting instances Managed OpenSearch.
 
 {/includetag}
 
@@ -2914,7 +2914,7 @@ Allows rebooting instances OpenSearch.
 
 Name in the Self-Service Portal: `Manage scaling OpenSearch`.
 
-Allows managing vertical or horizontal scaling of the instance OpenSearch. Any change in the number of CPU/RAM is allowed.
+Allows managing vertical or horizontal scaling of the instance Managed OpenSearch. Any change in the number of CPU/RAM is allowed.
 
 {/includetag}
 
@@ -2924,7 +2924,7 @@ Allows managing vertical or horizontal scaling of the instance OpenSearch. Any c
 
 Name in the Self-Service Portal: `Increase disk OpenSearch`.
 
-Allows increasing the disk volume of the instance OpenSearch.
+Allows increasing the disk volume of the instance Managed OpenSearch.
 
 {/includetag}
 
@@ -2934,7 +2934,7 @@ Allows increasing the disk volume of the instance OpenSearch.
 
 Name in the Self-Service Portal: `Manage maintenance settings OpenSearch`.
 
-Allows changing the instance maintenance settings of OpenSearch: backup schedule, operation schedule, etc.
+Allows changing the instance maintenance settings of Managed OpenSearch: backup schedule, operation schedule, etc.
 
 {/includetag}
 
@@ -2944,7 +2944,7 @@ Allows changing the instance maintenance settings of OpenSearch: backup schedule
 
 Name in the Self-Service Portal: `Update version OpenSearch`.
 
-Allows updating the product version OpenSearch in the instance.
+Allows updating the product version Managed OpenSearch in the instance.
 
 {/includetag}
 
@@ -2954,7 +2954,7 @@ Allows updating the product version OpenSearch in the instance.
 
 Name in the Self-Service Portal: `View instance events OpenSearch`.
 
-Allows viewing instance events OpenSearch.
+Allows viewing instance events Managed OpenSearch.
 
 {/includetag}
 
@@ -2964,7 +2964,7 @@ Allows viewing instance events OpenSearch.
 
 Name in the Self-Service Portal: `View settings OpenSearch`.
 
-Allows viewing the settings OpenSearch.
+Allows viewing the settings Managed OpenSearch.
 
 {/includetag}
 
@@ -2974,7 +2974,7 @@ Allows viewing the settings OpenSearch.
 
 Name in the Self-Service Portal: `Manage settings OpenSearch`.
 
-Allows changing the settings OpenSearch.
+Allows changing the settings Managed OpenSearch.
 
 {/includetag}
 
@@ -2984,7 +2984,7 @@ Allows changing the settings OpenSearch.
 
 Name in the Self-Service Portal: `View change history OpenSearch`.
 
-Allows viewing the settings change history OpenSearch.
+Allows viewing the settings change history Managed OpenSearch.
 
 {/includetag}
 
@@ -2994,7 +2994,7 @@ Allows viewing the settings change history OpenSearch.
 
 Name in the Self-Service Portal: `View monitoring metrics OpenSearch`.
 
-Allows viewing monitoring metrics OpenSearch.
+Allows viewing monitoring metrics Managed OpenSearch.
 
 {/includetag}
 
@@ -3004,7 +3004,7 @@ Allows viewing monitoring metrics OpenSearch.
 
 Name in the Self-Service Portal: `View instance logs OpenSearch`.
 
-Allows viewing event logs OpenSearch.
+Allows viewing event logs Managed OpenSearch.
 
 {/includetag}
 
@@ -3014,7 +3014,7 @@ Allows viewing event logs OpenSearch.
 
 Name in the Self-Service Portal: `Update instance information OpenSearch`.
 
-Allows updating instance information of the OpenSearch.
+Allows updating instance information of the Managed OpenSearch.
 
 {/includetag}
 
@@ -3024,7 +3024,7 @@ Allows updating instance information of the OpenSearch.
 
 Name in the Self-Service Portal: `Change internal IP addresses OpenSearch`.
 
-Allows changing internal IP addresses of the service instance OpenSearch.
+Allows changing internal IP addresses of the service instance Managed OpenSearch.
 
 {/includetag}
 
@@ -3034,7 +3034,7 @@ Allows changing internal IP addresses of the service instance OpenSearch.
 
 Name in the Self-Service Portal: `View user history OpenSearch`.
 
-Allows viewing the user change history of the OpenSearch.
+Allows viewing the user change history of the Managed OpenSearch.
 
 {/includetag}
 
@@ -3044,7 +3044,7 @@ Allows viewing the user change history of the OpenSearch.
 
 Name in the Self-Service Portal: `View extension history OpenSearch`.
 
-Allows viewing the extension change history of the OpenSearch.
+Allows viewing the extension change history of the Managed OpenSearch.
 
 {/includetag}
 
@@ -3054,7 +3054,7 @@ Allows viewing the extension change history of the OpenSearch.
 
 Name in the Self-Service Portal: `View backup history OpenSearch`.
 
-Allows viewing the backup change history of the OpenSearch.
+Allows viewing the backup change history of the Managed OpenSearch.
 
 {/includetag}
 
@@ -3064,7 +3064,7 @@ Allows viewing the backup change history of the OpenSearch.
 
 Name in the Self-Service Portal: `View connection history OpenSearch`.
 
-Allows viewing the connection change history of the OpenSearch.
+Allows viewing the connection change history of the Managed OpenSearch.
 
 {/includetag}
 
@@ -3074,7 +3074,7 @@ Allows viewing the connection change history of the OpenSearch.
 
 Name in the Self-Service Portal: `View instance history OpenSearch`.
 
-Allows viewing the instance change history of the OpenSearch.
+Allows viewing the instance change history of the Managed OpenSearch.
 
 {/includetag}
 
@@ -3084,7 +3084,7 @@ Allows viewing the instance change history of the OpenSearch.
 
 Name in the Self-Service Portal: `View list of connections OpenSearch`.
 
-Allows viewing the list of service connections of the OpenSearch.
+Allows viewing the list of service connections of the Managed OpenSearch.
 
 {/includetag}
 
@@ -3094,7 +3094,7 @@ Allows viewing the list of service connections of the OpenSearch.
 
 Name in the Self-Service Portal: `Install connection OpenSearch`.
 
-Allows installing service connections of the OpenSearch.
+Allows installing service connections of the Managed OpenSearch.
 
 {/includetag}
 
@@ -3104,7 +3104,7 @@ Allows installing service connections of the OpenSearch.
 
 Name in the Self-Service Portal: `Uninstall connection OpenSearch`.
 
-Allows uninstalling service connections of the OpenSearch.
+Allows uninstalling service connections of the Managed OpenSearch.
 
 {/includetag}
 
@@ -3114,7 +3114,7 @@ Allows uninstalling service connections of the OpenSearch.
 
 Name in the Self-Service Portal: `Update connection OpenSearch`.
 
-Allows updating service connections of the OpenSearch.
+Allows updating service connections of the Managed OpenSearch.
 
 {/includetag}
 
@@ -3122,9 +3122,9 @@ Allows updating service connections of the OpenSearch.
 
 ### {heading(dp_cloudpostgres_instances_list)[id=dp_cloudpostgres_instances_list]}
 
-Name in the Self-Service Portal: `View list of instances Cloud PostgreSQL`.
+Name in the Self-Service Portal: `View list of instances Managed PostgreSQL`.
 
-Allows viewing the list of instances of the Cloud PostgreSQL.
+Allows viewing the list of instances of the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3132,9 +3132,9 @@ Allows viewing the list of instances of the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_instances_view)[id=dp_cloudpostgres_instances_view]}
 
-Name in the Self-Service Portal: `View instance properties Cloud PostgreSQL`.
+Name in the Self-Service Portal: `View instance properties Managed PostgreSQL`.
 
-Allows viewing instance properties of the Cloud PostgreSQL.
+Allows viewing instance properties of the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3142,9 +3142,9 @@ Allows viewing instance properties of the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_instances_create)[id=dp_cloudpostgres_instances_create]}
 
-Name in the Self-Service Portal: `Create instance Cloud PostgreSQL`.
+Name in the Self-Service Portal: `Create instance Managed PostgreSQL`.
 
-Allows creating instances of the Cloud PostgreSQL.
+Allows creating instances of the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3152,9 +3152,9 @@ Allows creating instances of the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_instances_delete)[id=dp_cloudpostgres_instances_delete]}
 
-Name in the Self-Service Portal: `Delete instance Cloud PostgreSQL`.
+Name in the Self-Service Portal: `Delete instance Managed PostgreSQL`.
 
-Allows deleting instances of the Cloud PostgreSQL.
+Allows deleting instances of the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3162,9 +3162,9 @@ Allows deleting instances of the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_instances_reboot)[id=dp_cloudpostgres_instances_reboot]}
 
-Name in the Self-Service Portal: `Reboot instance Cloud PostgreSQL`.
+Name in the Self-Service Portal: `Reboot instance Managed PostgreSQL`.
 
-Allows rebooting instances of the Cloud PostgreSQL.
+Allows rebooting instances of the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3172,9 +3172,9 @@ Allows rebooting instances of the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_instances_change)[id=dp_cloudpostgres_instances_change]}
 
-Name in the Self-Service Portal: `Manage scaling Cloud PostgreSQL`.
+Name in the Self-Service Portal: `Manage scaling Managed PostgreSQL`.
 
-Allows scaling the instance of Cloud PostgreSQL vertically or horizontally.
+Allows scaling the instance of Managed PostgreSQL vertically or horizontally.
 
 {/includetag}
 
@@ -3182,9 +3182,9 @@ Allows scaling the instance of Cloud PostgreSQL vertically or horizontally.
 
 ### {heading(dp_cloudpostgres_instances_scaledisk)[id=dp_cloudpostgres_instances_scaledisk]}
 
-Name in the Self-Service Portal: `Increase disk Cloud PostgreSQL`.
+Name in the Self-Service Portal: `Increase disk Managed PostgreSQL`.
 
-Allows increasing the disk size in the instance of the Cloud PostgreSQL.
+Allows increasing the disk size in the instance of the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3192,9 +3192,9 @@ Allows increasing the disk size in the instance of the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_instances_maintenance)[id=dp_cloudpostgres_instances_maintenance]}
 
-Name in the Self-Service Portal: `Manage maintenance settings Cloud PostgreSQL`.
+Name in the Self-Service Portal: `Manage maintenance settings Managed PostgreSQL`.
 
-Allows changing the instance maintenance settings of the Cloud PostgreSQL: backup time, operation schedule, etc.
+Allows changing the instance maintenance settings of the Managed PostgreSQL: backup time, operation schedule, etc.
 
 {/includetag}
 
@@ -3202,9 +3202,9 @@ Allows changing the instance maintenance settings of the Cloud PostgreSQL: backu
 
 ### {heading(dp_cloudpostgres_instances_versionupdate)[id=dp_cloudpostgres_instances_versionupdate]}
 
-Name in the Self-Service Portal: `Update version Cloud PostgreSQL`.
+Name in the Self-Service Portal: `Update version Managed PostgreSQL`.
 
-Allows updating the product version in the instance of the Cloud PostgreSQL.
+Allows updating the product version in the instance of the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3212,9 +3212,9 @@ Allows updating the product version in the instance of the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_instances_audit)[id=dp_cloudpostgres_instances_audit]}
 
-Name in the Self-Service Portal: `View instance events Cloud PostgreSQL`.
+Name in the Self-Service Portal: `View instance events Managed PostgreSQL`.
 
-Allows viewing instance events of the Cloud PostgreSQL.
+Allows viewing instance events of the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3222,9 +3222,9 @@ Allows viewing instance events of the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_instances_execsql)[id=dp_cloudpostgres_instances_execsql]}
 
-Name in the Self-Service Portal: `Execute SQL queries in Cloud PostgreSQL`.
+Name in the Self-Service Portal: `Execute SQL queries in Managed PostgreSQL`.
 
-Allows executing SQL queries to the DB of the Cloud PostgreSQL.
+Allows executing SQL queries to the DB of the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3232,9 +3232,9 @@ Allows executing SQL queries to the DB of the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_instances_listqueries)[id=dp_cloudpostgres_instances_listqueries]}
 
-Name in the Self-Service Portal: `Get list of running queries to DB Cloud PostgreSQL`.
+Name in the Self-Service Portal: `Get list of running queries to DB Managed PostgreSQL`.
 
-Allows getting the list of running queries to the DB of the Cloud PostgreSQL.
+Allows getting the list of running queries to the DB of the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3242,9 +3242,9 @@ Allows getting the list of running queries to the DB of the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_instances_killquery)[id=dp_cloudpostgres_instances_killquery]}
 
-Name in the Self-Service Portal: `Cancel query to DB Cloud PostgreSQL`.
+Name in the Self-Service Portal: `Cancel query to DB Managed PostgreSQL`.
 
-Allows canceling a query to the DB of the Cloud PostgreSQL.
+Allows canceling a query to the DB of the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3252,9 +3252,9 @@ Allows canceling a query to the DB of the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_settings_list)[id=dp_cloudpostgres_settings_list]}
 
-Name in the Self-Service Portal: `View settings Cloud PostgreSQL`.
+Name in the Self-Service Portal: `View settings Managed PostgreSQL`.
 
-Allows viewing the service settings Cloud PostgreSQL.
+Allows viewing the service settings Managed PostgreSQL.
 
 {/includetag}
 
@@ -3262,9 +3262,9 @@ Allows viewing the service settings Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_settings_change)[id=dp_cloudpostgres_settings_change]}
 
-Name in the Self-Service Portal: `Manage settings Cloud PostgreSQL`.
+Name in the Self-Service Portal: `Manage settings Managed PostgreSQL`.
 
-Allows changing the service settings Cloud PostgreSQL.
+Allows changing the service settings Managed PostgreSQL.
 
 {/includetag}
 
@@ -3272,9 +3272,9 @@ Allows changing the service settings Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_settings_viewhistory)[id=dp_cloudpostgres_settings_viewhistory]}
 
-Name in the Self-Service Portal: `View change history Cloud PostgreSQL`.
+Name in the Self-Service Portal: `View change history Managed PostgreSQL`.
 
-Allows viewing the service settings change history Cloud PostgreSQL.
+Allows viewing the service settings change history Managed PostgreSQL.
 
 {/includetag}
 
@@ -3282,9 +3282,9 @@ Allows viewing the service settings change history Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_users_list)[id=dp_cloudpostgres_users_list]}
 
-Name in the Self-Service Portal: `View list of users Cloud PostgreSQL`.
+Name in the Self-Service Portal: `View list of users Managed PostgreSQL`.
 
-Allows viewing the list of users of the Cloud PostgreSQL.
+Allows viewing the list of users of the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3292,9 +3292,9 @@ Allows viewing the list of users of the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_users_create)[id=dp_cloudpostgres_users_create]}
 
-Name in the Self-Service Portal: `Add user Cloud PostgreSQL`.
+Name in the Self-Service Portal: `Add user Managed PostgreSQL`.
 
-Allows adding users to the Cloud PostgreSQL.
+Allows adding users to the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3302,9 +3302,9 @@ Allows adding users to the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_users_delete)[id=dp_cloudpostgres_users_delete]}
 
-Name in the Self-Service Portal: `Delete user Cloud PostgreSQL`.
+Name in the Self-Service Portal: `Delete user Managed PostgreSQL`.
 
-Allows deleting users from the Cloud PostgreSQL.
+Allows deleting users from the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3312,9 +3312,9 @@ Allows deleting users from the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_users_update)[id=dp_cloudpostgres_users_update]}
 
-Name in the Self-Service Portal: `Edit user Cloud PostgreSQL`.
+Name in the Self-Service Portal: `Edit user Managed PostgreSQL`.
 
-Allows changing user data of the Cloud PostgreSQL.
+Allows changing user data of the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3322,9 +3322,9 @@ Allows changing user data of the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_databases_view)[id=dp_cloudpostgres_databases_view]}
 
-Name in the Self-Service Portal: `View list of databases Cloud PostgreSQL`.
+Name in the Self-Service Portal: `View list of databases Managed PostgreSQL`.
 
-Allows viewing the list of databases of the Cloud PostgreSQL.
+Allows viewing the list of databases of the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3332,9 +3332,9 @@ Allows viewing the list of databases of the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_databases_create)[id=dp_cloudpostgres_databases_create]}
 
-Name in the Self-Service Portal: `Create database Cloud PostgreSQL`.
+Name in the Self-Service Portal: `Create database Managed PostgreSQL`.
 
-Allows creating databases in the Cloud PostgreSQL.
+Allows creating databases in the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3342,9 +3342,9 @@ Allows creating databases in the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_databases_delete)[id=dp_cloudpostgres_databases_delete]}
 
-Name in the Self-Service Portal: `Delete database Cloud PostgreSQL`.
+Name in the Self-Service Portal: `Delete database Managed PostgreSQL`.
 
-Allows deleting databases from the Cloud PostgreSQL.
+Allows deleting databases from the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3352,9 +3352,9 @@ Allows deleting databases from the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_extensions_list)[id=dp_cloudpostgres_extensions_list]}
 
-Name in the Self-Service Portal: `View list of extensions Cloud PostgreSQL`.
+Name in the Self-Service Portal: `View list of extensions Managed PostgreSQL`.
 
-Allows viewing the list of service extensions Cloud PostgreSQL.
+Allows viewing the list of service extensions Managed PostgreSQL.
 
 {/includetag}
 
@@ -3362,9 +3362,9 @@ Allows viewing the list of service extensions Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_extensions_install)[id=dp_cloudpostgres_extensions_install]}
 
-Name in the Self-Service Portal: `Install extension Cloud PostgreSQL`.
+Name in the Self-Service Portal: `Install extension Managed PostgreSQL`.
 
-Allows installing service extensions Cloud PostgreSQL.
+Allows installing service extensions Managed PostgreSQL.
 
 {/includetag}
 
@@ -3372,9 +3372,9 @@ Allows installing service extensions Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_extensions_uninstall)[id=dp_cloudpostgres_extensions_uninstall]}
 
-Name in the Self-Service Portal: `Uninstall extension Cloud PostgreSQL`.
+Name in the Self-Service Portal: `Uninstall extension Managed PostgreSQL`.
 
-Allows uninstalling service extensions Cloud PostgreSQL.
+Allows uninstalling service extensions Managed PostgreSQL.
 
 {/includetag}
 
@@ -3382,9 +3382,9 @@ Allows uninstalling service extensions Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_backups_list)[id=dp_cloudpostgres_backups_list]}
 
-Name in the Self-Service Portal: `View list of backups Cloud PostgreSQL`.
+Name in the Self-Service Portal: `View list of backups Managed PostgreSQL`.
 
-Allows viewing the list of backups of the Cloud PostgreSQL.
+Allows viewing the list of backups of the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3392,9 +3392,9 @@ Allows viewing the list of backups of the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_backups_create)[id=dp_cloudpostgres_backups_create]}
 
-Name in the Self-Service Portal: `Start backup Cloud PostgreSQL`.
+Name in the Self-Service Portal: `Start backup Managed PostgreSQL`.
 
-Allows starting backup of the Cloud PostgreSQL manually.
+Allows starting backup of the Managed PostgreSQL manually.
 
 {/includetag}
 
@@ -3402,9 +3402,9 @@ Allows starting backup of the Cloud PostgreSQL manually.
 
 ### {heading(dp_cloudpostgres_backups_download)[id=dp_cloudpostgres_backups_download]}
 
-Name in the Self-Service Portal: `Download backup Cloud PostgreSQL`.
+Name in the Self-Service Portal: `Download backup Managed PostgreSQL`.
 
-Allows downloading a backup of the Cloud PostgreSQL.
+Allows downloading a backup of the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3412,9 +3412,9 @@ Allows downloading a backup of the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_backups_restore)[id=dp_cloudpostgres_backups_restore]}
 
-Name in the Self-Service Portal: `Restore from backup Cloud PostgreSQL`.
+Name in the Self-Service Portal: `Restore from backup Managed PostgreSQL`.
 
-Allows restoring service data Cloud PostgreSQL from a backup.
+Allows restoring service data Managed PostgreSQL from a backup.
 
 {/includetag}
 
@@ -3422,9 +3422,9 @@ Allows restoring service data Cloud PostgreSQL from a backup.
 
 ### {heading(dp_cloudpostgres_monitoring_view)[id=dp_cloudpostgres_monitoring_view]}
 
-Name in the Self-Service Portal: `View monitoring metrics Cloud PostgreSQL`.
+Name in the Self-Service Portal: `View monitoring metrics Managed PostgreSQL`.
 
-Allows viewing monitoring metrics of the Cloud PostgreSQL.
+Allows viewing monitoring metrics of the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3432,9 +3432,9 @@ Allows viewing monitoring metrics of the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_logs_view)[id=dp_cloudpostgres_logs_view]}
 
-Name in the Self-Service Portal: `View instance logs Cloud PostgreSQL`.
+Name in the Self-Service Portal: `View instance logs Managed PostgreSQL`.
 
-Allows viewing instance event logs of the Cloud PostgreSQL.
+Allows viewing instance event logs of the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3442,9 +3442,9 @@ Allows viewing instance event logs of the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_instances_updateinfo)[id=dp_cloudpostgres_instances_updateinfo]}
 
-Name in the Self-Service Portal: `Update instance information Cloud PostgreSQL`.
+Name in the Self-Service Portal: `Update instance information Managed PostgreSQL`.
 
-Allows updating instance information of the Cloud PostgreSQL.
+Allows updating instance information of the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3452,9 +3452,9 @@ Allows updating instance information of the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_innerips_change)[id=dp_cloudpostgres_innerips_change]}
 
-Name in the Self-Service Portal: `Change internal IP addresses Cloud PostgreSQL`.
+Name in the Self-Service Portal: `Change internal IP addresses Managed PostgreSQL`.
 
-Allows changing internal IP addresses of the service instance Cloud PostgreSQL.
+Allows changing internal IP addresses of the service instance Managed PostgreSQL.
 
 {/includetag}
 
@@ -3462,9 +3462,9 @@ Allows changing internal IP addresses of the service instance Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_users_viewhistory)[id=dp_cloudpostgres_users_viewhistory]}
 
-Name in the Self-Service Portal: `View user history Cloud PostgreSQL`.
+Name in the Self-Service Portal: `View user history Managed PostgreSQL`.
 
-Allows viewing the user change history of the Cloud PostgreSQL.
+Allows viewing the user change history of the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3472,9 +3472,9 @@ Allows viewing the user change history of the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_extensions_viewhistory)[id=dp_cloudpostgres_extensions_viewhistory]}
 
-Name in the Self-Service Portal: `View extension history Cloud PostgreSQL`.
+Name in the Self-Service Portal: `View extension history Managed PostgreSQL`.
 
-Allows viewing the extension change history of the Cloud PostgreSQL.
+Allows viewing the extension change history of the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3482,9 +3482,9 @@ Allows viewing the extension change history of the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_backups_viewhistory)[id=dp_cloudpostgres_backups_viewhistory]}
 
-Name in the Self-Service Portal: `View backup history Cloud PostgreSQL`.
+Name in the Self-Service Portal: `View backup history Managed PostgreSQL`.
 
-Allows viewing the backup change history of the Cloud PostgreSQL.
+Allows viewing the backup change history of the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3492,9 +3492,9 @@ Allows viewing the backup change history of the Cloud PostgreSQL.
 
 ### {heading(dp_cloudpostgres_instances_viewhistory)[id=dp_cloudpostgres_instances_viewhistory]}
 
-Name in the Self-Service Portal: `View instance history Cloud PostgreSQL`.
+Name in the Self-Service Portal: `View instance history Managed PostgreSQL`.
 
-Allows viewing the instance change history of the Cloud PostgreSQL.
+Allows viewing the instance change history of the Managed PostgreSQL.
 
 {/includetag}
 
@@ -3504,7 +3504,7 @@ Allows viewing the instance change history of the Cloud PostgreSQL.
 
 Name in the Self-Service Portal: `View list of instances Spark`.
 
-Allows viewing the list of instances Spark.
+Allows viewing the list of instances Managed Spark.
 
 {/includetag}
 
@@ -3514,7 +3514,7 @@ Allows viewing the list of instances Spark.
 
 Name in the Self-Service Portal: `View instance properties Spark`.
 
-Allows viewing instance properties Spark.
+Allows viewing instance properties Managed Spark.
 
 {/includetag}
 
@@ -3524,7 +3524,7 @@ Allows viewing instance properties Spark.
 
 Name in the Self-Service Portal: `Create instance Spark`.
 
-Allows creating instances Spark.
+Allows creating instances Managed Spark.
 
 {/includetag}
 
@@ -3534,7 +3534,7 @@ Allows creating instances Spark.
 
 Name in the Self-Service Portal: `Delete instance Spark`.
 
-Allows deleting instances Spark.
+Allows deleting instances Managed Spark.
 
 {/includetag}
 
@@ -3544,7 +3544,7 @@ Allows deleting instances Spark.
 
 Name in the Self-Service Portal: `Reboot instance Spark`.
 
-Allows rebooting instances Spark.
+Allows rebooting instances Managed Spark.
 
 {/includetag}
 
@@ -3554,7 +3554,7 @@ Allows rebooting instances Spark.
 
 Name in the Self-Service Portal: `Manage scaling Spark`.
 
-Allows managing horizontal and vertical scaling of the instance Spark. Any change in the number of CPU/RAM is allowed.
+Allows managing horizontal and vertical scaling of the instance Managed Spark. Any change in the number of CPU/RAM is allowed.
 
 {/includetag}
 
@@ -3564,7 +3564,7 @@ Allows managing horizontal and vertical scaling of the instance Spark. Any chang
 
 Name in the Self-Service Portal: `Increase disk Spark`.
 
-Allows changing the disk volume of the instance Spark.
+Allows changing the disk volume of the instance Managed Spark.
 
 {/includetag}
 
@@ -3574,7 +3574,7 @@ Allows changing the disk volume of the instance Spark.
 
 Name in the Self-Service Portal: `Manage maintenance settings Spark`.
 
-Allows changing the instance maintenance settings of Spark: backup time, operation schedule, etc.
+Allows changing the instance maintenance settings of Managed Spark: backup time, operation schedule, etc.
 
 {/includetag}
 
@@ -3584,7 +3584,7 @@ Allows changing the instance maintenance settings of Spark: backup time, operati
 
 Name in the Self-Service Portal: `Update version Spark`.
 
-Allows updating the product version Spark in the instance.
+Allows updating the product version Managed Spark in the instance.
 
 {/includetag}
 
@@ -3594,7 +3594,7 @@ Allows updating the product version Spark in the instance.
 
 Name in the Self-Service Portal: `View instance events Spark`.
 
-Allows viewing Spark events in the instance.
+Allows viewing Managed Spark events in the instance.
 
 {/includetag}
 
@@ -3604,7 +3604,7 @@ Allows viewing Spark events in the instance.
 
 Name in the Self-Service Portal: `Access UI Spark`.
 
-Allows getting access to the graphical interface Spark.
+Allows getting access to the graphical interface Managed Spark.
 
 {/includetag}
 
@@ -3614,7 +3614,7 @@ Allows getting access to the graphical interface Spark.
 
 Name in the Self-Service Portal: `View monitoring metrics Spark`.
 
-Allows viewing monitoring metrics Spark.
+Allows viewing monitoring metrics Managed Spark.
 
 {/includetag}
 
@@ -3624,7 +3624,7 @@ Allows viewing monitoring metrics Spark.
 
 Name in the Self-Service Portal: `View instance logs Spark`.
 
-Allows viewing event logs Spark.
+Allows viewing event logs Managed Spark.
 
 {/includetag}
 
@@ -3634,7 +3634,7 @@ Allows viewing event logs Spark.
 
 Name in the Self-Service Portal: `Update instance information Spark`.
 
-Allows updating instance information of the Spark.
+Allows updating instance information of the Managed Spark.
 
 {/includetag}
 
@@ -3644,7 +3644,7 @@ Allows updating instance information of the Spark.
 
 Name in the Self-Service Portal: `Change internal IP addresses Spark`.
 
-Allows changing internal IP addresses of the service instance Spark.
+Allows changing internal IP addresses of the service instance Managed Spark.
 
 {/includetag}
 
@@ -3654,7 +3654,7 @@ Allows changing internal IP addresses of the service instance Spark.
 
 Name in the Self-Service Portal: `View user history Spark`.
 
-Allows viewing the user change history of the Spark.
+Allows viewing the user change history of the Managed Spark.
 
 {/includetag}
 
@@ -3664,7 +3664,7 @@ Allows viewing the user change history of the Spark.
 
 Name in the Self-Service Portal: `View extension history Spark`.
 
-Allows viewing the extension change history of the Spark.
+Allows viewing the extension change history of the Managed Spark.
 
 {/includetag}
 
@@ -3674,7 +3674,7 @@ Allows viewing the extension change history of the Spark.
 
 Name in the Self-Service Portal: `View backup history Spark`.
 
-Allows viewing the backup change history of the Spark.
+Allows viewing the backup change history of the Managed Spark.
 
 {/includetag}
 
@@ -3684,7 +3684,7 @@ Allows viewing the backup change history of the Spark.
 
 Name in the Self-Service Portal: `View connection history Spark`.
 
-Allows viewing the connection change history of the Spark.
+Allows viewing the connection change history of the Managed Spark.
 
 {/includetag}
 
@@ -3694,7 +3694,7 @@ Allows viewing the connection change history of the Spark.
 
 Name in the Self-Service Portal: `View instance history Spark`.
 
-Allows viewing the instance change history of the Spark.
+Allows viewing the instance change history of the Managed Spark.
 
 {/includetag}
 
@@ -3704,7 +3704,7 @@ Allows viewing the instance change history of the Spark.
 
 Name in the Self-Service Portal: `View list of connections Spark`.
 
-Allows viewing the list of service connections of the Spark.
+Allows viewing the list of service connections of the Managed Spark.
 
 {/includetag}
 
@@ -3714,7 +3714,7 @@ Allows viewing the list of service connections of the Spark.
 
 Name in the Self-Service Portal: `Install connection Spark`.
 
-Allows installing service connections of the Spark.
+Allows installing service connections of the Managed Spark.
 
 {/includetag}
 
@@ -3724,7 +3724,7 @@ Allows installing service connections of the Spark.
 
 Name in the Self-Service Portal: `Uninstall connection Spark`.
 
-Allows uninstalling service connections of the Spark.
+Allows uninstalling service connections of the Managed Spark.
 
 {/includetag}
 
@@ -3734,7 +3734,7 @@ Allows uninstalling service connections of the Spark.
 
 Name in the Self-Service Portal: `Update connection Spark`.
 
-Allows updating service connections of the Spark.
+Allows updating service connections of the Managed Spark.
 
 {/includetag}
 
@@ -4704,7 +4704,7 @@ Allows managing the connection store of the data platform.
 
 Name in the Self-Service Portal: `View list of instances Lakekeeper`.
 
-Allows viewing the list of instances of the Lakekeeper.
+Allows viewing the list of instances of the Managed LakeKeeper.
 
 {/includetag}
 
@@ -4714,7 +4714,7 @@ Allows viewing the list of instances of the Lakekeeper.
 
 Name in the Self-Service Portal: `View instance properties Lakekeeper`.
 
-Allows viewing instance properties of the Lakekeeper.
+Allows viewing instance properties of the Managed LakeKeeper.
 
 {/includetag}
 
@@ -4724,7 +4724,7 @@ Allows viewing instance properties of the Lakekeeper.
 
 Name in the Self-Service Portal: `Create instance Lakekeeper`.
 
-Allows creating instances of the Lakekeeper.
+Allows creating instances of the Managed LakeKeeper.
 
 {/includetag}
 
@@ -4734,7 +4734,7 @@ Allows creating instances of the Lakekeeper.
 
 Name in the Self-Service Portal: `Delete instance Lakekeeper`.
 
-Allows deleting instances of the Lakekeeper.
+Allows deleting instances of the Managed LakeKeeper.
 
 {/includetag}
 
@@ -4744,7 +4744,7 @@ Allows deleting instances of the Lakekeeper.
 
 Name in the Self-Service Portal: `Reboot instance Lakekeeper`.
 
-Allows rebooting instances of the Lakekeeper.
+Allows rebooting instances of the Managed LakeKeeper.
 
 {/includetag}
 
@@ -4754,7 +4754,7 @@ Allows rebooting instances of the Lakekeeper.
 
 Name in the Self-Service Portal: `Manage scaling Lakekeeper`.
 
-Allows scaling the instance of Lakekeeper vertically or horizontally.
+Allows scaling the instance of Managed LakeKeeper vertically or horizontally.
 
 {/includetag}
 
@@ -4764,7 +4764,7 @@ Allows scaling the instance of Lakekeeper vertically or horizontally.
 
 Name in the Self-Service Portal: `Increase disk Lakekeeper`.
 
-Allows increasing the disk size in the instance of the Lakekeeper.
+Allows increasing the disk size in the instance of the Managed LakeKeeper.
 
 {/includetag}
 
@@ -4774,7 +4774,7 @@ Allows increasing the disk size in the instance of the Lakekeeper.
 
 Name in the Self-Service Portal: `Manage maintenance settings Lakekeeper`.
 
-Allows changing the instance maintenance settings of the Lakekeeper: backup time, operation schedule, etc.
+Allows changing the instance maintenance settings of the Managed LakeKeeper: backup time, operation schedule, etc.
 
 {/includetag}
 
@@ -4784,7 +4784,7 @@ Allows changing the instance maintenance settings of the Lakekeeper: backup time
 
 Name in the Self-Service Portal: `Update version Lakekeeper`.
 
-Allows updating the product version in the instance of the Lakekeeper.
+Allows updating the product version in the instance of the Managed LakeKeeper.
 
 {/includetag}
 
@@ -4794,7 +4794,7 @@ Allows updating the product version in the instance of the Lakekeeper.
 
 Name in the Self-Service Portal: `View instance events Lakekeeper`.
 
-Allows viewing instance events of the Lakekeeper.
+Allows viewing instance events of the Managed LakeKeeper.
 
 {/includetag}
 
@@ -4804,7 +4804,7 @@ Allows viewing instance events of the Lakekeeper.
 
 Name in the Self-Service Portal: `View list of roles Lakekeeper`.
 
-Allows viewing the list of roles of the Lakekeeper.
+Allows viewing the list of roles of the Managed LakeKeeper.
 
 {/includetag}
 
@@ -4814,7 +4814,7 @@ Allows viewing the list of roles of the Lakekeeper.
 
 Name in the Self-Service Portal: `Create role Lakekeeper`.
 
-Allows creating roles in the Lakekeeper.
+Allows creating roles in the Managed LakeKeeper.
 
 {/includetag}
 
@@ -4824,7 +4824,7 @@ Allows creating roles in the Lakekeeper.
 
 Name in the Self-Service Portal: `Delete role Lakekeeper`.
 
-Allows deleting roles from the Lakekeeper.
+Allows deleting roles from the Managed LakeKeeper.
 
 {/includetag}
 
@@ -4834,7 +4834,7 @@ Allows deleting roles from the Lakekeeper.
 
 Name in the Self-Service Portal: `View settings Lakekeeper`.
 
-Allows viewing the service settings Lakekeeper.
+Allows viewing the service settings Managed LakeKeeper.
 
 {/includetag}
 
@@ -4844,7 +4844,7 @@ Allows viewing the service settings Lakekeeper.
 
 Name in the Self-Service Portal: `Manage settings Lakekeeper`.
 
-Allows changing the service settings Lakekeeper.
+Allows changing the service settings Managed LakeKeeper.
 
 {/includetag}
 
@@ -4854,7 +4854,7 @@ Allows changing the service settings Lakekeeper.
 
 Name in the Self-Service Portal: `View change history Lakekeeper`.
 
-Allows viewing the service settings change history Lakekeeper.
+Allows viewing the service settings change history Managed LakeKeeper.
 
 {/includetag}
 
@@ -4864,7 +4864,7 @@ Allows viewing the service settings change history Lakekeeper.
 
 Name in the Self-Service Portal: `View monitoring metrics Lakekeeper`.
 
-Allows viewing monitoring metrics of the Lakekeeper.
+Allows viewing monitoring metrics of the Managed LakeKeeper.
 
 {/includetag}
 
@@ -4874,7 +4874,7 @@ Allows viewing monitoring metrics of the Lakekeeper.
 
 Name in the Self-Service Portal: `View instance logs Lakekeeper`.
 
-Allows viewing instance event logs of the Lakekeeper.
+Allows viewing instance event logs of the Managed LakeKeeper.
 
 {/includetag}
 
@@ -4884,7 +4884,7 @@ Allows viewing instance event logs of the Lakekeeper.
 
 Name in the Self-Service Portal: `Update instance information Lakekeeper`.
 
-Allows updating instance information of the Lakekeeper.
+Allows updating instance information of the Managed LakeKeeper.
 
 {/includetag}
 
@@ -4894,7 +4894,7 @@ Allows updating instance information of the Lakekeeper.
 
 Name in the Self-Service Portal: `Change internal IP addresses Lakekeeper`.
 
-Allows changing internal IP addresses of the service instance Lakekeeper.
+Allows changing internal IP addresses of the service instance Managed LakeKeeper.
 
 {/includetag}
 
@@ -4904,7 +4904,7 @@ Allows changing internal IP addresses of the service instance Lakekeeper.
 
 Name in the Self-Service Portal: `View user history Lakekeeper`.
 
-Allows viewing the user change history of the Lakekeeper.
+Allows viewing the user change history of the Managed LakeKeeper.
 
 {/includetag}
 
@@ -4914,7 +4914,7 @@ Allows viewing the user change history of the Lakekeeper.
 
 Name in the Self-Service Portal: `View extension history Lakekeeper`.
 
-Allows viewing the extension change history of the Lakekeeper.
+Allows viewing the extension change history of the Managed LakeKeeper.
 
 {/includetag}
 
@@ -4924,7 +4924,7 @@ Allows viewing the extension change history of the Lakekeeper.
 
 Name in the Self-Service Portal: `View backup history Lakekeeper`.
 
-Allows viewing the backup change history of the Lakekeeper.
+Allows viewing the backup change history of the Managed LakeKeeper.
 
 {/includetag}
 
@@ -4934,7 +4934,7 @@ Allows viewing the backup change history of the Lakekeeper.
 
 Name in the Self-Service Portal: `View connection history Lakekeeper`.
 
-Allows viewing the connection change history of the Lakekeeper.
+Allows viewing the connection change history of the Managed LakeKeeper.
 
 {/includetag}
 
@@ -4944,7 +4944,7 @@ Allows viewing the connection change history of the Lakekeeper.
 
 Name in the Self-Service Portal: `View instance history Lakekeeper`.
 
-Allows viewing the instance change history of the Lakekeeper.
+Allows viewing the instance change history of the Managed LakeKeeper.
 
 {/includetag}
 
@@ -4954,7 +4954,7 @@ Allows viewing the instance change history of the Lakekeeper.
 
 Name in the Self-Service Portal: `View list of connections Lakekeeper`.
 
-Allows viewing the list of service connections of the Lakekeeper.
+Allows viewing the list of service connections of the Managed LakeKeeper.
 
 {/includetag}
 
@@ -4964,7 +4964,7 @@ Allows viewing the list of service connections of the Lakekeeper.
 
 Name in the Self-Service Portal: `Install connection Lakekeeper`.
 
-Allows installing service connections of the Lakekeeper.
+Allows installing service connections of the Managed LakeKeeper.
 
 {/includetag}
 
@@ -4974,7 +4974,7 @@ Allows installing service connections of the Lakekeeper.
 
 Name in the Self-Service Portal: `Uninstall connection Lakekeeper`.
 
-Allows uninstalling service connections of the Lakekeeper.
+Allows uninstalling service connections of the Managed LakeKeeper.
 
 {/includetag}
 
@@ -4984,6 +4984,6 @@ Allows uninstalling service connections of the Lakekeeper.
 
 Name in the Self-Service Portal: `Update connection Lakekeeper`.
 
-Allows updating service connections of the Lakekeeper.
+Allows updating service connections of the Managed LakeKeeper.
 
 {/includetag}

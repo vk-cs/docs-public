@@ -1,6 +1,6 @@
 # {heading(Запуск заданий в кластере Spark)[id=mlspark-instructions-launch]}
 
-Чтобы запустить задание на {linkto(../create#mlspark-instructions-create)[text=созданном]} кластере Cloud Spark:
+Чтобы запустить задание на {linkto(../create#mlspark-instructions-create)[text=созданном]} кластере Managed Spark:
 
 1. {linkto(../../ml-platform-library/authz#mlspark-library-authz)[text=Авторизуйтесь]} в библиотеке Cloud ML Platform.
 
@@ -24,11 +24,11 @@
 
     {note:info}
 
-    По умолчанию кластер Cloud Spark имеет доступ к бакету, имя которого указано в параметре `s3_bucket_name`. Получить это имя можно с помощью метода {linkto(../../ml-platform-library/library-reference/clusters#mlspark-library-reference-clusters-get_clusters)[text=get_clusters]} или в разделе **ML Platform → Spark в k8s** личного кабинета {var(cloud)} на странице свойств кластера Cloud Spark.
+    По умолчанию кластер Managed Spark имеет доступ к бакету, имя которого указано в параметре `s3_bucket_name`. Получить это имя можно с помощью метода {linkto(../../ml-platform-library/library-reference/clusters#mlspark-library-reference-clusters-get_clusters)[text=get_clusters]} или в разделе **ML Platform → Spark в k8s** личного кабинета {var(cloud)} на странице свойств кластера Managed Spark.
 
     {/note}
 
-1. (Опционально) {linkto(../../instructions/buckets#mlspark-instructions-buckets)[text=Предоставьте]} кластеру Cloud Spark доступ к дополнительно созданным бакетам.
+1. (Опционально) {linkto(../../instructions/buckets#mlspark-instructions-buckets)[text=Предоставьте]} кластеру Managed Spark доступ к дополнительно созданным бакетам.
 1. (Опционально) [Загрузите](/ru/storage/s3/instructions/objects/upload-object) в бакеты файлы и зависимости, необходимые для выполнения задания Spark.
 
     {cut(Пример скрипта Python)}
@@ -48,7 +48,7 @@
       {cut(Пример скрипта Python)}
 
       ```python
-      #Получить список кластеров Cloud Spark
+      #Получить список кластеров Managed Spark
       clusters = mlp.get_clusters()
 
       #Задать значения для часто используемых переменных
@@ -111,7 +111,7 @@
     
     {tab(Файл в Docker-образе)}
         
-    Укажите путь к файлу приложения, встроенному в Docker-образ кластера Cloud Spark, в поле `main_app_file` манифеста приложения.
+    Укажите путь к файлу приложения, встроенному в Docker-образ кластера Managed Spark, в поле `main_app_file` манифеста приложения.
 
     Пример скрипта Python:
 

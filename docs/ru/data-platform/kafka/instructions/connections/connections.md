@@ -1,1 +1,1 @@
-# {heading(Подключение к Kafka)[id=kafka_connections]}
+# {heading(Подключение к Managed Kafka)[id=kafka_connections]}

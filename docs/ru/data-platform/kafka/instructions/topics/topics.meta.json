@@ -1,7 +1,7 @@
 {
   "title": "Управление топиками через Kafka CLI",
-  "shortDescription": "Создание, просмотр, изменение и удаление топиков Cloud Kafka",
-  "metaDescription": "Управление топиками Cloud Kafka через Kafka CLI в VK Data Platform: создание, просмотр, увеличение числа партиций, изменение срока хранения и удаление",
+  "shortDescription": "Создание, просмотр, изменение и удаление топиков Managed Kafka",
+  "metaDescription": "Управление топиками Managed Kafka в VK Data Platform через Kafka CLI: создание и удаление, настройка партиций, хранения, сегментов и компакции лога",
   "sectionTitle": "Управление топиками через Kafka CLI",
   "icon": "",
   "weight": 7,

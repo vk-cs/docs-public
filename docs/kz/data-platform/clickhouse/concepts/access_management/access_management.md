@@ -18,7 +18,7 @@
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_full_desc]}
 
-{cut(Cloud ClickHouse-та қолжетімді рұқсаттардың толық тізімі)}
+{cut(Managed ClickHouse-та қолжетімді рұқсаттардың толық тізімі)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_clickhouse_backups_create]}
 
@@ -98,7 +98,7 @@
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_infra_desc]}
 
-{cut(Cloud ClickHouse инфрақұрылымын әкімшілендіруге арналған рұқсаттар тізімі)}
+{cut(Managed ClickHouse инфрақұрылымын әкімшілендіруге арналған рұқсаттар тізімі)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_clickhouse_backups_create]}
 
@@ -174,7 +174,7 @@
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_usage_desc]}
 
-{cut(Cloud ClickHouse сервісін пайдалануға арналған рұқсаттар тізімі)}
+{cut(Managed ClickHouse сервісін пайдалануға арналған рұқсаттар тізімі)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_clickhouse_connections_list]}
 
@@ -200,7 +200,7 @@
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_audit_desc]}
 
-{cut(Cloud ClickHouse қауіпсіздігін аудиттеуге арналған рұқсаттар тізімі)}
+{cut(Managed ClickHouse қауіпсіздігін аудиттеуге арналған рұқсаттар тізімі)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_clickhouse_instances_audit]}
 

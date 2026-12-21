@@ -33,7 +33,7 @@ Processing large arrays of unstructured data requires fundamentally different st
 - High performance in data processing due to the use of columnar data storage based on ELT approaches.
 - The ability to work with raw data, for example, for preparing datasets in ML tasks.
 - Cost-effective storage of any data types in a data lake.
-- Flexibility in choosing tools depending on the data type. For example, {linkto(../../components/trino#dlh_trino)[text=Cloud Trino]} for building ETL/ELT processes, or creating a full ML cycle using the MLlib library in {linkto(../../components/spark#dlh_spark)[text=Cloud Spark]}.
+- Flexibility in choosing tools depending on the data type. For example, {linkto(../../components/trino#dlh_trino)[text=Managed Trino]} for building ETL/ELT processes, or creating a full ML cycle using the MLlib library in {linkto(../../components/spark#dlh_spark)[text=Managed Spark]}.
 
 ## {heading(Data Lake limitations)[id=dlh_data-lake_restrictions]}
 

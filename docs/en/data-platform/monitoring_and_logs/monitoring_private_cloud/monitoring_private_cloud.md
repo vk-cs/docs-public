@@ -10,7 +10,7 @@ Some services of {var(data-p)} deployed as part of Private Cloud are integrated 
 
 List of services integrated with Cloud Monitoring:
 
-- Cloud Kafka;
-- Cloud Airflow;
-- Cloud Trino;
+- Managed Kafka;
+- Managed Airflow;
+- Managed Trino;
 - Redis.

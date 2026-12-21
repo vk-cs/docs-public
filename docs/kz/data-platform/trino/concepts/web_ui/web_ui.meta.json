@@ -1,8 +1,8 @@
 {
-  "title": "Trino веб-интерфейсі",
-  "shortDescription": "Сұраныстар мен кластер күйін мониторингтеуге арналған Cloud Trino веб-интерфейсі",
-  "metaDescription": "VK Data Platform Cloud Trino веб-интерфейсі туралы біліңіз: мақсаты, негізгі бөлімдер, сұраныстардың күйлері және типтік пайдалану сценарийлері",
-  "sectionTitle": "Trino веб-интерфейсі",
+  "title": "Managed Trino веб-интерфейсі",
+  "shortDescription": "Сұраныстар мен кластер күйін мониторингтеуге арналған Managed Trino веб-интерфейсі",
+  "metaDescription": "VK Data Platform Managed Trino веб-интерфейсі туралы біліңіз: мақсаты, негізгі бөлімдер, сұраныстардың күйлері және типтік пайдалану сценарийлері",
+  "sectionTitle": "Managed Trino веб-интерфейсі",
   "weight": 4,
   "build": {
     "for": [

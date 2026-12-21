@@ -6,7 +6,7 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-To use JupyterHub in DLH, you need to configure a connection to Cloud Iceberg Metastore and S3.
+To use JupyterHub in DLH, you need to configure a connection to Managed Iceberg Metastore and S3.
 
 All the necessary commands and code for configuring connections are contained in a [sample Jupyter notebook](./assets/iceberg.ipynb "download"). Download it and import it into your Jupyter notebook, or configure the connections yourself by following the instructions below.
 
@@ -24,11 +24,11 @@ Each step with code in this instruction can be performed in one or several cells
 The JupyterHub service instance contains the necessary libraries and packages for working in DLH: pyiceberg, pandas, pyarrow, and boto3. To verify that the libraries are present, run the `pip list` command before configuring the connections. If any of the libraries is missing, install it with the `pip install <LIBRARY_NAME>` command.
 {/note}
 
-## {heading(Connecting to Cloud Iceberg Metastore)[id=jupyterhub_dlh_iceberg_connection]}
+## {heading(Connecting to Managed Iceberg Metastore)[id=jupyterhub_dlh_iceberg_connection]}
 
 1. Open Data Platform and go to the **Service instances** section.
-1. Click the name of the Cloud Iceberg Metastore service instance.
-1. On the **General information** tab, copy the IP address from the **Iceberg Metastore bouncer connection string** field.
+1. Click the name of the Managed Iceberg Metastore service instance.
+1. On the **General information** tab, copy the IP address from the **Managed Iceberg Metastore bouncer connection string** field.
 1. Return to the Jupyter notebook, define the variables in a code cell and specify the credentials in them:
    
     ```python
@@ -39,11 +39,11 @@ The JupyterHub service instance contains the necessary libraries and packages fo
    
     Where:
    
-    - `<ЛОГИН>` — the user login specified when creating the Cloud Iceberg Metastore service instance;
-    - `<ПАРОЛЬ>` — the user password specified when creating the Cloud Iceberg Metastore service instance;
-    - `<IP-АДРЕС>` — the external IP address copied from the **Iceberg Metastore bouncer connection string** field;
-    - `<БАКЕТ>` — the bucket name specified when creating the Cloud Iceberg Metastore service instance;
-    - `<БД>` — the database name specified when creating the Cloud Iceberg Metastore service instance.
+    - `<ЛОГИН>` — the user login specified when creating the Managed Iceberg Metastore service instance;
+    - `<ПАРОЛЬ>` — the user password specified when creating the Managed Iceberg Metastore service instance;
+    - `<IP-АДРЕС>` — the external IP address copied from the **Managed Iceberg Metastore bouncer connection string** field;
+    - `<БАКЕТ>` — the bucket name specified when creating the Managed Iceberg Metastore service instance;
+    - `<БД>` — the database name specified when creating the Managed Iceberg Metastore service instance.
 
 1. Enter and run the code that loads the catalog with data from S3, creates a namespace, and loads the tables:
 
@@ -75,7 +75,7 @@ The JupyterHub service instance contains the necessary libraries and packages fo
    ```
 
    {note:info}
-   If an error occurred while connecting to Cloud Iceberg Metastore, check that the values in the variables are correct and restart the Jupyter notebook kernel.
+   If an error occurred while connecting to Managed Iceberg Metastore, check that the values in the variables are correct and restart the Jupyter notebook kernel.
    {/note}
 
 ## {heading(Connecting to S3)[id=jupyterhub_dlh_s3_connection]}
@@ -93,11 +93,11 @@ The JupyterHub service instance contains the necessary libraries and packages fo
 
    Where:
 
-    - `<ЛОГИН>` — the user login specified when creating the Cloud Iceberg Metastore service instance;
-    - `<ПАРОЛЬ>` — the user password specified when creating the Cloud Iceberg Metastore service instance;
-    - `<IP-АДРЕС>` — the external IP address copied from the **Iceberg Metastore bouncer connection string** field;
-    - `<БАКЕТ>` — the bucket name specified when creating the Cloud Iceberg Metastore service instance;
-    - `<БД>` — the database name specified when creating the Cloud Iceberg Metastore service instance.
+    - `<ЛОГИН>` — the user login specified when creating the Managed Iceberg Metastore service instance;
+    - `<ПАРОЛЬ>` — the user password specified when creating the Managed Iceberg Metastore service instance;
+    - `<IP-АДРЕС>` — the external IP address copied from the **Managed Iceberg Metastore bouncer connection string** field;
+    - `<БАКЕТ>` — the bucket name specified when creating the Managed Iceberg Metastore service instance;
+    - `<БД>` — the database name specified when creating the Managed Iceberg Metastore service instance.
 1. Enter and run the code to verify the connection to S3 and output information about the bucket contents:
 
    ```python
@@ -132,7 +132,7 @@ The JupyterHub service instance contains the necessary libraries and packages fo
    If an error occurred while connecting to S3, check that the values in the variables are correct and restart the Jupyter notebook kernel.
    {/note}
 
-## {heading(Writing and reading data in Iceberg Metastore)[id=jupyterhub_iceberg_data]}
+## {heading(Writing and reading data in Managed Iceberg Metastore)[id=jupyterhub_iceberg_data]}
 
 To write data to an Iceberg table, you need to:
 1. {linkto(#jupyterhub_iceberg_data_dataframe_conversion)[text=Convert the data types]} of a pandas dataframe to a format compatible with Iceberg.

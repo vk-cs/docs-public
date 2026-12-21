@@ -6,9 +6,9 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-Lakekeeper is a data catalog for Data Lakehouse, implemented on top of the Apache Iceberg REST Catalog API. The catalog manages collections of tables grouped into namespaces. For more information about Lakekeeper, see the [official documentation](https://docs.lakekeeper.io/docs/nightly/concepts/).
+Managed LakeKeeper is a data catalog for Data Lakehouse, implemented on top of the Apache Iceberg REST Catalog API. The catalog manages collections of tables grouped into namespaces. For more information about Lakekeeper, see the [official documentation](https://docs.lakekeeper.io/docs/nightly/concepts/).
 
-The service allows other Data Lakehouse components ({linkto(../../../spark/concepts/about#spark_info)[text=Cloud Spark]}, {linkto(../../../trino/concepts/about#trino_info)[text=Cloud Trino]}, {linkto(../../../iceberg-metastore/concepts/about#iceberg_info)[text=Cloud Iceberg Metastore]}) to access data through a single catalog.
+The service allows other Data Lakehouse components ({linkto(../../../spark/concepts/about#spark_info)[text=Managed Spark]}, {linkto(../../../trino/concepts/about#trino_info)[text=Managed Trino]}, {linkto(../../../iceberg-metastore/concepts/about#iceberg_info)[text=Managed Iceberg Metastore]}) to access data through a single catalog.
 
 Possible scenarios for using the service:
 

@@ -1,7 +1,7 @@
 {
   "title": "Creating a service instance",
-  "shortDescription": "How to create an OpenSearch instance",
-  "metaDescription": "Learn how to deploy an OpenSearch search and analytics system instance in Data Platform",
+  "shortDescription": "How to create a Managed OpenSearch instance",
+  "metaDescription": "Learn how to deploy a Managed OpenSearch search and analytics system instance in Data Platform",
   "sectionTitle": "Creating a service instance",
   "weight": 1,
   "build": {

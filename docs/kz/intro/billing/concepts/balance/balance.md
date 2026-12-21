@@ -106,7 +106,7 @@ VK Cloud-та сіз {linkto(/kz/intro/billing/instructions/detail#includes-deta
 Сервистер параметрлері:
 
 - Managed Containers (жаңа буын Kubernetes кластерлері);
-- ML Platform жүйесіндегі Cloud Spark;
+- ML Platform жүйесіндегі Managed Spark;
 - [VK Data Platform](/kz/data-platform) (барлық сервистер).
   {/cut}
 

@@ -1,7 +1,7 @@
 {
   "title": "Connecting to a service instance",
   "shortDescription": "How to connect via TLS to a service instance",
-  "metaDescription": "Learn how to connect via TLS to a deployed Redis service instance using the web interface in VK Data Platform",
+  "metaDescription": "Learn how to connect via TLS to a deployed Managed Redis service instance using the web interface in VK Data Platform",
   "sectionTitle": "Connecting to a service instance",
   "build": {
     "for": [

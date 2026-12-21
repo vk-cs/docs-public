@@ -1,8 +1,8 @@
 {
-  "title": "Cоздание ETL-конвейера для обработки CSV-файлов из S3 в Cloud Iceberg Metastore",
-  "shortDescription": "Как создать ETL-конвейер для обработки CSV-файлов из S3 в Cloud Iceberg Metastore",
-  "metaDescription": "Узнайте как в VK Data Platform создать ETL-конвейер для обработки CSV-файлов из S3 в Cloud Iceberg Metastore с использованием Cloud Spark",
-  "sectionTitle": "Cоздание ETL-конвейера для обработки CSV-файлов из S3 в Cloud Iceberg Metastore",
+  "title": "Cоздание ETL-конвейера для обработки CSV-файлов из S3 в Managed Iceberg Metastore",
+  "shortDescription": "Как создать ETL-конвейер для обработки CSV-файлов из S3 в Managed Iceberg Metastore",
+  "metaDescription": "Узнайте как в VK Data Platform создать ETL-конвейер для обработки CSV-файлов из S3 в Managed Iceberg Metastore с использованием Managed Spark",
+  "sectionTitle": "Cоздание ETL-конвейера для обработки CSV-файлов из S3 в Managed Iceberg Metastore",
   "weight": 6,
   "build": {
     "for": [

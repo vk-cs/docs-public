@@ -2,16 +2,16 @@
 
 ![Архитектура сервиса](./assets/components_scheme.png)
 
-Сервис Cloud Spark включает в себя следующие компоненты:
+Сервис Managed Spark включает в себя следующие компоненты:
 
-- [кластер Cloud Spark](#mlspark-concepts-architecture-cluster_spark);
+- [кластер Managed Spark](#mlspark-concepts-architecture-cluster_spark);
 - [виртуальная машина с Docker Registry](#mlspark-concepts-architecture-vm_docker_registry);
 - [VK Object Storage](#mlspark-concepts-architecture-object_storage);
 - [сервис Cloud ML Platform](#mlspark-concepts-architecture-service_ml_platform).
 
-## {heading(Кластер Cloud Spark)[id=mlspark-concepts-architecture-cluster_spark]}
+## {heading(Кластер Managed Spark)[id=mlspark-concepts-architecture-cluster_spark]}
 
-Кластер Cloud Spark — это кластер K8s, развернутый на базе сервиса Managed Containers. В состав кластера входят:
+Кластер Managed Spark — это кластер K8s, развернутый на базе сервиса Managed Containers. В состав кластера входят:
 
 - Master-узел, на котором запущен процесс Spark Driver. Этот процесс разбивает пользовательское приложение на *задачи* (единицы исполнения) и распределяет их по worker-узлам для параллельного выполнения.
 - Worker-узлы, число которых меняется в заданных пределах в зависимости от потребностей пользовательского приложения. При старте пользовательского приложения на worker-узлах запускается процесс Spark Executor, который выполняет задачи, приходящие из процесса Spark Driver, и возвращает результат обратно в Spark Driver.
@@ -22,19 +22,19 @@
 
 ## {heading(ВМ с Docker Registry)[id=mlspark-concepts-architecture-vm_docker_registry]}
 
-В [Docker Registry](/ru/kubernetes/k8s/instructions/addons/advanced-installation/install-advanced-registry) хранится используемый по умолчанию Docker-образ контейнера, который включает библиотеки, зависимости и настройки для развертывания кластера Cloud Spark и запуска на нем пользовательских приложений.
+В [Docker Registry](/ru/kubernetes/k8s/instructions/addons/advanced-installation/install-advanced-registry) хранится используемый по умолчанию Docker-образ контейнера, который включает библиотеки, зависимости и настройки для развертывания кластера Managed Spark и запуска на нем пользовательских приложений.
 
 При необходимости пользователь может загрузить в Docker Registry собственные Docker-образы и затем использовать их в сервисе.
 
 ## {heading(VK Object Storage)[id=mlspark-concepts-architecture-object_storage]}
 
-[VK Object Storage](/ru/storage/s3) — объектное хранилище платформы {var(cloud)} с поддержкой S3. При развертывании сервиса Cloud Spark автоматически создается [бакет](/ru/storage/s3/concepts/about#s3-concepts-about-bucket), интегрированный с сервисом. Он используется по умолчанию для хранения логов для Spark History Server, для загрузки зависимостей, файлов с кодом пользовательских приложений и других артефактов, необходимых для выполнения заданий пользователя.
+[VK Object Storage](/ru/storage/s3) — объектное хранилище платформы {var(cloud)} с поддержкой S3. При развертывании сервиса Managed Spark автоматически создается [бакет](/ru/storage/s3/concepts/about#s3-concepts-about-bucket), интегрированный с сервисом. Он используется по умолчанию для хранения логов для Spark History Server, для загрузки зависимостей, файлов с кодом пользовательских приложений и других артефактов, необходимых для выполнения заданий пользователя.
 
-К сервису Cloud Spark также можно подключить дополнительные бакеты.
+К сервису Managed Spark также можно подключить дополнительные бакеты.
 
 ## {heading(Сервис Cloud ML Platform)[id=mlspark-concepts-architecture-service_ml_platform]}
 
-Сервис Cloud ML Platform включает [встроенную Python-библиотеку](../../ml-platform-library), которая предоставляет методы для работы с кластером Cloud Spark. Использование библиотеки позволяет:
+Сервис Cloud ML Platform включает [встроенную Python-библиотеку](../../ml-platform-library), которая предоставляет методы для работы с кластером Managed Spark. Использование библиотеки позволяет:
 
 - Получать информацию о параметрах и состоянии кластера и управлять его работой.
 - Получать готовые к использованию манифесты типа SparkApplication и настраивать их под свои приложения.

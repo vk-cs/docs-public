@@ -1,8 +1,8 @@
 {
-  "title": "Cloud Iceberg Metastore в архитектуре Data Lakehouse",
-  "shortDescription": "Назначение и функции компонента Cloud Iceberg Metastore в архитектуре Data Lakehouse на платформе VK Cloud",
-  "metaDescription": "Назначение и функции компонента Cloud Iceberg Metastore в архитектуре Data Lakehouse",
-  "sectionTitle": "Cloud Iceberg Metastore",
+  "title": "Managed Iceberg Metastore в архитектуре Data Lakehouse",
+  "shortDescription": "Назначение и функции компонента Managed Iceberg Metastore в архитектуре Data Lakehouse на платформе VK Cloud",
+  "metaDescription": "Назначение и функции компонента Managed Iceberg Metastore в архитектуре Data Lakehouse",
+  "sectionTitle": "Managed Iceberg Metastore",
   "icon": "",
   "weight": 2,
   "uuid": "4ad987ef-2fce-4136-989e-92c38b699c72",

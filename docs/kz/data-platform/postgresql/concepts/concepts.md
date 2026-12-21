@@ -7,5 +7,5 @@
 {/ifdef}
 
 {ifndef(data-p-pdf)}
-Cloud PostgreSQL қызметінің негізгі ұғымдары мен сипаттамалары.
+Managed PostgreSQL қызметінің негізгі ұғымдары мен сипаттамалары.
 {/ifndef}

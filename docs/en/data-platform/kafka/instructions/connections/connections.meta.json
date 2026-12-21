@@ -1,8 +1,8 @@
 {
-  "title": "Connect to Kafka",
+  "title": "Connect to Managed Kafka",
   "shortDescription": "Kafka CLI and kcat, Kafka Bridge, and client libraries",
-  "metaDescription": "Connect to Cloud Kafka on VK Data Platform using Kafka CLI and kcat, through Kafka Bridge, or from application code in different programming languages",
-  "sectionTitle": "Connect to Kafka",
+  "metaDescription": "Connect to Managed Kafka on VK Data Platform using Kafka CLI and kcat, through Kafka Bridge, or from application code in different programming languages",
+  "sectionTitle": "Connect to Managed Kafka",
   "build": {
     "for": [
       "public",

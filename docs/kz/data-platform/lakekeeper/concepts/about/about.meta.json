@@ -1,7 +1,7 @@
 {
   "title": "Сервис туралы",
   "shortDescription": "",
-  "metaDescription": "Lakekeeper VK Data Platform — нысандардың метадеректерін сақтауға және қызмет көрсетуге арналған деректер каталогы",
+  "metaDescription": "Managed LakeKeeper VK Data Platform — нысандардың метадеректерін сақтауға және қызмет көрсетуге арналған деректер каталогы",
   "sectionTitle": "Сервис туралы",
   "weight": 1,
   "build": {

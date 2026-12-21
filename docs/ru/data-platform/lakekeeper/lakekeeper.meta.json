@@ -1,8 +1,8 @@
 {
-  "title": "Lakekeeper",
+  "title": "Managed LakeKeeper",
   "shortDescription": "Каталог данных для Data Lakehouse на основе Apache Iceberg REST Catalog API",
-  "metaDescription": "Lakekeeper VK Data Platform — каталог данных для хранения и обслуживания метаданных объектов",
-  "sectionTitle": "Lakekeeper",
+  "metaDescription": "Managed LakeKeeper VK Data Platform — каталог данных для хранения и обслуживания метаданных объектов",
+  "sectionTitle": "Managed LakeKeeper",
   "weight": 10,
   "build": {
     "for": [

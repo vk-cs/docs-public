@@ -6,7 +6,7 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-This instruction shows how to create and run Spark jobs in Cloud Spark using a script for calculating Pi as an example. All actions are divided into steps:
+This instruction shows how to create and run Spark jobs in Managed Spark using a script for calculating Pi as an example. All actions are divided into steps:
 
 1. {linkto(#run_jobs_install_client)[text=Installing the Spark client]}.
 1. {linkto(#run_jobs_env)[text=Preparing the environment]}.
@@ -15,12 +15,12 @@ This instruction shows how to create and run Spark jobs in Cloud Spark using a s
 1. {linkto(#run_jobs_run)[text=Running the Spark job]}.
 
 {note:info}
-Before you start, make sure that the {linkto(../create#spark_create)[text=Cloud Spark]} service instance is deployed.
+Before you start, make sure that the {linkto(../create#spark_create)[text=Managed Spark]} service instance is deployed.
 {/note}
 
 ## {heading(Step 1. Installing the Spark client)[id=run_jobs_install_client]}
 
-Connection to Cloud Spark is performed only via a special Spark client. Use one of the following two methods to install it:
+Connection to Managed Spark is performed only via a special Spark client. Use one of the following two methods to install it:
 
 - If installation via pip is available, run:
 

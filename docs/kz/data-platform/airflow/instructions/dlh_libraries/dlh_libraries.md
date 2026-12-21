@@ -2,7 +2,7 @@
 
 {include(/kz/_includes/_translated_by_ai_kz.md)}
 
-DLH-да (Data Lakehouse) Cloud Airflow-мен жұмыс істеу үшін сәйкес Python-кітапханаларды пайдалану және оларды DAG файлдарына импорттау қажет. Пайдаланушыларға қолжетімді кітапханалардың толық тізімі {linkto(#tab_glossary)[text=%number кестеде]} көрсетілген.
+DLH-да (Data Lakehouse) Managed Airflow-мен жұмыс істеу үшін сәйкес Python-кітапханаларды пайдалану және оларды DAG файлдарына импорттау қажет. Пайдаланушыларға қолжетімді кітапханалардың толық тізімі {linkto(#tab_glossary)[text=%number кестеде]} көрсетілген.
 
 {caption({counter(table)[id=numb_dlh_libraries]} кесте — DLH-да жұмыс істеуге арналған кітапханалар)[align=right;position=above;id=tab_glossary;number={const(numb_dlh_libraries)}]}
 [cols="2,1,3", options="header"]
@@ -45,7 +45,7 @@ DLH-да (Data Lakehouse) Cloud Airflow-мен жұмыс істеу үшін с
 
 |mlplatform-client-on-prem
 |1.3.4
-|Cloud Spark кластерімен жұмыс істеу әдістерін ұсынатын Cloud ML Platform негізіндегі {var(data-p)} кітапханасы. Толығырақ [ресми құжаттамада](https://cloud.vk.ru/docs/ru/ml/spark-to-k8s/ml-platform-library/library-reference)
+|Managed Spark кластерімен жұмыс істеу әдістерін ұсынатын Cloud ML Platform негізіндегі {var(data-p)} кітапханасы. Толығырақ [ресми құжаттамада](https://cloud.vk.ru/docs/ru/ml/spark-to-k8s/ml-platform-library/library-reference)
 
 |polars
 |1.38.1

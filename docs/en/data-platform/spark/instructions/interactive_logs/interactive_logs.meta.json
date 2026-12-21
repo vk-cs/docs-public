@@ -1,7 +1,7 @@
 {
   "title": "Viewing interactive logs",
   "shortDescription": "How to view interactive logs of Spark jobs",
-  "metaDescription": "Learn how to view interactive logs of Spark job execution for the Cloud Spark service in VK Data Platfrom",
+  "metaDescription": "Learn how to view interactive logs of Spark job execution for the Managed Spark service in VK Data Platfrom",
   "sectionTitle": "Viewing interactive logs",
   "weight": 3,
   "build": {

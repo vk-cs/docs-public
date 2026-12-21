@@ -1,4 +1,4 @@
-# {heading(Cloud Spark in the Data Lakehouse architecture)[id=dlh_spark]}
+# {heading(Managed Spark in the Data Lakehouse architecture)[id=dlh_spark]}
 
 {ifdef(public)}
 {include(/en/_includes/_dp-unavailable.md)}
@@ -6,9 +6,9 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-{linkto(../../../../spark/concepts/about#spark_info)[text=Cloud Spark]} is a framework for real-time data processing with the ability to distribute tasks across multiple compute nodes combined into clusters. It is optionally included in the DLH architecture when complex end-to-end multi-stage ETL pipelines for data processing from sources through S3 storage to end consumers need to be implemented.
+{linkto(../../../../spark/concepts/about#spark_info)[text=Managed Spark]} is a framework for real-time data processing with the ability to distribute tasks across multiple compute nodes combined into clusters. It is optionally included in the DLH architecture when complex end-to-end multi-stage ETL pipelines for data processing from sources through S3 storage to end consumers need to be implemented.
 
-Cloud Spark accelerates big data processing thanks to the implemented technological solutions:
+Managed Spark accelerates big data processing thanks to the implemented technological solutions:
 
 - In-memory processing — storing and processing data in RAM.
 - Lazy Evaluation — a data processing strategy in which computation is deferred until the result is needed.
@@ -29,4 +29,4 @@ The component performs the following functions:
 - Converts DLH data into the format required for reports, BI analytics, and machine learning.
 - Interacts with DLH information consumers directly or through specialized DBMSs for analytics, for example, {linkto(../clickhouse#dlh_clickhouse)[text=ClickHouse]} or [PostgreSQL](/en/dbs/dbaas/how-to-guides/tls-connect).
 
-Cloud Spark complements {linkto(../trino#dlh_trino)[text=Cloud Trino]} in the DLH architecture: Cloud Trino is suitable for interactive analytical queries and data science tasks, while Cloud Spark provides ETL and ELT processing, streaming computations, and machine learning. Using both components makes it possible to create a balanced environment where each tool is applied to the most suitable tasks.
+Managed Spark complements {linkto(../trino#dlh_trino)[text=Managed Trino]} in the DLH architecture: Managed Trino is suitable for interactive analytical queries and data science tasks, while Managed Spark provides ETL and ELT processing, streaming computations, and machine learning. Using both components makes it possible to create a balanced environment where each tool is applied to the most suitable tasks.

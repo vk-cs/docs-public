@@ -1,7 +1,7 @@
 {
   "title": "DLH-пен жұмыс істеуге арналған кітапханалар",
-  "shortDescription": "Data Lakehouse-та Cloud Airflow-пен жұмыс істеуге арналған Python кітапханалары",
-  "metaDescription": "DLH (Data Lakehouse) жүйесінде Cloud Airflow-пен жұмыс істеу үшін қандай Python кітапханаларын пайдалану қажет екенін біліңіз",
+  "shortDescription": "Data Lakehouse-та Managed Airflow-пен жұмыс істеуге арналған Python кітапханалары",
+  "metaDescription": "DLH (Data Lakehouse) жүйесінде Managed Airflow-пен жұмыс істеу үшін қандай Python кітапханаларын пайдалану қажет екенін біліңіз",
   "sectionTitle": "DLH-пен жұмыс істеуге арналған кітапханалар",
   "weight": 3,
   "build": {

@@ -1,4 +1,4 @@
-# {heading(Standalone скрипттерінен Spark кластеріне қосу)[id=spark_m2m]}
+# {heading(Standalone скрипттерінен Managed Spark кластеріне қосу)[id=spark_m2m]}
 
 {include(/kz/_includes/_translated_by_ai_kz.md)}
 
@@ -6,9 +6,9 @@
 {include(/kz/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-{var(data-p)} Standalone конфигурациясында Cloud Spark пайдаланушылардың идентификациясы мен рұқсаттарын басқару CIAM жүйесі арқылы жүзеге асырылады. CIAM туралы толығырақ — [CIAM пайдаланушы нұсқаулығында](https://docs.tech.vk.ru/ciam/ru/26_2/user-guide/common).
+{var(data-p)} Standalone конфигурациясында Managed Spark пайдаланушылардың идентификациясы мен рұқсаттарын басқару CIAM жүйесі арқылы жүзеге асырылады. CIAM туралы толығырақ — [CIAM пайдаланушы нұсқаулығында](https://docs.tech.vk.ru/ciam/ru/26_2/user-guide/common).
 
-Скрипттен Cloud Spark кластеріне қосу үшін сервистік пайдаланушының тіркелгісін жасаңыз және авторизация үшін оның деректемелерін пайдаланыңыз.
+Скрипттен Managed Spark кластеріне қосу үшін сервистік пайдаланушының тіркелгісін жасаңыз және авторизация үшін оның деректемелерін пайдаланыңыз.
 
 ## {heading(Сервистік пайдаланушыны жасау)[id=spark_service_user_create]}
 
@@ -24,7 +24,7 @@
 
 ## {heading(CIAM-токенін алу)[id=spark_m2m_token]}
 
-Егер сіз Cloud Spark-қа Spark-клиентісіз қосылсаңыз (мысалы, Spark Connect арқылы), CIAM-токенін қолмен алыңыз. Ол үшін CIAM токенін алу эндпоинтіне `POST` сұранысын жіберіңіз:
+Егер сіз Managed Spark-қа Spark-клиентісіз қосылсаңыз (мысалы, Spark Connect арқылы), CIAM-токенін қолмен алыңыз. Ол үшін CIAM токенін алу эндпоинтіне `POST` сұранысын жіберіңіз:
 
 ```bash 
 ACCESS_TOKEN=$(curl -k -X POST ${<LK_UI_URL>}/iam/hydra/oauth2/token \
@@ -83,7 +83,7 @@ spark = (
 
 Мұнда `<SPARK_CONNECT>` — Spark Connect эндпоинті. **Жалпы ақпарат** қойындысындағы **Spark Connect** өрісінде көрсетіледі. Толығырақ — {linkto(../../concepts/endpoints#spark-endpoints)[text=%text]} бетінде
 
-## {heading(Скрипттен Spark кластеріне қосу)[id=spark_m2m_connect]}
+## {heading(Скрипттен Managed Spark кластеріне қосу)[id=spark_m2m_connect]}
 
 Скриптте авторизация үшін сервистік пайдаланушының деректемелерін — `Client ID` идентификаторын және `Client Secret` құпиясызын пайдаланыңыз. Spark-клиент CIAM-токенін автоматты түрде алады. Егер сізде CIAM-токені бұрыннан болса, деректемелердің орнына оны пайдаланыңыз.
 
@@ -97,7 +97,7 @@ spark = (
 
    - Егер pip қолжетімсіз болса, клиентті қолмен жүктеп алып, орнатыңыз. Дистрибутивтер тізімі — {linkto(../etl_pipeline#etl_pipeline_preparation)[text=ETL-конвейерін жасау]} нұсқаулығында.
 
-1. Python-файл жасап, оған Spark кластеріне қосу скриптін көшіріңіз, айнымалылардың өз мәндеріңізді қойып:
+1. Python-файл жасап, оған Managed Spark кластеріне қосу скриптін көшіріңіз, айнымалылардың өз мәндеріңізді қойып:
 
 ```Python
 from mlplatform_client.v2 import CIAMAuth, SparkCluster
@@ -134,7 +134,7 @@ wait_job_succeeded(job)
 
 Мұнда:
 
-- `<SPARK_HOST>` — Cloud Spark данасының адресі.
+- `<SPARK_HOST>` — Managed Spark данасының адресі.
 - `<SPARK_APP_ID>` — сервис данасының ID-сы. **Жалпы ақпарат** қойындысындағы **Дана ID-сы** өрісінде көрсетіледі.
 - `<CLIENT_ID>` — сервистік пайдаланушының ID-сы. **Сервистік пайдаланушылар** қойындысында көрсетіледі.
 - `<CLIENT_SECRET>` — сервистік пайдаланушының құпиясызы. **Сервистік пайдаланушылар** қойындысында тек жасау кезінде көрсетіледі.

@@ -2,7 +2,7 @@
 
 {include(/kz/_includes/_translated_by_ai.md)}
 
-Kafka Bridge — Cloud Kafka компоненті. Ол HTTP арқылы топиктерге хабарламалар жіберуге және топиктерден хабарламалар оқуға арналған REST API ұсынады.
+Kafka Bridge — Managed Kafka компоненті. Ол HTTP арқылы топиктерге хабарламалар жіберуге және топиктерден хабарламалар оқуға арналған REST API ұсынады.
 
 ## {heading(Қосылуға дайындық)[id=kafka_connect-bridge-preparation]}
 

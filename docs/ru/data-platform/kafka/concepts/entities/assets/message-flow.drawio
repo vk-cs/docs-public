@@ -1,5 +1,5 @@
 <mxfile host="Electron" agent="docs">
-  <diagram name="Обмен сообщениями через Cloud Kafka" id="kafka-message-flow">
+  <diagram name="Обмен сообщениями через Managed Kafka" id="kafka-message-flow">
     <mxGraphModel dx="979" dy="522" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="650" pageHeight="484" background="#FFFFFF" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -7,7 +7,7 @@
         <mxCell id="background" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=none;" value="" vertex="1">
           <mxGeometry height="424" width="590" x="30" y="31" as="geometry" />
         </mxCell>
-        <mxCell id="cluster" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#252629;strokeWidth=2;fillColor=none;dashed=1;fontFamily=VK Sans Display;verticalAlign=top;spacing=0;spacingBottom=12;spacingLeft=6;spacingRight=6;fontStyle=1;fontColor=#252629;fontSize=12;arcSize=12;absoluteArcSize=1;" value="&lt;div style=&quot;padding-top: 7px;&quot;&gt;Кластер Cloud Kafka&lt;/div&gt;" vertex="1">
+        <mxCell id="cluster" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#252629;strokeWidth=2;fillColor=none;dashed=1;fontFamily=VK Sans Display;verticalAlign=top;spacing=0;spacingBottom=12;spacingLeft=6;spacingRight=6;fontStyle=1;fontColor=#252629;fontSize=12;arcSize=12;absoluteArcSize=1;" value="&lt;div style=&quot;padding-top: 7px;&quot;&gt;Кластер Managed Kafka&lt;/div&gt;" vertex="1">
           <mxGeometry height="176" width="530" x="60" y="154" as="geometry" />
         </mxCell>
         <mxCell id="topic" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=12;absoluteArcSize=1;fillColor=#E4E8FF;verticalAlign=top;spacing=0;spacingTop=8;spacingLeft=6;spacingRight=6;fontStyle=1;fontColor=#252629;fontSize=12;" value="Топик `applications`" vertex="1">

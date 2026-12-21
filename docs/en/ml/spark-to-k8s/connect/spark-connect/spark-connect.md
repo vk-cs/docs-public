@@ -97,7 +97,7 @@ To connect to a cluster and display the data loaded in the bucket, complete the 
 
 The result displays the dataset that was previously uploaded to the VK Object Storage bucket.
 
-Other examples of remote work with Cloud Spark cluster can be downloaded at [link](assets/connect_demo.ipynb "download").
+Other examples of remote work with Managed Spark cluster can be downloaded at [link](assets/connect_demo.ipynb "download").
 
 ## 3. (Optional) Create dataframe
 

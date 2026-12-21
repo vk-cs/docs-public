@@ -1,8 +1,8 @@
 {
-  "title": "Cloud ClickHouse",
+  "title": "Managed ClickHouse",
   "shortDescription": "",
-  "metaDescription": "Узнайте какие метрики ClickHouse собираются для каждого развернутого экземпляра сервиса Cloud ClickHouse в VK Data Platform",
-  "sectionTitle": "Cloud ClickHouse",
+  "metaDescription": "Узнайте какие метрики ClickHouse собираются для каждого развернутого экземпляра сервиса Managed ClickHouse в VK Data Platform",
+  "sectionTitle": "Managed ClickHouse",
   "weight": 5,
   "build": {
     "for": [

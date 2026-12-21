@@ -37,12 +37,12 @@
 
    - **Name**: connection name.
    - **hostname:port**: server address for the connection.
-   - **Login**: login of the database user account on behalf of which Cloud Trino will connect to the source.
+   - **Login**: login of the database user account on behalf of which Managed Trino will connect to the source.
    - **Database name**: name of the database that Trino will connect to.
    - **Password**: password of the database user account.
    - **TLS certificate**: certificate for a secure connection to the database when using TLS encryption. Attach a certificate file or specify its content in PEM format in the text field.
    - **Catalog name**: name of the logical structure for accessing and managing metadata, working with tables and schemas. If the catalog does not exist in the database, it will be created automatically.
-   - **Save record in connection catalog**: enable the option to save connection data. This allows adding connections to other Cloud Trino service instances without re-entering the data.
+   - **Save record in connection catalog**: enable the option to save connection data. This allows adding connections to other Managed Trino service instances without re-entering the data.
 
    {/tab}
 
@@ -50,14 +50,14 @@
 
    - **Name**: connection name.
    - **hostname:port**: server address for the connection.
-   - **Login**: login of the database user account on behalf of which Cloud Trino will connect to the source.
+   - **Login**: login of the database user account on behalf of which Managed Trino will connect to the source.
    - **Database name**: name of the database that Trino will connect to.
    - **Password**: password of the database user account.
    - **TLS certificate**: certificate for a secure connection to the database when using TLS encryption. Attach a certificate file or specify its content in PEM format in the text field. To use a secure connection, enable the **Enable SSL** option.
    - **Catalog name**: name of the logical structure for accessing and managing metadata, working with tables and schemas. If the catalog does not exist in the database, it will be created automatically.
    - **compress**: enable the option to apply compression when exchanging data with the server. Typically used with low bandwidth or high latency responses from the ClickHouse server. Disabled by default. 
    - **Enable SSL**: enable the option to use a secure SSL/TLS connection to the ClickHouse server. When enabled, you must specify a value in the **TLS certificate** field.
-   - **Save record in connection catalog**: enable the option to save connection data. This allows adding connections to other Cloud Trino service instances without re-entering the data.
+   - **Save record in connection catalog**: enable the option to save connection data. This allows adding connections to other Managed Trino service instances without re-entering the data.
 
    {/tab}
    
@@ -65,10 +65,10 @@
 
    - **Name**: connection name.
    - **hostname:port**: server address for the connection.
-   - **Login**: login of the database user account on behalf of which Cloud Trino will connect to the source.
+   - **Login**: login of the database user account on behalf of which Managed Trino will connect to the source.
    - **Password**: password of the database user account.
    - **Catalog name**: name of the logical structure for accessing and managing metadata, working with tables and schemas. If the catalog does not exist in the database, it will be created automatically.
-   - **Save record in connection catalog**: enable the option to save connection data. This allows adding connections to other Cloud Trino service instances without re-entering the data.
+   - **Save record in connection catalog**: enable the option to save connection data. This allows adding connections to other Managed Trino service instances without re-entering the data.
 
    {/tab}
    {ifndef(public)}
@@ -76,11 +76,11 @@
 
    - **Name**: connection name.
    - **hostname:port**: server address for the connection.
-   - **Login**: login of the database user account on behalf of which Cloud Trino will connect to the source.
+   - **Login**: login of the database user account on behalf of which Managed Trino will connect to the source.
    - **Database name**: name of the database that Trino will connect to.
    - **Password**: password of the database user account.
    - **Catalog name**: name of the logical structure for accessing and managing metadata, working with tables and schemas. If the catalog does not exist in the database, it will be created automatically.
-   - **Save record in connection catalog**: enable the option to save connection data. This allows adding connections to other Cloud Trino service instances without re-entering the data.
+   - **Save record in connection catalog**: enable the option to save connection data. This allows adding connections to other Managed Trino service instances without re-entering the data.
 
    {/tab}
    {/ifndef}
@@ -88,20 +88,20 @@
 
    - **Name**: connection name.
    - **hostname:port**: server address for the connection.
-   - **Login**: login of the database user account on behalf of which Cloud Trino will connect to the source.
+   - **Login**: login of the database user account on behalf of which Managed Trino will connect to the source.
    - **Table name**: database table name.
    - **Password**: password of the database user account.
    - **catalog**: name of the logical structure for unified access and management of metadata.
-   - **Save record in connection catalog**: enable the option to save connection data. This allows adding connections to other Cloud Trino service instances without re-entering the data.
+   - **Save record in connection catalog**: enable the option to save connection data. This allows adding connections to other Managed Trino service instances without re-entering the data.
 
    {/tab}
 
-   {tab(Iceberg Metastore ({var(s3)}))}
+   {tab(Managed Iceberg Metastore ({var(s3)}))}
 
    - **Name**: connection name.
-   - **hostname:port of Iceberg Metastore service**: server address for the connection.
-   - **Iceberg Metastore service login**: login of the Iceberg Metastore user account.
-   - **Iceberg Metastore service password**: password of the Iceberg Metastore user account.
+   - **hostname:port of Managed Iceberg Metastore service**: server address for the connection.
+   - **Managed Iceberg Metastore service login**: login of the Managed Iceberg Metastore user account.
+   - **Managed Iceberg Metastore service password**: password of the Managed Iceberg Metastore user account.
    - **Metastore database name in JDBC catalog**: name of the database used as Iceberg Metastore in the JDBC catalog.
    - **Catalog name**: name of the logical structure for accessing and managing metadata.
    - **Use Bloom filter**: option to use a Bloom filter to speed up data reading. 
@@ -116,26 +116,26 @@
    - **Enable Java Vector API (SIMD)**: option to support Java Vector API (SIMD) for fast Parquet file decoding.
    - **Bucket**: name of the {var(s3)} bucket that Trino will connect to.
    - **Path to files in bucket**: name of the directory in the {var(s3)} bucket that Trino will connect to.
-   - **Allow register_table procedure**: option to register existing tables in the Iceberg Metastore catalog.
-   - **Allow add_files procedure**: option to add files to existing tables in the Iceberg Metastore catalog.
+   - **Allow register_table procedure**: option to register existing tables in the Managed Iceberg Metastore catalog.
+   - **Allow add_files procedure**: option to add files to existing tables in the Managed Iceberg Metastore catalog.
    {ifndef(public)}
-   - **Use TLS certificate validation**: option to validate the TLS certificate and match the domain name in the certificate to the Cloud Iceberg Metastore service address. Enabled by default. Disable the option to connect to a third-party Iceberg JDBC catalog. The TLS connection will be preserved.
+   - **Use TLS certificate validation**: option to validate the TLS certificate and match the domain name in the certificate to the Managed Iceberg Metastore service address. Enabled by default. Disable the option to connect to a third-party Iceberg JDBC catalog. The TLS connection will be preserved.
    - **TLS certificate (Transport Layer Security)**: CA certificate for connecting to a third-party Iceberg JDBC catalog. Attach a certificate file or specify its content in PEM format in the text field.
    {/ifndef}
-   - **Save record in connection catalog**: enable the option to save connection data. This allows adding connections to other Cloud Trino service instances without re-entering the data.
+   - **Save record in connection catalog**: enable the option to save connection data. This allows adding connections to other Managed Trino service instances without re-entering the data.
 
    {/tab}
 
-   {tab(Iceberg Metastore (S3))}
+   {tab(Managed Iceberg Metastore (S3))}
 
    - **Name**: connection name.
-   - **hostname:port of Iceberg Metastore service**: server address for the connection.
-   - **Iceberg Metastore service login**: login of the Iceberg Metastore user account.
+   - **hostname:port of Managed Iceberg Metastore service**: server address for the connection.
+   - **Managed Iceberg Metastore service login**: login of the Managed Iceberg Metastore user account.
    - **Region**: region where the S3 storage is located.
    - **Access Key**: public key for S3 storage access.
    - **Secret Key**: private key for S3 storage access.
    - **S3 URL**: URL address of the S3 storage.
-   - **Iceberg Metastore service password**: password of the Iceberg Metastore user account.
+   - **Managed Iceberg Metastore service password**: password of the Managed Iceberg Metastore user account.
    - **Metastore database name in JDBC catalog**: name of the database used as Iceberg Metastore in the JDBC catalog.
    - **Bucket**: name of the {var(s3)} bucket that Trino will connect to.
    - **Path to files in bucket**: name of the directory in the {var(s3)} bucket that Trino will connect to.
@@ -150,13 +150,13 @@
    - **Number of rows processed at once during read**: maximum number of rows in a batch that can be read.
    - **Maximum size of small files**: maximum file size considered small. A smaller file can be processed to improve performance and reduce the number of files in storage. For example, it can be merged with other files.
    - **Enable Java Vector API (SIMD)**: option to support Java Vector API (SIMD) for fast Parquet file decoding.
-   - **Allow register_table procedure**: option to register existing tables in the Iceberg Metastore catalog.
-   - **Allow add_files procedure**: option to add files to existing tables in the Iceberg Metastore catalog.
+   - **Allow register_table procedure**: option to register existing tables in the Managed Iceberg Metastore catalog.
+   - **Allow add_files procedure**: option to add files to existing tables in the Managed Iceberg Metastore catalog.
    {ifndef(public)}
-   - **Use TLS certificate validation**: option to validate the TLS certificate and match the domain name in the certificate to the Cloud Iceberg Metastore service address. Enabled by default. Disable the option to connect to a third-party Iceberg JDBC catalog. The TLS connection will be preserved.
+   - **Use TLS certificate validation**: option to validate the TLS certificate and match the domain name in the certificate to the Managed Iceberg Metastore service address. Enabled by default. Disable the option to connect to a third-party Iceberg JDBC catalog. The TLS connection will be preserved.
    - **TLS certificate (Transport Layer Security)**: CA certificate for connecting to a third-party Iceberg JDBC catalog. Attach a certificate file or specify its content in PEM format in the text field.
    {/ifndef}
-   - **Save record in connection catalog**: enable the option to save connection data. This allows adding connections to other Cloud Trino service instances without re-entering the data.
+   - **Save record in connection catalog**: enable the option to save connection data. This allows adding connections to other Managed Trino service instances without re-entering the data.
 
    {/tab}
 
@@ -164,7 +164,7 @@
 
    - **Name**: connection name.
    - **hostname:port of Hive Metastore Thrift service**: key/value pair in the format `<FQDN>:<PORT>` or `<IP-ADDRESS>:<PORT>`. Specify the data for the Hive Metastore Thrift service.
-   - **Keytab file in base64 format of Cloud Trino service principal**: content of the Keytab file, re-encoded to base64 format. 
+   - **Keytab file in base64 format of Managed Trino service principal**: content of the Keytab file, re-encoded to base64 format. 
 
      To connect to a Hive Metastore cluster with HDFS storage, Kerberos Credentials are used. Contact the Hive Metastore administrator to create a new client principal and obtain a Keytab file for it. This file must be re-encoded to base64 format.
 
@@ -212,14 +212,14 @@
      SHOW CATALOGS;
      ```
 
-     The same catalog name is used in Cloud Trino for queries to the Hive Metastore connection.
+     The same catalog name is used in Managed Trino for queries to the Hive Metastore connection.
 
    - **hostname:port of KDC service**: key/value pair in the format `<FQDN>:<PORT>` or `<IP-ADDRESS>:<PORT>`. Specify the data for the KDC (Key Distribution Center) service.
    - **Hive Metastore service principal name**: name of the principal under which Hive Metastore operates.
    - **Client principal name**: name of the principal used to create the Keytab file.
-   - **Save record in connection catalog**: enable the option to save connection data. This allows adding connections to other Cloud Trino service instances without re-entering the data.
-   - **Enable User Impersonation**: enable the option to execute queries to Hive Metastore on behalf of the user who initiated the query in Cloud Trino.
-   - **Write to external Hive tables**: enable the option to allow Cloud Trino to write to external tables connected to Hive Metastore. When disabled, only writing to managed tables is available.
+   - **Save record in connection catalog**: enable the option to save connection data. This allows adding connections to other Managed Trino service instances without re-entering the data.
+   - **Enable User Impersonation**: enable the option to execute queries to Hive Metastore on behalf of the user who initiated the query in Managed Trino.
+   - **Write to external Hive tables**: enable the option to allow Managed Trino to write to external tables connected to Hive Metastore. When disabled, only writing to managed tables is available.
 
    {/tab}
 
@@ -231,7 +231,7 @@
    - **Secret Key**: private key for S3 storage access.
    - **S3 URL**: URL address of the S3 storage.
    - **hostname:port of Hive Metastore Thrift service**: key/value pair in the format `<FQDN>:<PORT>` or `<IP-ADDRESS>:<PORT>`. Specify the data for the Hive Metastore Thrift service.
-   - **Keytab file in base64 format of Cloud Trino service principal**: content of the Keytab file, re-encoded to base64 format.
+   - **Keytab file in base64 format of Managed Trino service principal**: content of the Keytab file, re-encoded to base64 format.
 
      To connect to a Hive Metastore cluster with S3 storage, not only S3 Credentials but also Kerberos data are used. Contact the Hive Metastore administrator to create a new client principal and obtain a Keytab file for it. This file must be re-encoded to base64 format.
 
@@ -280,7 +280,7 @@
      SHOW CATALOGS;
      ```
 
-     The same catalog name is used in Cloud Trino for queries to the Hive Metastore connection.
+     The same catalog name is used in Managed Trino for queries to the Hive Metastore connection.
 
    - **hostname:port of KDC service**: key/value pair in the format `<FQDN>:<PORT>` or `<IP-ADDRESS>:<PORT>`. Specify the data for the KDC (Key Distribution Center) service.
    - **Hive Metastore service principal name**: name of the principal under which Hive Metastore operates.
@@ -297,8 +297,8 @@
    - **Enable Java Vector API (SIMD)**: enable the option to use vectorized decoding when reading Parquet files.
    - **Allow register_table procedure**: enable the option to allow registering existing Apache Iceberg format tables in Hive Metastore. When calling the function in an SQL query, specify the full path to the metadata file.
    - **Allow add_files procedure**: enable the option to allow adding new data files (e.g., Parquet files) to an existing Apache Iceberg format table.
-   - **Save record in connection catalog**: enable the option to save connection data. This allows adding connections to other Cloud Trino service instances without re-entering the data.
-   - **Enable User Impersonation**: enable the option to execute queries to Hive Metastore on behalf of the user who initiated the query in Cloud Trino.
+   - **Save record in connection catalog**: enable the option to save connection data. This allows adding connections to other Managed Trino service instances without re-entering the data.
+   - **Enable User Impersonation**: enable the option to execute queries to Hive Metastore on behalf of the user who initiated the query in Managed Trino.
 
    {/tab}
 
@@ -306,7 +306,7 @@
 
    - **Name**: connection name.
    - **hostname:port of Hive Metastore Thrift service**: key/value pair in the format `<FQDN>:<PORT>` or `<IP-ADDRESS>:<PORT>`. Specify the data for the Hive Metastore Thrift service.
-   - **Keytab file in base64 format of Cloud Trino service principal**: content of the Keytab file, re-encoded to base64 format.
+   - **Keytab file in base64 format of Managed Trino service principal**: content of the Keytab file, re-encoded to base64 format.
 
      To connect to a Hive Metastore cluster with {var(s3)} storage, Kerberos Credentials are used. Contact the Hive Metastore administrator to create a new client principal and obtain a Keytab file for it. This file must be re-encoded to base64 format.
 
@@ -354,7 +354,7 @@
      SHOW CATALOGS;
      ```
 
-     The same catalog name is used in Cloud Trino for queries to the Hive Metastore connection.
+     The same catalog name is used in Managed Trino for queries to the Hive Metastore connection.
 
    - **hostname:port of KDC service**: key/value pair in the format `<FQDN>:<PORT>` or `<IP-ADDRESS>:<PORT>`. Specify the data for the KDC (Key Distribution Center) service.
    - **Hive Metastore service principal name**: name of the principal under which Hive Metastore operates.
@@ -373,8 +373,8 @@
    - **Path to files in bucket**: directory in the {var(s3)} bucket.
    - **Allow register_table procedure**: enable the option to allow registering existing Apache Iceberg format tables in Hive Metastore. When calling the function in an SQL query, specify the full path to the metadata file.
    - **Allow add_files procedure**: enable the option to allow adding new data files (e.g., Parquet files) to an existing Apache Iceberg format table.
-   - **Save record in connection catalog**: enable the option to save connection data. This allows adding connections to other Cloud Trino service instances without re-entering the data.
-   - **Enable User Impersonation**: enable the option to execute queries to Hive Metastore on behalf of the user who initiated the query in Cloud Trino.
+   - **Save record in connection catalog**: enable the option to save connection data. This allows adding connections to other Managed Trino service instances without re-entering the data.
+   - **Enable User Impersonation**: enable the option to execute queries to Hive Metastore on behalf of the user who initiated the query in Managed Trino.
 
    {/tab}
 

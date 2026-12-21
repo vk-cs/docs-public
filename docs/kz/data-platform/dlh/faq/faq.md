@@ -16,10 +16,10 @@
 |Құралдар
 
 |PULL-модель
-|{linkto(../concepts/components/airflow#dlh_airflow)[text=Cloud Airflow]}, {linkto(../concepts/components/spark#dlh_spark)[text=Cloud Spark]} (пакетті өңдеу), {linkto(../concepts/components/trino#dlh_trino)[text=Cloud Trino]}
+|{linkto(../concepts/components/airflow#dlh_airflow)[text=Managed Airflow]}, {linkto(../concepts/components/spark#dlh_spark)[text=Managed Spark]} (пакетті өңдеу), {linkto(../concepts/components/trino#dlh_trino)[text=Managed Trino]}
 
 |PUSH-модель
-|{linkto(../concepts/components/spark#dlh_spark)[text=Cloud Spark]} (ағынды өңдеу)
+|{linkto(../concepts/components/spark#dlh_spark)[text=Managed Spark]} (ағынды өңдеу)
 
 |===
 
@@ -48,15 +48,15 @@ PUSH-моделінің ерекшеліктері туралы толығыра
 
 {/cut}
 
-{cut(Cloud Spark пен Cloud Trino-ның негізгі айырмашылығы неде?)}
+{cut(Managed Spark пен Managed Trino-ның негізгі айырмашылығы неде?)}
 
 Негізгі айырмашылық олардың мақсаты мен деректерді өңдеу тәсілінде.
 
 [cols="1,1,1", options="header"]
 |===
 |Критерий
-|Cloud Spark
-|Cloud Trino
+|Managed Spark
+|Managed Trino
 
 |Деректерді өңдеу моделі
 |PULL-модель (пакетті өңдеу), PUSH-модель (ағынды өңдеу, микробатчтар)
@@ -80,6 +80,6 @@ PUSH-моделінің ерекшеліктері туралы толығыра
 
 |===
 
-Data Lakehouse-та {linkto(../concepts/components/spark#dlh_spark)[text=Cloud Spark]} және {linkto(../concepts/components/trino#dlh_trino)[text=Cloud Trino]} компоненттері бірін-бірі толықтырады: Spark деректерді дайындайды, Trino оларға жедел қолжетімділікті қамтамасыз етеді.
+Data Lakehouse-та {linkto(../concepts/components/spark#dlh_spark)[text=Managed Spark]} және {linkto(../concepts/components/trino#dlh_trino)[text=Managed Trino]} компоненттері бірін-бірі толықтырады: Spark деректерді дайындайды, Trino оларға жедел қолжетімділікті қамтамасыз етеді.
 
 {/cut}

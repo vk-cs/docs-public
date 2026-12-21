@@ -5,5 +5,5 @@
 {/ifdef}
 
 {ifndef(data-p-pdf)}
-Basic concepts and characteristics of the Cloud Airflow service.
+Basic concepts and characteristics of the Managed Airflow service.
 {/ifndef}

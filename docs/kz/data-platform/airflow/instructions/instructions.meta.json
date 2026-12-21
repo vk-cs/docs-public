@@ -1,7 +1,7 @@
 {
   "title": "Қадамдық нұсқаулықтар",
   "shortDescription": "Сервис данасын құру және оның компоненттерін басқару",
-  "metaDescription": "VK Data Platform-тағы Cloud Airflow: сервис данасын құру, дананы және оның компоненттерін басқару",
+  "metaDescription": "VK Data Platform-тағы Managed Airflow: сервис данасын құру, дананы және оның компоненттерін басқару",
   "sectionTitle": "Қадамдық нұсқаулықтар",
   "icon": "",
   "weight": 3,

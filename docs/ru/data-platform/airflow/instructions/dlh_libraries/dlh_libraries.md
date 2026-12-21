@@ -1,6 +1,6 @@
 # {heading(Библиотеки для работы в DLH)[id=dlh_libraries]}
 
-Для работы Cloud Airflow в DLH (Data Lakehouse) необходимо использовать соответствующие Python-библиотеки и импортировать их в файлы DAG. Полный перечень доступных для пользователей библиотек перечислен в {linkto(#tab_glossary)[text=таблице %number]}.
+Для работы Managed Airflow в DLH (Data Lakehouse) необходимо использовать соответствующие Python-библиотеки и импортировать их в файлы DAG. Полный перечень доступных для пользователей библиотек перечислен в {linkto(#tab_glossary)[text=таблице %number]}.
 
 {caption(Таблица {counter(table)[id=numb_dlh_libraries]} — Библиотеки для работы в DLH)[align=right;position=above;id=tab_glossary;number={const(numb_dlh_libraries)}]}
 [cols="2,1,3", options="header"]
@@ -43,7 +43,7 @@
 
 |mlplatform-client-on-prem
 |1.3.4
-|Библиотека {var(data-p)} на основе Cloud ML Platform, которая предоставляет методы для работы с кластером Cloud Spark. Подробнее в [официальной документации](https://cloud.vk.ru/docs/ru/ml/spark-to-k8s/ml-platform-library/library-reference)
+|Библиотека {var(data-p)} на основе Cloud ML Platform, которая предоставляет методы для работы с кластером Managed Spark. Подробнее в [официальной документации](https://cloud.vk.ru/docs/ru/ml/spark-to-k8s/ml-platform-library/library-reference)
 
 |polars
 |1.38.1

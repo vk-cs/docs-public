@@ -1,7 +1,7 @@
 {
   "title": "Тұжырымдамалар",
   "shortDescription": "Сервистің архитектурасы және негізгі ұғымдарының сипаттамасы",
-  "metaDescription": "VK Cloud-тағы Cloud Spark-пен жұмыс істеу кезіндегі негізгі ұғымдардың сипаттамасы",
+  "metaDescription": "VK Cloud-тағы Managed Spark-пен жұмыс істеу кезіндегі негізгі ұғымдардың сипаттамасы",
   "sectionTitle": "Тұжырымдамалар",
   "icon": "",
   "weight": 2,

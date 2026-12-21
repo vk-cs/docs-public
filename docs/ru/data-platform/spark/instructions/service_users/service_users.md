@@ -1,12 +1,12 @@
-# {heading(Подключение к кластеру Spark из скриптов в Standalone)[id=spark_m2m]}
+# {heading(Подключение к кластеру Managed Spark из скриптов в Standalone)[id=spark_m2m]}
 
 {ifdef(public)}
 {include(/ru/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-В конфигурации {var(data-p)} Standalone управление идентификацией и доступом пользователей к Cloud Spark выполняется через систему CIAM. Подробнее о CIAM — в [Руководстве пользователя CIAM](https://docs.tech.vk.ru/ciam/ru/26_2/user-guide/common).
+В конфигурации {var(data-p)} Standalone управление идентификацией и доступом пользователей к Managed Spark выполняется через систему CIAM. Подробнее о CIAM — в [Руководстве пользователя CIAM](https://docs.tech.vk.ru/ciam/ru/26_2/user-guide/common).
 
-Для подключения к кластеру Cloud Spark из скрипта создайте учетную запись сервисного пользователя и используйте ее учетные данные для авторизации.
+Для подключения к кластеру Managed Spark из скрипта создайте учетную запись сервисного пользователя и используйте ее учетные данные для авторизации.
 
 ## {heading(Создание сервисного пользователя)[id=spark_service_user_create]}
 
@@ -22,7 +22,7 @@
 
 ## {heading(Получение CIAM-токена)[id=spark_m2m_token]}
 
-Если вы подключаетесь к Cloud Spark без Spark-клиента (например, через Spark Connect), получите CIAM-токен вручную. Для этого отправьте запрос `POST` к эндпоинту получения токена CIAM:
+Если вы подключаетесь к Managed Spark без Spark-клиента (например, через Spark Connect), получите CIAM-токен вручную. Для этого отправьте запрос `POST` к эндпоинту получения токена CIAM:
 
 ```bash 
 ACCESS_TOKEN=$(curl -k -X POST ${<LK_UI_URL>}/iam/hydra/oauth2/token \
@@ -81,7 +81,7 @@ spark = (
 
 Здесь `<SPARK_CONNECT>` — эндпоинт Spark Connect. Отображается на вкладке **Общая информация** в поле **Spark Connect**. Подробнее — на странице {linkto(../../concepts/endpoints#spark-endpoints)[text=%text]}
 
-## {heading(Подключение к кластеру Spark из скрипта)[id=spark_m2m_connect]}
+## {heading(Подключение к кластеру Managed Spark из скрипта)[id=spark_m2m_connect]}
 
 Для авторизации в скрипте используйте учетные данные сервисного пользователя — идентификатор `Client ID` и секрет `Client Secret`. Spark-клиент получит CIAM-токен автоматически. Если у вас уже есть CIAM-токен, используйте его вместо учетных данных.
 
@@ -95,7 +95,7 @@ spark = (
 
    - Если pip недоступен, скачайте и установите клиент вручную. Список дистрибутивов — в инструкции {linkto(../etl_pipeline#etl_pipeline_preparation)[text=Создание ETL-конвейера]}.
 
-1. Создайте Python-файл и скопируйте в него скрипт подключения к кластеру Spark, подставив свои значения переменных:
+1. Создайте Python-файл и скопируйте в него скрипт подключения к кластеру Managed Spark, подставив свои значения переменных:
 
 ```Python
 from mlplatform_client.v2 import CIAMAuth, SparkCluster
@@ -129,7 +129,7 @@ wait_job_succeeded(job)
 
 Здесь:
 
-- `<SPARK_HOST>` — адрес экземпляра Cloud Spark.
+- `<SPARK_HOST>` — адрес экземпляра Managed Spark.
 - `<SPARK_APP_ID>` — ID экземпляра сервиса. Отображается на вкладке **Общая информация** в поле **ID экземпляра**.
 - `<CLIENT_ID>` — ID сервисного пользователя. Отображается на вкладке **Сервисные пользователи**.
 - `<CLIENT_SECRET>` — секрет сервисного пользователя. Отображается на вкладке **Сервисные пользователи** только при создании.

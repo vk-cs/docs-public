@@ -1,7 +1,7 @@
 {
   "title": "Сервис архитектурасы",
-  "shortDescription": "Cloud Flink сервисі қалай құрылған",
-  "metaDescription": "VK Data Platform ішіндегі Cloud Flink сервисінің архитектурасы қалай құрылғанын біліңіз",
+  "shortDescription": "Managed Flink сервисі қалай құрылған",
+  "metaDescription": "VK Data Platform ішіндегі Managed Flink сервисінің архитектурасы қалай құрылғанын біліңіз",
   "sectionTitle": "Сервис архитектурасы",
   "icon": "",
   "weight": 2,

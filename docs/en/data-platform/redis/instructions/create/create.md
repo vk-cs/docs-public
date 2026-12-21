@@ -21,7 +21,7 @@
 
 1. Select:
 
-   1. Service type `Redis`.
+   1. Service type `Managed Redis`.
    1. Service version.
    1. Service configuration:
       
@@ -39,31 +39,31 @@
    1. **Database name**: name of the database.
    1. **Assign external IP** (**Automatic IP assignment** for Standalone): automatic assignment of an external IP address to the service instance or selection of an existing external IP address.
    1. (Only for Standalone as part of {var(cloud)}, optional) Add a security group. If the desired security group is not in the list, create it following the instructions in **{var(cloud)} Administrator's Guide** → **Networks** → [Firewall configuration](https://cloud.vk.ru/docs/on-premises/private-cloud/ru/4_3/admin-guide/service_management/network/network_firewall_setup).
-   1. (Skip for Standalone) Select a Kubernetes cluster from the drop-down list or create a new one. A worker node will be added to this cluster to host the Redis instance.
+   1. (Skip for Standalone) Select a Kubernetes cluster from the drop-down list or create a new one. A worker node will be added to this cluster to host the Managed Redis instance.
    1. Select the `Basic` or `Advanced` option and configure the cluster node parameters:
       
       - For the **Basic** option with the `Single` service configuration, select one of the ready-made templates:
 
-        - `Small`: contains 1 Redis node (2 CPU, 8 RAM, Ceph 10 GB).
-        - `Medium`: contains 1 Redis node (4 CPU, 32 RAM, Ceph 10 GB).
-        - `Large`: contains 1 Redis node (16 CPU, 128 RAM, Ceph 10 GB).
+        - `Small`: contains 1 Managed Redis node (2 CPU, 8 RAM, Ceph 10 GB).
+        - `Medium`: contains 1 Managed Redis node (4 CPU, 32 RAM, Ceph 10 GB).
+        - `Large`: contains 1 Managed Redis node (16 CPU, 128 RAM, Ceph 10 GB).
 
       - For the **Basic** option with the `Cluster` service configuration, select one of the ready-made templates:
 
-        - `Small with replication`: contains 3 Redis nodes (2 CPU, 8 RAM, Ceph 10 GB).
-        - `Medium with replication`: contains 3 Redis nodes (4 CPU, 32 RAM, Ceph 10 GB).
-        - `Large with replication`: contains 3 Redis nodes (16 CPU, 128 RAM, Ceph 10 GB).
-        - `Small 3-shard with replication`: contains 2 Redis nodes (2 CPU, 8 RAM, Ceph 10 GB).
-        - `Medium 3-shard with replication`: contains 2 Redis nodes (4 CPU, 32 RAM, Ceph 10 GB).
-        - `Large 3-shard with replication`: contains 2 Redis nodes (16 CPU, 128 RAM, Ceph 10 GB).
+        - `Small with replication`: contains 3 Managed Redis nodes (2 CPU, 8 RAM, Ceph 10 GB).
+        - `Medium with replication`: contains 3 Managed Redis nodes (4 CPU, 32 RAM, Ceph 10 GB).
+        - `Large with replication`: contains 3 Managed Redis nodes (16 CPU, 128 RAM, Ceph 10 GB).
+        - `Small 3-shard with replication`: contains 2 Managed Redis nodes (2 CPU, 8 RAM, Ceph 10 GB).
+        - `Medium 3-shard with replication`: contains 2 Managed Redis nodes (4 CPU, 32 RAM, Ceph 10 GB).
+        - `Large 3-shard with replication`: contains 2 Managed Redis nodes (16 CPU, 128 RAM, Ceph 10 GB).
 
-      - For the **Advanced** option, in the **Redis** block, set the parameters of the container that will run the Redis server:
+      - For the **Advanced** option, in the **Managed Redis** block, set the parameters of the container that will run the Redis server:
 
         - **CPU**: number of processors.
         - **RAM**: amount of RAM.
         - **Disk type**: disk type. Choose the type yourself or it will be assigned automatically.
         - **Disk size**: disk size in GB.
-        - **Number of Redis**: total number of containers.
+        - **Number of Managed Redis**: total number of containers.
 
       {include(../../../_includes/_standalone.md)[tags=total_quotas]}
 
@@ -79,14 +79,14 @@
 
 1. Set the parameters:
 
-   1. **Administrator login for Redis access**: administrator login. Login requirements:
+   1. **Administrator login for Managed Redis access**: administrator login. Login requirements:
 
       - Only digits, Latin letters, and the `_` character are allowed.
       - The first character must be a Latin letter of any case or `_`.
       - Forbidden names: `os_admin`, `root`, `dataplatform_moth`, `default`.
       - No more than 50 characters.
 
-   1. **Administrator password for Redis access**: administrator password. To set a password, click **Generate** or specify your own. Password requirements:
+   1. **Administrator password for Managed Redis access**: administrator password. To set a password, click **Generate** or specify your own. Password requirements:
 
       - At least 8 characters.
       - At least one uppercase and one lowercase Latin letter.
