@@ -1,16 +1,16 @@
-# {heading(Cloud Airflow)[id=airflow_metrics]}
+# {heading(Managed Airflow)[id=airflow_metrics]}
 
 {ifdef(public)}
 {include(/ru/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-В сервисе Cloud Airflow метрики собираются в формате Prometheus. Для каждой метрики автоматически создается панель, которую можно отобразить на дашборде.
+В сервисе Managed Airflow метрики собираются в формате Prometheus. Для каждой метрики автоматически создается панель, которую можно отобразить на дашборде.
 
 ## {heading(Метрики worker-узлов)[id=airflow_metrics_worker]}
 
-Список метрик worker-узлов Cloud Airflow перечислен в {linkto(#tab_airflow_metrics_worker)[text=таблице %number]}.
+Список метрик worker-узлов Managed Airflow перечислен в {linkto(#tab_airflow_metrics_worker)[text=таблице %number]}.
 
-{caption(Таблица {counter(table)[id=numb_tab_airflow_metrics_worker]} — Метрики worker-узлов Cloud Airflow)[align=right;position=above;id=tab_airflow_metrics_worker;number={const(numb_tab_airflow_metrics_worker)}]}
+{caption(Таблица {counter(table)[id=numb_tab_airflow_metrics_worker]} — Метрики worker-узлов Managed Airflow)[align=right;position=above;id=tab_airflow_metrics_worker;number={const(numb_tab_airflow_metrics_worker)}]}
 [cols="1,1", options="header"]
 |===
 |Имя метрики
@@ -34,9 +34,9 @@
 
 ## {heading(Метрики производительности Airflow)[id=airflow_metrics_performance]}
 
-Список метрик производительности Cloud Airflow перечислен в {linkto(#tab_airflow_metrics_performance)[text=таблице %number]}.
+Список метрик производительности Managed Airflow перечислен в {linkto(#tab_airflow_metrics_performance)[text=таблице %number]}.
 
-{caption(Таблица {counter(table)[id=numb_tab_airflow_metrics_performance]} — Метрики производительности Cloud Airflow)[align=right;position=above;id=tab_airflow_metrics_performance;number={const(numb_tab_airflow_metrics_performance)}]}
+{caption(Таблица {counter(table)[id=numb_tab_airflow_metrics_performance]} — Метрики производительности Managed Airflow)[align=right;position=above;id=tab_airflow_metrics_performance;number={const(numb_tab_airflow_metrics_performance)}]}
 [cols="1,1", options="header"]
 |===
 |Имя метрики

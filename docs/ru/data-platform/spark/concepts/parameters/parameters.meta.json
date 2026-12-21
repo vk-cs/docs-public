@@ -1,8 +1,8 @@
 {
-  "title": "Параметры экземпляра Spark",
-  "shortDescription": "Описание параметров экземпляра Spark",
-  "metaDescription": "Узнайте как настроить параметры для экземпляра Cloud Spark для настроек и взаимодействия с другими сервисами",
-  "sectionTitle": "Параметры экземпляра Spark",
+  "title": "Параметры экземпляра Managed Spark",
+  "shortDescription": "Описание параметров экземпляра Managed Spark",
+  "metaDescription": "Узнайте как настроить параметры для экземпляра Managed Spark для настроек и взаимодействия с другими сервисами",
+  "sectionTitle": "Параметры экземпляра Managed Spark",
   "weight": 1,
   "build": {
     "for": [

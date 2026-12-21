@@ -6,7 +6,7 @@
 {include(/kz/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-Cloud Trino сервис данасына TLS арқылы ғана веб-интерфейс пен сторонние клиенттер, мысалы DBeaver, көмегімен қосылуға болады.
+Managed Trino сервис данасына TLS арқылы ғана веб-интерфейс пен сторонние клиенттер, мысалы DBeaver, көмегімен қосылуға болады.
 
 {include(../../../_includes/_connect.md)[tags=connect-secure]}
 
@@ -27,7 +27,7 @@ Cloud Trino сервис данасына TLS арқылы ғана веб-ин�
 
    {include(../../../_includes/_connect.md)[tags=browsers-action]}
 
-1. Cloud Trino тіркелгісінің логині мен құпиясөзін енгізіңіз.
+1. Managed Trino тіркелгісінің логині мен құпиясөзін енгізіңіз.
 
    {ifndef(public)}
    {note:info}
@@ -49,8 +49,8 @@ Cloud Trino сервис данасына TLS арқылы ғана веб-ин�
    1. Ашылған терезеде `Trino` сервисін таңдаңыз.
    1. **Connect by** өрісінде `URL` таңдаңыз.
    1. Көшірілген URL-мекенжайды **JDBC URL** өрісіне қойыңыз.
-   1. {ifndef(public)}({var(cloud)}) Standalone үшін ғана{/ifndef} **Username** өрісінде Cloud Trino тіркелгісінің логинін көрсетіңіз.
-   1. {ifndef(public)}({var(cloud)}) Standalone үшін ғана{/ifndef} **Password** өрісінде Cloud Trino тіркелгісінің құпиясөзін көрсетіңіз.
+   1. {ifndef(public)}({var(cloud)}) Standalone үшін ғана{/ifndef} **Username** өрісінде Managed Trino тіркелгісінің логинін көрсетіңіз.
+   1. {ifndef(public)}({var(cloud)}) Standalone үшін ғана{/ifndef} **Password** өрісінде Managed Trino тіркелгісінің құпиясөзін көрсетіңіз.
    {ifndef(public)}
    1. (Тек Standalone үшін) **JDBC URL** өрісіндегі URL-мекенжайға `externalAuthentication=true` параметрін қосыңыз. Мысал:
 
@@ -74,7 +74,7 @@ Cloud Trino сервис данасына TLS арқылы ғана веб-ин�
 
 Standalone-да идентификацияны және рұқсаттарды басқару CIAM жүйесі арқылы орындалады. Толығырақ — [CIAM ресми құжаттамасында](https://docs.tech.vk.ru/ciam).
 
-Скрипттен немесе CLI-клиенттен Cloud Trino-ға қосылу үшін сервис пайдаланушысының тіркелгісін жасаңыз және CIAM-токен алыңыз.
+Скрипттен немесе CLI-клиенттен Managed Trino-ға қосылу үшін сервис пайдаланушысының тіркелгісін жасаңыз және CIAM-токен алыңыз.
 
 ### {heading(Сервис пайдаланушысын жасау)[id=trino_service_user_create]}
 
@@ -90,7 +90,7 @@ Standalone-да идентификацияны және рұқсаттарды �
 
 ### {heading(CIAM токенін алу)[id=trino_m2m_token]}
 
-Логин мен құпиясөзсіз Cloud Trino-ға қосылу үшін CIAM-токен алыңыз. Ол үшін CIAM токенін алу эндпоинтіне `POST` сұранысын жіберіңіз:
+Логин мен құпиясөзсіз Managed Trino-ға қосылу үшін CIAM-токен алыңыз. Ол үшін CIAM токенін алу эндпоинтіне `POST` сұранысын жіберіңіз:
 
 ```bash
 ACCESS_TOKEN=$(curl -k -X POST ${<LK_UI_URL>}/iam/hydra/oauth2/token \
@@ -123,7 +123,7 @@ trino --debug \
 Мұнда:
 
 - `<CLIENT_ID>` — сервис пайдаланушысының ID-сы.
-- `<TRINO_URL>` — Cloud Trino данасының мекенжайы.
+- `<TRINO_URL>` — Managed Trino данасының мекенжайы.
 - `<ACCESS_TOKEN>` — бұрын алынған CIAM-токен.
 
 ### {heading(Python-скрипт арқылы қосылу)[id=trino_connect-python]}
@@ -176,8 +176,8 @@ for row in rows:
 - `<CLIENT_ID>` — сервис пайдаланушысының ID-сы.
 - `<CLIENT_SECRET>` — сервис пайдаланушысының құпиясы.
 - `<TRINO_APP_ID>` — сервис данасының ID-сы. **Жалпы ақпарат** қойындысындағы **Дана ID-сы** өрісінде көрсетіледі.
-- `<TRINO_URL>` — Cloud Trino данасының мекенжайы.
-- `<TRINO_PORT>` — Cloud Trino данасының порты.
+- `<TRINO_URL>` — Managed Trino данасының мекенжайы.
+- `<TRINO_PORT>` — Managed Trino данасының порты.
 
 ### {heading(Сервис пайдаланушысын жою)[id=trino_service_user_delete]}
 

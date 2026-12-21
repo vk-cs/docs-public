@@ -1,8 +1,8 @@
 {
-  "title": "Creating a pipeline for streaming event processing from Cloud Kafka to Cloud Iceberg Metastore",
-  "shortDescription": "How to create a pipeline for streaming event processing from Cloud Kafka to Cloud Iceberg Metastore",
-  "metaDescription": "Learn how to create a pipeline for streaming event processing from Cloud Kafka to Cloud Iceberg Metastore using Cloud Spark in VK Data Platform",
-  "sectionTitle": "Creating a pipeline for streaming event processing from Cloud Kafka to Cloud Iceberg Metastore",
+  "title": "Creating a pipeline for streaming event processing from Managed Kafka to Managed Iceberg Metastore",
+  "shortDescription": "How to create a pipeline for streaming event processing from Managed Kafka to Managed Iceberg Metastore",
+  "metaDescription": "Learn how to create a pipeline for streaming event processing from Managed Kafka to Managed Iceberg Metastore using Managed Spark in VK Data Platform",
+  "sectionTitle": "Creating a pipeline for streaming event processing from Managed Kafka to Managed Iceberg Metastore",
   "weight": 4,
   "build": {
     "for": [

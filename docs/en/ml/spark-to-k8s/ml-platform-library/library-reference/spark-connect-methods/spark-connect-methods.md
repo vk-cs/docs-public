@@ -2,17 +2,17 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-These methods allow you to work remotely with a Cloud Spark cluster via the Spark Connect client.
+These methods allow you to work remotely with a Managed Spark cluster via the Spark Connect client.
 
 {note:warn}
 
-Before using these methods, {linkto(../../../connect/spark-connect#mlspark-connect-spark-connect)[text=connect to the Cloud Spark cluster via Spark Connect]}.
+Before using these methods, {linkto(../../../connect/spark-connect#mlspark-connect-spark-connect)[text=connect to the Managed Spark cluster via Spark Connect]}.
 
 {/note}
 
 ## {heading(add_spark_connect_jars)[id=mlspark-library-reference-spark-connect-add_spark_connect_jars]}
 
-Pass paths to jar files, Maven packages, and alternative repositories to the Cloud Spark cluster via Spark Connect.
+Pass paths to jar files, Maven packages, and alternative repositories to the Managed Spark cluster via Spark Connect.
 
 Required token role: `Administrator`. {linkto(../../authz#mlspark-library-authz)[text=Learn more about token roles]}.
 
@@ -28,9 +28,9 @@ Required token role: `Administrator`. {linkto(../../authz#mlspark-library-authz)
 
 (required)
 |`str`
-|The Cloud Spark cluster ID.
+|The Managed Spark cluster ID.
 
-The list of Cloud Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
 
 |`jars`
 
@@ -83,9 +83,9 @@ When working in a production environment, do not handle tokens in plain text. Us
 1. {linkto(../../install#mlspark-library-install)[text=Install the library]}, if not already done.
 1. {linkto(../../authz#mlspark-library-authz)[text=Create an access token]} with the `Administrator` role, if not already done.
 1. {linkto(../../../instructions/create#mlspark-instructions-create)[text=Create a Spark cluster]}, if not already done.
-1. [Upload to the bucket](/en/storage/s3/instructions/objects/upload-object) of the Cloud Spark cluster the jar files that need to be connected via Spark Connect.
+1. [Upload to the bucket](/en/storage/s3/instructions/objects/upload-object) of the Managed Spark cluster the jar files that need to be connected via Spark Connect.
 1. Save the bucket name. The name `spark-k8s-XXXX-bucket` is used in the script below.
-1. {linkto(../../../connect/spark-connect#mlspark-connect-spark-connect)[text=Connect to the Cloud Spark cluster via Spark Connect]}, if not already done.
+1. {linkto(../../../connect/spark-connect#mlspark-connect-spark-connect)[text=Connect to the Managed Spark cluster via Spark Connect]}, if not already done.
 1. Run the Python script:
 
    ```python
@@ -95,7 +95,7 @@ When working in a production environment, do not handle tokens in plain text. Us
    REFRESH_TOKEN = '<access token value>'
    mlp = MLPlatform(refresh_token=REFRESH_TOKEN)
 
-# Get the Cloud Spark cluster ID
+# Get the Managed Spark cluster ID
    clusters = mlp.get_clusters()
    CLUSTER_ID = clusters[0].id
 

@@ -1,7 +1,7 @@
 {
   "title": "About the service",
-  "shortDescription": "Information about the Cloud PostgreSQL service",
-  "metaDescription": "Cloud PostgreSQL in VK Data Platform: information about the service",
+  "shortDescription": "Information about the Managed PostgreSQL service",
+  "metaDescription": "Managed PostgreSQL in VK Data Platform: information about the service",
   "sectionTitle": "About the service",
   "weight": 1,
   "build": {

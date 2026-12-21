@@ -1,8 +1,8 @@
 {
-  "title": "Cloud Trino",
+  "title": "Managed Trino",
   "shortDescription": "SQL engine for processing big data from remote sources",
-  "metaDescription": "Service for creating and managing Trino clusters in VK Cloud infrastructure",
-  "sectionTitle": "Cloud Trino",
+  "metaDescription": "Managed Trino service for creating and managing clusters in VK Cloud infrastructure",
+  "sectionTitle": "Managed Trino",
   "icon": "",
   "weight": 4,
   "uuid": "1648f6d7-10a9-4177-bd9b-125ce015a7fe",

@@ -6,14 +6,14 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-After deploying the basic Data Lakehouse architecture, the next step is to fill the service with data and analyze it. This instruction provides examples of loading data from three different sources into Data Lakehouse and running SQL queries to analyze the loaded data. All data manipulations are performed via SQL queries to external systems using Cloud Trino.
+After deploying the basic Data Lakehouse architecture, the next step is to fill the service with data and analyze it. This instruction provides examples of loading data from three different sources into Data Lakehouse and running SQL queries to analyze the loaded data. All data manipulations are performed via SQL queries to external systems using Managed Trino.
 
 After completing all the steps of this instruction, you will learn:
 
-- how to load data into Data Lakehouse from various external sources: PostgreSQL DB, MySQL DB, as well as from a virtual DB included in the basic Cloud Trino package;
-- how to use Cloud Trino to run SQL queries for analyzing, processing, and transforming data loaded into Data Lakehouse;
+- how to load data into Data Lakehouse from various external sources: PostgreSQL DB, MySQL DB, as well as from a virtual DB included in the basic Managed Trino package;
+- how to use Managed Trino to run SQL queries for analyzing, processing, and transforming data loaded into Data Lakehouse;
 - how to export data from Data Lakehouse to external DBs;
-- how to use Cloud Trino to run hybrid analytical SQL queries against multiple data sources simultaneously, including Data Lakehouse and external DBs.
+- how to use Managed Trino to run hybrid analytical SQL queries against multiple data sources simultaneously, including Data Lakehouse and external DBs.
 
 ## {heading(Preparatory steps)[id=dlh_process-data_preparations]}
 
@@ -26,17 +26,17 @@ After completing all the steps of this instruction, you will learn:
 
 1. {linkto(../../quick-start#dlh_quick-start)[text=Deploy]} the basic architecture of the Data Lakehouse service.
 
-    As an example, during deployment when {linkto(../../quick-start#dlh_quick-start_create_trino_instance)[text=configuring Cloud Trino]}, the following were created:
+    As an example, during deployment when {linkto(../../quick-start#dlh_quick-start_create_trino_instance)[text=configuring Managed Trino]}, the following were created:
 
     - connection `s3db1` to the {var(s3)} storage;
     - connection `pgdb1` to the PostgreSQL DB `db1`;
     - connection `mysqldb1` to the MySQL DB `mydb1`.
 
-    After Cloud Trino is deployed, two connections to virtual DBs are automatically added to the configuration for generating large volumes of synthetic data and testing: [tpcds](https://trino.io/docs/current/connector/tpcds.html) and [tpch](https://trino.io/docs/current/connector/tpch.html). The example uses the tpcds connection, and one of its available data schemas `sf10` is used for queries to the virtual DB.
+    After Managed Trino is deployed, two connections to virtual DBs are automatically added to the configuration for generating large volumes of synthetic data and testing: [tpcds](https://trino.io/docs/current/connector/tpcds.html) and [tpch](https://trino.io/docs/current/connector/tpch.html). The example uses the tpcds connection, and one of its available data schemas `sf10` is used for queries to the virtual DB.
 
     For queries to the PostgreSQL DB, the example uses the standard `public` data schema.
 
-1. Install any SQL client on your computer for sending queries to Cloud Trino. All further queries are executed in the SQL client.
+1. Install any SQL client on your computer for sending queries to Managed Trino. All further queries are executed in the SQL client.
 
 ## {heading(1. Create data schemas in the S3 storage)[id=dlh_process-data_create_data-scheme]}
 
@@ -66,9 +66,9 @@ After completing all the steps of this instruction, you will learn:
 
 Expected result: the SQL client displays a message about the successful creation of new data schemas.
 
-Information about each S3 storage schema is stored in the Cloud Iceberg Metastore service until the first table is created in that schema (via the `CREATE TABLE` command).
+Information about each S3 storage schema is stored in the Managed Iceberg Metastore service until the first table is created in that schema (via the `CREATE TABLE` command).
 
-Once the first table is created, Cloud Iceberg Metastore will create a directory in the S3 storage and save the following information there:
+Once the first table is created, Managed Iceberg Metastore will create a directory in the S3 storage and save the following information there:
 
 - table data in PARQUET format;
 - metadata in JSON format;
@@ -173,10 +173,10 @@ ORDER BY ss.discount DESC limit 10
 
 ```
 
-Cloud Trino executes the SQL query in the following order:
+Managed Trino executes the SQL query in the following order:
 
 1. Creates a SQL query execution plan.
-1. Accesses the S3 storage tables in the `sf10` schema, where the information from the virtual DB was previously written, via the Iceberg Metastore service API.
+1. Accesses the S3 storage tables in the `sf10` schema, where the information from the virtual DB was previously written, via the Managed Iceberg Metastore service API.
 1. In accordance with the execution plan, reads and processes the data: applies the filters and grouping criteria specified in the query, computes aggregates, etc.
 1. As a result of data processing, forms a list of customers with related objects that satisfies the SQL query.
 1. Writes the resulting data sample as a new table `analysis_from_s3` to the `sch2` schema of the S3 storage.
@@ -259,10 +259,10 @@ ORDER BY ss.discount DESC limit 10
 
 ```
 
-Cloud Trino executes the SQL query in the following order:
+Managed Trino executes the SQL query in the following order:
 
 1. Creates a SQL query execution plan.
-1. Accesses the S3 storage tables in the `sf10` schema, where the information from the virtual DB was previously written, via the Iceberg Metastore service API.
+1. Accesses the S3 storage tables in the `sf10` schema, where the information from the virtual DB was previously written, via the Managed Iceberg Metastore service API.
 1. Sends requests directly to the external DBs to retrieve data from the `customer` table of the MySQL DB and the `store` table of the PostgreSQL DB.
 1. In accordance with the execution plan, reads and processes the data: applies the filters and grouping criteria specified in the query, computes aggregates, etc.
 1. As a result of data processing, forms a list of customers with related objects that satisfies the SQL query.

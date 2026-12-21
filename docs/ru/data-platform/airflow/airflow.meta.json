@@ -1,8 +1,8 @@
 {
-  "title": "Cloud Airflow",
+  "title": "Managed Airflow",
   "shortDescription": "Потоковая обработка для высокопроизводительных приложений реального времени",
   "metaDescription": "Среда обработки потоков для приложений реального времени",
-  "sectionTitle": "Cloud Airflow",
+  "sectionTitle": "Managed Airflow",
   "icon": "",
   "isBeta": true,
   "weight": 9,

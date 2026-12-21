@@ -8,7 +8,7 @@
 
 ## {heading(Problem)[id=spark_connect_404_problem]}
 
-When connecting to Spark Connect via an SSH tunnel that proxies requests from the client's `localhost` to the Spark cluster, the following error occurs:
+When connecting to Spark Connect via an SSH tunnel that proxies requests from the client's `localhost` to the Managed Spark cluster, the following error occurs:
 
 ```console
 404 unimplemented

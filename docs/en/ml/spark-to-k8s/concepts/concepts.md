@@ -1,1 +1,1 @@
-Description of the basic concepts when working with the Cloud Spark service.
+Description of the basic concepts when working with the Managed Spark service.

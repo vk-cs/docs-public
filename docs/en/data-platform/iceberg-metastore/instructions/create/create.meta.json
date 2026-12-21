@@ -1,6 +1,6 @@
 {
   "title": "Creating a service instance",
-  "shortDescription": "How to create a Cloud Iceberg Metastore instance with the required configuration",
+  "shortDescription": "How to create a Managed Iceberg Metastore instance with the required configuration",
   "metaDescription": "How to create a service instance with the required configuration.",
   "sectionTitle": "Creating a service instance",
   "icon": "",

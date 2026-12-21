@@ -6,7 +6,7 @@
 
 {include(/en/_includes/_translated_by_ai.md)}
 
-To connect to a deployed Cloud Kafka instance from a terminal, use Kafka CLI or kcat. Choose a tool based on your task:
+To connect to a deployed Managed Kafka instance from a terminal, use Kafka CLI or kcat. Choose a tool based on your task:
 
 - Kafka CLI — to administer Kafka and send and read messages.
 - kcat — to check the connection and send and read messages without installing Java.
@@ -17,7 +17,7 @@ To connect to a deployed Cloud Kafka instance from a terminal, use Kafka CLI or 
 Java must be installed to use Kafka CLI.
 {/note}
 
-1. Install [Kafka CLI](https://kafka.apache.org/quickstart/) or [kcat](https://github.com/edenhill/kcat#install).
+Install [Kafka CLI](https://kafka.apache.org/quickstart/) or [kcat](https://github.com/edenhill/kcat#install).
 
 {include(../../../../_includes/_kafka.md)[tags=connection-preparation]}
 
@@ -25,7 +25,7 @@ Java must be installed to use Kafka CLI.
 
 ### {heading(Linux and macOS)[id=kafka_connect-kafka-cli-unix]}
 
-1. Open a terminal and set variables with your Cloud Kafka account username and password:
+1. Open a terminal and set variables with your Managed Kafka account username and password:
 
    ```bash
    K_USERNAME="<USERNAME>"
@@ -103,7 +103,7 @@ Java must be installed to use Kafka CLI.
 
 ### {heading(Windows)[id=kafka_connect-kafka-cli-windows]}
 
-1. Open PowerShell and set variables with your Cloud Kafka account username and password:
+1. Open PowerShell and set variables with your Managed Kafka account username and password:
 
    ```powershell
    $env:K_USERNAME = "<USERNAME>"
@@ -193,7 +193,7 @@ Open a terminal and run the command for the selected connection option.
 kcat -b "<BOOTSTRAP_SERVER_ADDRESS_AND_PORT>" -X security.protocol=SASL_SSL -X sasl.mechanism=SCRAM-SHA-512 -X sasl.username="<USERNAME>" -X sasl.password="<PASSWORD>" -X ssl.ca.location="<CERTIFICATE_CHAIN_PATH>" -L
 ```
 
-The command displays information about the brokers and topics of the Cloud Kafka instance.
+The command displays information about the brokers and topics of the Managed Kafka instance.
 
 {/tab}
 
@@ -207,7 +207,7 @@ Traffic is not encrypted when connecting without TLS. Use this option only in an
 kcat -b "<BOOTSTRAP_SERVER_ADDRESS_AND_PORT>" -X security.protocol=SASL_PLAINTEXT -X sasl.mechanism=SCRAM-SHA-512 -X sasl.username="<USERNAME>" -X sasl.password="<PASSWORD>" -L
 ```
 
-The command displays information about the brokers and topics of the Cloud Kafka instance.
+The command displays information about the brokers and topics of the Managed Kafka instance.
 
 {/tab}
 

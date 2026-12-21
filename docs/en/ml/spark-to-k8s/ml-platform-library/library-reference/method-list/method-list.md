@@ -2,7 +2,7 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-## {heading(Working with Cloud Spark clusters)[id=mlspark-library-reference-method-list-clusters]}
+## {heading(Working with Managed Spark clusters)[id=mlspark-library-reference-method-list-clusters]}
 
 - {linkto(../clusters#mlspark-library-reference-clusters-get_clusters)[text=get_clusters]}
 - {linkto(../clusters#mlspark-library-reference-clusters-get_cluster_info)[text=get_cluster_info]}

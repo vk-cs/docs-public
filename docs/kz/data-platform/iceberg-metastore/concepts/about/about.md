@@ -6,9 +6,9 @@
 {include(/kz/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-Cloud Iceberg Metastore — Apache Iceberg форматындағы кестелерге арналған метадеректерді басқару жүйесінің құрамдас бөлігі.
+Managed Iceberg Metastore — Apache Iceberg форматындағы кестелерге арналған метадеректерді басқару жүйесінің құрамдас бөлігі.
 
-Cloud Iceberg Metastore:
+Managed Iceberg Metastore:
 
 - Сұрауларды (`INSERT`, `UPDATE`, `MERGE`, `DELETE`) орындау кезінде ACID-талаптарының сақталуын қамтамасыз етеді:
 
@@ -30,4 +30,4 @@ Cloud Iceberg Metastore:
 
 1. ETL-процестерді ұйымдастыру. Сервис schema evolution мен транзакциялықты қолдау арқылы процестерді жеделдетеді.
 
-Басқа сервислер ({linkto(../../../spark/concepts/about#spark_info)[text=Cloud Spark]}, {linkto(../../../trino/concepts/about#trino_info)[text=Cloud Trino]}{ifdef(public)}, {linkto(../../../flink/concepts/about#flink_info)[text=Cloud Flink]}{/ifdef} және т.б.) Apache Iceberg кестелерін іздеу және интерпретациялау үшін Cloud Iceberg Metastore қолданады.
+Басқа сервислер ({linkto(../../../spark/concepts/about#spark_info)[text=Managed Spark]}, {linkto(../../../trino/concepts/about#trino_info)[text=Managed Trino]}{ifdef(public)}, {linkto(../../../flink/concepts/about#flink_info)[text=Managed Flink]}{/ifdef} және т.б.) Apache Iceberg кестелерін іздеу және интерпретациялау үшін Managed Iceberg Metastore қолданады.

@@ -1,10 +1,10 @@
-# {heading(Работа с кластерами Cloud Spark)[id=mlspark-library-reference-clusters]}
+# {heading(Работа с кластерами Managed Spark)[id=mlspark-library-reference-clusters]}
 
-Эти методы позволяют управлять доступными в проекте кластерами Cloud Spark.
+Эти методы позволяют управлять доступными в проекте кластерами Managed Spark.
 
 ## {heading(get_clusters)[id=mlspark-library-reference-clusters-get_clusters]}
 
-Получить список всех доступных кластеров Cloud Spark.
+Получить список всех доступных кластеров Managed Spark.
 
 Необходимая роль токена: `Администратор` или `Пользователь`. {linkto(../../authz#mlspark-library-authz)[text=Подробнее о ролях токенов]}.
 
@@ -14,7 +14,7 @@
 
 ### {heading(Возвращаемое значение)[id=mlspark-library-reference-clusters-get_clusters-result]}
 
-Список объектов класса `K8sClusterInfo` с информацией о доступных кластерах Cloud Spark.
+Список объектов класса `K8sClusterInfo` с информацией о доступных кластерах Managed Spark.
 
 {include(/ru/_includes/_spark_methods_return_value.md)}
 
@@ -59,7 +59,7 @@ get_clusters(**kwargs
 
 ## {heading(get_cluster_info)[id=mlspark-library-reference-clusters-get_cluster_info]}
 
-Получить подробную информацию о кластере Cloud Spark по его идентификатору.
+Получить подробную информацию о кластере Managed Spark по его идентификатору.
 
 Необходимая роль токена: `Администратор` или `Пользователь`. {linkto(../../authz#mlspark-library-authz)[text=Подробнее о ролях токенов]}.
 
@@ -75,9 +75,9 @@ get_clusters(**kwargs
 
 (обязательный)
 |`str`
-|Идентификатор кластера Cloud Spark
+|Идентификатор кластера Managed Spark
 
-Список кластеров Cloud Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
+Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
 |===
 
 ### {heading(Возвращаемое значение)[id=mlspark-library-reference-clusters-get_cluster_info-result]}
@@ -146,9 +146,9 @@ get_cluster_info(cluster_id: str,
 
 (обязательный)
 |`str`
-|Идентификатор кластера Cloud Spark.
+|Идентификатор кластера Managed Spark.
 
-Список кластеров Cloud Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
+Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
 
 |`minutes`
 
@@ -223,9 +223,9 @@ set_cluster_delete_time(cluster_id: str,
 
 (обязательный)
 |`str`
-|Идентификатор кластера Cloud Spark.
+|Идентификатор кластера Managed Spark.
 
-Список кластеров Cloud Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
+Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
 |===
 
 ### {heading(Возвращаемое значение)[id=mlspark-library-reference-clusters-remove_cluster_delete_time-result]}
@@ -293,9 +293,9 @@ remove_cluster_delete_time(cluster_id: str,
 
 (обязательный)
 |`str`
-|Идентификатор кластера Cloud Spark.
+|Идентификатор кластера Managed Spark.
 
-Список кластеров Cloud Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
+Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
 
 |`minutes`
 
@@ -371,9 +371,9 @@ set_cluster_suspend_time(cluster_id: str,
 
 (обязательный)
 |`str`
-|Идентификатор кластера Cloud Spark.
+|Идентификатор кластера Managed Spark.
 
-Список кластеров Cloud Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
+Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
 |===
 
 ### {heading(Возвращаемое значение)[id=mlspark-library-reference-clusters-remove_cluster_suspend_time-result]}
@@ -502,9 +502,9 @@ stop()
 
 (обязательный)
 |`str`
-|Идентификатор кластера Cloud Spark.
+|Идентификатор кластера Managed Spark.
 
-Список кластеров Cloud Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
+Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
 |===
 
 ### {heading(Возвращаемое значение)[id=mlspark-library-reference-clusters-wake_up_cluster-result]}

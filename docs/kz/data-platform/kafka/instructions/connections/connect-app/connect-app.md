@@ -2,7 +2,7 @@
 
 {include(/kz/_includes/_translated_by_ai.md)}
 
-Орналастырылған Cloud Kafka данасына қолданба кодынан қосылу үшін бағдарламалау тіліңізге арналған клиенттік кітапхананы пайдаланыңыз. Төменде Java, Scala, Python, Go, C / C++, .NET және Node.js тілдеріне арналған мысалдар берілген.
+Орналастырылған Managed Kafka данасына қолданба кодынан қосылу үшін бағдарламалау тіліңізге арналған клиенттік кітапхананы пайдаланыңыз. Төменде Java, Scala, Python, Go, C / C++, .NET және Node.js тілдеріне арналған мысалдар берілген.
 
 ## {heading(Қосылуға дайындық)[id=kafka_connect-preparation]}
 
@@ -117,7 +117,7 @@ Java арқылы қосылу үшін [kafka-clients](https://kafka.apache.org
 
    {include(../../../../_includes/_kafka.md)[tags=connection-values]}
 
-1. `CheckKafka` класын IDE немесе құрастыру жүйесі арқылы іске қосыңыз. Бағдарлама брокерлер туралы мәліметтерді қатесіз шығарса, клиент Cloud Kafka-ға қосылды.
+1. `CheckKafka` класын IDE немесе құрастыру жүйесі арқылы іске қосыңыз. Бағдарлама брокерлер туралы мәліметтерді қатесіз шығарса, клиент Managed Kafka-ға қосылды.
 
 ## {heading(Scala)[id=kafka_connect-scala]}
 
@@ -210,7 +210,7 @@ Scala арқылы қосылу үшін [kafka-clients](https://kafka.apache.or
    $ sbt "runMain CheckKafka"
    ```
 
-   Бағдарлама брокерлер туралы мәліметтерді қатесіз шығарса, клиент Cloud Kafka-ға қосылды.
+   Бағдарлама брокерлер туралы мәліметтерді қатесіз шығарса, клиент Managed Kafka-ға қосылды.
 
 ## {heading(Python)[id=kafka_connect-python]}
 
@@ -279,7 +279,7 @@ Python арқылы қосылу үшін [confluent-kafka-python](https://docs.
    $ python check.py
    ```
 
-   Скрипт брокерлер санын нөлден артық етіп қатесіз шығарса, клиент Cloud Kafka-ға қосылды.
+   Скрипт брокерлер санын нөлден артық етіп қатесіз шығарса, клиент Managed Kafka-ға қосылды.
 
 ## {heading(Go)[id=kafka_connect-go]}
 
@@ -427,7 +427,7 @@ Go арқылы қосылу үшін [Sarama](https://pkg.go.dev/github.com/IBM
    $ go run .
    ```
 
-   Бағдарлама брокерлер санын нөлден артық етіп қатесіз шығарса, клиент Cloud Kafka-ға қосылды.
+   Бағдарлама брокерлер санын нөлден артық етіп қатесіз шығарса, клиент Managed Kafka-ға қосылды.
 
 ## {heading(C / C++)[id=kafka_connect-c]}
 
@@ -561,7 +561,7 @@ C немесе C++ арқылы қосылу үшін [librdkafka](https://docs.
    $ ./check
    ```
 
-   Бағдарлама брокерлер санын нөлден артық етіп қатесіз шығарса, клиент Cloud Kafka-ға қосылды.
+   Бағдарлама брокерлер санын нөлден артық етіп қатесіз шығарса, клиент Managed Kafka-ға қосылды.
 
 ## {heading(.NET)[id=kafka_connect-dotnet]}
 
@@ -643,7 +643,7 @@ C немесе C++ арқылы қосылу үшін [librdkafka](https://docs.
    $ dotnet run
    ```
 
-   Қолданба брокерлер санын нөлден артық етіп қатесіз шығарса, клиент Cloud Kafka-ға қосылды.
+   Қолданба брокерлер санын нөлден артық етіп қатесіз шығарса, клиент Managed Kafka-ға қосылды.
 
 ## {heading(Node.js)[id=kafka_connect-node]}
 
@@ -678,7 +678,7 @@ Node.js арқылы қосылу үшін [@confluentinc/kafka-javascript](http
        await admin.connect();
        try {
            await admin.listTopics({ timeout: 10000 });
-           console.log("Подключение к Cloud Kafka установлено");
+           console.log("Подключение к Managed Kafka установлено");
        } finally {
            await admin.disconnect();
        }
@@ -714,7 +714,7 @@ Node.js арқылы қосылу үшін [@confluentinc/kafka-javascript](http
        await admin.connect();
        try {
            await admin.listTopics({ timeout: 10000 });
-           console.log("Подключение к Cloud Kafka установлено");
+           console.log("Подключение к Managed Kafka установлено");
        } finally {
            await admin.disconnect();
        }
@@ -738,4 +738,4 @@ Node.js арқылы қосылу үшін [@confluentinc/kafka-javascript](http
    $ node check.cjs
    ```
 
-   Скрипт орнатылған қосылу туралы хабарламаны қатесіз шығарса, клиент Cloud Kafka-ға қосылды.
+   Скрипт орнатылған қосылу туралы хабарламаны қатесіз шығарса, клиент Managed Kafka-ға қосылды.

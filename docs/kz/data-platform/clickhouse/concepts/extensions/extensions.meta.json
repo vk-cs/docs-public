@@ -1,7 +1,7 @@
 {
   "title": "Кеңейтілгендер",
-  "shortDescription": "Cloud ClickHouse қол жетімді кеңейтілгендерінің сипаттамасы",
-  "metaDescription": "Cloud ClickHouse VK Data Platform кеңейтілгендері туралы біліңіз: кодтарды валидациялау, деректерді байыту және аймақтар бойынша аналитика үшін елдер анықтамалығы.",
+  "shortDescription": "Managed ClickHouse қол жетімді кеңейтілгендерінің сипаттамасы",
+  "metaDescription": "Managed ClickHouse VK Data Platform кеңейтілгендері туралы біліңіз: кодтарды валидациялау, деректерді байыту және аймақтар бойынша аналитика үшін елдер анықтамалығы.",
   "sectionTitle": "Кеңейтілгендер",
   "icon": "",
   "weight": 2,

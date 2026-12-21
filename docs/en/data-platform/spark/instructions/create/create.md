@@ -27,7 +27,7 @@
 1. Click the **Create Instance** button.
 1. At the **Configuration** step:
 
-   1. Select the service type: `Spark`.
+   1. Select the service type: `Managed Spark`.
    1. Select the desired service version.
       
    1. Click the **Next Step** button.
@@ -38,12 +38,12 @@
 
       - **Name**: specify a name for the service instance.
       - **Description**: add a description if necessary.
-      - {ifndef(public)} (Skip for Standalone) {/ifndef} **Assign External IP**: enable the option to make the Spark instance accessible via the internet.
+      - {ifndef(public)} (Skip for Standalone) {/ifndef} **Assign External IP**: enable the option to make the Managed Spark instance accessible via the internet.
 
       {ifndef(public)}
       - (Standalone only, optional) **Automatic IP Assignment**: disable the option to set an IP address for the service instance from the subnet.
       - (Standalone only as part of {var(cloud)}, optional) Add a security group. If the required security group is not in the list, create it following the instructions in the **{var(cloud)} Administrator's Guide** → **Networks** → [Firewall setup](https://cloud.vk.ru/docs/on-premises/private-cloud/ru/4_3/admin-guide/service_management/network/network_firewall_setup).
-      - (Skip for Standalone) Select a Kubernetes cluster from the drop-down list or create a new one. A worker node will be added to this cluster to host the Cloud Spark instance.
+      - (Skip for Standalone) Select a Kubernetes cluster from the drop-down list or create a new one. A worker node will be added to this cluster to host the Managed Spark instance.
       {/ifndef}
       {ifdef(public)}
       - **Kubernetes Cluster**: select the desired cluster from the drop-down list or create a new one by selecting `Create a new cluster` from the list. When creating a new cluster, set the parameters:
@@ -53,7 +53,7 @@
       {/ifdef}
    1. Specify the Spark Connect service settings: the number of CPUs and the amount of RAM.
       
-      This service allows you to connect remotely to the Spark cluster and interactively work with Spark jobs.
+      This service allows you to connect remotely to the Managed Spark cluster and interactively work with Spark jobs.
 
    1. Specify the Spark History Server parameters: the number of CPUs, the amount of RAM, and the disk type and size.
 

@@ -1,6 +1,6 @@
 {
   "title": "Creating a service instance",
-  "shortDescription": "How to create a Cloud Airflow instance with the desired configuration",
+  "shortDescription": "How to create a Managed Airflow instance with the desired configuration",
   "metaDescription": "How to create a service instance with the desired configuration.",
   "sectionTitle": "Creating a service instance",
   "icon": "",

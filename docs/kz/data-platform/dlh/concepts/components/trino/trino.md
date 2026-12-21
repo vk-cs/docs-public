@@ -1,4 +1,4 @@
-# {heading(Data Lakehouse архитектурасындағы Cloud Trino)[id=dlh_trino]}
+# {heading(Data Lakehouse архитектурасындағы Managed Trino)[id=dlh_trino]}
 
 {include(/kz/_includes/_translated_by_ai_kz.md)}
 
@@ -6,12 +6,12 @@
 {include(/kz/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-{linkto(../../../../trino/concepts/about#trino_info)[text=Cloud Trino]} – бұл әртүрлі деректер көздерінен келген үлкен көлемдегі деректерді өңдеуге арналған массивті-параллельді аналитикалық SQL-қозғалтқыш. Ол мыналарды жасауға мүмкіндік береді:
+{linkto(../../../../trino/concepts/about#trino_info)[text=Managed Trino]} – бұл әртүрлі деректер көздерінен келген үлкен көлемдегі деректерді өңдеуге арналған массивті-параллельді аналитикалық SQL-қозғалтқыш. Ол мыналарды жасауға мүмкіндік береді:
 
 - бірнеше көздер мен деректер қоймаларынан оқуға арналған SQL-сұрауларын параллельді орындау;
 - DLH архитектурасында мамандандырылған қызметтерді пайдаланбай ETL- және ELT-пайпландарын ұйымдастыру.
 
-Cloud Trino аналитикалық жүктемені қызмет көрсетуі қымбат және масштабтауы қиын {linkto(../../compare/dwh#dlh_dwh)[text=корпоративтік деректер қоймаларынан]} (мысалы, Greenplum негізінде) арзанырақ {linkto(../../compare/data-lake#dlh_data-lake)[text=деректер көлдеріне]} және {linkto(../../compare/dlh#dlh_dlh)[text=DLH]}-ке ауыстыруға мүмкіндік береді.
+Managed Trino аналитикалық жүктемені қызмет көрсетуі қымбат және масштабтауы қиын {linkto(../../compare/dwh#dlh_dwh)[text=корпоративтік деректер қоймаларынан]} (мысалы, Greenplum негізінде) арзанырақ {linkto(../../compare/data-lake#dlh_data-lake)[text=деректер көлдеріне]} және {linkto(../../compare/dlh#dlh_dlh)[text=DLH]}-ке ауыстыруға мүмкіндік береді.
 
 {linkto(../../architecture#dlh_architecture)[text=Data Lakehouse архитектурасында]} компонент мынадай функцияларды орындайды:
 

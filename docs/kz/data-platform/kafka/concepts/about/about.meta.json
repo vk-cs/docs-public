@@ -1,7 +1,7 @@
 {
   "title": "Сервис туралы",
-  "shortDescription": "Cloud Kafka сервисі туралы ақпарат",
-  "metaDescription": "VK Data Platform жүйесіндегі Cloud Kafka: сервис туралы ақпарат",
+  "shortDescription": "Managed Kafka сервисі туралы ақпарат",
+  "metaDescription": "VK Data Platform жүйесіндегі Managed Kafka: сервис туралы ақпарат",
   "sectionTitle": "Сервис туралы",
   "icon": "",
   "weight": 1,

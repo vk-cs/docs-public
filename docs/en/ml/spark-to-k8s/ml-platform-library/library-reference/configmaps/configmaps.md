@@ -2,7 +2,7 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-These methods allow you to work with [ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/) (configuration maps) of a Kubernetes cluster in the Managed Containers service, which provides the operation of the Cloud Spark cluster. They are used to store configuration data: environment variables, command-line arguments, or configuration files. Using a ConfigMap allows you to separate the configuration of environment-specific data from the application code. This makes it easier to move your Spark applications between code runtime environments.
+These methods allow you to work with [ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/) (configuration maps) of a Kubernetes cluster in the Managed Containers service, which provides the operation of the Managed Spark cluster. They are used to store configuration data: environment variables, command-line arguments, or configuration files. Using a ConfigMap allows you to separate the configuration of environment-specific data from the application code. This makes it easier to move your Spark applications between code runtime environments.
 
 {note:warn}
 
@@ -28,15 +28,15 @@ Required token role: `Administrator`. {linkto(../../authz#mlspark-library-authz)
 
 (required)
 |`str`
-|The ID of the Cloud Spark cluster.
+|The ID of the Managed Spark cluster.
 
-The list of Cloud Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
 
 |`configmap_yaml_path`
 
 (required)
 |`str`
-|Path to the YAML file with the manifest to be passed to the Cloud Spark cluster
+|Path to the YAML file with the manifest to be passed to the Managed Spark cluster
 
 |`namespace`
 
@@ -84,7 +84,7 @@ create_configmap_from_yaml(cluster_id: str,
 
 {/cut}
 
-{cut(Example of a manifest with application code for a Cloud Spark cluster)}
+{cut(Example of a manifest with application code for a Managed Spark cluster)}
 
 ```yaml
 apiVersion: v1
@@ -209,9 +209,9 @@ Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-libr
 
 (required)
 |`str`
-|The ID of the Cloud Spark cluster.
+|The ID of the Managed Spark cluster.
 
-The list of Cloud Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
 |`namespace`
 
 (optional)
@@ -287,9 +287,9 @@ Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-libr
 
 (required)
 |`str`
-|The ID of the Cloud Spark cluster.
+|The ID of the Managed Spark cluster.
 
-The list of Cloud Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
 |`configmap_name`
 
 (required)
@@ -393,9 +393,9 @@ Required token role: `Administrator`. {linkto(../../authz#mlspark-library-authz)
 
 (required)
 |`str`
-|The ID of the Cloud Spark cluster.
+|The ID of the Managed Spark cluster.
 
-The list of Cloud Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
 |`configmap_name`
 
 (required)
@@ -455,6 +455,6 @@ When working in a production environment, do not handle tokens in plain text. Us
       namespace='default')
    ```
 
-   The ConfigMap with the specified name will be deleted from the Cloud Spark cluster. This can be verified using the [list_configmaps](#mlspark-library-reference-configmaps-list_configmaps) method.
+   The ConfigMap with the specified name will be deleted from the Managed Spark cluster. This can be verified using the [list_configmaps](#mlspark-library-reference-configmaps-list_configmaps) method.
 
 {/cut}

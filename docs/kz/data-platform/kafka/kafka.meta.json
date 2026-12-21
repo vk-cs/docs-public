@@ -1,8 +1,8 @@
 {
-  "title": "Cloud Kafka",
+  "title": "Managed Kafka",
   "shortDescription": "Қосымшалар арасында деректерді беруге арналған таратылған ағындық платформа",
   "metaDescription": "VK Data Platform инфрақұрылымында Apache Kafka кластерлерін жасауға және басқаруға арналған сервис",
-  "sectionTitle": "Cloud Kafka",
+  "sectionTitle": "Managed Kafka",
   "icon": "",
   "weight": 8,
   "isBeta": true,

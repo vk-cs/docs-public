@@ -21,14 +21,14 @@
 1. Review the information on the instance page tabs:
 
    - **General information**: instance parameters and main endpoints{ifndef(public)}, and the selected availability zones{/ifndef}.
-   - **Architecture**: Cloud Kafka nodes and their characteristics shown as a diagram.
+   - **Architecture**: Managed Kafka nodes and their characteristics shown as a diagram.
    - **Monitoring**: instance metrics.
    - **Credentials**: viewing and managing accounts.
    - **Settings**: viewing and editing the service configuration.
 
       To view a parameter description, click its name.
 
-   - **Maintenance**: viewing and managing Cloud Kafka maintenance parameters.
+   - **Maintenance**: viewing and managing Managed Kafka maintenance parameters.
 
 {/tab}
 
@@ -101,8 +101,8 @@
 1. Specify the new number of Kafka broker nodes.
 1. Add or remove additional options:
 
-   - **Kafka Bridge**: to work with Cloud Kafka through the REST API;
-   - **Kafka UI**: to work with Cloud Kafka through a graphical interface.
+   - **Kafka Bridge**: to work with Managed Kafka through the REST API;
+   - **Kafka UI**: to work with Managed Kafka through a graphical interface.
 
 1. Click **Save changes**.
 
@@ -148,7 +148,7 @@
 1. Click the name of the required instance in the service instance list.
 1. On the instance page, go to the **Credentials** tab.
 1. Click **Add account**.
-1. In the window that opens, specify the username for accessing the Cloud Kafka instance.
+1. In the window that opens, specify the username for accessing the Managed Kafka instance.
 1. Select the user role:
 
    {include(../../../_includes/_kafka.md)[tags=roles]}

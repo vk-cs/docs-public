@@ -1,7 +1,7 @@
 {
   "title": "Concepts",
-  "shortDescription": "About the Cloud Iceberg Metastore service architecture",
-  "metaDescription": "How the Cloud Iceberg Metastore service in VK Data Platform is structured: functional features and internal architecture",
+  "shortDescription": "About the Managed Iceberg Metastore service architecture",
+  "metaDescription": "How the Managed Iceberg Metastore service in VK Data Platform is structured: functional features and internal architecture",
   "sectionTitle": "Concepts",
   "icon": "",
   "weight": 2,

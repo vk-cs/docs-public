@@ -23,7 +23,7 @@
 1. Click the **Create instance** button.
 1. On the **Configuration** step:
 
-   1. Select the service type: `Cloud ClickHouse`.
+   1. Select the service type: `Managed ClickHouse`.
    1. Select the required service version.
    1. Select the service instance configuration:
 
@@ -37,10 +37,10 @@
 
       - **Name**: specify a name for the service instance.
       - **Description**: add a description if necessary.
-      - **Database name**: specify the name of the database that Cloud ClickHouse will connect to.
+      - **Database name**: specify the name of the database that Managed ClickHouse will connect to.
       {ifdef(public)}
 
-      - **Assign external IP**: enable the option to make the Cloud ClickHouse instance accessible via the internet.
+      - **Assign external IP**: enable the option to make the Managed ClickHouse instance accessible via the internet.
       {/ifdef}
 
       {ifndef(public)}
@@ -67,8 +67,8 @@
 
       Select one of the ready-made cluster templates. Templates differ:
 
-      - in the `Single node` instance configuration — by the number of CPUs and RAM on Cloud ClickHouse nodes;
-      - in the `Cluster` instance configuration — by the number of CPUs and RAM on Cloud ClickHouse nodes, as well as the number of database shards.
+      - in the `Single node` instance configuration — by the number of CPUs and RAM on Managed ClickHouse nodes;
+      - in the `Cluster` instance configuration — by the number of CPUs and RAM on Managed ClickHouse nodes, as well as the number of database shards.
 
       {/tab}
 
@@ -102,7 +102,7 @@
 
 1. On the **Credentials** step:
 
-   1. Specify the account login to access Cloud ClickHouse. Login requirements:
+   1. Specify the account login to access Managed ClickHouse. Login requirements:
 
       - only digits, Latin letters, and the `_` character are allowed;
       - the first character must be a Latin letter of any case or `_`;
@@ -112,9 +112,9 @@
 
       {include(../../../_includes/_data_p.md)[tags=roles_db]}
 
-      Multiple users can be created for Cloud ClickHouse, but at least one of them must have the `Database Owner` role.
+      Multiple users can be created for Managed ClickHouse, but at least one of them must have the `Database Owner` role.
 
-   1. Specify the password to access Cloud ClickHouse. To set a password, click the **Generate** button or specify your own.
+   1. Specify the password to access Managed ClickHouse. To set a password, click the **Generate** button or specify your own.
 
       {include(../../../_includes/_clickhouse.md)[tags=password]}
 

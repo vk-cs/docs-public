@@ -1,8 +1,8 @@
 {
-  "title": "Cloud Redis",
+  "title": "Managed Redis",
   "shortDescription": "",
-  "metaDescription": "VK Data Platform ішіндегі Cloud Redis даналарын мониторингтеу үшін қандай Redis метрикаларының Prometheus форматында жиналып, дашбордтарда көрсетілетінін біліңіз.",
-  "sectionTitle": "Cloud Redis",
+  "metaDescription": "VK Data Platform ішіндегі Managed Redis даналарын мониторингтеу үшін қандай Managed Redis метрикаларының Prometheus форматында жиналып, дашбордтарда көрсетілетінін біліңіз.",
+  "sectionTitle": "Managed Redis",
   "weight": 2,
   "build": {
     "for": [

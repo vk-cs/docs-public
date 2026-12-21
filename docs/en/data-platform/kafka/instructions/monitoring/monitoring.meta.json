@@ -1,7 +1,7 @@
 {
   "title": "Standalone Monitoring",
   "shortDescription": "Collecting and viewing metrics in Standalone",
-  "metaDescription": "Learn how to view metrics of deployed Cloud Kafka service instances in VK Data Platform Standalone edition",
+  "metaDescription": "Learn how to view metrics of deployed Managed Kafka service instances in VK Data Platform Standalone edition",
   "sectionTitle": "Standalone Monitoring",
   "build": {
     "for": [

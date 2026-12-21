@@ -1,4 +1,4 @@
-# {heading(Trino Web Interface)[id=trino-web-ui]}
+# {heading(Managed Trino Web Interface)[id=trino-web-ui]}
 
 {ifdef(public)}
 {include(/en/_includes/_dp-unavailable.md)}
@@ -6,11 +6,11 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-Cloud Trino provides a web interface that allows you to view active and completed queries, track their statuses and progress, and analyze performance. For more information, see the [official Trino documentation](https://trino.io/docs/current/admin/web-interface.html).
+Managed Trino provides a web interface that allows you to view active and completed queries, track their statuses and progress, and analyze performance. For more information, see the [official Trino documentation](https://trino.io/docs/current/admin/web-interface.html).
 
 ## {heading(Accessing the interface)[id=trino-ui-access]}
 
-The link to the Trino web interface is displayed on the **General information** tab of the service instance in the **Trino Admin UI** field. For authentication, use the username and password of the Cloud Trino user. For more information about connecting via the web interface, see the instructions {linkto(../../instructions/connect#trino_connect-ui)[text=Connecting to the service instance]}.
+The link to the Managed Trino web interface is displayed on the **General information** tab of the service instance in the **Trino Admin UI** field. For authentication, use the username and password of the Managed Trino user. For more information about connecting via the web interface, see the instructions {linkto(../../instructions/connect#trino_connect-ui)[text=Connecting to the service instance]}.
 
 ## {heading(Main interface sections)[id=trino-ui-sections]}
 

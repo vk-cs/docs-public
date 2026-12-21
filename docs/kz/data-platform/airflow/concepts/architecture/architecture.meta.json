@@ -1,7 +1,7 @@
 {
   "title": "Сервис архитектурасы",
-  "shortDescription": "Cloud Airflow сервисі қалай құрылған",
-  "metaDescription": "VK Data Platform-тағы Cloud Airflow сервисінің архитектурасы",
+  "shortDescription": "Managed Airflow сервисі қалай құрылған",
+  "metaDescription": "VK Data Platform-тағы Managed Airflow сервисінің архитектурасы",
   "sectionTitle": "Сервис архитектурасы",
   "icon": "",
   "weight": 2,

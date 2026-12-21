@@ -2,7 +2,7 @@
 
 {include(/en/_includes/_translated_by_ai.md)}
 
-To connect to a deployed Cloud Kafka instance from application code, use a client library for your programming language. The following examples cover Java, Scala, Python, Go, C / C++, .NET, and Node.js.
+To connect to a deployed Managed Kafka instance from application code, use a client library for your programming language. The following examples cover Java, Scala, Python, Go, C / C++, .NET, and Node.js.
 
 ## {heading(Prepare to connect)[id=kafka_connect-preparation]}
 
@@ -117,7 +117,7 @@ To connect with Java, use the [kafka-clients](https://kafka.apache.org/41/javado
 
    {include(../../../../_includes/_kafka.md)[tags=connection-values]}
 
-1. Run the `CheckKafka` class using your IDE or build system. If the program displays broker information without an error, the client has connected to Cloud Kafka.
+1. Run the `CheckKafka` class using your IDE or build system. If the program displays broker information without an error, the client has connected to Managed Kafka.
 
 ## {heading(Scala)[id=kafka_connect-scala]}
 
@@ -210,7 +210,7 @@ To connect with Scala, use the [kafka-clients](https://kafka.apache.org/41/javad
    $ sbt "runMain CheckKafka"
    ```
 
-   If the program displays broker information without an error, the client has connected to Cloud Kafka.
+   If the program displays broker information without an error, the client has connected to Managed Kafka.
 
 ## {heading(Python)[id=kafka_connect-python]}
 
@@ -279,7 +279,7 @@ To connect with Python, use the [confluent-kafka-python](https://docs.confluent.
    $ python check.py
    ```
 
-   If the script displays a broker count greater than zero without an error, the client has connected to Cloud Kafka.
+   If the script displays a broker count greater than zero without an error, the client has connected to Managed Kafka.
 
 ## {heading(Go)[id=kafka_connect-go]}
 
@@ -427,7 +427,7 @@ To connect with Go, use the [Sarama](https://pkg.go.dev/github.com/IBM/sarama) c
    $ go run .
    ```
 
-   If the program displays a broker count greater than zero without an error, the client has connected to Cloud Kafka.
+   If the program displays a broker count greater than zero without an error, the client has connected to Managed Kafka.
 
 ## {heading(C / C++)[id=kafka_connect-c]}
 
@@ -561,7 +561,7 @@ To connect with C or C++, use the [librdkafka](https://docs.confluent.io/platfor
    $ ./check
    ```
 
-   If the program displays a broker count greater than zero without an error, the client has connected to Cloud Kafka.
+   If the program displays a broker count greater than zero without an error, the client has connected to Managed Kafka.
 
 ## {heading(.NET)[id=kafka_connect-dotnet]}
 
@@ -643,7 +643,7 @@ To connect with .NET, use the [Confluent.Kafka](https://docs.confluent.io/kafka-
    $ dotnet run
    ```
 
-   If the application displays a broker count greater than zero without an error, the client has connected to Cloud Kafka.
+   If the application displays a broker count greater than zero without an error, the client has connected to Managed Kafka.
 
 ## {heading(Node.js)[id=kafka_connect-node]}
 
@@ -678,7 +678,7 @@ To connect with Node.js, use the [@confluentinc/kafka-javascript](https://docs.c
        await admin.connect();
        try {
            await admin.listTopics({ timeout: 10000 });
-           console.log("Подключение к Cloud Kafka установлено");
+           console.log("Подключение к Managed Kafka установлено");
        } finally {
            await admin.disconnect();
        }
@@ -714,7 +714,7 @@ To connect with Node.js, use the [@confluentinc/kafka-javascript](https://docs.c
        await admin.connect();
        try {
            await admin.listTopics({ timeout: 10000 });
-           console.log("Подключение к Cloud Kafka установлено");
+           console.log("Подключение к Managed Kafka установлено");
        } finally {
            await admin.disconnect();
        }
@@ -738,4 +738,4 @@ To connect with Node.js, use the [@confluentinc/kafka-javascript](https://docs.c
    $ node check.cjs
    ```
 
-   If the script displays a connection established message without an error, the client has connected to Cloud Kafka.
+   If the script displays a connection established message without an error, the client has connected to Managed Kafka.

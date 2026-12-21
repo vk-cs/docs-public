@@ -22,7 +22,7 @@ Spark тапсырмаларын кластерге әртүрлі тәсілд�
 
    {/note}
 
-1. {linkto(../../instructions/create#mlspark-instructions-create)[text=Cloud Spark кластерін жасаңыз]}.
+1. {linkto(../../instructions/create#mlspark-instructions-create)[text=Managed Spark кластерін жасаңыз]}.
 
    Кластер параметрлерін өз қалауыңыз бойынша таңдаңыз.
 
@@ -142,7 +142,7 @@ spark.stop()
 
    {/note}
 
-Spark тапсырмасын жіберу кезінде бакетке жүктелген файлдарға жолдар көрсетіледі. Cloud Spark кластерінде бұл бакеттегі объектілерге қолжетімділік бұрыннан бар, қосымша баптаулар қажет емес.
+Spark тапсырмасын жіберу кезінде бакетке жүктелген файлдарға жолдар көрсетіледі. Managed Spark кластерінде бұл бакеттегі объектілерге қолжетімділік бұрыннан бар, қосымша баптаулар қажет емес.
 
 ## {heading(3. Spark тапсырмасын кластерге жіберіңіз)[id=mlspark-htg-advanced-send-to-cluster]}
 
@@ -287,7 +287,7 @@ Spark тапсырмасын жіберу кезінде бакетке жүкт
 
 Егер жасалған ресурстар енді қажет болмаса, оларды жойыңыз:
 
-1. Cloud Spark кластерін жойыңыз.
+1. Managed Spark кластерін жойыңыз.
 1. Осы кластерге арналған Docker тізілімін жойыңыз.
 1. Осы кластер пайдаланған [бакеттен объектілерді](/kz/storage/s3/instructions/objects/manage-object#udalenie_obektov) және [бакеттің өзін](/kz/storage/s3/instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete) жойыңыз.
 1. [Қолжетімділік токенін жойыңыз](../../ml-platform-library/authz).

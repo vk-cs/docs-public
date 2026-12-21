@@ -1,8 +1,8 @@
 {
-  "title": "Cloud ClickHouse",
+  "title": "Managed ClickHouse",
   "shortDescription": "Столбцовая аналитическая СУБД для хранения и обработки исторических данных",
-  "metaDescription": "Узнайте о работе с Cloud ClickHouse в VK Data Platform: столбцовая СУБД для хранения и обработки исторических данных, создание и управление экземпляром",
-  "sectionTitle": "Cloud ClickHouse",
+  "metaDescription": "Узнайте о работе с Managed ClickHouse в VK Data Platform: столбцовая СУБД для хранения и обработки исторических данных, создание и управление экземпляром",
+  "sectionTitle": "Managed ClickHouse",
   "icon": "",
   "weight": 2,
   "uuid": "c6e57c85-a0cd-4880-a0eb-9bd15fb5409d",

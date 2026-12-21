@@ -22,7 +22,7 @@ Only project participants with the `Project owner` and `Project co-owner` roles 
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_full_desc]}
 
-{cut(Full list of permissions available in Lakekeeper)}
+{cut(Full list of permissions available in Managed LakeKeeper)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_lakekeeper_backups_viewhistory]}
 
@@ -86,7 +86,7 @@ Only project participants with the `Project owner` and `Project co-owner` roles 
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_infra_desc]}
 
-{cut(List of permissions for administering Lakekeeper infrastructure)}
+{cut(List of permissions for administering Managed LakeKeeper infrastructure)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_lakekeeper_backups_viewhistory]}
 
@@ -146,7 +146,7 @@ Only project participants with the `Project owner` and `Project co-owner` roles 
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_usage_desc]}
 
-{cut(List of permissions for using the Lakekeeper service)}
+{cut(List of permissions for using the Managed LakeKeeper service)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_lakekeeper_connections_list]}
 
@@ -168,7 +168,7 @@ Only project participants with the `Project owner` and `Project co-owner` roles 
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_audit_desc]}
 
-{cut(List of permissions for Lakekeeper security audit)}
+{cut(List of permissions for Managed LakeKeeper security audit)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_lakekeeper_instances_audit]}
 

@@ -1,7 +1,7 @@
 {
   "title": "Журналдарды жүргізу",
   "shortDescription": "Сервис данасының журналдарын қалай көруге болады",
-  "metaDescription": "VK Data Platform-та орнатылған Cloud Iceberg Metastore сервис данасының жұмыс журналдарын қалай көруге және олармен жұмыс істеуге болатынын біліңіз",
+  "metaDescription": "VK Data Platform-та орнатылған Managed Iceberg Metastore сервис данасының жұмыс журналдарын қалай көруге және олармен жұмыс істеуге болатынын біліңіз",
   "sectionTitle": "Журналдарды жүргізу",
   "build": {
     "for": [

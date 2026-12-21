@@ -59,7 +59,7 @@ Additional files required for Terraform to operate will be created.
 
 ## {heading(Creating resources with Terraform)[id=terraform_quick_start_create_resource]}
 
-1. Create a resource configuration in the working directory — for example, a configuration for [creating a Cloud Spark cluster](../tf-spark/).
+1. Create a resource configuration in the working directory — for example, a configuration for [creating a Managed Spark cluster](../tf-spark/).
 
 1. Run the command:
 

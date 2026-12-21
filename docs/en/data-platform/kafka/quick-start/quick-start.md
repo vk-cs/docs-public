@@ -6,16 +6,16 @@ A quick start will help you get started with the service and get to know its cap
 
 After completing all the steps of a quick start, you will:
 
-1. Create an instance of Cloud Kafka in the **Single** configuration.
-1. Learn how to send messages to a [topic](https://kafka.apache.org/documentation/#intro_concepts_and_terms) and receive messages from the topic of the Cloud Kafka instance.
+1. Create an instance of Managed Kafka in the **Single** configuration.
+1. Learn how to send messages to a [topic](https://kafka.apache.org/documentation/#intro_concepts_and_terms) and receive messages from the topic of the Managed Kafka instance.
 
 {note:warn}
 
-The instance of Cloud Kafka is [charged](../tariffication) and consumes computing resources. After passing the quick start [delete the service instance](#kafka-quick-start-delete) if you don't need it anymore.
+The instance of Managed Kafka is [charged](../tariffication) and consumes computing resources. After passing the quick start [delete the service instance](#kafka-quick-start-delete) if you don't need it anymore.
 
 {/note}
 
-## 1. Create an instance of the Cloud Kafka service
+## 1. Create an instance of the Managed Kafka service
 
 1. Go to VK Cloud [management console](https://msk.cloud.vk.com/app/en/).
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where you want to create an instance of the service.
@@ -23,14 +23,14 @@ The instance of Cloud Kafka is [charged](../tariffication) and consumes computin
 1. Click the **Create instance** button.
 1. At the **Configuration** step:
 
-   1. Select the type of service **Cloud Kafka**.
+   1. Select the type of service **Managed Kafka**.
    1. Select version **3.5.0**.
    1. Select the configuration **Single**.
    1. Click the **Next step** button.
 
 1. At the **Parameters** step:
 
-   1. Set a name and description for the instance: `vkcloud-demo-kafka` and `The first instance of Cloud Kafka`.
+   1. Set a name and description for the instance: `vkcloud-demo-kafka` and `The first instance of Managed Kafka`.
    1. Set the node parameters for the broker:
 
       - **Type of virtual machine:** `Standard-2-4`.
@@ -57,9 +57,9 @@ The instance of Cloud Kafka is [charged](../tariffication) and consumes computin
 
    1. Click the **Create** button.
 
-      Wait for the operation to complete. It may take a long time to create an instance of Cloud Kafka.
+      Wait for the operation to complete. It may take a long time to create an instance of Managed Kafka.
 
-## 2. Prepare to work with a Cloud Kafka instance
+## 2. Prepare to work with a Managed Kafka instance
 
 1. Get access to Kafka console clients on the host from which you plan to work with the service instance:
 
@@ -138,7 +138,7 @@ The instance of Cloud Kafka is [charged](../tariffication) and consumes computin
 {tab(Linux (bash) / macOS (zsh))}
 
 1. Create a separate terminal session in which the console client will work.
-1. Run the client-consumer in this session and specify the `test` topic as the source. The client-consumer will connect to the Cloud Kafka instance using the previously received bootstrap server address and configuration file, and continuously read and output messages from the topic. A new topic will be created automatically the first time you access it.
+1. Run the client-consumer in this session and specify the `test` topic as the source. The client-consumer will connect to the Managed Kafka instance using the previously received bootstrap server address and configuration file, and continuously read and output messages from the topic. A new topic will be created automatically the first time you access it.
 
    To do this, run the command:
 
@@ -150,7 +150,7 @@ The instance of Cloud Kafka is [charged](../tariffication) and consumes computin
    ```
 
 1. Create another terminal session in which another console client will be running.
-1. Run the client-producer in this session and specify the `test` topic as the receiver. The client-producer will connect to the Cloud Kafka instance using the previously received bootstrap server address and configuration file, and send the input messages to the topic.
+1. Run the client-producer in this session and specify the `test` topic as the receiver. The client-producer will connect to the Managed Kafka instance using the previously received bootstrap server address and configuration file, and send the input messages to the topic.
 
    To do this, run the command:
 
@@ -173,7 +173,7 @@ The instance of Cloud Kafka is [charged](../tariffication) and consumes computin
    This is the test message.
    ```
 
-   The message means that the Cloud Kafka instance works correctly.
+   The message means that the Managed Kafka instance works correctly.
 
 1. Shut down the clients by pressing the keyboard shortcut CTRL+C in both terminal sessions.
 
@@ -183,6 +183,6 @@ The instance of Cloud Kafka is [charged](../tariffication) and consumes computin
 
 ## {heading(Delete unused resources)[id=kafka-quick-start-delete]}
 
-The instance of Cloud Kafka is [charged](../tariffication) and consumes computing resources. If you don't need it anymore, delete it.
+The instance of Managed Kafka is [charged](../tariffication) and consumes computing resources. If you don't need it anymore, delete it.
 
 You can also delete the configuration file `client-ssl.properties` and the downloaded Kafka distribution.

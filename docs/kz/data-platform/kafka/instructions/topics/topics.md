@@ -6,9 +6,9 @@
 {include(/kz/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-Kafka CLI көмегімен Cloud Kafka тақырыбын (topic) жасауға, оның параметрлерін көруге, параметрлерін өзгертуге және тақырыпты жоюға болады.
+Kafka CLI көмегімен Managed Kafka тақырыбын (topic) жасауға, оның параметрлерін көруге, параметрлерін өзгертуге және тақырыпты жоюға болады.
 
-Тақырыптармен қолжетімді әрекеттер {linkto(../create#kafka_create)[text=экземпляр жасау]} кезінде немесе {linkto(../management#kafka_user-add)[text=тіркелгі қосу]} кезінде Cloud Kafka пайдаланушысына тағайындалатын рөлге байланысты:
+Тақырыптармен қолжетімді әрекеттер {linkto(../create#kafka_create)[text=экземпляр жасау]} кезінде немесе {linkto(../management#kafka_user-add)[text=тіркелгі қосу]} кезінде Managed Kafka пайдаланушысына тағайындалатын рөлге байланысты:
 
 - `Кластер иесі`: {linkto(#kafka_topics_create)[text=тақырыптар жасай алады]}, {linkto(#kafka_topics_view)[text=олардың параметрлерін көре алады]}, {linkto(#kafka_topics_partitions)[text=партиялар санын ұлғайта алады]}, {linkto(#kafka_topics_retention)[text=хабарламаларды сақтау мерзімін өзгерте алады]} және {linkto(#kafka_topics_delete)[text=тақырыптарды жоя алады]}.
 - `Стандартты пайдаланушы`: {linkto(#kafka_topics_create)[text=тақырыптар жасай алады]}, {linkto(#kafka_topics_view)[text=олардың параметрлерін көре алады]}, {linkto(#kafka_topics_partitions)[text=партиялар санын ұлғайта алады]}, {linkto(#kafka_topics_retention)[text=хабарламаларды сақтау мерзімін өзгерте алады]} және {linkto(#kafka_topics_delete)[text=тақырыптарды жоя алады]}.
@@ -235,7 +235,7 @@ Kafka CLI көмегімен Cloud Kafka тақырыбын (topic) жасауғ
 
 ## {heading(Хабарламаларды сақтау мерзімін өзгерту)[id=kafka_topics_retention]}
 
-`retention.ms` параметрі `cleanup.policy` мәні `delete` немесе `delete,compact` болған жағдайда хабарламаларды сақтау мерзімін миллисекундымен анықтайды. Әдепкі бойынша Cloud Kafka-да `delete` қолданылады, ал сақтау мерзімі шектелмеген (`retention.ms=-1`).
+`retention.ms` параметрі `cleanup.policy` мәні `delete` немесе `delete,compact` болған жағдайда хабарламаларды сақтау мерзімін миллисекундымен анықтайды. Әдепкі бойынша Managed Kafka-да `delete` қолданылады, ал сақтау мерзімі шектелмеген (`retention.ms=-1`).
 
 {note:warn}
 Сақтау мерзімін қысқарту бұрын жазылған хабарламалардың жойылуына әкелуі мүмкін. Kafka оларды журнал сегменттерімен бірге жояды, сондықтан жою бірден жүзеге асады.

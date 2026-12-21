@@ -1,8 +1,8 @@
 {
-  "title": "Cloud Airflow",
+  "title": "Managed Airflow",
   "shortDescription": "Streaming processing for high-performance real-time applications",
   "metaDescription": "A stream processing environment for real-time applications",
-  "sectionTitle": "Cloud Airflow",
+  "sectionTitle": "Managed Airflow",
   "icon": "",
   "isBeta": true,
   "weight": 9,

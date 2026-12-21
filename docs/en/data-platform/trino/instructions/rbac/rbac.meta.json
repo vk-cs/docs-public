@@ -1,7 +1,7 @@
 {
   "title": "User Access Management",
-  "shortDescription": "Configuring access permissions for Cloud Trino users",
-  "metaDescription": "How to use the role-based access control model (RBAC) to configure Cloud Trino user permissions for adding, editing, and deleting access rules for catalogs, schemas, and tables.",
+  "shortDescription": "Configuring access permissions for Managed Trino users",
+  "metaDescription": "How to use the role-based access control model (RBAC) to configure Managed Trino user permissions for adding, editing, and deleting access rules for catalogs, schemas, and tables.",
   "sectionTitle": "User Access Management",
   "icon": "",
   "weight": 3,

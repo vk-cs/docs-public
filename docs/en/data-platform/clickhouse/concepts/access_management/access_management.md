@@ -22,7 +22,7 @@ Only project participants with the `Project Owner` and `Project Co-owner` roles 
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_full_desc]}
 
-{cut(Full list of permissions available in Cloud ClickHouse)}
+{cut(Full list of permissions available in Managed ClickHouse)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_clickhouse_backups_create]}
 
@@ -102,7 +102,7 @@ Only project participants with the `Project Owner` and `Project Co-owner` roles 
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_infra_desc]}
 
-{cut(List of permissions for Cloud ClickHouse infrastructure administration)}
+{cut(List of permissions for Managed ClickHouse infrastructure administration)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_clickhouse_backups_create]}
 
@@ -178,7 +178,7 @@ Only project participants with the `Project Owner` and `Project Co-owner` roles 
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_usage_desc]}
 
-{cut(List of permissions for using the Cloud ClickHouse service)}
+{cut(List of permissions for using the Managed ClickHouse service)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_clickhouse_connections_list]}
 
@@ -204,7 +204,7 @@ Only project participants with the `Project Owner` and `Project Co-owner` roles 
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_audit_desc]}
 
-{cut(List of permissions for Cloud ClickHouse security audit)}
+{cut(List of permissions for Managed ClickHouse security audit)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_clickhouse_instances_audit]}
 

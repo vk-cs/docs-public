@@ -1,7 +1,7 @@
 {
   "title": "Создание экземпляра сервиса",
-  "shortDescription": "Как создать экземпляр Cloud PostgreSQL в нужной конфигурации",
-  "metaDescription": "Как создать экземпляр сервиса Cloud PostgreSQL в нужной конфигурации в VK Data Platform",
+  "shortDescription": "Как создать экземпляр Managed PostgreSQL в нужной конфигурации",
+  "metaDescription": "Как создать экземпляр сервиса Managed PostgreSQL в нужной конфигурации в VK Data Platform",
   "sectionTitle": "Создание экземпляра сервиса",
   "weight": 1,
   "build": {

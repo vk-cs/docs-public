@@ -7,5 +7,5 @@
 {/ifdef}
 
 {ifndef(data-p-pdf)}
-Cloud Iceberg Metastore сервисінің негізгі ұғымдары мен сипаттамалары.
+Managed Iceberg Metastore сервисінің негізгі ұғымдары мен сипаттамалары.
 {/ifndef}

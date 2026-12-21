@@ -1,7 +1,7 @@
 {
   "title": "VK Private Cloud-та рұқсатты басқару",
-  "shortDescription": "Cloud ClickHouse үшін VK Private Cloud-та рұқсатты басқару: рөлдер, рұқсаттар және рөлдік модель мысалдары.",
-  "metaDescription": "Cloud ClickHouse үшін VK Private Cloud-та рұқсатты басқару сипаттамасы: қолжетімді рөлдер, рұқсаттар және әртүрлі сценарийлер үшін рөлдік модель мысалдары.",
+  "shortDescription": "Managed ClickHouse үшін VK Private Cloud-та рұқсатты басқару: рөлдер, рұқсаттар және рөлдік модель мысалдары.",
+  "metaDescription": "Managed ClickHouse үшін VK Private Cloud-та рұқсатты басқару сипаттамасы: қолжетімді рөлдер, рұқсаттар және әртүрлі сценарийлер үшін рөлдік модель мысалдары.",
   "sectionTitle": "VK Private Cloud-та рұқсатты басқару",
   "icon": "",
   "weight": 4,

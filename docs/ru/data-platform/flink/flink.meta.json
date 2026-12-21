@@ -1,8 +1,8 @@
 {
-  "title": "Cloud Flink",
+  "title": "Managed Flink",
   "shortDescription": "Потоковая обработка и передача данных из источников в целевые системы",
   "metaDescription": "Сервис для создания и управления кластерами Apache Flink в инфраструктуре VK Data Platform",
-  "sectionTitle": "Cloud Flink",
+  "sectionTitle": "Managed Flink",
   "icon": "",
   "weight": 7,
   "isBeta": true,

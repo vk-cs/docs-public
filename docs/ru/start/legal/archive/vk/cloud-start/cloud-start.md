@@ -73,7 +73,7 @@
 
 **Ограничения применения специальных условий:**
 
-* Специальные условия распространяются на следующие Сервисы VK Cloud: Cloud Servers, VK Object Storage, Managed Containers, Cloud Databases (MySQL, PostgreSQL, MongoDB, Redis, ClickHouse, Tarantool), Cloud Spark, Cloud Kafka, Cloud Flink, Cloud ML Platform, Vision, Voice, Cloud Backup.
+* Специальные условия распространяются на следующие Сервисы VK Cloud: Cloud Servers, VK Object Storage, Managed Containers, Cloud Databases (MySQL, PostgreSQL, MongoDB, Redis, ClickHouse, Tarantool), Managed Spark, Managed Kafka, Managed Flink, Cloud ML Platform, Vision, Voice, Cloud Backup.
     
     Оплата использования иных Сервисов осуществляется Пользователем на общих условиях на основании цен, указанных в Прайс-листе.
     

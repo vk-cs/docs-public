@@ -1,7 +1,7 @@
 {
   "title": "Тұжырымдамалар",
-  "shortDescription": "Cloud Iceberg Metastore сервисінің құрылысы туралы",
-  "metaDescription": "VK Data Platform-тағы Cloud Iceberg Metastore сервисі қалай құрылған: функционалдық ерекшеліктері мен ішкі архитектурасы",
+  "shortDescription": "Managed Iceberg Metastore сервисінің құрылысы туралы",
+  "metaDescription": "VK Data Platform-тағы Managed Iceberg Metastore сервисі қалай құрылған: функционалдық ерекшеліктері мен ішкі архитектурасы",
   "sectionTitle": "Тұжырымдамалар",
   "icon": "",
   "weight": 2,

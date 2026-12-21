@@ -18,7 +18,7 @@
 
 ## {heading(Step 1. Configuration)[id=opensearch_create_configuration]}
 
-1. Select the `OpenSearch` service type.
+1. Select the `Managed OpenSearch` service type.
 1. Select the service version.
    
 1. Click the **Next step** button.
@@ -29,8 +29,8 @@
 1. (Optional) In the **Description** field, enter a description of the service instance.
 1. (Standalone only, optional) Assign an IP address for the service instance from the subnet. To do this, disable the **Automatic IP assignment** option. By default, an IP address is assigned to the instance automatically.
 1. (Standalone only within {var(cloud)}, optional) Add a security group. If the required security group is not in the list, create it by following the instructions in the **{var(cloud)} Administrator's Guide** → **Networks** → [Firewall configuration](https://cloud.vk.ru/docs/on-premises/private-cloud/ru/4_3/admin-guide/service_management/network/network_firewall_setup).
-1. (Skip for Standalone) Select a Kubernetes cluster from the drop-down list or create a new one. A worker node will be added to this cluster to host the OpenSearch instance.
-1. In the **Nodes** block, configure the parameters of the pod group for the OpenSearch nodes that manage the cluster:
+1. (Skip for Standalone) Select a Kubernetes cluster from the drop-down list or create a new one. A worker node will be added to this cluster to host the Managed OpenSearch instance.
+1. In the **Nodes** block, configure the parameters of the pod group for the Managed OpenSearch nodes that manage the cluster:
    
    - **CPU**: number of processor cores.
    - **RAM**: amount of RAM.
@@ -56,7 +56,7 @@
 
 ## {heading(Step 4. Credentials)[id=opensearch_create_user]}
 
-1. Set the **Login for OpenSearch access**. Login requirements:
+1. Set the **Login for Managed OpenSearch access**. Login requirements:
 
    - Only digits, Latin letters, and the `_` character are allowed.
    - The first character: a Latin letter of any case or `_`.
@@ -64,7 +64,7 @@
    - No more than 50 characters.
 
 1. **Role**: the user role. Currently, only the `Administrator` role is available for a user.
-1. Set the **Password for OpenSearch access**. To do this, click the **Generate** button or enter your own. Password requirements:
+1. Set the **Password for Managed OpenSearch access**. To do this, click the **Generate** button or enter your own. Password requirements:
 
    - At least 8 characters.
    - At least one uppercase and one lowercase Latin letter.

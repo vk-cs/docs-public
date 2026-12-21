@@ -1,8 +1,8 @@
 {
-  "title": "Creating a Spark cluster",
-  "shortDescription": "How to create a Spark cluster using Terraform",
-  "metaDescription": "Learn how to create a Cloud Spark cluster in Data Platform using Terraform and VK Cloud resources. Step-by-step guide with configuration examples",
-  "sectionTitle": "Creating a Spark cluster",
+  "title": "Creating a Managed Spark cluster",
+  "shortDescription": "How to create a Managed Spark cluster using Terraform",
+  "metaDescription": "Learn how to create a Managed Spark cluster in Data Platform using Terraform and VK Cloud resources. Step-by-step guide with configuration examples",
+  "sectionTitle": "Creating a Managed Spark cluster",
   "weight": 2,
   "build": {
     "for": [

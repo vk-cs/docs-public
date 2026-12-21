@@ -1,7 +1,7 @@
 {
   "title": "Step-by-step instructions",
   "shortDescription": "Creating a service instance and managing its components",
-  "metaDescription": "Cloud PostgreSQL in VK Data Platform: creating a service instance, managing the instance and its components",
+  "metaDescription": "Managed PostgreSQL in VK Data Platform: creating a service instance, managing the instance and its components",
   "sectionTitle": "Step-by-step instructions",
   "weight": 3,
   "build": {

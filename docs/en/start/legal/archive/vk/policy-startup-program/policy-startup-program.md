@@ -80,7 +80,7 @@ The reporting period of using the Services for the purposes of acceptance and pa
 
 **Restrictions on applying special terms**:
 
-- The special terms apply to the following VK Cloud Services: Cloud Servers, VK Object Storage, Managed Containers, Cloud Databases (MySQL, PostgreSQL, MongoDB, Redis, ClickHouse, Tarantool), Cloud Spark, Cloud Trino, Cloud Kafka, Cloud Flink, Cloud ML Platform, Vision, Voice, Cloud Backup.
+- The special terms apply to the following VK Cloud Services: Cloud Servers, VK Object Storage, Managed Containers, Cloud Databases (MySQL, PostgreSQL, MongoDB, Redis, ClickHouse, Tarantool), Managed Spark, Managed Trino, Managed Kafka, Managed Flink, Cloud ML Platform, Vision, Voice, Cloud Backup.
 
   Payment for the use of other Services is made by the User on general terms based on the prices specified in the Price List.
 

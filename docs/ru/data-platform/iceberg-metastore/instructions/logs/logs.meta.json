@@ -1,7 +1,7 @@
 {
   "title": "Логирование",
   "shortDescription": "Как смотреть логи экземпляра сервиса",
-  "metaDescription": "Узнайте, как в VK Data Platform можно просматривать и работать с логами работы развернутого экземпляра сервиса Cloud Iceberg Metastore",
+  "metaDescription": "Узнайте, как в VK Data Platform можно просматривать и работать с логами работы развернутого экземпляра сервиса Managed Iceberg Metastore",
   "sectionTitle": "Логирование",
   "build": {
     "for": [

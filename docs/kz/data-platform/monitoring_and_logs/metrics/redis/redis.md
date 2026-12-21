@@ -1,4 +1,4 @@
-# {heading(Cloud Redis)[id=redis_metrics]}
+# {heading(Managed Redis)[id=redis_metrics]}
 
 {include(/kz/_includes/_translated_by_ai_kz.md)}
 
@@ -6,9 +6,9 @@
 {include(/kz/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-Cloud Redis сервисінде метриктер Prometheus пішімінде жиналады. Әр метрик үшін дашбордта көрсетуге болатын панель автоматты түрде жасалады. Метриктер тізімі {linkto(#redis_tab_metrics)[text=%number кестеде]} келтірілген.
+Managed Redis сервисінде метриктер Prometheus пішімінде жиналады. Әр метрик үшін дашбордта көрсетуге болатын панель автоматты түрде жасалады. Метриктер тізімі {linkto(#redis_tab_metrics)[text=%number кестеде]} келтірілген.
 
-{caption({counter(table)[id=numb_redis_tab_metrics]} кесте — Redis метриктері)[align=right;position=above;id=redis_tab_metrics;number={const(numb_redis_tab_metrics)}]}
+{caption({counter(table)[id=numb_redis_tab_metrics]} кесте — Managed Redis метриктері)[align=right;position=above;id=redis_tab_metrics;number={const(numb_redis_tab_metrics)}]}
 [cols="1,1", options="header"]
 |===
 |Метрик атауы

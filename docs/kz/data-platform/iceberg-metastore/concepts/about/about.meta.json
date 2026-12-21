@@ -1,7 +1,7 @@
 {
   "title": "Сервис туралы",
-  "shortDescription": "Cloud Iceberg Metastore сервисіне шолу",
-  "metaDescription": "VK Cloud-тағы Cloud Iceberg Metastore: сервиске шолу",
+  "shortDescription": "Managed Iceberg Metastore сервисіне шолу",
+  "metaDescription": "VK Cloud-тағы Managed Iceberg Metastore: сервиске шолу",
   "sectionTitle": "Сервис туралы",
   "icon": "",
   "weight": 1,

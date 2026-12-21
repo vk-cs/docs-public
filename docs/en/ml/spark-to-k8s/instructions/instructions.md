@@ -1,1 +1,1 @@
-Standard operations for configuring and managing clusters in Cloud Spark.
+Standard operations for configuring and managing clusters in Managed Spark.

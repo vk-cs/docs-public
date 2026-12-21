@@ -2,12 +2,12 @@
 {include(/en/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-When creating or editing a Cloud Spark service instance, you can configure its parameters.
-They define how the Cloud Spark instance performs tasks and interacts with other services.
+When creating or editing a Managed Spark service instance, you can configure its parameters.
+They define how the Managed Spark instance performs tasks and interacts with other services.
 These include:
 
 - Apache Spark version: affects functionality, performance, and stability when executing Spark tasks.
-- Connection parameters: define the services that the Cloud Spark instance will connect to for reading and writing information.
+- Connection parameters: define the services that the Managed Spark instance will connect to for reading and writing information.
 
 These parameters can be set via the [VK Cloud management console](https://msk.cloud.vk.ru/app/) or via Terraform.
 
@@ -15,7 +15,7 @@ These parameters can be set via the [VK Cloud management console](https://msk.cl
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-Parameters for configuring a Spark instance:
+Parameters for configuring a Managed Spark instance:
 
 [cols="1,1,2", options="header"]
 |===
@@ -30,7 +30,7 @@ Parameters for configuring a Spark instance:
 
 ## {heading(Data sources)[id=parameters_data_sources]}
 
-Parameters for adding data sources to a Spark instance:
+Parameters for adding data sources to a Managed Spark instance:
 
 [cols="1,1,2", options="header"]
 |===
@@ -42,9 +42,9 @@ Parameters for adding data sources to a Spark instance:
 |`s3_int`
 |{linkto(#parameters_s3_int)[text=Connection]} to the {var(s3)} cloud storage in the same project
 
-|`Iceberg Metastore VK Cloud`
+|`Managed Iceberg Metastore VK Cloud`
 |`iceberg_int`
-|{linkto(#parameters_iceberg_int)[text=Connection]} to the Cloud Iceberg Metastore cloud storage
+|{linkto(#parameters_iceberg_int)[text=Connection]} to the Managed Iceberg Metastore cloud storage
 
 |`External S3`
 |`s3_ext`
@@ -61,7 +61,7 @@ Parameters for adding data sources to a Spark instance:
 
 ## {heading(Connection to VK Object Storage)[id=parameters_s3_int]}
 
-Parameters for connecting the `S3 VK Cloud` data source to a Spark instance:
+Parameters for connecting the `S3 VK Cloud` data source to a Managed Spark instance:
 
 [cols="1,1,2", options="header"]
 |===
@@ -98,9 +98,9 @@ Parameters for connecting the `S3 VK Cloud` data source to a Spark instance:
 |Secret key for accessing the S3 storage
 |===
 
-## {heading(Connection to Cloud Iceberg Metastore)[id=parameters_iceberg_int]}
+## {heading(Connection to Managed Iceberg Metastore)[id=parameters_iceberg_int]}
 
-Parameters for connecting the `Iceberg Metastore VK Cloud` data source to a Spark instance:
+Parameters for connecting the `Managed Iceberg Metastore VK Cloud` data source to a Managed Spark instance:
 
 [cols="1,1,2", options="header"]
 |===
@@ -108,33 +108,33 @@ Parameters for connecting the `Iceberg Metastore VK Cloud` data source to a Spar
 |Parameter in Terraform
 |Description
 
-|Internal Iceberg Metastore connection name
+|Internal Managed Iceberg Metastore connection name
 |`name`
-|Name of the connection to Cloud Iceberg Metastore displayed in the management console
+|Name of the connection to Managed Iceberg Metastore displayed in the management console
 
 |Bucket name in S3 VK Cloud
 |`s3_bucket`
 |Unique name of the {var(s3)} bucket. This bucket is used only for storing internal application data
 
-|Path in the Iceberg Metastore S3 bucket
+|Path in the Managed Iceberg Metastore S3 bucket
 |`s3_folder`
 |Logical structure inside the bucket for organizing and grouping objects. Examples: `logs`, `logsfolder`
 
 |Iceberg database name
 |`db_name`
-|Name of the Iceberg Metastore database that Spark connects to
+|Name of the Managed Iceberg Metastore database that Spark connects to
 
 |Iceberg DB hostname
 |`hostname`
-|Host and port of the Iceberg Metastore database in the `<HOST>:<PORT>` format. Examples: `localhost:5432`, `127.0.0.1:5432`
+|Host and port of the Managed Iceberg Metastore database in the `<HOST>:<PORT>` format. Examples: `localhost:5432`, `127.0.0.1:5432`
 
 |Iceberg username
 |`username`
-|Login of the account used to connect Spark to the Iceberg Metastore
+|Login of the account used to connect Spark to the Managed Iceberg Metastore
 
 |User password
 |`password`
-|Password of the account used to connect Spark to the Iceberg Metastore
+|Password of the account used to connect Spark to the Managed Iceberg Metastore
 
 |Name of the catalog Spark will connect to
 |`catalog`
@@ -143,7 +143,7 @@ Parameters for connecting the `Iceberg Metastore VK Cloud` data source to a Spar
 
 ## {heading(Connection to external S3 storage)[id=parameters_s3_ext]}
 
-Parameters for connecting the `External S3` data source to a Spark instance:
+Parameters for connecting the `External S3` data source to a Managed Spark instance:
 
 [cols="1,1,2", options="header"]
 |===
@@ -182,7 +182,7 @@ Parameters for connecting the `External S3` data source to a Spark instance:
 
 ## {heading(Connection to external Iceberg Metastore)[id=parameters_iceberg_ext]}
 
-Parameters for connecting the `External Iceberg Metastore` data source to a Spark instance:
+Parameters for connecting the `External Iceberg Metastore` data source to a Managed Spark instance:
 
 [cols="1,1,2", options="header"]
 |===
@@ -220,19 +220,19 @@ Parameters for connecting the `External Iceberg Metastore` data source to a Spar
 
 |Iceberg database name
 |`db_name`
-|Name of the Iceberg Metastore database that Spark connects to
+|Name of the Managed Iceberg Metastore database that Spark connects to
 
 |Iceberg DB hostname
 |`hostname`
-|Host and port of the Iceberg Metastore database in the `<HOST>:<PORT>` format. Examples: `localhost:5432`, `127.0.0.1:5432`
+|Host and port of the Managed Iceberg Metastore database in the `<HOST>:<PORT>` format. Examples: `localhost:5432`, `127.0.0.1:5432`
 
 |Iceberg username
 |`username`
-|Login of the account used to connect Spark to the Iceberg Metastore
+|Login of the account used to connect Spark to the Managed Iceberg Metastore
 
 |User password
 |`password`
-|Password of the account used to connect Spark to the Iceberg Metastore
+|Password of the account used to connect Spark to the Managed Iceberg Metastore
 
 |Name of the catalog Spark will connect to
 |`catalog`
@@ -241,7 +241,7 @@ Parameters for connecting the `External Iceberg Metastore` data source to a Spar
 
 ## {heading(Connection to PostgreSQL)[id=parameters_postgresql]}
 
-Parameters for connecting the `PostgreSQL` data source to a Spark instance:
+Parameters for connecting the `PostgreSQL` data source to a Managed Spark instance:
 
 [cols="1,1,2", options="header"]
 |===

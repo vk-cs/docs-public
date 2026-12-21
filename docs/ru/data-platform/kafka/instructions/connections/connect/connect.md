@@ -4,7 +4,7 @@
 {include(/ru/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-Для подключения к развернутому экземпляру Cloud Kafka из терминала используйте Kafka CLI или kcat. Выберите инструмент в зависимости от задачи:
+Для подключения к развернутому экземпляру Managed Kafka из терминала используйте Kafka CLI или kcat. Выберите инструмент в зависимости от задачи:
 
 - Kafka CLI — для администрирования Kafka, отправки и чтения сообщений.
 - kcat — для проверки подключения, отправки и чтения сообщений без установки Java.
@@ -15,7 +15,11 @@
 Для работы Kafka CLI требуется установленная Java.
 {/note}
 
-1. Установите [Kafka CLI](https://kafka.apache.org/quickstart/) или [kcat](https://github.com/edenhill/kcat#install).
+Установите [Kafka CLI](https://kafka.apache.org/quickstart/) или [kcat](https://github.com/edenhill/kcat#install).
+
+{note:info}
+Имена скриптов зависят от способа установки. Homebrew ставит их без расширения (`kafka-topics`), официальный архив Apache Kafka — с `.sh` (`kafka-topics.sh`). В примерах ниже команды указаны без расширения. Если у вас скрипты с `.sh`, добавляйте расширение, иначе оболочка не найдет файл.
+{/note}
 
 {include(../../../../_includes/_kafka.md)[tags=connection-preparation]}
 
@@ -23,7 +27,7 @@
 
 ### {heading(Linux и macOS)[id=kafka_connect-kafka-cli-unix]}
 
-1. Откройте терминал и задайте переменные с логином и паролем учетной записи Cloud Kafka:
+1. Откройте терминал и задайте переменные с логином и паролем учетной записи Managed Kafka:
 
    ```bash
    K_USERNAME="<ЛОГИН>"
@@ -91,7 +95,7 @@
 1. Получите список топиков:
 
    ```bash
-   "${K_CLI_BASE}/kafka-topics.sh" \
+   "${K_CLI_BASE}/kafka-topics" \
        --command-config "${K_CONFIG}" \
        --bootstrap-server "${K_BOOTSTRAP}" \
        --list
@@ -101,7 +105,7 @@
 
 ### {heading(Windows)[id=kafka_connect-kafka-cli-windows]}
 
-1. Откройте PowerShell и задайте переменные с логином и паролем учетной записи Cloud Kafka:
+1. Откройте PowerShell и задайте переменные с логином и паролем учетной записи Managed Kafka:
 
    ```powershell
    $env:K_USERNAME = "<ЛОГИН>"
@@ -191,7 +195,7 @@
 kcat -b "<АДРЕС_И_ПОРТ_BOOTSTRAP_СЕРВЕРА>" -X security.protocol=SASL_SSL -X sasl.mechanism=SCRAM-SHA-512 -X sasl.username="<ЛОГИН>" -X sasl.password="<ПАРОЛЬ>" -X ssl.ca.location="<ПУТЬ_К_ЦЕПОЧКЕ_СЕРТИФИКАТОВ>" -L
 ```
 
-Команда выведет информацию о брокерах и топиках экземпляра Cloud Kafka.
+Команда выведет информацию о брокерах и топиках экземпляра Managed Kafka.
 
 {/tab}
 
@@ -205,7 +209,7 @@ kcat -b "<АДРЕС_И_ПОРТ_BOOTSTRAP_СЕРВЕРА>" -X security.protocol
 kcat -b "<АДРЕС_И_ПОРТ_BOOTSTRAP_СЕРВЕРА>" -X security.protocol=SASL_PLAINTEXT -X sasl.mechanism=SCRAM-SHA-512 -X sasl.username="<ЛОГИН>" -X sasl.password="<ПАРОЛЬ>" -L
 ```
 
-Команда выведет информацию о брокерах и топиках экземпляра Cloud Kafka.
+Команда выведет информацию о брокерах и топиках экземпляра Managed Kafka.
 
 {/tab}
 

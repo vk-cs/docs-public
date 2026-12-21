@@ -1,6 +1,6 @@
 {
   "title": "Access management in VK Private Cloud",
-  "shortDescription": "How Cloud Trino uses the authentication and authorization subsystem to distribute access rights among project members, examples of role models",
+  "shortDescription": "How Managed Trino uses the authentication and authorization subsystem to distribute access rights among project members, examples of role models",
   "metaDescription": "",
   "sectionTitle": "Access management in VK Private Cloud",
   "icon": "",

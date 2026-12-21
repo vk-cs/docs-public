@@ -14,10 +14,10 @@
 |Инструменты
 
 |PULL-модель
-|{linkto(../concepts/components/airflow#dlh_airflow)[text=Cloud Airflow]}, {linkto(../concepts/components/spark#dlh_spark)[text=Cloud Spark]} (пакетная обработка), {linkto(../concepts/components/trino#dlh_trino)[text=Cloud Trino]}
+|{linkto(../concepts/components/airflow#dlh_airflow)[text=Managed Airflow]}, {linkto(../concepts/components/spark#dlh_spark)[text=Managed Spark]} (пакетная обработка), {linkto(../concepts/components/trino#dlh_trino)[text=Managed Trino]}
 
 |PUSH-модель
-|{linkto(../concepts/components/spark#dlh_spark)[text=Cloud Spark]} (потоковая обработка)
+|{linkto(../concepts/components/spark#dlh_spark)[text=Managed Spark]} (потоковая обработка)
 
 |===
 
@@ -46,15 +46,15 @@
 
 {/cut}
 
-{cut(В чем основное отличие между Cloud Spark и Cloud Trino?)}
+{cut(В чем основное отличие между Managed Spark и Managed Trino?)}
 
 Основное отличие заключается в их назначении и способе обработки данных.
 
 [cols="1,1,1", options="header"]
 |===
 |Критерий
-|Cloud Spark
-|Cloud Trino
+|Managed Spark
+|Managed Trino
 
 |Mодель обработки данных
 |PULL-модель (пакетная обработка), PUSH-модель (потоковая обработка, микробатчи)
@@ -78,6 +78,6 @@
 
 |===
 
-В Data Lakehouse компоненты {linkto(../concepts/components/spark#dlh_spark)[text=Cloud Spark]} и {linkto(../concepts/components/trino#dlh_trino)[text=Cloud Trino]} дополняют друг друга: Spark готовит данные, Trino обеспечивает быстрый доступ к ним.
+В Data Lakehouse компоненты {linkto(../concepts/components/spark#dlh_spark)[text=Managed Spark]} и {linkto(../concepts/components/trino#dlh_trino)[text=Managed Trino]} дополняют друг друга: Spark готовит данные, Trino обеспечивает быстрый доступ к ним.
 
 {/cut}

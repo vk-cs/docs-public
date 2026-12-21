@@ -1,4 +1,4 @@
-# {heading(Spark кластерін құру)[id=tf_spark]}
+# {heading(Managed Spark кластерін құру)[id=tf_spark]}
 
 {include(/kz/_includes/_translated_by_ai_kz.md)}
 
@@ -6,7 +6,7 @@
 {include(/kz/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-{var(data-p)} платформасында Cloud Spark кластерін және оған байланысты инфрақұрылымды Terraform көмегімен автоматты түрде орнатуға болады.
+{var(data-p)} платформасында Managed Spark кластерін және оған байланысты инфрақұрылымды Terraform көмегімен автоматты түрде орнатуға болады.
 Ол үшін кластерді және басқа ресурстарды конфигурациялық файлдарда сипаттап, конфигурацияны қолданыңыз.
 
 Кластерді құру кезінде мыналар пайдаланылады:
@@ -139,7 +139,7 @@ resource "vkcs_dataplatform_cluster" "basic_spark" {
 
   {/cut}
 
-- `product_name` — Cloud Spark сервисінің атауы.
+- `product_name` — Managed Spark сервисінің атауы.
 
   {cut(product_name көрсету мысалдары)}
 
@@ -148,7 +148,7 @@ resource "vkcs_dataplatform_cluster" "basic_spark" {
 
   {/cut}
 
-- `product_version` — Cloud Spark сервисінің нұсқасы.
+- `product_version` — Managed Spark сервисінің нұсқасы.
 
   {cut(product_version көрсету мысалдары)}
 
@@ -174,9 +174,9 @@ resource "vkcs_dataplatform_cluster" "basic_spark" {
 
 Параметрлердің толық сипаттамасы — [Terraform провайдері құжаттамасында](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs/resources).
 
-## {heading(2. (Опционалды) Cloud Spark сервисін деректер көзі арқылы анықтаңыз)[id=product]}
+## {heading(2. (Опционалды) Managed Spark сервисін деректер көзі арқылы анықтаңыз)[id=product]}
 
-Cloud Spark сервисінің сипаттамасы бар Terraform `product.tf` конфигурация файлын жасаңыз:
+Managed Spark сервисінің сипаттамасы бар Terraform `product.tf` конфигурация файлын жасаңыз:
 
 ```hcl
 data "vkcs_dataplatform_product" "spark" {
@@ -229,9 +229,9 @@ resource "vkcs_networking_subnet" "db" {
 
 Параметрлердің толық сипаттамасы — [Terraform провайдері құжаттамасында](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs/resources).
 
-## {heading(4. (Опционалды) Cloud Spark-ке қосылуға арналған дерекқор сипаттамасы бар файл жасаңыз)[id=db]}
+## {heading(4. (Опционалды) Managed Spark-ке қосылуға арналған дерекқор сипаттамасы бар файл жасаңыз)[id=db]}
 
-Cloud Spark қосылатын дерекқорды сипаттау үшін Terraform `db.tf` конфигурация файлын жасаңыз:
+Managed Spark қосылатын дерекқорды сипаттау үшін Terraform `db.tf` конфигурация файлын жасаңыз:
 
 ```hcl
 resource "vkcs_db_instance" "db_instance" {
@@ -293,10 +293,10 @@ resource "vkcs_db_user" "postgres_user" {
 
 ## {heading(6. Конфигурацияның қолданылуын тексеріңіз)[id=check_deployment]}
 
-Spark кластері жасалғанына көз жеткізіңіз:
+Managed Spark кластері жасалғанына көз жеткізіңіз:
 
 1. {var(data-p)} жеке кабинетіне өтіңіз.
-1. **Data Platform** → **Сервис даналары** бөліміне өтіңіз. Spark кластерінің жасалғанына және белсенді екеніне көз жеткізіңіз.
+1. **Data Platform** → **Сервис даналары** бөліміне өтіңіз. Managed Spark кластерінің жасалғанына және белсенді екеніне көз жеткізіңіз.
 
 ## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=cleanup]}
 

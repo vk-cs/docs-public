@@ -1,7 +1,7 @@
 {
   "title": "Access management",
-  "shortDescription": "How IAM distributes access rights between project members in Cloud Kafka, examples of role models",
-  "metaDescription": "Learn how access control between project members is configured in the VK Cloud Cloud Kafka service using IAM: the impact of basic roles on access to service components and examples of role models with individual permissions.",
+  "shortDescription": "How IAM distributes access rights between project members in Managed Kafka, examples of role models",
+  "metaDescription": "Learn how access control between project members is configured in the VK Cloud Managed Kafka service using IAM: the impact of basic roles on access to service components and examples of role models with individual permissions.",
   "sectionTitle": "Access management",
   "icon": "",
   "weight": 2,

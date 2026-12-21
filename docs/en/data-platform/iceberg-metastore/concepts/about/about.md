@@ -6,9 +6,9 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-Cloud Iceberg Metastore is a component of the metadata management system for tables in Apache Iceberg format.
+Managed Iceberg Metastore is a component of the metadata management system for tables in Apache Iceberg format.
 
-Cloud Iceberg Metastore:
+Managed Iceberg Metastore:
 
 - Ensures ACID compliance when executing queries (`INSERT`, `UPDATE`, `MERGE`, `DELETE`):
 
@@ -30,4 +30,4 @@ Possible service usage scenarios:
 
 1. Building ETL processes. The service accelerates these processes by supporting schema evolution and transactionality.
 
-Other services ({linkto(../../../spark/concepts/about#spark_info)[text=Cloud Spark]}, {linkto(../../../trino/concepts/about#trino_info)[text=Cloud Trino]}{ifdef(public)}, {linkto(../../../flink/concepts/about#flink_info)[text=Cloud Flink]}{/ifdef}, etc.) use Cloud Iceberg Metastore to locate and interpret Apache Iceberg tables.
+Other services ({linkto(../../../spark/concepts/about#spark_info)[text=Managed Spark]}, {linkto(../../../trino/concepts/about#trino_info)[text=Managed Trino]}{ifdef(public)}, {linkto(../../../flink/concepts/about#flink_info)[text=Managed Flink]}{/ifdef}, etc.) use Managed Iceberg Metastore to locate and interpret Apache Iceberg tables.

@@ -2,7 +2,7 @@
 {include(/en/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-The Cloud Flink architecture is built around the concept of distributed stream computing and consists of several components:
+The Managed Flink architecture is built around the concept of distributed stream computing and consists of several components:
 
 - *Job Manager* is a master node that coordinates all data processes in the service:
 
@@ -28,8 +28,8 @@ The Cloud Flink architecture is built around the concept of distributed stream c
 
 - *Operators* are elements that perform transformations and operations on data streams: filters, aggregations, merges, sorts, etc. Optimized for execution on Task Manager nodes.
 
-- *Distributed storage*. Depending on the task, Cloud Flink can interact with various data storage facilities (for example, file systems, databases). Provides resilience to disk or node issues.
+- *Distributed storage*. Depending on the task, Managed Flink can interact with various data storage facilities (for example, file systems, databases). Provides resilience to disk or node issues.
 
 - *Task Scheduler* is responsible for distributing tasks between Task Manager nodes for optimal resource use.
 
-The Cloud Flink architecture is a distributed system, where the Job Manager node coordinates the work of the Task Manager nodes. Each Task Manager node processes data streams using operators. This provides scalability and high performance. Distributed state storage allows Cloud Flink to continue working during partial system failures.
+The Managed Flink architecture is a distributed system, where the Job Manager node coordinates the work of the Task Manager nodes. Each Task Manager node processes data streams using operators. This provides scalability and high performance. Distributed state storage allows Managed Flink to continue working during partial system failures.

@@ -1,6 +1,6 @@
 # {heading(Работа с ConfigMaps)[id=mlspark-library-reference-configmaps]}
 
-Эти методы позволяют работать с [ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/) (картами конфигурации) кластера Kubernetes в сервисе Managed Containers, который обеспечивает работу кластера Cloud Spark. Они используются для хранения конфигурационных данных: переменных окружения, аргументов командной строки или файлов конфигурации. Применение ConfigMap позволяет отделить настройку конфигурационных данных, зависящих от конкретной среды исполнения, от кода приложения. Это облегчает перенос ваших приложений Spark между средами исполнения кода.
+Эти методы позволяют работать с [ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/) (картами конфигурации) кластера Kubernetes в сервисе Managed Containers, который обеспечивает работу кластера Managed Spark. Они используются для хранения конфигурационных данных: переменных окружения, аргументов командной строки или файлов конфигурации. Применение ConfigMap позволяет отделить настройку конфигурационных данных, зависящих от конкретной среды исполнения, от кода приложения. Это облегчает перенос ваших приложений Spark между средами исполнения кода.
 
 {note:warn}
 
@@ -26,15 +26,15 @@
 
 (обязательный)
 |`str`
-|Идентификатор кластера Cloud Spark.
+|Идентификатор кластера Managed Spark.
 
-Список кластеров Cloud Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
+Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
 
 |`configmap_yaml_path`
 
 (обязательный)
 |`str`
-|Путь к YAML-файлу с манифестом, который нужно передать кластеру Cloud Spark
+|Путь к YAML-файлу с манифестом, который нужно передать кластеру Managed Spark
 
 |`namespace`
 
@@ -82,7 +82,7 @@ create_configmap_from_yaml(cluster_id: str,
 
 {/cut}
 
-{cut(Пример манифеста с кодом приложения для кластера Cloud Spark)}
+{cut(Пример манифеста с кодом приложения для кластера Managed Spark)}
 
 ```yaml
 apiVersion: v1
@@ -206,9 +206,9 @@ namespace: default
 
 (обязательный)
 |`str`
-|Идентификатор кластера Cloud Spark.
+|Идентификатор кластера Managed Spark.
 
-Список кластеров Cloud Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
+Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
 |`namespace`
 
 (необязательный)
@@ -284,9 +284,9 @@ list_configmaps(cluster_id: str,
 
 (обязательный)
 |`str`
-|Идентификатор кластера Cloud Spark.
+|Идентификатор кластера Managed Spark.
 
-Список кластеров Cloud Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
+Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
 |`configmap_name`
 
 (обязательный)
@@ -390,9 +390,9 @@ get_configmap_detail(cluster_id: str,
 
 (обязательный)
 |`str`
-|Идентификатор кластера Cloud Spark.
+|Идентификатор кластера Managed Spark.
 
-Список кластеров Cloud Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
+Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
 |`configmap_name`
 
 (обязательный)
@@ -452,6 +452,6 @@ delete_configmap(cluster_id: str,
       namespace='default')
    ```
 
-   ConfigMap с указанным именем будет удален из кластера Cloud Spark. Это можно проверить с помощью метода [list_configmaps](#mlspark-library-reference-configmaps-list_configmaps).
+   ConfigMap с указанным именем будет удален из кластера Managed Spark. Это можно проверить с помощью метода [list_configmaps](#mlspark-library-reference-configmaps-list_configmaps).
 
 {/cut}

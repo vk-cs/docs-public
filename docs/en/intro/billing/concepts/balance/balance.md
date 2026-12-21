@@ -127,7 +127,7 @@ Other parameters:
 Parameters of the following services:
 
 - Managed Containers (Kubernetes clusters of the new generation)
-- Cloud Spark on ML Platform
+- Managed Spark on ML Platform
 - [VK Data Platform](/ru/data-platform) (all services)
   {/cut}
 

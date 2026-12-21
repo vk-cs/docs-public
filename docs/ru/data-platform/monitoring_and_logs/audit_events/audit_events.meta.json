@@ -1,7 +1,7 @@
 {
   "title": "Справочник событий аудита",
   "shortDescription": "События аудита сервисов VK Data Platform",
-  "metaDescription": "Узнайте, какие события аудита доступны для Cloud ClickHouse, Cloud PostgreSQL и Jatoba в VK Data Platform и какие действия вызывают эти события.",
+  "metaDescription": "Узнайте, какие события аудита доступны для Managed ClickHouse, Managed PostgreSQL и Jatoba в VK Data Platform и какие действия вызывают эти события.",
   "sectionTitle": "Справочник событий аудита",
   "weight": 7,
   "build": {

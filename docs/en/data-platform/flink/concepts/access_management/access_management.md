@@ -22,7 +22,7 @@ Only project participants with the `Project Owner` and `Project Co-Owner` roles 
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_full_desc]}
 
-{cut(Full list of permissions available in Cloud Flink)}
+{cut(Full list of permissions available in Managed Flink)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_flinkatom_backups_viewhistory]}
 
@@ -94,7 +94,7 @@ Only project participants with the `Project Owner` and `Project Co-Owner` roles 
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_infra_desc]}
 
-{cut(List of permissions for Cloud Flink infrastructure administration)}
+{cut(List of permissions for Managed Flink infrastructure administration)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_flinkatom_backups_viewhistory]}
 
@@ -162,7 +162,7 @@ Only project participants with the `Project Owner` and `Project Co-Owner` roles 
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_usage_desc]}
 
-{cut(List of permissions for using the Cloud Flink service)}
+{cut(List of permissions for using the Managed Flink service)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_flinkatom_connections_list]}
 
@@ -186,7 +186,7 @@ Only project participants with the `Project Owner` and `Project Co-Owner` roles 
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_audit_desc]}
 
-{cut(List of permissions for Cloud Flink security audit)}
+{cut(List of permissions for Managed Flink security audit)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_flinkatom_instances_audit]}
 

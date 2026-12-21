@@ -1,5 +1,5 @@
 <mxfile host="Electron" agent="docs">
-  <diagram name="Архитектура Cloud Kafka" id="kafka-architecture">
+  <diagram name="Архитектура Managed Kafka" id="kafka-architecture">
     <mxGraphModel dx="2316" dy="754" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="690" background="#FFFFFF" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -7,7 +7,7 @@
         <mxCell id="background" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=none;" value="" vertex="1">
           <mxGeometry height="560" width="520" x="-725" y="50.5" as="geometry" />
         </mxCell>
-        <mxCell id="instance" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#252629;strokeWidth=2;fillColor=none;dashed=1;fontFamily=VK Sans Display;verticalAlign=top;spacing=0;spacingTop=8;spacingLeft=6;spacingRight=6;fontStyle=1;fontColor=#252629;fontSize=12;arcSize=12;absoluteArcSize=1;" value="Экземпляр Cloud Kafka" vertex="1">
+        <mxCell id="instance" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#252629;strokeWidth=2;fillColor=none;dashed=1;fontFamily=VK Sans Display;verticalAlign=top;spacing=0;spacingTop=8;spacingLeft=6;spacingRight=6;fontStyle=1;fontColor=#252629;fontSize=12;arcSize=12;absoluteArcSize=1;" value="Экземпляр Managed Kafka" vertex="1">
           <mxGeometry height="377" width="470" x="-700" y="141" as="geometry" />
         </mxCell>
         <mxCell id="apps" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;arcSize=12;absoluteArcSize=1;fillColor=#E4E8FF;spacing=0;spacingTop=12;spacingBottom=12;spacingLeft=12;spacingRight=12;fontColor=#252629;fontStyle=1;fontSize=12;" value="&lt;span style=&quot;font-weight: normal;&quot;&gt;Приложения&lt;/span&gt;" vertex="1">

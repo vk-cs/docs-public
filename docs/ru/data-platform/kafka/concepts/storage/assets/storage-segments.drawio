@@ -1,0 +1,32 @@
+<mxfile host="Electron" agent="docs">
+  <diagram name="Сегменты лога партиции" id="kafka-storage-segments">
+    <mxGraphModel dx="808" dy="426" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="660" pageHeight="260" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="background" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="210" width="600" x="30" y="21" as="geometry" />
+        </mxCell>
+        <mxCell id="partition" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;fillColor=#E4E8FF;verticalAlign=top;spacing=0;spacingTop=14;spacingLeft=6;spacingRight=6;fontStyle=1;fontColor=#252629;fontSize=12;arcSize=12;absoluteArcSize=1;" value="Партиция 0 топика `applications`" vertex="1">
+          <mxGeometry height="150" width="580" x="40" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="segment1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=#B8B9C1;strokeWidth=2;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="Сегмент 1&lt;br&gt;смещения 0–999" vertex="1">
+          <mxGeometry height="80" width="160" x="60" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="segment2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=none;strokeWidth=2;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="Сегмент 2&lt;br&gt;смещения 1000–1999" vertex="1">
+          <mxGeometry height="80" width="160" x="250" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="segment3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;strokeColor=#7876FF;strokeWidth=2;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;verticalAlign=middle;spacing=0;fontColor=#252629;fontSize=12;" value="Сегмент 3&lt;br&gt;активный" vertex="1">
+          <mxGeometry height="80" width="160" x="440" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="write-arrow" edge="1" parent="1" style="endArrow=open;startArrow=none;endSize=4;startSize=4;html=1;fontFamily=VK Sans Display;fontColor=#252629;rounded=1;strokeColor=#252629;endFill=0;strokeWidth=2;arcSize=8;fontSize=12;labelBackgroundColor=#FFFFFF;textOpacity=70;verticalAlign=middle;spacing=8;" value="Запись" vertex="1">
+          <mxGeometry relative="1" x="-1" y="-10" as="geometry">
+            <mxPoint x="10" y="-10" as="offset" />
+            <mxPoint x="520" y="40" as="sourcePoint" />
+            <mxPoint x="520" y="114" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

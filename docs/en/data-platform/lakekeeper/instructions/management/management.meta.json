@@ -1,7 +1,7 @@
 {
   "title": "Working with a service instance",
   "shortDescription": "",
-  "metaDescription": "Step-by-step instructions for working with a Lakekeeper VK Data Platform instance: viewing information, configuring parameters, scaling, and maintenance",
+  "metaDescription": "Step-by-step instructions for working with a Managed LakeKeeper VK Data Platform instance: viewing information, configuring parameters, scaling, and maintenance",
   "sectionTitle": "Working with a service instance",
   "weight": 2,
   "build": {

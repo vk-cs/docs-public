@@ -1,6 +1,6 @@
 {
   "title": "Creating an instance of the service",
-  "shortDescription": "How to create an instance of Cloud Kafka in the required configuration",
+  "shortDescription": "How to create an instance of Managed Kafka in the required configuration",
   "metaDescription": "How to create an instance of the service in the required configuration.",
   "sectionTitle": "Creating an instance of the service",
   "icon": "",

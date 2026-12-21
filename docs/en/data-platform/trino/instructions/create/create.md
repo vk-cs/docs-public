@@ -21,7 +21,7 @@
 1. Click **Add Instance** or **Create Instance**.
 1. At the **Configuration** step:
 
-   1. Select the `Trino` service type.
+   1. Select the `Managed Trino` service type.
    1. Select the desired service version.
    1. Select the configuration of the service instance:
 
@@ -46,7 +46,7 @@
    1. (Optional) Specify an IP address for the service instance from the subnet. To do this, disable **Automatic IP assignment**. By default, the instance is assigned an IP address automatically.
    {/ifndef}
    {ifdef(public)}
-   1. Select a Kubernetes cluster. A [worker node](/en/kubernetes/mk8s/concepts/architecture#cluster_topologies) will be added to this cluster in the [Managed Containers](/en/kubernetes/mk8s) service to host the Cloud Trino instance.
+   1. Select a Kubernetes cluster. A [worker node](/en/kubernetes/mk8s/concepts/architecture#cluster_topologies) will be added to this cluster in the [Managed Containers](/en/kubernetes/mk8s) service to host the Managed Trino instance.
 
       If the desired cluster is not in the list:
 
@@ -114,7 +114,7 @@
       {/note}
       
    1. Press the **Next Step** button.
-1. At the **Connections** step, add data sources to the Trino service instance:
+1. At the **Connections** step, add data sources to the Managed Trino service instance:
 
    {note:info}
    Data sources can also be added after the service instance is created.
@@ -128,7 +128,7 @@
    1. Press the **Next Step** button.
 1. At the **Initialization** step:
 
-   1. Set the user login for Cloud Trino access.
+   1. Set the user login for Managed Trino access.
    1. Think of or generate an user password.
 
       {include(/en/_includes/_trino.md)[tags=password]}
@@ -142,7 +142,7 @@
    1. (Optional) To add another account, click **Add Account** and specify the login and password.
    1. Click the **Create** button.
 
-   Wait for the operation to complete. It may take a long time to create a Cloud Trino instance.
+   Wait for the operation to complete. It may take a long time to create a Managed Trino instance.
 
 {/tab}
 

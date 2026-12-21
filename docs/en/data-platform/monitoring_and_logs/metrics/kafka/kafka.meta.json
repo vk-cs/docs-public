@@ -1,8 +1,8 @@
 {
-  "title": "Cloud Kafka",
+  "title": "Managed Kafka",
   "shortDescription": "",
-  "metaDescription": "Learn which metrics of the Kafka broker, coordinator, JVM, and Kubernetes pod are collected for each deployed instance of the Cloud Kafka service in VK Data Platform",
-  "sectionTitle": "Cloud Kafka",
+  "metaDescription": "Learn which metrics of the Kafka broker, coordinator, JVM, and Kubernetes pod are collected for each deployed instance of the Managed Kafka service in VK Data Platform",
+  "sectionTitle": "Managed Kafka",
   "weight": 1,
   "build": {
     "for": [

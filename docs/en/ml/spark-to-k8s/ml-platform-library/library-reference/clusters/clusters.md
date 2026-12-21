@@ -1,12 +1,12 @@
-# {heading(Working with Cloud Spark clusters)[id=mlspark-library-reference-clusters]}
+# {heading(Working with Managed Spark clusters)[id=mlspark-library-reference-clusters]}
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-These methods allow you to manage the Cloud Spark clusters available in the project.
+These methods allow you to manage the Managed Spark clusters available in the project.
 
 ## {heading(get_clusters)[id=mlspark-library-reference-clusters-get_clusters]}
 
-Get a list of all available Cloud Spark clusters.
+Get a list of all available Managed Spark clusters.
 
 Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-library-authz)[text=Learn more about token roles]}.
 
@@ -16,7 +16,7 @@ No arguments.
 
 ### {heading(Return value)[id=mlspark-library-reference-clusters-get_clusters-result]}
 
-A list of `K8sClusterInfo` class objects with information about the available Cloud Spark clusters.
+A list of `K8sClusterInfo` class objects with information about the available Managed Spark clusters.
 
 {include(/en/_includes/_spark_methods_return_value.md)}
 
@@ -61,7 +61,7 @@ When working in a production environment, do not handle tokens in plain text. Us
 
 ## {heading(get_cluster_info)[id=mlspark-library-reference-clusters-get_cluster_info]}
 
-Get detailed information about a Cloud Spark cluster by its identifier.
+Get detailed information about a Managed Spark cluster by its identifier.
 
 Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-library-authz)[text=Learn more about token roles]}.
 
@@ -77,9 +77,9 @@ Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-libr
 
 (required)
 |`str`
-|Cloud Spark cluster identifier
+|Managed Spark cluster identifier
 
-The list of Cloud Spark clusters and their identifiers can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+The list of Managed Spark clusters and their identifiers can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
 |===
 
 ### {heading(Return value)[id=mlspark-library-reference-clusters-get_cluster_info-result]}
@@ -148,9 +148,9 @@ Required token role: `Administrator`. {linkto(../../authz#mlspark-library-authz)
 
 (required)
 |`str`
-|Cloud Spark cluster identifier.
+|Managed Spark cluster identifier.
 
-The list of Cloud Spark clusters and their identifiers can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+The list of Managed Spark clusters and their identifiers can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
 
 |`minutes`
 
@@ -225,9 +225,9 @@ Required token role: `Administrator`. {linkto(../../authz#mlspark-library-authz)
 
 (required)
 |`str`
-|Cloud Spark cluster identifier.
+|Managed Spark cluster identifier.
 
-The list of Cloud Spark clusters and their identifiers can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+The list of Managed Spark clusters and their identifiers can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
 |===
 
 ### {heading(Return value)[id=mlspark-library-reference-clusters-remove_cluster_delete_time-result]}
@@ -295,9 +295,9 @@ Required token role: `Administrator`. {linkto(../../authz#mlspark-library-authz)
 
 (required)
 |`str`
-|Cloud Spark cluster identifier.
+|Managed Spark cluster identifier.
 
-The list of Cloud Spark clusters and their identifiers can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+The list of Managed Spark clusters and their identifiers can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
 
 |`minutes`
 
@@ -373,9 +373,9 @@ Required token role: `Administrator`. {linkto(../../authz#mlspark-library-authz)
 
 (required)
 |`str`
-|Cloud Spark cluster identifier.
+|Managed Spark cluster identifier.
 
-The list of Cloud Spark clusters and their identifiers can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+The list of Managed Spark clusters and their identifiers can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
 |===
 
 ### {heading(Return value)[id=mlspark-library-reference-clusters-remove_cluster_suspend_time-result]}
@@ -504,9 +504,9 @@ Only a stopped cluster can be activated.
 
 (required)
 |`str`
-|Cloud Spark cluster identifier.
+|Managed Spark cluster identifier.
 
-The list of Cloud Spark clusters and their identifiers can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+The list of Managed Spark clusters and their identifiers can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
 |===
 
 ### {heading(Return value)[id=mlspark-library-reference-clusters-wake_up_cluster-result]}

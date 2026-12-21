@@ -2,7 +2,7 @@
 
 {include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Cloud Spark кластерлерімен жұмыс істеу)[id=mlspark-library-reference-method-list-clusters]}
+## {heading(Managed Spark кластерлерімен жұмыс істеу)[id=mlspark-library-reference-method-list-clusters]}
 
 - {linkto(../clusters#mlspark-library-reference-clusters-get_clusters)[text=get_clusters]}
 - {linkto(../clusters#mlspark-library-reference-clusters-get_cluster_info)[text=get_cluster_info]}

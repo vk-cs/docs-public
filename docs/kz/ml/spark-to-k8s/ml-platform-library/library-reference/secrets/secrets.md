@@ -2,7 +2,7 @@
 
 {include(/kz/_includes/_translated_by_ai.md)}
 
-Бұл әдістер Cloud Spark кластерінің жұмысын қамтамасыз ететін Managed Containers кластерінің құпиясөздерімен жұмыс істеуге мүмкіндік береді. [Kubernetes құпиясөздері](https://kubernetes.io/docs/concepts/configuration/secret/) Spark тапсырмасын орындау кезінде қажет болуы мүмкін сезімтал деректерді қауіпсіз сақтауды және пайдалануды ұйымдастыруға мүмкіндік береді.
+Бұл әдістер Managed Spark кластерінің жұмысын қамтамасыз ететін Managed Containers кластерінің құпиясөздерімен жұмыс істеуге мүмкіндік береді. [Kubernetes құпиясөздері](https://kubernetes.io/docs/concepts/configuration/secret/) Spark тапсырмасын орындау кезінде қажет болуы мүмкін сезімтал деректерді қауіпсіз сақтауды және пайдалануды ұйымдастыруға мүмкіндік береді.
 
 ## {heading(create_secret_from_yaml)[id=mlspark-library-reference-secrets-create_secret_from_yaml]}
 
@@ -22,7 +22,7 @@
 
 (міндетті)
 |`str`
-|Құпиясөз жасау қажет болатын Cloud Spark кластерінің идентификаторы. Cloud Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
+|Құпиясөз жасау қажет болатын Managed Spark кластерінің идентификаторы. Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
 
 |`secret_yaml_path`
 
@@ -129,9 +129,9 @@ Production-ортада токендерді ашық түрде пайдала�
 
 (міндетті емес)
 |`str`
-|Құпиясөздер тізімін алу қажет болатын Cloud Spark кластерінің идентификаторы.
+|Құпиясөздер тізімін алу қажет болатын Managed Spark кластерінің идентификаторы.
 
-Cloud Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
+Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
 
 |`namespace`
 
@@ -208,9 +208,9 @@ Production-ортада токендерді ашық түрде пайдала�
 
 (міндетті)
 |`str`
-|Құпиясөз туралы ақпарат алу қажет болатын Cloud Spark кластерінің идентификаторы.
+|Құпиясөз туралы ақпарат алу қажет болатын Managed Spark кластерінің идентификаторы.
 
-Cloud Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
+Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
 
 |`secret_name`
 
@@ -322,9 +322,9 @@ Production-ортада токендерді ашық түрде пайдала�
 
 (міндетті)
 |`str`
-|Құпиясөз туралы ақпарат алу қажет болатын Cloud Spark кластерінің идентификаторы.
+|Құпиясөз туралы ақпарат алу қажет болатын Managed Spark кластерінің идентификаторы.
 
-Cloud Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
+Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
 
 |`secret_name`
 
@@ -386,6 +386,6 @@ Production-ортада токендерді ашық түрде пайдала�
         namespace='default')
    ```
 
-   Құпиясөз Cloud Spark кластерінен жойылады. Мұны [list_secrets](#mlspark-library-reference-secrets-list_secrets) әдісі арқылы тексеруге болады.
+   Құпиясөз Managed Spark кластерінен жойылады. Мұны [list_secrets](#mlspark-library-reference-secrets-list_secrets) әдісі арқылы тексеруге болады.
 
 {/cut}

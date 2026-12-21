@@ -2,18 +2,18 @@
 {include(/ru/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-При создании или редактировании экземпляра сервиса Cloud Spark вы можете настроить его параметры.
-Они определяют, как экземпляр Cloud Spark выполняет задачи и взаимодействует с другими сервисами.
+При создании или редактировании экземпляра сервиса Managed Spark вы можете настроить его параметры.
+Они определяют, как экземпляр Managed Spark выполняет задачи и взаимодействует с другими сервисами.
 К ним относятся:
 
 - Версия Apache Spark: влияет на функциональность, производительность и стабильность при выполнении задач Spark.
-- Параметры подключений: определяют сервисы, к которым будет подключаться экземпляр Cloud Spark для чтения и записи информации.
+- Параметры подключений: определяют сервисы, к которым будет подключаться экземпляр Managed Spark для чтения и записи информации.
 
 Задать эти параметры можно через [личный кабинет VK Cloud](https://msk.cloud.vk.ru/app/) или через Terraform.
 
 ## {heading(Настройки Spark)[id=parameters_spark_settings]}
 
-Параметры для настройки экземпляра Spark:
+Параметры для настройки экземпляра Managed Spark:
 
 [cols="1,1,2", options="header"]
 |===
@@ -28,7 +28,7 @@
 
 ## {heading(Источники данных)[id=parameters_data_sources]}
 
-Параметры для добавления источников данных в экземпляр Spark:
+Параметры для добавления источников данных в экземпляр Managed Spark:
 
 [cols="1,1,2", options="header"]
 |===
@@ -40,9 +40,9 @@
 |`s3_int`
 |{linkto(#parameters_s3_int)[text=Подключение]} к облачному хранилищу {var(s3)} в том же проекте
 
-|`Iceberg Metastore VK Cloud`
+|`Managed Iceberg Metastore VK Cloud`
 |`iceberg_int`
-|{linkto(#parameters_iceberg_int)[text=Подключение]} к облачному хранилищу Cloud Iceberg Metastore
+|{linkto(#parameters_iceberg_int)[text=Подключение]} к облачному хранилищу Managed Iceberg Metastore
 
 |`S3 внешний`
 |`s3_ext`
@@ -59,7 +59,7 @@
 
 ## {heading(Подключение к VK Object Storage)[id=parameters_s3_int]}
 
-Параметры для подключения источника данных `S3 VK Cloud` к экземпляру Spark:
+Параметры для подключения источника данных `S3 VK Cloud` к экземпляру Managed Spark:
 
 [cols="1,1,2", options="header"]
 |===
@@ -96,9 +96,9 @@
 |Секретный ключ для доступа к S3-хранилищу
 |=== 
 
-## {heading(Подключение к Cloud Iceberg Metastore)[id=parameters_iceberg_int]}
+## {heading(Подключение к Managed Iceberg Metastore)[id=parameters_iceberg_int]}
 
-Параметры для подключения источника данных `Iceberg Metastore VK Cloud` к экземпляру Spark:
+Параметры для подключения источника данных `Managed Iceberg Metastore VK Cloud` к экземпляру Managed Spark:
 
 [cols="1,1,2", options="header"]
 |===
@@ -106,42 +106,42 @@
 |Параметр в Terraform
 |Описание
 
-|Имя внутреннего подключения Iceberg Metastore
+|Имя внутреннего подключения Managed Iceberg Metastore
 |`name`
-|Имя подключения к Cloud Iceberg Metastore, отображаемое в личном кабинете
+|Имя подключения к Managed Iceberg Metastore, отображаемое в личном кабинете
 
 |Имя бакета в S3 VK Cloud
 |`s3_bucket`
 |Уникальное имя бакета {var(s3)}. Этот бакет используется только для хранения внутренних данных приложений
 
-|Путь в бакете Iceberg Metastore S3
+|Путь в бакете Managed Iceberg Metastore S3
 |`s3_folder`
 |Логическая структура внутри бакета для организации и группировки объектов. Примеры: `logs`, `logsfolder`
 
 |Имя базы данных Iceberg
 |`db_name`
-|Имя базы данных Iceberg Metastore, к которой подключается Spark
+|Имя базы данных Managed Iceberg Metastore, к которой подключается Spark
 
 |Имя хоста БД Iceberg
 |`hostname`
-|Хост и порт базы данных Iceberg Metastore в формате `<ХОСТ>:<ПОРТ>`. Примеры: `localhost:5432`, `127.0.0.1:5432`
+|Хост и порт базы данных Managed Iceberg Metastore в формате `<ХОСТ>:<ПОРТ>`. Примеры: `localhost:5432`, `127.0.0.1:5432`
 
 |Имя пользователя Iceberg
 |`username`
-|Логин учетной записи для подключения Spark к Iceberg Metastore
+|Логин учетной записи для подключения Spark к Managed Iceberg Metastore
 
 |Пароль пользователя
 |`password`
-|Пароль учетной записи для подключения Spark к Iceberg Metastore
+|Пароль учетной записи для подключения Spark к Managed Iceberg Metastore
 
-|Имя каталога, к которому будет подключен Spark
+|Имя каталога, к которому будет подключен Managed Spark
 |`catalog`
 |Директория для подключения по умолчанию. Используется в настройках Spark `spark.sql.defaultCatalog=<ДИРЕКТОРИЯ>`
 |=== 
 
 ## {heading(Подключение к внешнему S3-хранилищу)[id=parameters_s3_ext]}
 
-Параметры для подключения источника данных `S3 внешний` к экземпляру Spark:
+Параметры для подключения источника данных `S3 внешний` к экземпляру Managed Spark:
 
 [cols="1,1,2", options="header"]
 |===
@@ -180,7 +180,7 @@
 
 ## {heading(Подключение к внешнему Iceberg Metastore)[id=parameters_iceberg_ext]}
 
-Параметры для подключения источника данных `Iceberg Metastore внешний` к экземпляру Spark:
+Параметры для подключения источника данных `Iceberg Metastore внешний` к экземпляру Managed Spark:
 
 [cols="1,1,2", options="header"]
 |===
@@ -218,28 +218,28 @@
 
 |Имя базы данных Iceberg
 |`db_name`
-|Имя базы данных Iceberg Metastore, к которой подключается Spark
+|Имя базы данных Managed Iceberg Metastore, к которой подключается Spark
 
 |Имя хоста БД Iceberg
 |`hostname`
-|Хост и порт базы данных Iceberg Metastore в формате `<ХОСТ>:<ПОРТ>`. Примеры: `localhost:5432`, `127.0.0.1:5432`
+|Хост и порт базы данных Managed Iceberg Metastore в формате `<ХОСТ>:<ПОРТ>`. Примеры: `localhost:5432`, `127.0.0.1:5432`
 
 |Имя пользователя Iceberg
 |`username`
-|Логин учетной записи для подключения Spark к Iceberg Metastore
+|Логин учетной записи для подключения Spark к Managed Iceberg Metastore
 
 |Пароль пользователя
 |`password`
-|Пароль учетной записи для подключения Spark к Iceberg Metastore
+|Пароль учетной записи для подключения Spark к Managed Iceberg Metastore
 
-|Имя каталога, к которому будет подключен Spark
+|Имя каталога, к которому будет подключен Managed Spark
 |`catalog`
 |Директория для подключения по умолчанию. Используется в настройках Spark `spark.sql.defaultCatalog=<ДИРЕКТОРИЯ>`
 |===
 
 ## {heading(Подключение к PostgreSQL)[id=parameters_postgresql]}
 
-Параметры для подключения источника данных `PostgreSQL` к экземпляру Spark:
+Параметры для подключения источника данных `PostgreSQL` к экземпляру Managed Spark:
 
 [cols="1,1,2", options="header"]
 |===

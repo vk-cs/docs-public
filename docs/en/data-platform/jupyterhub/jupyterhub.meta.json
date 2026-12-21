@@ -1,7 +1,7 @@
 {
   "title": "JupyterHub",
   "shortDescription": "A tool for creating a multi-user environment based on Jupyter Notebook",
-  "metaDescription": "Cloud JupyterHub for creating a multi-user environment based on Jupyter Notebook in the VK Data Platform infrastructure",
+  "metaDescription": "JupyterHub for creating a multi-user environment based on Jupyter Notebook in the VK Data Platform infrastructure",
   "sectionTitle": "JupyterHub",
   "build": {
     "for": [

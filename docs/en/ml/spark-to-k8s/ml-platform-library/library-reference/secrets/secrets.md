@@ -2,7 +2,7 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-These methods allow you to work with Kubernetes cluster secrets in the Managed Containers service, which hosts the Cloud Spark cluster. [Kubernetes secrets](https://kubernetes.io/docs/concepts/configuration/secret/) enable secure storage and use of sensitive data that may be needed during Spark job execution.
+These methods allow you to work with Kubernetes cluster secrets in the Managed Containers service, which hosts the Managed Spark cluster. [Kubernetes secrets](https://kubernetes.io/docs/concepts/configuration/secret/) enable secure storage and use of sensitive data that may be needed during Spark job execution.
 
 ## {heading(create_secret_from_yaml)[id=mlspark-library-reference-secrets-create_secret_from_yaml]}
 
@@ -22,7 +22,7 @@ Required token role: `Administrator`. {linkto(../../authz#mlspark-library-authz)
 
 (required)
 |`str`
-|ID of the Cloud Spark cluster in which to create the secret. The list of Cloud Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+|ID of the Managed Spark cluster in which to create the secret. The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
 
 |`secret_yaml_path`
 
@@ -129,9 +129,9 @@ Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-libr
 
 (optional)
 |`str`
-|ID of the Cloud Spark cluster for which to get the list of secrets.
+|ID of the Managed Spark cluster for which to get the list of secrets.
 
-The list of Cloud Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
 
 |`namespace`
 
@@ -208,9 +208,9 @@ Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-libr
 
 (required)
 |`str`
-|ID of the Cloud Spark cluster for which to get information about the secret.
+|ID of the Managed Spark cluster for which to get information about the secret.
 
-The list of Cloud Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
 
 |`secret_name`
 
@@ -322,9 +322,9 @@ Required token role: `Administrator`. {linkto(../../authz#mlspark-library-authz)
 
 (required)
 |`str`
-|ID of the Cloud Spark cluster for which to get information about the secret.
+|ID of the Managed Spark cluster for which to get information about the secret.
 
-The list of Cloud Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
 
 |`secret_name`
 
@@ -386,6 +386,6 @@ When working in a production environment, do not handle tokens in plain text. Us
         namespace='default')
    ```
 
-   The secret will be deleted from the Cloud Spark cluster. This can be verified using the [list_secrets](#mlspark-library-reference-secrets-list_secrets) method.
+   The secret will be deleted from the Managed Spark cluster. This can be verified using the [list_secrets](#mlspark-library-reference-secrets-list_secrets) method.
 
 {/cut}

@@ -2,17 +2,17 @@
 
 {include(/kz/_includes/_translated_by_ai.md)}
 
-Бұл әдістер Spark Connect клиенті арқылы Cloud Spark кластерімен қашықтан жұмыс істеуге мүмкіндік береді.
+Бұл әдістер Spark Connect клиенті арқылы Managed Spark кластерімен қашықтан жұмыс істеуге мүмкіндік береді.
 
 {note:warn}
 
-Осы әдістерді пайдаланбас бұрын, {linkto(../../../connect/spark-connect#mlspark-connect-spark-connect)[text=Spark Connect арқылы Cloud Spark кластеріне қосылыңыз]}.
+Осы әдістерді пайдаланбас бұрын, {linkto(../../../connect/spark-connect#mlspark-connect-spark-connect)[text=Spark Connect арқылы Managed Spark кластеріне қосылыңыз]}.
 
 {/note}
 
 ## {heading(add_spark_connect_jars)[id=mlspark-library-reference-spark-connect-add_spark_connect_jars]}
 
-Spark Connect арқылы jar-файлдарға, Maven пакеттеріне және баламалы репозиторийлерге жолдарды Cloud Spark кластеріне беру.
+Spark Connect арқылы jar-файлдарға, Maven пакеттеріне және баламалы репозиторийлерге жолдарды Managed Spark кластеріне беру.
 
 Токеннің қажетті рөлі: `Администратор`. {linkto(../../authz#mlspark-library-authz)[text=Токен рөлдері туралы толығырақ]}.
 
@@ -28,9 +28,9 @@ Spark Connect арқылы jar-файлдарға, Maven пакеттеріне 
 
 (міндетті)
 |`str`
-|Cloud Spark кластерінің идентификаторы.
+|Managed Spark кластерінің идентификаторы.
 
-Cloud Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
+Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
 
 |`jars`
 
@@ -83,9 +83,9 @@ Production-ортада токендерді ашық түрде пайдала�
 1. {linkto(../../install#mlspark-library-install)[text=Кітапхананы орнатыңыз]}, егер бұл әлі жасалмаса.
 1. {linkto(../../authz#mlspark-library-authz)[text=Қол жеткізу токенін жасаңыз]} `Администратор` рөлімен, егер бұл әлі жасалмаса.
 1. {linkto(../../../instructions/create#mlspark-instructions-create)[text=Spark кластерін жасаңыз]}, егер бұл әлі жасалмаса.
-1. [Cloud Spark кластерінің бакетіне](/kz/storage/s3/instructions/objects/upload-object) Spark Connect арқылы қосу қажет jar-файлдарды жүктеңіз.
+1. [Managed Spark кластерінің бакетіне](/kz/storage/s3/instructions/objects/upload-object) Spark Connect арқылы қосу қажет jar-файлдарды жүктеңіз.
 1. Бакет атауын сақтаңыз. Әрі қарай скриптте `spark-k8s-XXXX-bucket` атауы пайдаланылады.
-1. {linkto(../../../connect/spark-connect#mlspark-connect-spark-connect)[text=Spark Connect арқылы Cloud Spark кластеріне қосылыңыз]}, егер бұл әлі жасалмаса.
+1. {linkto(../../../connect/spark-connect#mlspark-connect-spark-connect)[text=Spark Connect арқылы Managed Spark кластеріне қосылыңыз]}, егер бұл әлі жасалмаса.
 1. Python скриптін орындаңыз:
 
    ```python
@@ -95,7 +95,7 @@ Production-ортада токендерді ашық түрде пайдала�
    REFRESH_TOKEN = '<значение токена доступа>'
    mlp = MLPlatform(refresh_token=REFRESH_TOKEN)
 
-   # Получить ID кластера Cloud Spark
+   # Получить ID кластера Managed Spark
    clusters = mlp.get_clusters()
    CLUSTER_ID = clusters[0].id
 

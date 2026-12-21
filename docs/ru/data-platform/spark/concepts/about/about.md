@@ -8,7 +8,7 @@
 
 ## {heading(Возможности сервиса)[id=capabilities]}
 
-- Развертывание кластера Spark внутри Kubernetes.
+- Развертывание кластера Managed Spark внутри Kubernetes.
 - Автоматическая настройка master-узлов разворачиваемых кластеров.
 - Отслеживание истории выполнения заданий Spark с помощью Spark History Server.
 

@@ -22,7 +22,7 @@ Roles and permissions can only be assigned by project participants with the `Pro
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_full_desc]}
 
-{cut(Full list of permissions available in Cloud Spark)}
+{cut(Full list of permissions available in Managed Spark)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_spark_backups_viewhistory]}
 
@@ -74,7 +74,7 @@ Roles and permissions can only be assigned by project participants with the `Pro
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_infra_desc]}
 
-{cut(List of permissions for Cloud Spark infrastructure administration)}
+{cut(List of permissions for Managed Spark infrastructure administration)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_spark_backups_viewhistory]}
 
@@ -122,7 +122,7 @@ Roles and permissions can only be assigned by project participants with the `Pro
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_usage_desc]}
 
-{cut(List of permissions for using the Cloud Spark service)}
+{cut(List of permissions for using the Managed Spark service)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_spark_connections_list]}
 
@@ -140,7 +140,7 @@ Roles and permissions can only be assigned by project participants with the `Pro
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_audit_desc]}
 
-{cut(List of permissions for Cloud Spark security audit)}
+{cut(List of permissions for Managed Spark security audit)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_spark_instances_audit]}
 

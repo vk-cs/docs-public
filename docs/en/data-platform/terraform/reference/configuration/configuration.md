@@ -83,7 +83,7 @@ Resource configuration files describe the resources created with Terraform, thei
 Configuration files can have any names. The examples in this documentation use the following naming principles:
 
 - `variables.tf` — the variables used in the configuration. Moving frequently changed parameters into variables makes it easy to modify the infrastructure configuration for a new project.
-- `main.tf` — contains the description of the main resource created in a particular scenario. For example, when [creating a Spark cluster](../../tf-spark), it is recommended to place the cluster configuration in the `main.tf` file.
+- `main.tf` — contains the description of the main resource created in a particular scenario. For example, when [creating a Managed Spark cluster](../../tf-spark), it is recommended to place the cluster configuration in the `main.tf` file.
 
 Sometimes files may be named after resource types, for example:
 

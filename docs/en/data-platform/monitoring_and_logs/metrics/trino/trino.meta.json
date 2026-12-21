@@ -1,8 +1,8 @@
 {
-  "title": "Cloud Trino",
+  "title": "Managed Trino",
   "shortDescription": "",
-  "metaDescription": "Learn which Trino metrics are collected for each deployed instance of the Cloud Trino service in VK Data Platform for monitoring: cluster state, interaction between components, results of SQL query and task execution, resource usage",
-  "sectionTitle": "Cloud Trino",
+  "metaDescription": "Learn which Trino metrics are collected for each deployed instance of the Managed Trino service in VK Data Platform for monitoring: cluster state, interaction between components, results of SQL query and task execution, resource usage",
+  "sectionTitle": "Managed Trino",
   "weight": 3,
   "build": {
     "for": [

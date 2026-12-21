@@ -1,4 +1,4 @@
-# {heading(Cloud Iceberg Metastore in the Data Lakehouse architecture)[id=dlh_iceberg]}
+# {heading(Managed Iceberg Metastore in the Data Lakehouse architecture)[id=dlh_iceberg]}
 
 {ifdef(public)}
 {include(/en/_includes/_dp-unavailable.md)}
@@ -6,7 +6,7 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-{linkto(../../../../iceberg-metastore/concepts/about#iceberg_info)[text=Cloud Iceberg Metastore]} is the DLH data catalog that defines the representation of the object structure and the rules (interfaces) for accessing the S3 storage data, to organize interaction between the storage and external services. It is the preferred option for use in DLH, since the open table format enables high-performance reading of huge volumes of data from the storage through complex analytical SQL queries.
+{linkto(../../../../iceberg-metastore/concepts/about#iceberg_info)[text=Managed Iceberg Metastore]} is the DLH data catalog that defines the representation of the object structure and the rules (interfaces) for accessing the S3 storage data, to organize interaction between the storage and external services. It is the preferred option for use in DLH, since the open table format enables high-performance reading of huge volumes of data from the storage through complex analytical SQL queries.
 
 The component performs the following functions:
 

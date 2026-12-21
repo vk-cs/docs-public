@@ -1,7 +1,7 @@
 {
   "title": "Концепциялар",
-  "shortDescription": "Spark сервисінің негізгі ұғымдары мен сипаттамалары",
-  "metaDescription": "Spark сервисінің негізгі ұғымдары мен сипаттамалары",
+  "shortDescription": "Managed Spark сервисінің негізгі ұғымдары мен сипаттамалары",
+  "metaDescription": "Managed Spark сервисінің негізгі ұғымдары мен сипаттамалары",
   "sectionTitle": "Концепциялар",
   "weight": 0,
   "build": {

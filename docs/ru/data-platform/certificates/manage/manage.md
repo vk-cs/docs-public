@@ -1,6 +1,6 @@
 # {heading(Работа с сертификатами)[id=certificates_manage]}
 
-Замена TLS-сертификата доступна для сервисов: Cloud Trino, Cloud Airflow, Cloud ClickHouse, Cloud PostgreSQL, Redis, OpenSearch.
+Замена TLS-сертификата доступна для сервисов: Managed Trino, Managed Airflow, Managed ClickHouse, Managed PostgreSQL, Managed Redis, Managed OpenSearch.
 
 ## {heading(Просмотр списка сертификатов)[id=certificates_view]}
 

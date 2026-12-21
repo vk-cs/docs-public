@@ -1,8 +1,8 @@
 {
-  "title": "Cloud Trino Data Lakehouse архитектурасында",
-  "shortDescription": "VK Cloud платформасындағы Data Lakehouse архитектурасындағы Cloud Trino компонентінің мақсаты мен функциялары",
-  "metaDescription": "Data Lakehouse архитектурасындағы Cloud Trino компонентінің мақсаты мен функциялары",
-  "sectionTitle": "Cloud Trino",
+  "title": "Managed Trino Data Lakehouse архитектурасында",
+  "shortDescription": "VK Cloud платформасындағы Data Lakehouse архитектурасындағы Managed Trino компонентінің мақсаты мен функциялары",
+  "metaDescription": "Data Lakehouse архитектурасындағы Managed Trino компонентінің мақсаты мен функциялары",
+  "sectionTitle": "Managed Trino",
   "icon": "",
   "weight": 3,
   "build": {

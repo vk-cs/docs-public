@@ -1,7 +1,7 @@
 {
   "title": "Қадамдық нұсқаулықтар",
   "shortDescription": "Қызмет экземплярын жасау және оның компоненттерін басқару",
-  "metaDescription": "VK Data Platform жүйесіндегі Cloud PostgreSQL: қызмет экземплярын жасау, экземплярды және оның компоненттерін басқару",
+  "metaDescription": "VK Data Platform жүйесіндегі Managed PostgreSQL: қызмет экземплярын жасау, экземплярды және оның компоненттерін басқару",
   "sectionTitle": "Қадамдық нұсқаулықтар",
   "weight": 3,
   "build": {

@@ -1,7 +1,7 @@
 {
   "title": "Концепции",
-  "shortDescription": "Основные понятия и характеристики сервиса Redis",
-  "metaDescription": "Узнайте об основных понятиях и характеристиках сервиса Redis в VK Data Platform",
+  "shortDescription": "Основные понятия и характеристики сервиса Managed Redis",
+  "metaDescription": "Узнайте об основных понятиях и характеристиках сервиса Managed Redis в VK Data Platform",
   "sectionTitle": "Концепции",
   "weight": 0,
   "uuid": "b481db36-eebf-4ba3-94c6-d9f18884ca35",

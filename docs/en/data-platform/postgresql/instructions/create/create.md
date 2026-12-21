@@ -22,7 +22,7 @@
 
 1. Select:
 
-   1. The `Cloud PostgreSQL` service type.
+   1. The `Managed PostgreSQL` service type.
    1. The service version.
    1. The service configuration:
       
@@ -39,7 +39,7 @@
    1. (Optional) **Description**: the description of the service instance.
    1. **Assign external IP** (**Automatic IP assignment** for Standalone): automatic assignment of an external IP address to the service instance or selection of an existing external IP address.
    1. (Only for Standalone within {var(cloud)}, optional) Add a security group. If the required security group is not in the list, create it following the instructions in the **{var(cloud)} Administrator's Guide** → **Networks** → [Firewall configuration](https://cloud.vk.ru/docs/on-premises/private-cloud/ru/4_3/admin-guide/service_management/network/network_firewall_setup).
-   1. (Skip for Standalone) Select a Kubernetes cluster from the drop-down list or create a new one. A worker node will be added to this cluster to host the Cloud PostgreSQL instance.
+   1. (Skip for Standalone) Select a Kubernetes cluster from the drop-down list or create a new one. A worker node will be added to this cluster to host the Managed PostgreSQL instance.
    1. Select the `Basic` or `Advanced` option and configure the parameters:
       
       - For the **Basic** option in the `Single` service configuration, select one of the ready-made templates:
@@ -106,7 +106,7 @@
 
 1. In the **Account** block, set the parameters:
 
-   1. **Login for Cloud PostgreSQL access**: the user login. Login requirements:
+   1. **Login for Managed PostgreSQL access**: the user login. Login requirements:
 
       - Only digits, Latin letters, and the `_` symbol are allowed.
       - The first character: a Latin letter of any case or `_`.
@@ -120,7 +120,7 @@
       A service instance cannot be created without a user with the Database Owner role.
       {/note}
 
-   1. **Password for Cloud PostgreSQL access**: the user password. To set a password, click **Generate** or enter your own. Password requirements:
+   1. **Password for Managed PostgreSQL access**: the user password. To set a password, click **Generate** or enter your own. Password requirements:
 
       - At least 16 and at most 50 characters.
       - At least one uppercase and one lowercase Latin letter.

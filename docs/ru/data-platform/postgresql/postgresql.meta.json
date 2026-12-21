@@ -1,8 +1,8 @@
 {
-  "title": "Cloud PostgreSQL",
+  "title": "Managed PostgreSQL",
   "shortDescription": "Объектно-реляционная СУБД для хранения и управления данными",
-  "metaDescription": "Сервис Cloud PostgreSQL для хранения и управления данными в инфраструктуре VK Data Platform",
-  "sectionTitle": "Cloud PostgreSQL",
+  "metaDescription": "Сервис Managed PostgreSQL для хранения и управления данными в инфраструктуре VK Data Platform",
+  "sectionTitle": "Managed PostgreSQL",
   "build": {
     "for": [
       "data-p",

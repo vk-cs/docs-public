@@ -1,7 +1,7 @@
 {
   "title": "Creating a service instance",
-  "shortDescription": "How to create a Redis instance with the desired configuration",
-  "metaDescription": "How to create a Redis service instance with the desired configuration in VK Data Platform",
+  "shortDescription": "How to create a Managed Redis instance with the desired configuration",
+  "metaDescription": "How to create a Managed Redis service instance with the desired configuration in VK Data Platform",
   "sectionTitle": "Creating a service instance",
   "weight": 1,
   "build": {

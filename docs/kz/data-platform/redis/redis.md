@@ -1,4 +1,4 @@
-# {heading(Redis)[id=redis]}
+# {heading(Managed Redis)[id=redis]}
 
 {include(/kz/_includes/_translated_by_ai_kz.md)}
 

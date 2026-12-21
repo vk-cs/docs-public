@@ -1,7 +1,7 @@
 {
   "title": "Creating a service instance",
-  "shortDescription": "How to create a Spark instance in the desired configuration",
-  "metaDescription": "Learn how to create a Cloud Spark service instance in VK Data Platform.",
+  "shortDescription": "How to create a Managed Spark instance in the desired configuration",
+  "metaDescription": "Learn how to create a Managed Spark service instance in VK Data Platform.",
   "sectionTitle": "Creating a service instance",
   "icon": "",
   "weight": 1,

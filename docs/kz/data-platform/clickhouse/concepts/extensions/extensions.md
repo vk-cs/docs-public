@@ -6,7 +6,7 @@
 {include(/kz/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-Cloud ClickHouse кеңейтімдері СУБД конфигурациясын өзгертпей-ақ оның базалық функционалдылығын толықтырады. Оларды кез келген уақытта {linkto(../../instructions/manage#clickhouse_extensions)[text=қосуға немесе өшіруге]} болады.
+Managed ClickHouse кеңейтімдері СУБД конфигурациясын өзгертпей-ақ оның базалық функционалдылығын толықтырады. Оларды кез келген уақытта {linkto(../../instructions/manage#clickhouse_extensions)[text=қосуға немесе өшіруге]} болады.
 
 ## {heading(Елдер туралы анықтамалық)[id=clickhouse_extension_countries]}
 

@@ -1,7 +1,7 @@
 {
   "title": "Сервис данасын құру",
-  "shortDescription": "OpenSearch данасын қалай құруға болады",
-  "metaDescription": "OpenSearch іздеу және талдау жүйесінің данасын Data Platform жүйесінде қалай орналастыру керегін біліңіз",
+  "shortDescription": "Managed OpenSearch данасын қалай құруға болады",
+  "metaDescription": "Managed OpenSearch іздеу және талдау жүйесінің данасын Data Platform жүйесінде қалай орналастыру керегін біліңіз",
   "sectionTitle": "Сервис данасын құру",
   "weight": 1,
   "build": {

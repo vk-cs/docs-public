@@ -1,8 +1,8 @@
 {
-  "title": "Cloud Airflow",
+  "title": "Managed Airflow",
   "shortDescription": "",
-  "metaDescription": "Learn which Cloud Airflow metrics in Prometheus format are collected and displayed on dashboards for monitoring Cloud Airflow instances in VK Data Platform.",
-  "sectionTitle": "Cloud Airflow",
+  "metaDescription": "Learn which Managed Airflow metrics in Prometheus format are collected and displayed on dashboards for monitoring Managed Airflow instances in VK Data Platform.",
+  "sectionTitle": "Managed Airflow",
   "weight": 4,
   "build": {
     "for": [

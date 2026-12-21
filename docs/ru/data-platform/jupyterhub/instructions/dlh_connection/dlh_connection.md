@@ -4,7 +4,7 @@
 {include(/ru/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-Для работы JupyterHub в DLH необходимо настроить подключение к Cloud Iceberg Metastore и S3.
+Для работы JupyterHub в DLH необходимо настроить подключение к Managed Iceberg Metastore и S3.
 
 Все необходимые команды и код для настройки подключений содержатся в [примере Jupyter-ноутбука](./assets/iceberg.ipynb "download"). Загрузите его и импортируйте в ваш Jupyter-ноутбук или настройте подключения самостоятельно по инструкции ниже.
 
@@ -22,11 +22,11 @@
 Экземпляр сервиса JupyterHub содержит необходимые библиотеки и пакеты для работы в DLH: pyiceberg, pandas, pyarrow и boto3. Чтобы убедиться в наличии библиотек, выполните перед настройкой подключений команду `pip list`. Если одна из библиотек отсутствует, установите ее с помощью команды `pip install <НАЗВАНИЕ_БИБЛИОТЕКИ>`.
 {/note}
 
-## {heading(Подключение к Cloud Iceberg Metastore)[id=jupyterhub_dlh_iceberg_connection]}
+## {heading(Подключение к Managed Iceberg Metastore)[id=jupyterhub_dlh_iceberg_connection]}
 
 1. Откройте Data Platform и перейдите в раздел **Экземпляры сервисов**.
-1. Нажмите на название экземпляра сервиса Cloud Iceberg Metastore.
-1. На вкладке **Общая информация** скопируйте IP-адрес из поля **Iceberg Metastore bouncer connection string**.
+1. Нажмите на название экземпляра сервиса Managed Iceberg Metastore.
+1. На вкладке **Общая информация** скопируйте IP-адрес из поля **Managed Iceberg Metastore bouncer connection string**.
 1. Вернитесь в Jupyter-ноутбук, в ячейке для кода задайте переменные и укажите в них учетные данные:
    
     ```python
@@ -37,11 +37,11 @@
    
     Здесь:
    
-    - `<ЛОГИН>` — логин пользователя, указанный при создании экземпляра сервиса Cloud Iceberg Metastore;
-    - `<ПАРОЛЬ>` — пароль пользователя, указанный при создании экземпляра сервиса Cloud Iceberg Metastore;
-    - `<IP-АДРЕС>` — внешний IP-адрес, скопированный из поля **Iceberg Metastore bouncer connection string**;
-    - `<БАКЕТ>` — название бакета, указанное при создании экземпляра сервиса Cloud Iceberg Metastore;
-    - `<БД>` — название базы данных, указанное при создании экземпляра сервиса Cloud Iceberg Metastore.
+    - `<ЛОГИН>` — логин пользователя, указанный при создании экземпляра сервиса Managed Iceberg Metastore;
+    - `<ПАРОЛЬ>` — пароль пользователя, указанный при создании экземпляра сервиса Managed Iceberg Metastore;
+    - `<IP-АДРЕС>` — внешний IP-адрес, скопированный из поля **Managed Iceberg Metastore bouncer connection string**;
+    - `<БАКЕТ>` — название бакета, указанное при создании экземпляра сервиса Managed Iceberg Metastore;
+    - `<БД>` — название базы данных, указанное при создании экземпляра сервиса Managed Iceberg Metastore.
 
 1. Укажите и выполните код, который загружает каталог с данными из S3, создает пространство имен и загружает таблицы:
 
@@ -73,7 +73,7 @@
    ```
 
    {note:info}
-   Если во время подключения к Cloud Iceberg Metastore произошла ошибка, проверьте корректность значений в переменных и перезагрузите ядро Jupyter-ноутбука.
+   Если во время подключения к Managed Iceberg Metastore произошла ошибка, проверьте корректность значений в переменных и перезагрузите ядро Jupyter-ноутбука.
    {/note}
 
 
@@ -92,11 +92,11 @@
 
    Здесь:
 
-    - `<ЛОГИН>` — логин пользователя, указанный при создании экземпляра сервиса Cloud Iceberg Metastore;
-    - `<ПАРОЛЬ>` — пароль пользователя, указанный при создании экземпляра сервиса Cloud Iceberg Metastore;
-    - `<IP-АДРЕС>` — внешний IP-адрес, скопированный из поля **Iceberg Metastore bouncer connection string**;
-    - `<БАКЕТ>` — название бакета, указанное при создании экземпляра сервиса Cloud Iceberg Metastore;
-    - `<БД>` — название базы данных, указанное при создании экземпляра сервиса Cloud Iceberg Metastore.
+    - `<ЛОГИН>` — логин пользователя, указанный при создании экземпляра сервиса Managed Iceberg Metastore;
+    - `<ПАРОЛЬ>` — пароль пользователя, указанный при создании экземпляра сервиса Managed Iceberg Metastore;
+    - `<IP-АДРЕС>` — внешний IP-адрес, скопированный из поля **Managed Iceberg Metastore bouncer connection string**;
+    - `<БАКЕТ>` — название бакета, указанное при создании экземпляра сервиса Managed Iceberg Metastore;
+    - `<БД>` — название базы данных, указанное при создании экземпляра сервиса Managed Iceberg Metastore.
 1. Укажите и выполните код для проверки подключения к S3 и вывода информации о содержании бакета:
 
    ```python
@@ -131,7 +131,7 @@
    Если во время подключения к S3 произошла ошибка, проверьте корректность значений в переменных и перезагрузите ядро Jupyter-ноутбука.
    {/note}
 
-## {heading(Запись и чтение данных в Iceberg Metastore)[id=jupyterhub_iceberg_data]}
+## {heading(Запись и чтение данных в Managed Iceberg Metastore)[id=jupyterhub_iceberg_data]}
 
 Чтобы записать данные в Iceberg-таблицу, нужно: 
 1. {linkto(#jupyterhub_iceberg_data_dataframe_conversion)[text=Привести типы данных]} датафрейма pandas в формат, совместимый с Iceberg.

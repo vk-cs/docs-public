@@ -9,5 +9,5 @@
 {include(../../../_includes/_monitoring_sa.md)[tags=monitoring_info]}
 
 {note:info}
-Жиналатын метрикалар тізімін {linkto(../../../monitoring_and_logs/metrics/kafka#kafka_metrics)[text=Cloud Kafka метрикаларының анықтамалығы]} бөлімінен таныса аласыз.
+Жиналатын метрикалар тізімін {linkto(../../../monitoring_and_logs/metrics/kafka#kafka_metrics)[text=Managed Kafka метрикаларының анықтамалығы]} бөлімінен таныса аласыз.
 {/note}

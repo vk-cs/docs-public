@@ -1,7 +1,7 @@
 {
-  "title": "Подключение ClickHouse в качестве аналитической БД",
-  "shortDescription": "Как развернуть экземпляр сервиса ClickHouse в качестве аналитической БД для сервиса Data Lakehouse",
-  "metaDescription": "Как развернуть экземпляр сервиса ClickHouse.",
+  "title": "Подключение Managed ClickHouse в качестве аналитической БД",
+  "shortDescription": "Как развернуть экземпляр сервиса Managed ClickHouse в качестве аналитической БД для сервиса Data Lakehouse",
+  "metaDescription": "Как развернуть экземпляр сервиса Managed ClickHouse.",
   "sectionTitle": "Подключение аналитической БД",
   "icon": "",
   "weight": 1,

@@ -1,7 +1,7 @@
 {
   "title": "Cloud ML Platform Library",
-  "shortDescription": "Information on working with the library and a reference of methods applicable to Cloud Spark",
-  "metaDescription": "Documentation for the Cloud ML Platform Python library (for Cloud Spark).",
+  "shortDescription": "Information on working with the library and a reference of methods applicable to Managed Spark",
+  "metaDescription": "Documentation for the Cloud ML Platform Python library (for Managed Spark).",
   "sectionTitle": "Cloud ML Platform Library",
   "icon": "",
   "weight": 50,

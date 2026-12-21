@@ -1,4 +1,4 @@
-# {heading(Connecting to a Spark cluster from scripts in Standalone)[id=spark_m2m]}
+# {heading(Connecting to a Managed Spark cluster from scripts in Standalone)[id=spark_m2m]}
 
 {ifdef(public)}
 {include(/en/_includes/_dp-unavailable.md)}
@@ -6,9 +6,9 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-In the {var(data-p)} Standalone configuration, user identity and access management for Cloud Spark is performed via the CIAM system. For more information about CIAM, see the [CIAM User Guide](https://docs.tech.vk.ru/ciam/ru/26_2/user-guide/common).
+In the {var(data-p)} Standalone configuration, user identity and access management for Managed Spark is performed via the CIAM system. For more information about CIAM, see the [CIAM User Guide](https://docs.tech.vk.ru/ciam/ru/26_2/user-guide/common).
 
-To connect to a Cloud Spark cluster from a script, create a service user account and use its credentials for authorization.
+To connect to a Managed Spark cluster from a script, create a service user account and use its credentials for authorization.
 
 ## {heading(Creating a service user)[id=spark_service_user_create]}
 
@@ -24,7 +24,7 @@ To connect to a Cloud Spark cluster from a script, create a service user account
 
 ## {heading(Obtaining a CIAM token)[id=spark_m2m_token]}
 
-If you connect to Cloud Spark without a Spark client (for example, via Spark Connect), obtain a CIAM token manually. To do this, send a `POST` request to the CIAM token endpoint:
+If you connect to Managed Spark without a Spark client (for example, via Spark Connect), obtain a CIAM token manually. To do this, send a `POST` request to the CIAM token endpoint:
 
 ```bash 
 ACCESS_TOKEN=$(curl -k -X POST ${<LK_UI_URL>}/iam/hydra/oauth2/token \
@@ -83,7 +83,7 @@ spark = (
 
 Here `<SPARK_CONNECT>` is the Spark Connect endpoint. It is displayed on the **General information** tab in the **Spark Connect** field. For more information, see the page {linkto(../../concepts/endpoints#spark-endpoints)[text=%text]}
 
-## {heading(Connecting to a Spark cluster from a script)[id=spark_m2m_connect]}
+## {heading(Connecting to a Managed Spark cluster from a script)[id=spark_m2m_connect]}
 
 For authorization in the script, use the service user credentials — the `Client ID` identifier and the `Client Secret` secret. The Spark client will obtain a CIAM token automatically. If you already have a CIAM token, use it instead of the credentials.
 
@@ -97,7 +97,7 @@ For authorization in the script, use the service user credentials — the `Clien
 
    - If pip is not available, download and install the client manually. The list of distributions is provided in the instructions {linkto(../etl_pipeline#etl_pipeline_preparation)[text=Creating an ETL pipeline]}.
 
-1. Create a Python file and copy the Spark cluster connection script into it, substituting your own variable values:
+1. Create a Python file and copy the Managed Spark cluster connection script into it, substituting your own variable values:
 
 ```Python
 from mlplatform_client.v2 import CIAMAuth, SparkCluster
@@ -134,7 +134,7 @@ wait_job_succeeded(job)
 
 Here:
 
-- `<SPARK_HOST>` — address of the Cloud Spark instance.
+- `<SPARK_HOST>` — address of the Managed Spark instance.
 - `<SPARK_APP_ID>` — service instance ID. It is displayed on the **General information** tab in the **Instance ID** field.
 - `<CLIENT_ID>` — service user ID. It is displayed on the **Service users** tab.
 - `<CLIENT_SECRET>` — service user secret. It is displayed on the **Service users** tab only during creation.

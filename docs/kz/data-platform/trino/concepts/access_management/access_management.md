@@ -22,7 +22,7 @@
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_full_desc]}
 
-{cut(Cloud Trino-да қолжетімді рұқсаттардың толық тізімі)}
+{cut(Managed Trino-да қолжетімді рұқсаттардың толық тізімі)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_trino_settings_change]}
 
@@ -74,7 +74,7 @@
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_infra_desc]}
 
-{cut(Cloud Trino инфрақұрылымын әкімшілік жүргізуге арналған рұқсаттар тізімі)}
+{cut(Managed Trino инфрақұрылымын әкімшілік жүргізуге арналған рұқсаттар тізімі)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_trino_settings_change]}
 
@@ -122,7 +122,7 @@
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_usage_desc]}
 
-{cut(Cloud Trino сервісін пайдалануға арналған рұқсаттар тізімі)}
+{cut(Managed Trino сервісін пайдалануға арналған рұқсаттар тізімі)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_trino_settings_list]}
 
@@ -140,7 +140,7 @@
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_audit_desc]}
 
-{cut(Cloud Trino қауіпсіздігін аудиттеуге арналған рұқсаттар тізімі)}
+{cut(Managed Trino қауіпсіздігін аудиттеуге арналған рұқсаттар тізімі)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_trino_logs_view]}
 

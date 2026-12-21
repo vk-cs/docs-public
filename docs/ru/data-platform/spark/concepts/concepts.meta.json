@@ -1,7 +1,7 @@
 {
   "title": "Концепции",
-  "shortDescription": "Основные понятия и характеристики сервиса Spark",
-  "metaDescription": "Основные понятия и характеристики сервиса Spark",
+  "shortDescription": "Основные понятия и характеристики сервиса Managed Spark",
+  "metaDescription": "Основные понятия и характеристики сервиса Managed Spark",
   "sectionTitle": "Концепции",
   "weight": 0,
   "build": {

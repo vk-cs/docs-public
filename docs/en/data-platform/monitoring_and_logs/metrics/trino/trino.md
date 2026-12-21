@@ -1,4 +1,4 @@
-# {heading(Cloud Trino)[id=trino_metrics]}
+# {heading(Managed Trino)[id=trino_metrics]}
 
 {ifdef(public)}
 {include(/en/_includes/_dp-unavailable.md)}
@@ -6,13 +6,13 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-Cloud Trino collects Prometheus-format metrics for monitoring: cluster state, interaction between components, results of SQL query and task execution, and resource usage. A panel is automatically created for each metric, which can be displayed on a dashboard.
+Managed Trino collects Prometheus-format metrics for monitoring: cluster state, interaction between components, results of SQL query and task execution, and resource usage. A panel is automatically created for each metric, which can be displayed on a dashboard.
 
-## {heading(Metrics of Cloud Trino cluster worker nodes)[id=trino_metrics_cluster_nodes]}
+## {heading(Metrics of Managed Trino cluster worker nodes)[id=trino_metrics_cluster_nodes]}
 
-The list of Cloud Trino cluster worker node metrics is given in {linkto(#tab_trino_metrics_cluster_nodes)[text=table %number]}.
+The list of Managed Trino cluster worker node metrics is given in {linkto(#tab_trino_metrics_cluster_nodes)[text=table %number]}.
 
-{caption(Table {counter(table)[id=numb_tab_trino_metrics_cluster_nodes]} — Metrics of Cloud Trino cluster worker nodes)[align=right;position=above;id=tab_trino_metrics_cluster_nodes;number={const(numb_tab_trino_metrics_cluster_nodes)}]}
+{caption(Table {counter(table)[id=numb_tab_trino_metrics_cluster_nodes]} — Metrics of Managed Trino cluster worker nodes)[align=right;position=above;id=tab_trino_metrics_cluster_nodes;number={const(numb_tab_trino_metrics_cluster_nodes)}]}
 [cols="2,1", options="header"]
 |===
 |Metric name
@@ -31,9 +31,9 @@ The list of Cloud Trino cluster worker node metrics is given in {linkto(#tab_tri
 
 {/caption}
 
-## {heading(Metrics of HTTP requests between Cloud Trino components)[id=trino_metrics_http]}
+## {heading(Metrics of HTTP requests between Managed Trino components)[id=trino_metrics_http]}
 
-Cloud Trino collects metrics on HTTP requests between the following Trino components:
+Managed Trino collects metrics on HTTP requests between the following Trino components:
 - Discovery — a component for node discovery.
 - Dynamic Store — a component for storing and managing dynamic cluster data.
 - Exchange — a component for exchanging data between cluster nodes.

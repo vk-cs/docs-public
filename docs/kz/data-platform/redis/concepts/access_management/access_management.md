@@ -22,7 +22,7 @@
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_full_desc]}
 
-{cut(Redis-те қолжетімді рұқсаттардың толық тізімі)}
+{cut(Managed Redis-те қолжетімді рұқсаттардың толық тізімі)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_redis_backups_viewhistory]}
 
@@ -76,7 +76,7 @@
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_infra_desc]}
 
-{cut(Redis инфрақұрылымын әкімшілік етуге арналған рұқсаттар тізімі)}
+{cut(Managed Redis инфрақұрылымын әкімшілік етуге арналған рұқсаттар тізімі)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_redis_backups_viewhistory]}
 
@@ -126,7 +126,7 @@
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_usage_desc]}
 
-{cut(Redis сервісін пайдалануға арналған рұқсаттар тізімі)}
+{cut(Managed Redis сервісін пайдалануға арналған рұқсаттар тізімі)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_redis_instances_list]}
 
@@ -146,7 +146,7 @@
 
 {include(../../../_includes/_access_management.md)[tags=dp_private_access_audit_desc]}
 
-{cut(Redis қауіпсіздігін аудиттеуге арналған рұқсаттар тізімі)}
+{cut(Managed Redis қауіпсіздігін аудиттеуге арналған рұқсаттар тізімі)}
 
 {include(../../../_includes/_iam_dp_private.md)[tags=dp_redis_instances_audit]}
 

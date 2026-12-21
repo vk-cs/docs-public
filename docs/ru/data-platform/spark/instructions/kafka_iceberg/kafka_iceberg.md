@@ -1,13 +1,13 @@
-# {heading(Создание конвейера для потоковой обработки событий из Cloud Kafka в Cloud Iceberg Metastore)[id=kafka_iceberg]}
+# {heading(Создание конвейера для потоковой обработки событий из Managed Kafka в Managed Iceberg Metastore)[id=kafka_iceberg]}
 
 {ifdef(public)}
 {include(/ru/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-Сервисы Cloud Spark, Cloud Kafka и Cloud Iceberg Metastore позволяют создать конвейер для потоковой обработки событий, который может:
+Сервисы Managed Spark, Managed Kafka и Managed Iceberg Metastore позволяют создать конвейер для потоковой обработки событий, который может:
 1. Читать события в реальном времени.
 1. Преобразовывать данные в формат JSON.
-1. Сохранять результаты в Cloud Iceberg Metastore, обеспечивая отказоустойчивость и контроль смещений через контрольные точки в S3.
+1. Сохранять результаты в Managed Iceberg Metastore, обеспечивая отказоустойчивость и контроль смещений через контрольные точки в S3.
 
 Конвейер обеспечивает доставку актуальных данных для аналитики с минимальной задержкой — несколько минут вместо часов. Это ускоряет реакцию бизнеса и позволяет аналитикам быстро строить дашборды и проводить мониторинг на основе свежих событий.
 
@@ -22,7 +22,7 @@
 
 ## {heading(Перед началом работы)[id=kafka_iceberg_preparation]}
 
-1. Убедитесь, что развернули экземпляры сервисов: {linkto(../create#spark_create)[text=Cloud Spark]}, {linkto(../../../kafka/instructions/create#kafka_create)[text=Cloud Kafka]} и {linkto(../../../iceberg-metastore/instructions/create#iceberg_create)[text=Cloud Iceberg Metastore]}.
+1. Убедитесь, что развернули экземпляры сервисов: {linkto(../create#spark_create)[text=Managed Spark]}, {linkto(../../../kafka/instructions/create#kafka_create)[text=Managed Kafka]} и {linkto(../../../iceberg-metastore/instructions/create#iceberg_create)[text=Managed Iceberg Metastore]}.
 1. Установите Spark-клиент для подключения к Spark. Используйте один из двух способов:
     
    - Если доступна установка через pip, выполните:
@@ -84,10 +84,10 @@
        └── README.md
    ```
 
-## {heading(Создание сообщений в Cloud Kafka)[id=kafka_iceberg_messages_script]}
+## {heading(Создание сообщений в Managed Kafka)[id=kafka_iceberg_messages_script]}
 
 Что делает скрипт:
-1. Устанавливает соединение с Cloud Kafka, используя данные из переменных окружения.
+1. Устанавливает соединение с Managed Kafka, используя данные из переменных окружения.
 1. Проверяет наличие топика и создает его при отсутствии.
 1. Создает KafkaProducer, который будет отправлять сообщения в Kafka.
 1. Определяет шаблон сообщения.
@@ -193,9 +193,9 @@
 
    - переменные окружения, в котором будет запускаться задача;
    - параметры для настройки задачи;
-   - JAR-файлы для подключения к Cloud Kafka и Cloud Iceberg Metastore.
+   - JAR-файлы для подключения к Managed Kafka и Managed Iceberg Metastore.
      
-1. Запускает задачу в Cloud Spark.
+1. Запускает задачу в Managed Spark.
 
 Чтобы добавить скрипт, в корне основной директории создайте файл `main.py` и скопируйте в него скрипт:
 
@@ -290,17 +290,17 @@ if __name__ == "__main__":
     start_kafka_job(log, output_path)
 ```
 
-## {heading(Spark-задачи для чтения потока данных из Kafka и записи в Iceberg Metastore и S3)[id=kafka_iceberg_spark_jobs_s3]}
+## {heading(Spark-задачи для чтения потока данных из Kafka и записи в Managed Iceberg Metastore и S3)[id=kafka_iceberg_spark_jobs_s3]}
 
 Что делают скрипты:
 1. Получают поток данных из топика Kafka.
 1. Считают количество сообщений в указанный промежуток времени.
 1. Преобразуют данные в формат JSON.
-1. Записывают данные в Iceberg Metastore и/или S3.
+1. Записывают данные в Managed Iceberg Metastore и/или S3.
 
 Чтобы добавить скрипты, в директории `/jobs`:
-1. Создайте файлы с расширением `.py`. Пример: `kafka_iceberg.py` для записи в Iceberg Metastore и `kafka_job.py` для записи в S3.
-1. Скопируйте и вставьте скрипт для записи в Iceberg Metastore в соответствующий файл (в примере `kafka_iceberg.py`):
+1. Создайте файлы с расширением `.py`. Пример: `kafka_iceberg.py` для записи в Managed Iceberg Metastore и `kafka_job.py` для записи в S3.
+1. Скопируйте и вставьте скрипт для записи в Managed Iceberg Metastore в соответствующий файл (в примере `kafka_iceberg.py`):
 
    ```Python
    import os
@@ -470,7 +470,7 @@ if __name__ == "__main__":
 
 ## {heading(Сбор логов Spark-задач)[id=kafka_iceberg_logs]}
 
-Скрипт выводит в консоль логи всех активных задач Cloud Spark. Логи Spark-задач собираются через Spark-клиент без необходимости подключения к кластеру.
+Скрипт выводит в консоль логи всех активных задач Managed Spark. Логи Spark-задач собираются через Spark-клиент без необходимости подключения к кластеру.
 
 Чтобы собирать логи, в корне основной директории:
 
@@ -521,4 +521,4 @@ if __name__ == "__main__":
 Для удаления задач после получения логов добавьте при запуске скрипта ключ `-d`.
 {/note}
 
-Изменяйте скрипт под ваши нужды. Например, настройте сбор логов задач, которые работают в настоящий момент или которые работали ранее в Cloud Spark.
+Изменяйте скрипт под ваши нужды. Например, настройте сбор логов задач, которые работают в настоящий момент или которые работали ранее в Managed Spark.

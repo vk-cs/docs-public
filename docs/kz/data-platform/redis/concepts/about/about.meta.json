@@ -1,7 +1,7 @@
 {
   "title": "Сервис туралы",
-  "shortDescription": "Redis сервисі туралы ақпарат",
-  "metaDescription": "VK Data Platform-тағы Redis: сервис туралы ақпарат",
+  "shortDescription": "Managed Redis сервисі туралы ақпарат",
+  "metaDescription": "VK Data Platform-тағы Managed Redis: сервис туралы ақпарат",
   "sectionTitle": "Сервис туралы",
   "weight": 1,
   "build": {

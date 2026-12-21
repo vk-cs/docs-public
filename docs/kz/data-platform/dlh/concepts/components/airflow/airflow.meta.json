@@ -1,8 +1,8 @@
 {
-  "title": "Cloud Airflow Data Lakehouse архитектурасында",
-  "shortDescription": "VK Cloud платформасындағы Data Lakehouse архитектурасындағы Cloud Airflow компонентінің мақсаты мен функциялары",
-  "metaDescription": "Data Lakehouse архитектурасындағы Cloud Airflow компонентінің мақсаты мен функциялары",
-  "sectionTitle": "Cloud Airflow",
+  "title": "Managed Airflow Data Lakehouse архитектурасында",
+  "shortDescription": "VK Cloud платформасындағы Data Lakehouse архитектурасындағы Managed Airflow компонентінің мақсаты мен функциялары",
+  "metaDescription": "Data Lakehouse архитектурасындағы Managed Airflow компонентінің мақсаты мен функциялары",
+  "sectionTitle": "Managed Airflow",
   "icon": "",
   "weight": 5,
   "build": {

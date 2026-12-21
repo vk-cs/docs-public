@@ -2,11 +2,11 @@
 {include(/en/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-*Cloud Flink* is a service for stream processing and transferring any volume of data from sources to target systems. The service is developed based on [Apache Flink](https://flink.apache.org/) and Kubernetes.
+*Managed Flink* is a service for stream processing and transferring any volume of data from sources to target systems. The service is developed based on [Apache Flink](https://flink.apache.org/) and Kubernetes.
 
 The Apache Flink service operates on the concept of distributed stream computing: data is considered as a continuous stream that is processed in parallel and distributed. This approach allows achieving high performance and scalability.
 
-Cloud Flink automates the following processes:
+Managed Flink automates the following processes:
 
 - Stream event processing.
 - Large datasets processing.
@@ -22,6 +22,6 @@ Possible scenarios for using the service:
 - Machine learning: training and evaluating machine learning models.
 - Big Data analytics: processing big data to identify trends, forecasts, etc.
 
-You can manage the Cloud Flink resources through your VK Cloud management console and work with Flink clusters through the [Flink CLI](https://docs.kafka-ui.provectus.io/overview/readme).
+You can manage the Managed Flink resources through your VK Cloud management console and work with Managed Flink clusters through the [Flink CLI](https://docs.kafka-ui.provectus.io/overview/readme).
 
-To get started with the Cloud Flink service, [leave a request](https://cloud.vk.com/flink/).
+To get started with the Managed Flink service, [leave a request](https://cloud.vk.com/flink/).

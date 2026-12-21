@@ -6,7 +6,7 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-In the Cloud Kafka service, data from external Kafka clusters can be replicated to the current cluster using the MirrorMaker component.
+In the Managed Kafka service, data from external Kafka clusters can be replicated to the current cluster using the MirrorMaker component.
 
 ## {heading(Enabling replication)[id=kafka_replication_enable]}
 
@@ -37,7 +37,7 @@ The MirrorMaker component will be placed in one of the available zones.
 
      For fault tolerance, specify multiple brokers separated by commas. Example: `broker1:9092,broker2:9092`.
 
-   - **Save entry to the connections directory**: enable this option to save the connection data. This allows you to add connections to other Cloud Kafka service instances without re-entering the data.
+   - **Save entry to the connections directory**: enable this option to save the connection data. This allows you to add connections to other Managed Kafka service instances without re-entering the data.
 
 1. (Optional) Click **Show all parameters** and configure additional parameters:
 

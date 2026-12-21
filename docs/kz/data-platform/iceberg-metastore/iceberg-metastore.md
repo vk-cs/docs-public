@@ -1,4 +1,4 @@
-# {heading(Cloud Iceberg Metastore)[id=iceberg]}
+# {heading(Managed Iceberg Metastore)[id=iceberg]}
 
 {include(/kz/_includes/_translated_by_ai_kz.md)}
 
@@ -7,5 +7,5 @@
 {/ifdef}
 
 {ifndef(data-p-pdf)}
-Cloud Iceberg Metastore — [Apache Iceberg](https://iceberg.apache.org/) кестелерінің метадеректерін басқару қызметі.
+Managed Iceberg Metastore — [Apache Iceberg](https://iceberg.apache.org/) кестелерінің метадеректерін басқару қызметі.
 {/ifndef}

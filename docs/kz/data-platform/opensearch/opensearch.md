@@ -1,4 +1,4 @@
-# {heading(OpenSearch)[id=opensearch]}
+# {heading(Managed OpenSearch)[id=opensearch]}
 
 {include(/kz/_includes/_translated_by_ai_kz.md)}
 

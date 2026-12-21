@@ -1,12 +1,12 @@
-# {heading(Cloud Spark кластерлерімен жұмыс істеу)[id=mlspark-library-reference-clusters]}
+# {heading(Managed Spark кластерлерімен жұмыс істеу)[id=mlspark-library-reference-clusters]}
 
 {include(/kz/_includes/_translated_by_ai.md)}
 
-Бұл әдістер жобада қолжетімді Cloud Spark кластерлерін басқаруға мүмкіндік береді.
+Бұл әдістер жобада қолжетімді Managed Spark кластерлерін басқаруға мүмкіндік береді.
 
 ## {heading(get_clusters)[id=mlspark-library-reference-clusters-get_clusters]}
 
-Қолжетімді барлық Cloud Spark кластерлерінің тізімін алу.
+Қолжетімді барлық Managed Spark кластерлерінің тізімін алу.
 
 Токеннің қажетті рөлі: `Администратор` немесе `Пользователь`. {linkto(../../authz#mlspark-library-authz)[text=Токен рөлдері туралы толығырақ]}.
 
@@ -16,7 +16,7 @@
 
 ### {heading(Возвращаемое значение)[id=mlspark-library-reference-clusters-get_clusters-result]}
 
-Қолжетімді Cloud Spark кластерлері туралы ақпараты бар `K8sClusterInfo` класы объектілерінің тізімі.
+Қолжетімді Managed Spark кластерлері туралы ақпараты бар `K8sClusterInfo` класы объектілерінің тізімі.
 
 {include(/kz/_includes/_spark_methods_return_value.md)}
 
@@ -61,7 +61,7 @@ Production-ортада токендерді ашық түрде пайдала�
 
 ## {heading(get_cluster_info)[id=mlspark-library-reference-clusters-get_cluster_info]}
 
-Идентификаторы бойынша Cloud Spark кластері туралы толық ақпарат алу.
+Идентификаторы бойынша Managed Spark кластері туралы толық ақпарат алу.
 
 Токеннің қажетті рөлі: `Администратор` немесе `Пользователь`. {linkto(../../authz#mlspark-library-authz)[text=Токен рөлдері туралы толығырақ]}.
 
@@ -77,9 +77,9 @@ Production-ортада токендерді ашық түрде пайдала�
 
 (міндетті)
 |`str`
-|Cloud Spark кластерінің идентификаторы
+|Managed Spark кластерінің идентификаторы
 
-Cloud Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
+Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
 |===
 
 ### {heading(Возвращаемое значение)[id=mlspark-library-reference-clusters-get_cluster_info-result]}
@@ -148,9 +148,9 @@ Production-ортада токендерді ашық түрде пайдала�
 
 (міндетті)
 |`str`
-|Cloud Spark кластерінің идентификаторы.
+|Managed Spark кластерінің идентификаторы.
 
-Cloud Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
+Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
 
 |`minutes`
 
@@ -225,9 +225,9 @@ Production-ортада токендерді ашық түрде пайдала�
 
 (міндетті)
 |`str`
-|Cloud Spark кластерінің идентификаторы.
+|Managed Spark кластерінің идентификаторы.
 
-Cloud Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
+Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
 |===
 
 ### {heading(Возвращаемое значение)[id=mlspark-library-reference-clusters-remove_cluster_delete_time-result]}
@@ -295,9 +295,9 @@ Production-ортада токендерді ашық түрде пайдала�
 
 (міндетті)
 |`str`
-|Cloud Spark кластерінің идентификаторы.
+|Managed Spark кластерінің идентификаторы.
 
-Cloud Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
+Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
 
 |`minutes`
 
@@ -373,9 +373,9 @@ Production-ортада токендерді ашық түрде пайдала�
 
 (міндетті)
 |`str`
-|Cloud Spark кластерінің идентификаторы.
+|Managed Spark кластерінің идентификаторы.
 
-Cloud Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
+Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
 |===
 
 ### {heading(Возвращаемое значение)[id=mlspark-library-reference-clusters-remove_cluster_suspend_time-result]}
@@ -504,9 +504,9 @@ Production-ортада токендерді ашық түрде пайдала�
 
 (міндетті)
 |`str`
-|Cloud Spark кластерінің идентификаторы.
+|Managed Spark кластерінің идентификаторы.
 
-Cloud Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
+Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
 |===
 
 ### {heading(Возвращаемое значение)[id=mlspark-library-reference-clusters-wake_up_cluster-result]}

@@ -103,7 +103,7 @@
 Параметры сервисов:
 
 - Managed Containers (кластеры Kubernetes нового поколения);
-- Cloud Spark на ML Platform;
+- Managed Spark на ML Platform;
 - [VK Data Platform](/ru/data-platform) (все сервисы).
 {/cut}
 

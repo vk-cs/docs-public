@@ -27,7 +27,7 @@
 1. Click **Create Instance**.
 1. At the **Configuration** step:
 
-   1. Select the `Cloud Iceberg Metastore` service type.
+   1. Select the `Managed Iceberg Metastore` service type.
    1. Select the service version.
    1. Select the service instance configuration:
 
@@ -41,12 +41,12 @@
 
       - **Name**: set a name for the service instance.
       - (Optional) **Description**: add a description.
-      - {ifndef(public)} (Skip for Standalone) {/ifndef} **Assign external IP**: enable the option to make the Cloud Iceberg Metastore instance accessible via the Internet.
+      - {ifndef(public)} (Skip for Standalone) {/ifndef} **Assign external IP**: enable the option to make the Managed Iceberg Metastore instance accessible via the Internet.
 
       {ifndef(public)}
       - (Standalone only, optional) **Automatic IP assignment**: disable the option to set an IP address for the service instance from the subnet.
       - (Standalone only within {var(cloud)}, optional) Add a security group. If the required security group is not in the list, create it following the instructions in the **{var(cloud)} Administrator Guide** → **Networks** → [Firewall configuration](https://cloud.vk.ru/docs/on-premises/private-cloud/ru/4_3/admin-guide/service_management/network/network_firewall_setup).
-      - (Skip for Standalone) Select a Kubernetes cluster from the drop-down list or create a new one. A worker node will be added to this cluster to host the Cloud Iceberg Metastore instance.
+      - (Skip for Standalone) Select a Kubernetes cluster from the drop-down list or create a new one. A worker node will be added to this cluster to host the Managed Iceberg Metastore instance.
       {/ifndef}
       {ifdef(public)}
       - **Kubernetes cluster**: select the desired cluster from the drop-down list or create a new one by selecting `Create a new cluster` from the list. When creating a new cluster, set the parameters:
@@ -89,7 +89,7 @@
 
 1. At the **Credentials** step, set the parameters for the database owner:
 
-   - **Login for accessing Cloud Iceberg Metastore**. 
+   - **Login for accessing Managed Iceberg Metastore**. 
 
      {include(../../../_includes/_iceberg.md)[tags=login]}
 
@@ -97,7 +97,7 @@
 
      A user with this role has maximum privileges on the created database. This user cannot be deleted. There can be only one user with owner privileges in the database.
 
-   - **Password for accessing Cloud Iceberg Metastore**. To set a password, click the **Generate** button or set your own.
+   - **Password for accessing Managed Iceberg Metastore**. To set a password, click the **Generate** button or set your own.
 
      {include(../../../_includes/_iceberg.md)[tags=password]}
 

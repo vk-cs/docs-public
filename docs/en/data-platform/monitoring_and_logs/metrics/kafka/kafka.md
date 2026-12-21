@@ -1,4 +1,4 @@
-# {heading(Cloud Kafka)[id=kafka_metrics]}
+# {heading(Managed Kafka)[id=kafka_metrics]}
 
 {ifdef(public)}
 {include(/en/_includes/_dp-unavailable.md)}
@@ -6,7 +6,7 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-The Cloud Kafka service collects the following types of metrics in Prometheus format:
+The Managed Kafka service collects the following types of metrics in Prometheus format:
 
 - Kafka broker and coordinator metrics;
 - JVM metrics;

@@ -1,7 +1,7 @@
 {
   "title": "Экземплярді тек оқу режимінен шығару",
-  "shortDescription": "Cloud ClickHouse экземплярын тек оқу режимінен қалай шығару",
-  "metaDescription": "VK Data Platform-та диск толып кеткенде Cloud ClickHouse экземплярын тек оқу (read-only) режимінен қалай шығару және деректерді жазуды қалай қалпына келтіру",
+  "shortDescription": "Managed ClickHouse экземплярын тек оқу режимінен қалай шығару",
+  "metaDescription": "VK Data Platform-та диск толып кеткенде Managed ClickHouse экземплярын тек оқу (read-only) режимінен қалай шығару және деректерді жазуды қалай қалпына келтіру",
   "sectionTitle": "Экземплярді тек оқу режимінен шығару",
   "icon": "",
   "weight": 8,

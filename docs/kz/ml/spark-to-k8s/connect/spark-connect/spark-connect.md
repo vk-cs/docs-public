@@ -101,7 +101,7 @@ pip3 install grpcio-status
 
 Нәтижесінде бұрын {var(s3)} бакетіне жүктелген жиын деректері көрсетіледі.
 
-Cloud Spark кластерімен қашықтан жұмыс істеудің басқа мысалдарын [сілтеме](assets/connect_demo.ipynb "download") бойынша жүктеп ала аласыз.
+Managed Spark кластерімен қашықтан жұмыс істеудің басқа мысалдарын [сілтеме](assets/connect_demo.ipynb "download") бойынша жүктеп ала аласыз.
 
 ## {heading(3. (Опционалды түрде) Датафрейм жасаңыз)[id=mlspark-connect-spark-connect-create-dataframe]}
 

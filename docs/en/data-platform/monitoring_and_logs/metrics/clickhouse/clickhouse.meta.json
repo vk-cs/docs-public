@@ -1,8 +1,8 @@
 {
-  "title": "Cloud ClickHouse",
+  "title": "Managed ClickHouse",
   "shortDescription": "",
-  "metaDescription": "Learn which ClickHouse metrics are collected for each deployed Cloud ClickHouse service instance in VK Data Platform",
-  "sectionTitle": "Cloud ClickHouse",
+  "metaDescription": "Learn which ClickHouse metrics are collected for each deployed Managed ClickHouse service instance in VK Data Platform",
+  "sectionTitle": "Managed ClickHouse",
   "weight": 5,
   "build": {
     "for": [

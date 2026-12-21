@@ -1,7 +1,7 @@
 {
   "title": "Standalone Monitoring",
   "shortDescription": "",
-  "metaDescription": "Learn how to view metrics of deployed Cloud Airflow service instances in VK Data Platform Standalone edition",
+  "metaDescription": "Learn how to view metrics of deployed Managed Airflow service instances in VK Data Platform Standalone edition",
   "sectionTitle": "Standalone Monitoring",
   "weight": 6,
   "build": {

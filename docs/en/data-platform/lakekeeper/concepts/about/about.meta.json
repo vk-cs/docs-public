@@ -1,7 +1,7 @@
 {
   "title": "About the service",
   "shortDescription": "",
-  "metaDescription": "Lakekeeper VK Data Platform — a data catalog for storing and servicing object metadata",
+  "metaDescription": "Managed LakeKeeper VK Data Platform — a data catalog for storing and servicing object metadata",
   "sectionTitle": "About the service",
   "weight": 1,
   "build": {

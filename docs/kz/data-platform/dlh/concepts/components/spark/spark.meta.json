@@ -1,8 +1,8 @@
 {
-  "title": "Cloud Spark Data Lakehouse архитектурасында",
-  "shortDescription": "VK Cloud платформасындағы Data Lakehouse архитектурасындағы Cloud Spark компонентінің мақсаты мен функциялары",
-  "metaDescription": "Data Lakehouse архитектурасындағы Cloud Spark компонентінің мақсаты мен функциялары",
-  "sectionTitle": "Cloud Spark",
+  "title": "Managed Spark Data Lakehouse архитектурасында",
+  "shortDescription": "VK Cloud платформасындағы Data Lakehouse архитектурасындағы Managed Spark компонентінің мақсаты мен функциялары",
+  "metaDescription": "Data Lakehouse архитектурасындағы Managed Spark компонентінің мақсаты мен функциялары",
+  "sectionTitle": "Managed Spark",
   "icon": "",
   "weight": 4,
   "build": {

@@ -1,8 +1,8 @@
 {
-  "title": "Cloud PostgreSQL",
+  "title": "Managed PostgreSQL",
   "shortDescription": "Object-relational DBMS for storing and managing data",
-  "metaDescription": "Cloud PostgreSQL service for storing and managing data in the VK Data Platform infrastructure",
-  "sectionTitle": "Cloud PostgreSQL",
+  "metaDescription": "Managed PostgreSQL service for storing and managing data in the VK Data Platform infrastructure",
+  "sectionTitle": "Managed PostgreSQL",
   "build": {
     "for": [
       "data-p",

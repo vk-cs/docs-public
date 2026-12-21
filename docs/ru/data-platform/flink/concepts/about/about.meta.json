@@ -1,7 +1,7 @@
 {
   "title": "О сервисе",
-  "shortDescription": "Возможности и применение сервиса Cloud Flink",
-  "metaDescription": "Узнайте какие возможности предлагает сервис в Cloud Flink в VK Data Platform",
+  "shortDescription": "Возможности и применение сервиса Managed Flink",
+  "metaDescription": "Узнайте какие возможности предлагает сервис в Managed Flink в VK Data Platform",
   "sectionTitle": "О сервисе",
   "icon": "",
   "weight": 1,

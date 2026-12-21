@@ -79,15 +79,15 @@ VK Cloud-та виртуализация, мониторинг, контейне
 
   - [Managed Containers](/kz/kubernetes/mk8s) — сервистер мен қолданбаларды іске қосуға болатын Kubernetes кластерлерін құруға және басқаруға мүмкіндік береді.
   - [Cloud Databases](/kz/dbs/dbaas) — ауқымдалатын СУБД ұсынады: MySQL, PostgreSQL, ClickHouse, MongoDB, Redis, Tarantool, OpenSearch, Greenplum негізіндегі Arenadata DB.
-  - [Cloud Spark](/kz/ml/spark-to-k8s) — деректерді үлестірілген пакеттік және ағындық өңдеуді, Machine Learning-пен және аналитикамен жұмысты қамтамасыз етеді.
+  - [Managed Spark](/kz/ml/spark-to-k8s) — деректерді үлестірілген пакеттік және ағындық өңдеуді, Machine Learning-пен және аналитикамен жұмысты қамтамасыз етеді.
   - [Cloud ML Platform](/kz/ml/mlplatform) — ML-әзірлеудің толық цикліне арналған сервистерді қолдайды.
   - [Cloud Alerting](/kz/monitoring-services/alerting) —  VK Cloud сервистерінің негізгі метрикалары өзгергені туралы хабарландыруларды баптайды.
   - [Cloud Logging](/kz/monitoring-services/logging) — VK Cloud-тағы сервистер журналдарын агрегаттайды және талдайды.
   - [Cloud Monitoring](/kz/monitoring-services/monitoring) — PaaS-сервистеріне тән метрикалардың мониторингін қамтамасыз етеді, мысалы, K8s-контейнерлерінің подтары бойынша аналитика, PostgreSQL СУБД транзакцияларының статистикасы.
   - [Cloud Desktop](/kz/computing/cloud-desktops/concepts/about) — әлемнің кез келген нүктесінен қолжетімді басқарылатын виртуалды жұмыс орындары.
-  - [Cloud Kafka](/kz/data-platform/kafka/concepts/about) — АТ-жүйелердің әртүрлі модульдері арасында нақты уақыт режимінде деректер алмасуды қамтамасыз етеді.
-  - [Cloud Flink](/kz/data-platform/flink/concepts/about) — көздерден мақсатты жүйелерге деректерді ағындық өңдеу және беру.
-  - [Cloud Trino](/kz/data-platform/trino/concepts/about) — қашықтағы көздерден үлкен деректерді өңдеуге арналған SQL-қозғалтқышы.
+  - [Managed Kafka](/kz/data-platform/kafka/concepts/about) — АТ-жүйелердің әртүрлі модульдері арасында нақты уақыт режимінде деректер алмасуды қамтамасыз етеді.
+  - [Managed Flink](/kz/data-platform/flink/concepts/about) — көздерден мақсатты жүйелерге деректерді ағындық өңдеу және беру.
+  - [Managed Trino](/kz/data-platform/trino/concepts/about) — қашықтағы көздерден үлкен деректерді өңдеуге арналған SQL-қозғалтқышы.
   - [Marketplace](/kz/applications-and-services/marketplace) — виртуалды машиналар негізінде веб-әзірлеу және әкімшілендіру орталарын жылдам орналастыруға мүмкіндік береді. OpenVPN, VK Testers, Redash, Grafana, Milvus, Nexus, Joomla, WordPress және басқа да қолданбаларды қамтиды.
 
   {/cut}

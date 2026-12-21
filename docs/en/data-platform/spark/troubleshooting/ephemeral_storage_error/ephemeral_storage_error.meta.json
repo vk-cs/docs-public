@@ -1,7 +1,7 @@
 {
   "title": "Error when running a Spark job: The node was low on resource: ephemeral-storage",
   "shortDescription": "",
-  "metaDescription": "Learn why the error occurs when running a Spark job in Cloud Spark VK Data Platform: The node was low on resource: ephemeral-storage",
+  "metaDescription": "Learn why the error occurs when running a Spark job in Managed Spark VK Data Platform: The node was low on resource: ephemeral-storage",
   "sectionTitle": "Error when running a Spark job: The node was low on resource: ephemeral-storage",
   "weight": 5,
   "build": {

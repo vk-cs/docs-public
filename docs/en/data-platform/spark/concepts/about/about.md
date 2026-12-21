@@ -10,7 +10,7 @@
 
 ## {heading(Service capabilities)[id=capabilities]}
 
-- Deploying a Spark cluster inside Kubernetes.
+- Deploying a Managed Spark cluster inside Kubernetes.
 - Automatic configuration of master nodes of the deployed clusters.
 - Tracking the execution history of Spark jobs using Spark History Server.
 

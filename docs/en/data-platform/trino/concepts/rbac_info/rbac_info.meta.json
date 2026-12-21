@@ -1,7 +1,7 @@
 {
   "title": "How access rules work",
   "shortDescription": "How access rules are applied and what privileges are required to execute SQL commands",
-  "metaDescription": "Learn about the specifics of user access management in Cloud Trino VK Data Platform: applying access rules and granting privileges to execute SQL commands",
+  "metaDescription": "Learn about the specifics of user access management in Managed Trino VK Data Platform: applying access rules and granting privileges to execute SQL commands",
   "sectionTitle": "How access rules work",
   "build": {
     "for": [

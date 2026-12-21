@@ -5,18 +5,18 @@
 {include(/kz/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-Cloud Spark сервисінің данасын жасау немесе өңдеу кезінде оның параметрлерін теңшеуге болады.
-Олар Cloud Spark данасының тапсырмаларды орындауын және басқа сервистермен өзара іс-қимылын анықтайды.
+Managed Spark сервисінің данасын жасау немесе өңдеу кезінде оның параметрлерін теңшеуге болады.
+Олар Managed Spark данасының тапсырмаларды орындауын және басқа сервистермен өзара іс-қимылын анықтайды.
 Оларға мыналар жатады:
 
 - Apache Spark нұсқасы: Spark тапсырмаларын орындау кезіндегі функционалдылыққа, өнімділікке және тұрақтылыққа әсер етеді.
-- Қосылым параметрлері: Cloud Spark данасы ақпаратты оқу және жазу үшін қосылатын сервистерді анықтайды.
+- Қосылым параметрлері: Managed Spark данасы ақпаратты оқу және жазу үшін қосылатын сервистерді анықтайды.
 
 Бұл параметрлерді [VK Cloud жеке кабинеті](https://kz.cloud.vk.kz/app/) арқылы немесе Terraform арқылы орнатуға болады.
 
 ## {heading(Spark баптаулары)[id=parameters_spark_settings]}
 
-Spark данасын баптауға арналған параметрлер:
+Managed Spark данасын баптауға арналған параметрлер:
 
 [cols="1,1,2", options="header"]
 |===
@@ -31,7 +31,7 @@ Spark данасын баптауға арналған параметрлер:
 
 ## {heading(Дереккөздер)[id=parameters_data_sources]}
 
-Spark данасына дереккөздерді қосуға арналған параметрлер:
+Managed Spark данасына дереккөздерді қосуға арналған параметрлер:
 
 [cols="1,1,2", options="header"]
 |===
@@ -43,9 +43,9 @@ Spark данасына дереккөздерді қосуға арналған 
 |`s3_int`
 |{linkto(#parameters_s3_int)[text=Қосылым]} сол жобадағы {var(s3)} бұлттық қоймасына
 
-|`Iceberg Metastore VK Cloud`
+|`Managed Iceberg Metastore VK Cloud`
 |`iceberg_int`
-|{linkto(#parameters_iceberg_int)[text=Қосылым]} Cloud Iceberg Metastore бұлттық қоймасына
+|{linkto(#parameters_iceberg_int)[text=Қосылым]} Managed Iceberg Metastore бұлттық қоймасына
 
 |`S3 внешний`
 |`s3_ext`
@@ -62,7 +62,7 @@ Spark данасына дереккөздерді қосуға арналған 
 
 ## {heading(VK Object Storage-ке қосылу)[id=parameters_s3_int]}
 
-`S3 VK Cloud` дереккөзін Spark данасына қосуға арналған параметрлер:
+`S3 VK Cloud` дереккөзін Managed Spark данасына қосуға арналған параметрлер:
 
 [cols="1,1,2", options="header"]
 |===
@@ -99,9 +99,9 @@ Spark данасына дереккөздерді қосуға арналған 
 |S3 қоймасына қол жеткізуге арналған құпия кілт
 |=== 
 
-## {heading(Cloud Iceberg Metastore-ге қосылу)[id=parameters_iceberg_int]}
+## {heading(Managed Iceberg Metastore-ге қосылу)[id=parameters_iceberg_int]}
 
-`Iceberg Metastore VK Cloud` дереккөзін Spark данасына қосуға арналған параметрлер:
+`Managed Iceberg Metastore VK Cloud` дереккөзін Managed Spark данасына қосуға арналған параметрлер:
 
 [cols="1,1,2", options="header"]
 |===
@@ -109,33 +109,33 @@ Spark данасына дереккөздерді қосуға арналған 
 |Terraform-тағы параметр
 |Сипаттамасы
 
-|Ішкі Iceberg Metastore қосылымының атауы
+|Ішкі Managed Iceberg Metastore қосылымының атауы
 |`name`
-|Жеке кабинетте көрсетілетін Cloud Iceberg Metastore-ге қосылым атауы
+|Жеке кабинетте көрсетілетін Managed Iceberg Metastore-ге қосылым атауы
 
 |S3 VK Cloud ішіндегі бакет атауы
 |`s3_bucket`
 |{var(s3)} бакетінің бірегей атауы. Бұл бакет тек қолданбалардың ішкі деректерін сақтау үшін пайдаланылады
 
-|Iceberg Metastore S3 бакетіндегі жол
+|Managed Iceberg Metastore S3 бакетіндегі жол
 |`s3_folder`
 |Объектілерді ұйымдастыру және топтастыру үшін бакет ішіндегі логикалық құрылым. Мысалдар: `logs`, `logsfolder`
 
 |Iceberg дерекқорының атауы
 |`db_name`
-|Spark қосылатын Iceberg Metastore дерекқорының атауы
+|Spark қосылатын Managed Iceberg Metastore дерекқорының атауы
 
 |Iceberg ДҚ хостының атауы
 |`hostname`
-|`<ХОСТ>:<ПОРТ>` форматындағы Iceberg Metastore дерекқорының хосты мен порты. Мысалдар: `localhost:5432`, `127.0.0.1:5432`
+|`<ХОСТ>:<ПОРТ>` форматындағы Managed Iceberg Metastore дерекқорының хосты мен порты. Мысалдар: `localhost:5432`, `127.0.0.1:5432`
 
 |Iceberg пайдаланушысының аты
 |`username`
-|Spark-ті Iceberg Metastore-ге қосуға арналған тіркелгі логині
+|Spark-ті Managed Iceberg Metastore-ге қосуға арналған тіркелгі логині
 
 |Пайдаланушы құпиясөзі
 |`password`
-|Spark-ті Iceberg Metastore-ге қосуға арналған тіркелгі құпиясөзі
+|Spark-ті Managed Iceberg Metastore-ге қосуға арналған тіркелгі құпиясөзі
 
 |Spark қосылатын каталог атауы
 |`catalog`
@@ -144,7 +144,7 @@ Spark данасына дереккөздерді қосуға арналған 
 
 ## {heading(Сыртқы S3 қоймасына қосылу)[id=parameters_s3_ext]}
 
-`S3 внешний` дереккөзін Spark данасына қосуға арналған параметрлер:
+`S3 внешний` дереккөзін Managed Spark данасына қосуға арналған параметрлер:
 
 [cols="1,1,2", options="header"]
 |===
@@ -183,7 +183,7 @@ Spark данасына дереккөздерді қосуға арналған 
 
 ## {heading(Сыртқы Iceberg Metastore-ге қосылу)[id=parameters_iceberg_ext]}
 
-`Iceberg Metastore внешний` дереккөзін Spark данасына қосуға арналған параметрлер:
+`Iceberg Metastore внешний` дереккөзін Managed Spark данасына қосуға арналған параметрлер:
 
 [cols="1,1,2", options="header"]
 |===
@@ -221,19 +221,19 @@ Spark данасына дереккөздерді қосуға арналған 
 
 |Iceberg дерекқорының атауы
 |`db_name`
-|Spark қосылатын Iceberg Metastore дерекқорының атауы
+|Spark қосылатын Managed Iceberg Metastore дерекқорының атауы
 
 |Iceberg ДҚ хостының атауы
 |`hostname`
-|`<ХОСТ>:<ПОРТ>` форматындағы Iceberg Metastore дерекқорының хосты мен порты. Мысалдар: `localhost:5432`, `127.0.0.1:5432`
+|`<ХОСТ>:<ПОРТ>` форматындағы Managed Iceberg Metastore дерекқорының хосты мен порты. Мысалдар: `localhost:5432`, `127.0.0.1:5432`
 
 |Iceberg пайдаланушысының аты
 |`username`
-|Spark-ті Iceberg Metastore-ге қосуға арналған тіркелгі логині
+|Spark-ті Managed Iceberg Metastore-ге қосуға арналған тіркелгі логині
 
 |Пайдаланушы құпиясөзі
 |`password`
-|Spark-ті Iceberg Metastore-ге қосуға арналған тіркелгі құпиясөзі
+|Spark-ті Managed Iceberg Metastore-ге қосуға арналған тіркелгі құпиясөзі
 
 |Spark қосылатын каталог атауы
 |`catalog`
@@ -242,7 +242,7 @@ Spark данасына дереккөздерді қосуға арналған 
 
 ## {heading(PostgreSQL-ге қосылу)[id=parameters_postgresql]}
 
-`PostgreSQL` дереккөзін Spark данасына қосуға арналған параметрлер:
+`PostgreSQL` дереккөзін Managed Spark данасына қосуға арналған параметрлер:
 
 [cols="1,1,2", options="header"]
 |===

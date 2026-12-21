@@ -1,7 +1,7 @@
 {
   "title": "Creating a Service Instance",
-  "shortDescription": "How to create a Cloud PostgreSQL instance with the desired configuration",
-  "metaDescription": "How to create a Cloud PostgreSQL service instance with the desired configuration in VK Data Platform",
+  "shortDescription": "How to create a Managed PostgreSQL instance with the desired configuration",
+  "metaDescription": "How to create a Managed PostgreSQL service instance with the desired configuration in VK Data Platform",
   "sectionTitle": "Creating a Service Instance",
   "weight": 1,
   "build": {

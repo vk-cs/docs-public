@@ -23,7 +23,7 @@
 1. **Дане жасау** түймесін басыңыз.
 1. **Конфигурация** қадамында:
 
-   1. `Cloud Flink` сервис түрін таңдаңыз.
+   1. `Managed Flink` сервис түрін таңдаңыз.
    1. Қажетті сервис нұсқасын таңдаңыз.
    1. Сервис данесінің конфигурациясын таңдаңыз:
 
@@ -35,7 +35,7 @@
 1. **Параметрлер** қадамында:
 
    1. Дане үшін атау мен сипаттаманы орнатыңыз.
-   1. Kubernetes кластерін таңдаңыз. Бұл кластerge {ifdef(public)} [Managed Containers](/kz/kubernetes#kubernetes){/ifdef} Cloud Flink данесін орналастыру үшін {ifdef(public)} [worker-түйін](/kz/kubernetes/k8s/concepts/architecture#k8s-architecture-topology){/ifdef} {ifndef(public)} worker-түйін {/ifndef} қосылады.
+   1. Kubernetes кластерін таңдаңыз. Бұл кластerge {ifdef(public)} [Managed Containers](/kz/kubernetes#kubernetes){/ifdef} Managed Flink данесін орналастыру үшін {ifdef(public)} [worker-түйін](/kz/kubernetes/k8s/concepts/architecture#k8s-architecture-topology){/ifdef} {ifndef(public)} worker-түйін {/ifndef} қосылады.
 
       Қажетті кластер тізімде болмаса:
 
@@ -57,7 +57,7 @@
 
       **Single** конфигурациясында дане бір түйінде орналастырылады.
 
-      Cloud Flink орналастырылатын {ifdef(public)} [виртуалды машина түрін](/kz/computing/iaas/concepts/vm/flavor){/ifdef}{ifndef(public)} виртуалды машина түрін{/ifndef} таңдаңыз.
+      Managed Flink орналастырылатын {ifdef(public)} [виртуалды машина түрін](/kz/computing/iaas/concepts/vm/flavor){/ifdef}{ifndef(public)} виртуалды машина түрін{/ifndef} таңдаңыз.
 
       {/tab}
 
@@ -71,7 +71,7 @@
 
       Дайын кластер шаблондарының бірін таңдаңыз. Кластер түйіндері үшін {ifdef(public)}[Конфигурация шаблоны](/kz/computing/iaas/concepts/vm/flavor) және [диск түрі](/kz/computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list){/ifdef} {ifndef(public)}Конфигурация шаблоны және диск түрі{/ifndef} бұрыннан таңдалған.
 
-      Кез келген шаблонды таңдағанда Cloud Flink данесі бір Job Manager түйіні мен бірнеше Task Manager түйіннен тұрады.
+      Кез келген шаблонды таңдағанда Managed Flink данесі бір Job Manager түйіні мен бірнеше Task Manager түйіннен тұрады.
 
       {/tab}
 
@@ -117,7 +117,7 @@
 
    1. **Жасау** түймесін басыңыз.
 
-      Операцияның аяқталуын күтіңіз. Cloud Flink данесін жасау 40 минутқа дейін созылуы мүмкін.
+      Операцияның аяқталуын күтіңіз. Managed Flink данесін жасау 40 минутқа дейін созылуы мүмкін.
 
 {/tab}
 

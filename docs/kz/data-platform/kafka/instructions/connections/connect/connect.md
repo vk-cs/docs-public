@@ -2,7 +2,7 @@
 
 {include(/kz/_includes/_translated_by_ai.md)}
 
-Терминалдан орналастырылған Cloud Kafka данасына қосылу үшін Kafka CLI немесе kcat пайдаланыңыз. Құралды тапсырмаға байланысты таңдаңыз:
+Терминалдан орналастырылған Managed Kafka данасына қосылу үшін Kafka CLI немесе kcat пайдаланыңыз. Құралды тапсырмаға байланысты таңдаңыз:
 
 - Kafka CLI — Kafka-ны басқару, хабарламаларды жіберу және оқу үшін.
 - kcat — Java орнатпай қосылуды тексеру, хабарламаларды жіберу және оқу үшін.
@@ -13,7 +13,7 @@
 Kafka CLI жұмысы үшін Java орнатылған болуы керек.
 {/note}
 
-1. [Kafka CLI](https://kafka.apache.org/quickstart/) немесе [kcat](https://github.com/edenhill/kcat#install) орнатыңыз.
+[Kafka CLI](https://kafka.apache.org/quickstart/) немесе [kcat](https://github.com/edenhill/kcat#install) орнатыңыз.
 
 {include(../../../../_includes/_kafka.md)[tags=connection-preparation]}
 
@@ -21,7 +21,7 @@ Kafka CLI жұмысы үшін Java орнатылған болуы керек.
 
 ### {heading(Linux және macOS)[id=kafka_connect-kafka-cli-unix]}
 
-1. Терминалды ашып, Cloud Kafka тіркелгісінің логині мен паролі бар айнымалыларды орнатыңыз:
+1. Терминалды ашып, Managed Kafka тіркелгісінің логині мен паролі бар айнымалыларды орнатыңыз:
 
    ```bash
    K_USERNAME="<ЛОГИН>"
@@ -99,7 +99,7 @@ Kafka CLI жұмысы үшін Java орнатылған болуы керек.
 
 ### {heading(Windows)[id=kafka_connect-kafka-cli-windows]}
 
-1. PowerShell ашып, Cloud Kafka тіркелгісінің логині мен паролі бар айнымалыларды орнатыңыз:
+1. PowerShell ашып, Managed Kafka тіркелгісінің логині мен паролі бар айнымалыларды орнатыңыз:
 
    ```powershell
    $env:K_USERNAME = "<ЛОГИН>"
@@ -189,7 +189,7 @@ Kafka CLI жұмысы үшін Java орнатылған болуы керек.
 kcat -b "<BOOTSTRAP_СЕРВЕРІНІҢ_МЕКЕНЖАЙЫ_МЕН_ПОРТЫ>" -X security.protocol=SASL_SSL -X sasl.mechanism=SCRAM-SHA-512 -X sasl.username="<ЛОГИН>" -X sasl.password="<ПАРОЛЬ>" -X ssl.ca.location="<СЕРТИФИКАТТАР_ТІЗБЕГІНЕ_ЖОЛ>" -L
 ```
 
-Команда Cloud Kafka данасының брокерлері мен топиктері туралы ақпаратты шығарады.
+Команда Managed Kafka данасының брокерлері мен топиктері туралы ақпаратты шығарады.
 
 {/tab}
 
@@ -203,7 +203,7 @@ TLS-сіз қосылғанда трафик шифрланбайды. Бұл н
 kcat -b "<BOOTSTRAP_СЕРВЕРІНІҢ_МЕКЕНЖАЙЫ_МЕН_ПОРТЫ>" -X security.protocol=SASL_PLAINTEXT -X sasl.mechanism=SCRAM-SHA-512 -X sasl.username="<ЛОГИН>" -X sasl.password="<ПАРОЛЬ>" -L
 ```
 
-Команда Cloud Kafka данасының брокерлері мен топиктері туралы ақпаратты шығарады.
+Команда Managed Kafka данасының брокерлері мен топиктері туралы ақпаратты шығарады.
 
 {/tab}
 

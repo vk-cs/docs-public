@@ -52,7 +52,7 @@
 
 ## {heading(Data Platform Kafka)[id=iam-permissions-dp-kafka]}
 
-Управление сервисом [Cloud Kafka](/ru/data-platform/kafka) на VK Data Platform.
+Управление сервисом [Managed Kafka](/ru/data-platform/kafka) на VK Data Platform.
 
 {include(/ru/_includes/_iam_permissions.md)[tags=dp_kafka_instances_audit]}
 

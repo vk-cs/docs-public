@@ -1,7 +1,7 @@
 {
   "title": "О сервисе",
-  "shortDescription": "Обзор сервиса Spark",
-  "metaDescription": "Узнайте возможности сервиса Cloud Spark в VK Data Platform и для каких задач он подходит",
+  "shortDescription": "Обзор сервиса Managed Spark",
+  "metaDescription": "Узнайте возможности сервиса Managed Spark в VK Data Platform и для каких задач он подходит",
   "sectionTitle": "О сервисе",
   "weight": 0,
   "build": {

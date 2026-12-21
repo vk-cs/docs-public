@@ -1,7 +1,7 @@
 {
   "title": "Мониторинг",
   "shortDescription": "Метрикаларды жинау және көру",
-  "metaDescription": "VK Data Platform платформасында орнатылған Cloud Kafka сервисінің даналарының жұмыс метрикаларын қалай көруге болатынын біліңіз",
+  "metaDescription": "VK Data Platform платформасында орнатылған Managed Kafka сервисінің даналарының жұмыс метрикаларын қалай көруге болатынын біліңіз",
   "sectionTitle": "Мониторинг",
   "build": {
     "for": [

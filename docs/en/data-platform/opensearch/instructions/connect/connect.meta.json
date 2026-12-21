@@ -1,7 +1,7 @@
 {
   "title": "Connecting to a service instance",
   "shortDescription": "How to connect via TLS to a service instance",
-  "metaDescription": "Learn how to connect via TLS to a deployed OpenSearch service instance using the web interface or curl in VK Data Platform",
+  "metaDescription": "Learn how to connect via TLS to a deployed Managed OpenSearch service instance using the web interface or curl in VK Data Platform",
   "sectionTitle": "Connecting to a service instance",
   "build": {
     "for": [

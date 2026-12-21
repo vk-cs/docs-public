@@ -1,7 +1,7 @@
 {
   "title": "About the service",
-  "shortDescription": "Key concepts and use cases of the Cloud Airflow service",
-  "metaDescription": "Key concepts and use cases of the Cloud Airflow service",
+  "shortDescription": "Key concepts and use cases of the Managed Airflow service",
+  "metaDescription": "Key concepts and use cases of the Managed Airflow service",
   "sectionTitle": "About the service",
   "icon": "",
   "weight": 1,

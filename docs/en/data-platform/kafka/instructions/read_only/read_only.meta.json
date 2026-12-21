@@ -1,7 +1,7 @@
 {
   "title": "Taking an instance out of read-only mode",
-  "shortDescription": "How to take a Cloud Kafka instance out of read-only mode",
-  "metaDescription": "Learn how to take a Cloud Kafka instance out of read-only mode in VK Data Platform",
+  "shortDescription": "How to take a Managed Kafka instance out of read-only mode",
+  "metaDescription": "Learn how to take a Managed Kafka instance out of read-only mode in VK Data Platform",
   "sectionTitle": "Taking an instance out of read-only mode",
   "icon": "",
   "build": {

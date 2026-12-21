@@ -1,8 +1,8 @@
 {
-  "title": "OpenSearch",
+  "title": "Managed OpenSearch",
   "shortDescription": "Іздеу жүйелері мен талдау шешімдерін құруға арналған бағдарламалық кешен",
-  "metaDescription": "VK Data Platform инфрақұрылымындағы іздеу жүйелері мен талдау шешімдерін құруға арналған OpenSearch сервисі",
-  "sectionTitle": "OpenSearch",
+  "metaDescription": "VK Data Platform инфрақұрылымындағы іздеу жүйелері мен талдау шешімдерін құруға арналған Managed OpenSearch сервисі",
+  "sectionTitle": "Managed OpenSearch",
   "build": {
     "for": [
       "data-p",

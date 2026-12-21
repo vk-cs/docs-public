@@ -63,7 +63,7 @@ If these Terms use terms for which definitions are not given in this Section, su
 
 3.1.1. A Promotion Participant must be a legal entity or an individual entrepreneur who has confirmed their status in the manner provided on the page [https://cloud.vk.ru/bonus/](https://cloud.vk.ru/bonus/).
 
-3.1.2. Persons who, at the time of being granted the status of Promotion Participant by the Organizer, have not used the VK Data Lakehouse Service and/or the combination of the Cloud Trino and VK Object Storage services may participate in the Promotion. At the same time, if a potential Participant has previously used the VK Object Storage or Cloud Trino services separately, they retain the right to receive Bonuses.
+3.1.2. Persons who, at the time of being granted the status of Promotion Participant by the Organizer, have not used the VK Data Lakehouse Service and/or the combination of the Managed Trino and VK Object Storage services may participate in the Promotion. At the same time, if a potential Participant has previously used the VK Object Storage or Managed Trino services separately, they retain the right to receive Bonuses.
 
 3.1.3. The Promotion Participant must visit the Promotion website, posted on the page [https://cloud.vk.ru/promopage/vk-data-lakehouse-offer](https://cloud.vk.ru/promopage/vk-data-lakehouse-offer), fill out the form and submit an application to participate in the Promotion by December 31, 2026.
 

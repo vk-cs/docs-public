@@ -1,8 +1,8 @@
 {
-  "title": "Создание конвейера для потоковой обработки событий из Cloud Kafka в Cloud Iceberg Metastore",
-  "shortDescription": "Как создать конвейер для потоковой обработки событий из Cloud Kafka в Cloud Iceberg Metastore",
-  "metaDescription": "Узнайте как в VK Data Platform создать конвейер для потоковой обработки событий из Cloud Kafka в Cloud Iceberg Metastore с использованием Cloud Spark",
-  "sectionTitle": "Создание конвейера для потоковой обработки событий из Cloud Kafka в Cloud Iceberg Metastore",
+  "title": "Создание конвейера для потоковой обработки событий из Managed Kafka в Managed Iceberg Metastore",
+  "shortDescription": "Как создать конвейер для потоковой обработки событий из Managed Kafka в Managed Iceberg Metastore",
+  "metaDescription": "Узнайте как в VK Data Platform создать конвейер для потоковой обработки событий из Managed Kafka в Managed Iceberg Metastore с использованием Managed Spark",
+  "sectionTitle": "Создание конвейера для потоковой обработки событий из Managed Kafka в Managed Iceberg Metastore",
   "weight": 4,
   "build": {
     "for": [

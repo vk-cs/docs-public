@@ -6,7 +6,7 @@
 {include(/kz/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-JupyterHub-ты DLH-те пайдалану үшін Cloud Iceberg Metastore және S3 қосылымын баптау қажет.
+JupyterHub-ты DLH-те пайдалану үшін Managed Iceberg Metastore және S3 қосылымын баптау қажет.
 
 Қосылымдарды баптауға қажетті барлық командалар мен код [Jupyter-ноутбук мысалында](./assets/iceberg.ipynb "download") орналасқан. Оны жүктеп алып, өз Jupyter-ноутбегіңізге импорттаңыз немесе төмендегі нұсқаулық бойынша қосылымдарды өзіңіз баптаңыз.
 
@@ -24,11 +24,11 @@ JupyterHub-ты DLH-те пайдалану үшін Cloud Iceberg Metastore ж�
 JupyterHub сервис данасында DLH жүйесінде жұмыс істеуге қажетті кітапханалар мен пакеттер бар: pyiceberg, pandas, pyarrow және boto3. Кітапханалардың бар екеніне көз жеткізу үшін қосылымдарды баптамас бұрын `pip list` командасын орындаңыз. Егер кітапханалардың бірі жоқ болса, оны `pip install <КІТАПХАНА_АТАУЫ>` командасы арқылы орнатыңыз.
 {/note}
 
-## {heading(Cloud Iceberg Metastore-ға қосылу)[id=jupyterhub_dlh_iceberg_connection]}
+## {heading(Managed Iceberg Metastore-ға қосылу)[id=jupyterhub_dlh_iceberg_connection]}
 
 1. Data Platform-ты ашып, **Сервис даналары** бөліміне өтіңіз.
-1. Cloud Iceberg Metastore сервис данасының атауын басыңыз.
-1. **Жалпы ақпарат** қойындысында **Iceberg Metastore bouncer connection string** өрісінен IP-мекенжайды көшіріп алыңыз.
+1. Managed Iceberg Metastore сервис данасының атауын басыңыз.
+1. **Жалпы ақпарат** қойындысында **Managed Iceberg Metastore bouncer connection string** өрісінен IP-мекенжайды көшіріп алыңыз.
 1. Jupyter-ноутбукке оралып, кодқа арналған ұяшықта айнымалыларды беріп, оларға тіркелгі деректерін көрсетіңіз:
 
     ```python
@@ -39,11 +39,11 @@ JupyterHub сервис данасында DLH жүйесінде жұмыс і�
 
     Мұнда:
 
-    - `<ЛОГИН>` — Cloud Iceberg Metastore сервис данасын құру кезінде көрсетілген пайдаланушы логині;
-    - `<ҚҰПИЯСӨЗ>` — Cloud Iceberg Metastore сервис данасын құру кезінде көрсетілген пайдаланушы құпиясөзі;
-    - `<IP-МЕКЕНЖАЙ>` — **Iceberg Metastore bouncer connection string** өрісінен көшірілген сыртқы IP-мекенжай;
-    - `<БАКЕТ>` — Cloud Iceberg Metastore сервис данасын құру кезінде көрсетілген бакет атауы;
-    - `<БД>` — Cloud Iceberg Metastore сервис данасын құру кезінде көрсетілген дерекқор атауы.
+    - `<ЛОГИН>` — Managed Iceberg Metastore сервис данасын құру кезінде көрсетілген пайдаланушы логині;
+    - `<ҚҰПИЯСӨЗ>` — Managed Iceberg Metastore сервис данасын құру кезінде көрсетілген пайдаланушы құпиясөзі;
+    - `<IP-МЕКЕНЖАЙ>` — **Managed Iceberg Metastore bouncer connection string** өрісінен көшірілген сыртқы IP-мекенжай;
+    - `<БАКЕТ>` — Managed Iceberg Metastore сервис данасын құру кезінде көрсетілген бакет атауы;
+    - `<БД>` — Managed Iceberg Metastore сервис данасын құру кезінде көрсетілген дерекқор атауы.
 
 1. S3-тен деректері бар каталогты жүктейтін, аттар кеңістігін жасайтын және кестелерді жүктейтін кодты көрсетіп, орындаңыз:
 
@@ -75,7 +75,7 @@ JupyterHub сервис данасында DLH жүйесінде жұмыс і�
     ```
 
     {note:info}
-    Егер Cloud Iceberg Metastore-ға қосылу кезінде қате орын алса, айнымалылардағы мәндердің дұрыстығын тексеріп, Jupyter-ноутбук ядросын қайта жүктеңіз.
+    Егер Managed Iceberg Metastore-ға қосылу кезінде қате орын алса, айнымалылардағы мәндердің дұрыстығын тексеріп, Jupyter-ноутбук ядросын қайта жүктеңіз.
     {/note}
 
 ## {heading(S3-ге қосу)[id=jupyterhub_dlh_s3_connection]}
@@ -93,11 +93,11 @@ JupyterHub сервис данасында DLH жүйесінде жұмыс і�
 
    Мұнда:
 
-    - `<ЛОГИН>` — Cloud Iceberg Metastore сервисінің данасын жасау кезінде көрсетілген пайдаланушы логині;
-    - `<ПАРОЛЬ>` — Cloud Iceberg Metastore сервисінің данасын жасау кезінде көрсетілген пайдаланушы құпиясөзі;
-    - `<IP-АДРЕС>` — **Iceberg Metastore bouncer connection string** өрісінен көшірілген сыртқы IP-мекенжайы;
-    - `<БАКЕТ>` — Cloud Iceberg Metastore сервисінің данасын жасау кезінде көрсетілген бакет атауы;
-    - `<БД>` — Cloud Iceberg Metastore сервисінің данасын жасау кезінде көрсетілген деректер қорының атауы.
+    - `<ЛОГИН>` — Managed Iceberg Metastore сервисінің данасын жасау кезінде көрсетілген пайдаланушы логині;
+    - `<ПАРОЛЬ>` — Managed Iceberg Metastore сервисінің данасын жасау кезінде көрсетілген пайдаланушы құпиясөзі;
+    - `<IP-АДРЕС>` — **Managed Iceberg Metastore bouncer connection string** өрісінен көшірілген сыртқы IP-мекенжайы;
+    - `<БАКЕТ>` — Managed Iceberg Metastore сервисінің данасын жасау кезінде көрсетілген бакет атауы;
+    - `<БД>` — Managed Iceberg Metastore сервисінің данасын жасау кезінде көрсетілген деректер қорының атауы.
 1. S3-ге қосылымды тексеру және бакет мазмұны туралы ақпаратты шығару үшін кодты көрсетіңіз және орындаңыз:
 
    ```python
@@ -132,7 +132,7 @@ JupyterHub сервис данасында DLH жүйесінде жұмыс і�
     Егер S3-ке қосылу кезінде қате орын алса, айнымалылардағы мәндердің дұрыстығын тексеріп, Jupyter-ноутбук ядросын қайта жүктеңіз.
     {/note}
 
-## {heading(Iceberg Metastore-ға деректерді жазу және оқу)[id=jupyterhub_iceberg_data]}
+## {heading(Managed Iceberg Metastore-ға деректерді жазу және оқу)[id=jupyterhub_iceberg_data]}
 
 Iceberg-кестесіне деректерді жазу үшін мыналар қажет: 
 1. {linkto(#jupyterhub_iceberg_data_dataframe_conversion)[text=Pandas датафреймінің деректер типтерін]} Iceberg-пен үйлесімді форматқа келтіру.

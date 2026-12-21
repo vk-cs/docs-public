@@ -1,4 +1,4 @@
-# {heading(Creating an ETL pipeline for processing CSV files from S3 to Cloud Iceberg Metastore)[id=etl_pipeline]}
+# {heading(Creating an ETL pipeline for processing CSV files from S3 to Managed Iceberg Metastore)[id=etl_pipeline]}
 
 {ifdef(public)}
 {include(/en/_includes/_dp-unavailable.md)}
@@ -6,7 +6,7 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-Using the Cloud Spark service, you can create an ETL pipeline that checks data quality and load idempotency (checksums, duplicate handling), and performs logging and error handling. The pipeline ensures reliable, repeatable, and fast loading of data from external systems (such as CRM or ERP) into an analytical storage. The data is available to analysts in a single table version and supports fast updates and adding new batches.
+Using the Managed Spark service, you can create an ETL pipeline that checks data quality and load idempotency (checksums, duplicate handling), and performs logging and error handling. The pipeline ensures reliable, repeatable, and fast loading of data from external systems (such as CRM or ERP) into an analytical storage. The data is available to analysts in a single table version and supports fast updates and adding new batches.
 
 What the ETL pipeline does:
 1. Loads CSV files from S3 with detailed reading configuration.
@@ -30,7 +30,7 @@ The scripts from this instruction work with Python version 3.8 and higher.
 
 ## {heading(Before you start)[id=etl_pipeline_preparation]}
 
-1. Make sure you have deployed instances of the services: {linkto(../create#spark_create)[text=Cloud Spark]} and {linkto(../../../iceberg-metastore/instructions/create#iceberg_create)[text=Cloud Iceberg Metastore]}.
+1. Make sure you have deployed instances of the services: {linkto(../create#spark_create)[text=Managed Spark]} and {linkto(../../../iceberg-metastore/instructions/create#iceberg_create)[text=Managed Iceberg Metastore]}.
 1. Install the Spark client to connect to Spark. Use one of the two methods:
     
    - If installation via pip is available, run:
@@ -88,7 +88,7 @@ The scripts from this instruction work with Python version 3.8 and higher.
 
 ## {heading(Generating a test CSV data file)[id=etl_pipeline_data_file]}
 
-Create a test CSV file with the data that the pipeline will process and transfer to the Iceberg Metastore. To do this, use the script that will create a `sales.csv` file with a small amount of invalid data to demonstrate data processing in the pipeline.
+Create a test CSV file with the data that the pipeline will process and transfer to the Managed Iceberg Metastore. To do this, use the script that will create a `sales.csv` file with a small amount of invalid data to demonstrate data processing in the pipeline.
 
 {note:warn}
 Place the resulting `sales.csv` file in the bucket that Spark is connected to.
@@ -328,8 +328,8 @@ What the script does:
 
    - environment variables in which the job will run;
    - parameters for configuring the job;
-   - JAR files for connecting to Cloud Iceberg Metastore.
-1. Runs the job in Cloud Spark.
+   - JAR files for connecting to Managed Iceberg Metastore.
+1. Runs the job in Managed Spark.
 
 In the root of the main directory, create a `main.py` file and copy the script into it:
 
@@ -418,7 +418,7 @@ if __name__ == "__main__":
 
 ## {heading( Collecting Spark job logs)[id=etl_pipeline_logs]}
 
-The script outputs logs of all running Cloud Spark jobs to the console. To do this, it performs the following steps:
+The script outputs logs of all running Managed Spark jobs to the console. To do this, it performs the following steps:
 
 1. Loads environment parameters from .env (ML_PLATFORM_HOST and Keystone credentials).
 1. Configures logging: outputs messages to the console and writes them to the `job_logs.txt` file.
@@ -430,7 +430,7 @@ The script outputs logs of all running Cloud Spark jobs to the console. To do th
    1. If the `-d`/`--delete` key was specified at startup, deletes the job and logs the deletion.
    1. If there are no jobs, outputs the message `No jobs`.
 
-The script can be used as a template for centralized Cloud Spark log collection. If necessary, adapt it to your infrastructure, change the authentication parameters or the log source.
+The script can be used as a template for centralized Managed Spark log collection. If necessary, adapt it to your infrastructure, change the authentication parameters or the log source.
 
 To collect logs, in the root of the main directory:
 
@@ -495,7 +495,7 @@ To collect logs, in the root of the main directory:
 
 Examples of logs:
 
-- The result of a query to the Iceberg Metastore for counting the loaded rows, grouped by sales:
+- The result of a query to the Managed Iceberg Metastore for counting the loaded rows, grouped by sales:
 
    ```bash
    25/10/31 14:13:13 INFO CodeGenerator: Code generated in 58.728539 ms
@@ -509,7 +509,7 @@ Examples of logs:
    +-----------+------+-------------+
    ```
 
-- The result of a query to the Iceberg Metastore for counting the loaded rows, grouped by years, with the total number and average sales calculated:
+- The result of a query to the Managed Iceberg Metastore for counting the loaded rows, grouped by years, with the total number and average sales calculated:
 
    ```bash
    25/10/31 14:13:26 INFO CodeGenerator: Code generated in 12.202943 ms
@@ -524,7 +524,7 @@ Examples of logs:
    +-------------+------+-----------+
    ```
 
-- The result of a query to the Iceberg Metastore for counting the loaded rows, grouped by years, executed via Spark SQL:
+- The result of a query to the Managed Iceberg Metastore for counting the loaded rows, grouped by years, executed via Spark SQL:
 
    ```bash
    25/10/31 14:13:26 INFO CodeGenerator: Code generated in 12.202943 ms

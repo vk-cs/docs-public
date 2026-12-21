@@ -1,4 +1,4 @@
-# {heading(Cloud ClickHouse)[id=clickhouse]}
+# {heading(Managed ClickHouse)[id=clickhouse]}
 
 {include(/kz/_includes/_translated_by_ai_kz.md)}
 
@@ -7,5 +7,5 @@
 {/ifdef}
 
 {ifndef(data-p-pdf)}
-[Cloud ClickHouse](https://clickhouse.com/docs) — бұл аналитикалық сұрауларды онлайн өңдеуге (OLAP) арналған SQL негізіндегі жоғары өнімді дерекқорларды басқару жүйесі. Cloud ClickHouse қызметі деректерді бағандар жинақтары түрінде (column-oriented) сақтауға бағытталған.
+[Managed ClickHouse](https://clickhouse.com/docs) — бұл аналитикалық сұрауларды онлайн өңдеуге (OLAP) арналған SQL негізіндегі жоғары өнімді дерекқорларды басқару жүйесі. Managed ClickHouse қызметі деректерді бағандар жинақтары түрінде (column-oriented) сақтауға бағытталған.
 {/ifndef}

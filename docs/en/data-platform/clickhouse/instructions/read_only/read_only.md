@@ -10,7 +10,7 @@
 Only for Standalone and Standalone as part of {var(cloud)}.
 {/note}
 
-When less than 10 MB of free space remains on the disk of a Cloud ClickHouse node, {var(data-p)} automatically puts the instance into read-only mode. This prevents disk overflow and loss of database operability. A write attempt will result in an error.
+When less than 10 MB of free space remains on the disk of a Managed ClickHouse node, {var(data-p)} automatically puts the instance into read-only mode. This prevents disk overflow and loss of database operability. A write attempt will result in an error.
 
 In read-only mode, write operations `INSERT`, `ALTER`, `CREATE`, etc. are unavailable.
 

@@ -2,7 +2,7 @@
 
 Apache Spark — үлкен деректерді үлестірілген түрде өңдеуге арналған сервис. Ол Java, Scala, Python және R тілдеріндегі API-интерфейстерден, сондай-ақ SQL үшін [Spark SQL](https://spark.apache.org/docs/latest/sql-programming-guide.html), [Pandas API](https://spark.apache.org/docs/latest/api/python/getting_started/quickstart_ps.html), машиналық оқытуға арналған [MLlib](https://spark.apache.org/docs/latest/ml-guide.html), графтарды өңдеуге арналған [GraphX](https://spark.apache.org/docs/latest/graphx-programming-guide.html) және ағындық өңдеуге арналған [Structured Streaming](https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html) өңдеу құралдарынан тұрады. Spark көбінесе Hadoop-кластерінің құрамында пайдаланылады.
 
-Cloud Spark — {var(cloud)} ұсынған [Apache Spark Operator](https://github.com/GoogleCloudPlatform/spark-on-k8s-operator) және [Managed Containers](/kz/kubernetes/mk8s) негізіндегі шешім. Ол Hadoop-кластерін пайдаланбай, Docker Registry-ден алынған образдың көмегімен Kubernetes ішінде Spark-ты орналастыруға мүмкіндік береді.
+Managed Spark — {var(cloud)} ұсынған [Apache Spark Operator](https://github.com/GoogleCloudPlatform/spark-on-k8s-operator) және {ifdef(public)}[Managed Containers](/kz/kubernetes/mk8s){/ifdef}{ifndef(public)}Managed Containers{/ifndef} негізіндегі шешім. Ол Hadoop-кластерін пайдаланбай, Docker Registry-ден алынған образдың көмегімен Kubernetes ішінде Spark-ты орналастыруға мүмкіндік береді.
 
 ## {heading(Сервис қандай міндеттерге жарайды)[id=use_cases]}
 
@@ -59,8 +59,8 @@ Cloud Spark — {var(cloud)} ұсынған [Apache Spark Operator](https://gith
     - `S3 внешний` — сыртқы S3 объектілік сақтау орнына қосылу.
     - `S3 VK Cloud` — сол жобадағы {var(s3)} сақтау орнына қосылу.
     - `PostgreSQL` — PostgreSQL дерекқорына қосылу.
-    - `Iceberg Metastore VK Cloud S3-пен` — сол VK Cloud жобасындағы Cloud Iceberg Metastore данасына қосылу.
-    - `Iceberg Metastore сыртқы S3-пен` — сыртқы Cloud Iceberg Metastore каталогына қосылу.
+    - `Managed Iceberg Metastore VK Cloud S3-пен` — сол VK Cloud жобасындағы Managed Iceberg Metastore данасына қосылу.
+    - `Iceberg Metastore сыртқы S3-пен` — сыртқы Iceberg Metastore каталогына қосылу.
 
 1. Көзге қосылу параметрлерін баптаңыз:
 
@@ -72,8 +72,8 @@ Cloud Spark — {var(cloud)} ұсынған [Apache Spark Operator](https://gith
     - **Access Key**: сақтау орнына қол жеткізу кілтінің бірегей идентификаторы.
     - **Secret Key**: сақтау орнына қол жеткізудің құпия кілті.
     - **S3 URL**: S3 сақтау орныңыздың URL-мекенжайы.
-    - **S3 бакетіндегі жол**: Spark данасына қолжетімді болатын, бакетте алдын ала жасалған бумаға дейінгі жол.
-    - **Бакет**: Spark данасы қосылатын S3 сақтау орнындағы бакет атауы.
+    - **S3 бакетіндегі жол**: Managed Spark данасына қолжетімді болатын, бакетте алдын ала жасалған бумаға дейінгі жол.
+    - **Бакет**: Managed Spark данасы қосылатын S3 сақтау орнындағы бакет атауы.
     - **Аймақ**: S3 сақтау орныңыз орналасқан аймақ.
 
     {/tab}
@@ -81,8 +81,8 @@ Cloud Spark — {var(cloud)} ұсынған [Apache Spark Operator](https://gith
     {tab(S3 VK Cloud)}
 
     - **S3 ішкі қосылымының атауы**: қосылым атауын орнатыңыз. Атау тек бас және кіші латын әріптерінен, сандардан және `_` белгілерінен тұра алады.
-    - **S3 бакетіндегі жол**: Spark данасына қолжетімді болатын, бакетте алдын ала жасалған бумаға дейінгі жол.
-    - **Бакет**: Spark данасы қосылатын {var(s3)} бакетінің атауы.
+    - **S3 бакетіндегі жол**: Managed Spark данасына қолжетімді болатын, бакетте алдын ала жасалған бумаға дейінгі жол.
+    - **Бакет**: Managed Spark данасы қосылатын {var(s3)} бакетінің атауы.
 
     {/tab}
 
@@ -91,20 +91,20 @@ Cloud Spark — {var(cloud)} ұсынған [Apache Spark Operator](https://gith
     - **PostgreSQL**: қосылым атауын орнатыңыз. Атау тек бас және кіші латын әріптерінен, сандардан және `_` белгілерінен тұра алады.
     - **Пайдаланушы аты**: дерекқор пайдаланушысының тіркелгі атауы.
     - **БД хостының атауы**: қосылу үшін сервер мекенжайы.
-    - **Дерекқор атауы**: Spark данасы қосылатын дерекқор атауы.
+    - **Дерекқор атауы**: Managed Spark данасы қосылатын дерекқор атауы.
     - **Пайдаланушы құпиясөзі**: дерекқор пайдаланушысының тіркелгі құпиясөзі.
 
     {/tab}
 
-    {tab(Iceberg Metastore VK Cloud S3-пен)}
+    {tab(Managed Iceberg Metastore VK Cloud S3-пен)}
 
-    - **Iceberg Metastore ішкі қосылымының атауы**: қосылым атауын орнатыңыз. Атау тек бас және кіші латын әріптерінен, сандардан және `_` белгілерінен тұра алады.
+    - **Managed Iceberg Metastore ішкі қосылымының атауы**: қосылым атауын орнатыңыз. Атау тек бас және кіші латын әріптерінен, сандардан және `_` белгілерінен тұра алады.
     - **Iceberg БД хостының атауы**: қосылу үшін сервер мекенжайы.
     - **Iceberg пайдаланушысының аты**: дерекқор пайдаланушысының тіркелгі атауы.
     - **Пайдаланушы құпиясөзі**: дерекқор пайдаланушысының тіркелгі құпиясөзі. 
-    - **S3 VK Cloud ішіндегі бакет атауы**: Spark данасы қосылатын {var(s3)} бакетінің атауы.
+    - **S3 VK Cloud ішіндегі бакет атауы**: Managed Spark данасы қосылатын {var(s3)} бакетінің атауы.
     - **Spark қосылатын каталог атауы**: әдепкі бойынша Spark қосылатын каталогтың атауы.
-    - **Iceberg Metastore S3 бакетіндегі жол**: Spark данасына қолжетімді болатын, бакетте алдын ала жасалған бумаға дейінгі жол.
+    - **Managed Iceberg Metastore S3 бакетіндегі жол**: Managed Spark данасына қолжетімді болатын, бакетте алдын ала жасалған бумаға дейінгі жол.
 
     {/tab}
 
@@ -117,9 +117,9 @@ Cloud Spark — {var(cloud)} ұсынған [Apache Spark Operator](https://gith
     - **Access Key**: сақтау орнына қол жеткізу кілтінің бірегей идентификаторы.
     - **Secret Key**: сақтау орнына қол жеткізудің құпия кілті.
     - **S3 URL**: S3 сақтау орныңыздың URL-мекенжайы.
-    - **S3 сервисіңіздегі бакет атауы**: Spark данасы қосылатын S3 сақтау орнындағы бакет атауы.
+    - **S3 сервисіңіздегі бакет атауы**: Managed Spark данасы қосылатын S3 сақтау орнындағы бакет атауы.
     - **Пайдаланушы құпиясөзі**: дерекқор пайдаланушысының тіркелгі құпиясөзі.
-    - **S3 бакетіндегі жол**: Spark данасына қолжетімді болатын, бакетте алдын ала жасалған бумаға дейінгі жол.
+    - **S3 бакетіндегі жол**: Managed Spark данасына қолжетімді болатын, бакетте алдын ала жасалған бумаға дейінгі жол.
     - **Spark қосылатын каталог атауы**: әдепкі бойынша Spark қосылатын каталогтың атауы.
 
     {/tab}

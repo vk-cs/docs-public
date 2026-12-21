@@ -1,7 +1,7 @@
 {
   "title": "Логирование",
   "shortDescription": "Как смотреть логи экземпляра сервиса",
-  "metaDescription": "Узнайте, как в VK Data Platform можно просматривать и работать с логами работы развернутого экземпляра сервиса Cloud Trino",
+  "metaDescription": "Узнайте, как в VK Data Platform можно просматривать и работать с логами работы развернутого экземпляра сервиса Managed Trino",
   "sectionTitle": "Логирование",
   "build": {
     "for": [

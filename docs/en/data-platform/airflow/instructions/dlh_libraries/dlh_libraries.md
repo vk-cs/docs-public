@@ -6,7 +6,7 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-For Cloud Airflow to work in DLH (Data Lakehouse), you need to use the appropriate Python libraries and import them into DAG files. The full list of libraries available to users is given in {linkto(#tab_glossary)[text=table %number]}.
+For Managed Airflow to work in DLH (Data Lakehouse), you need to use the appropriate Python libraries and import them into DAG files. The full list of libraries available to users is given in {linkto(#tab_glossary)[text=table %number]}.
 
 {caption(Table {counter(table)[id=numb_dlh_libraries]} — Libraries for working in DLH)[align=right;position=above;id=tab_glossary;number={const(numb_dlh_libraries)}]}
 [cols="2,1,3", options="header"]
@@ -45,7 +45,7 @@ For Cloud Airflow to work in DLH (Data Lakehouse), you need to use the appropria
 
 |mlplatform-client-on-prem
 |1.1.13
-|A {var(data-p)} library based on Cloud ML Platform that provides methods for working with a Cloud Spark cluster. For more details, see the [official documentation](https://cloud.vk.ru/docs/ru/ml/spark-to-k8s/ml-platform-library/library-reference)
+|A {var(data-p)} library based on Cloud ML Platform that provides methods for working with a Managed Spark cluster. For more details, see the [official documentation](https://cloud.vk.ru/docs/ru/ml/spark-to-k8s/ml-platform-library/library-reference)
 
 |polars
 |0.20.31

@@ -1,7 +1,7 @@
 {
   "title": "Spark Version",
-  "shortDescription": "Current version and features of Apache Spark in Cloud Spark",
-  "metaDescription": "Current version of Apache Spark in Cloud Spark VK Data Platform and available features: Spark Connect, Iceberg, S3, Sparkjobs",
+  "shortDescription": "Current version and features of Apache Spark in Managed Spark",
+  "metaDescription": "Current version of Apache Spark in Managed Spark VK Data Platform and available features: Spark Connect, Iceberg, S3, Sparkjobs",
   "sectionTitle": "Spark Version",
   "weight": 1,
   "build": {

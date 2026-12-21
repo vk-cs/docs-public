@@ -1,7 +1,7 @@
 {
   "title": "Kafka CLI and kcat",
   "shortDescription": "Configure the tools and check the connection with or without TLS",
-  "metaDescription": "Connect to Cloud Kafka on VK Data Platform through Kafka CLI and kcat: prepare connection parameters, configure TLS or a connection without TLS, and check access",
+  "metaDescription": "Connect to Managed Kafka on VK Data Platform through Kafka CLI and kcat: prepare connection parameters, configure TLS or a connection without TLS, and check access",
   "sectionTitle": "Kafka CLI and kcat",
   "build": {
     "for": [

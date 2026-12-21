@@ -6,7 +6,7 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-You can connect to a Redis service instance using any supported client.
+You can connect to a Managed Redis service instance using any supported client.
 
 {include(../../../_includes/_connect.md)[tags=connect-secure]}
 
@@ -15,9 +15,9 @@ You can connect to a Redis service instance using any supported client.
 1. Go to the **Data Platform** → **Service Instances** section.
 1. Click the name of the service instance.
 1. On the instance page, go to the **General Information** tab.
-1. Copy the connection string specified in the **Redis connection string** field.
+1. Copy the connection string specified in the **Managed Redis connection string** field.
 1. Open a terminal.
-1. Run the command to connect to Redis:
+1. Run the command to connect to Managed Redis:
 
    ```console
    redis-cli -u redis://<LOGIN>:<PASSWORD>@<HOST_AND_PORT>
@@ -25,8 +25,8 @@ You can connect to a Redis service instance using any supported client.
 
    Where:
    
-   - `<LOGIN>` — the Redis account login;
-   - `<PASSWORD>` — the Redis account password;
+   - `<LOGIN>` — the Managed Redis account login;
+   - `<PASSWORD>` — the Managed Redis account password;
    - `<HOST_AND_PORT>` — the host and port from the connection string.
    
 

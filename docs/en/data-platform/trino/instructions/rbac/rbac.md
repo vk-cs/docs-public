@@ -6,7 +6,7 @@
 
 {include(/en/_includes/_translated_by_ai_en.md)}
 
-In Cloud Trino, user access management is performed by adding rules for actions with objects: catalogs, schemas, and tables. These rules define which SQL commands the user can execute. For more information about how rules work and the privileges for executing SQL commands, see the article {linkto(../../concepts/rbac_info#rbac_info)[text=%text]}.
+In Managed Trino, user access management is performed by adding rules for actions with objects: catalogs, schemas, and tables. These rules define which SQL commands the user can execute. For more information about how rules work and the privileges for executing SQL commands, see the article {linkto(../../concepts/rbac_info#rbac_info)[text=%text]}.
 
 ## {heading(Adding an access rule)[id=rbac_add]}
 
@@ -63,7 +63,7 @@ Rules are added one at a time. Adding multiple rules simultaneously is not suppo
      SHOW CATALOGS;
      ```
 
-   - **Schemas**: the names of schemas the rule applies to. By default, the rule applies to all schemas. They are entered manually and must match the schema names in the Cloud Trino instance. You can find the schema names using the query:
+   - **Schemas**: the names of schemas the rule applies to. By default, the rule applies to all schemas. They are entered manually and must match the schema names in the Managed Trino instance. You can find the schema names using the query:
 
      ```sql
      SHOW SCHEMAS FROM <CATALOG_NAME>;
@@ -97,7 +97,7 @@ Rules are added one at a time. Adding multiple rules simultaneously is not suppo
      SHOW CATALOGS;
      ```
 
-   - **Schemas**: the names of schemas the rule applies to. By default, the rule applies to all schemas. They are entered manually and must match the schema names in the Cloud Trino instance. You can find the schema names using the query:
+   - **Schemas**: the names of schemas the rule applies to. By default, the rule applies to all schemas. They are entered manually and must match the schema names in the Managed Trino instance. You can find the schema names using the query:
 
      ```sql
      SHOW SCHEMAS FROM <CATALOG_NAME>;
@@ -107,7 +107,7 @@ Rules are added one at a time. Adding multiple rules simultaneously is not suppo
      The rule applies to all schemas with that name in all specified catalogs.
      {/note}
 
-   - **Tables**: the names of tables the rule applies to. By default, the rule applies to all tables. They are entered manually and must match the table names in the Cloud Trino instance. You can find the table names using the query:
+   - **Tables**: the names of tables the rule applies to. By default, the rule applies to all tables. They are entered manually and must match the table names in the Managed Trino instance. You can find the table names using the query:
 
      ```sql
      SHOW TABLES FROM <CATALOG_NAME>.<SCHEMA_NAME>;

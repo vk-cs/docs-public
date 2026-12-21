@@ -1,15 +1,15 @@
-# {heading(Cloud Trino в архитектуре Data Lakehouse)[id=dlh_trino]}
+# {heading(Managed Trino в архитектуре Data Lakehouse)[id=dlh_trino]}
 
 {ifdef(public)}
 {include(/ru/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-{linkto(../../../../trino/concepts/about#trino_info)[text=Cloud Trino]} – это массивно-параллельный аналитический SQL-движок для обработки больших объемов данных из разных источников. Он позволяет:
+{linkto(../../../../trino/concepts/about#trino_info)[text=Managed Trino]} – это массивно-параллельный аналитический SQL-движок для обработки больших объемов данных из разных источников. Он позволяет:
 
 - выполнять SQL-запросы на чтение параллельно из нескольких источников и хранилищ;
 - организовывать ETL- и ELT-пайплайны без использования специализированных сервисов в архитектуре DLH.
 
-Cloud Trino позволяет переносить аналитическую нагрузку из дорогих в обслуживании и трудно масштабируемых {linkto(../../compare/dwh#dlh_dwh)[text=корпоративных хранилищ]} (например, на базе Greenplum) в более дешевые {linkto(../../compare/data-lake#dlh_data-lake)[text=озера данных]} и {linkto(../../compare/dlh#dlh_dlh)[text=DLH]}.
+Managed Trino позволяет переносить аналитическую нагрузку из дорогих в обслуживании и трудно масштабируемых {linkto(../../compare/dwh#dlh_dwh)[text=корпоративных хранилищ]} (например, на базе Greenplum) в более дешевые {linkto(../../compare/data-lake#dlh_data-lake)[text=озера данных]} и {linkto(../../compare/dlh#dlh_dlh)[text=DLH]}.
 
 В {linkto(../../architecture#dlh_architecture)[text=архитектуре Data Lakehouse]} компонент выполняет следующие функции:
 

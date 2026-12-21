@@ -1,7 +1,7 @@
 {
   "title": "Working with a service instance",
-  "shortDescription": "How to manage Cloud Airflow service components in a project",
-  "metaDescription": "Step-by-step instructions for working with a Cloud Airflow VK Data Platform instance: viewing information, configuring connections, and managing user accounts",
+  "shortDescription": "How to manage Managed Airflow service components in a project",
+  "metaDescription": "Step-by-step instructions for working with a Managed Airflow VK Data Platform instance: viewing information, configuring connections, and managing user accounts",
   "sectionTitle": "Working with a service instance",
   "icon": "",
   "weight": 2,

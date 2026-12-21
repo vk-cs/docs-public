@@ -10,19 +10,19 @@
 
 (required)
 |`str`
-|Unique identifier of the Cloud Spark cluster
+|Unique identifier of the Managed Spark cluster
 
 |`name`
 
 (required)
 |`str`
-|Unique name of the Cloud Spark cluster
+|Unique name of the Managed Spark cluster
 
 |`k8s_id`
 
 (optional)
 |`str`
-|Identifier of the Kubernetes cluster linked to the Cloud Spark cluster. It can be found in the management console in the **Kubernetes clusters → Kubernetes clusters** section.
+|Identifier of the Kubernetes cluster linked to the Managed Spark cluster. It can be found in the management console in the **Kubernetes clusters → Kubernetes clusters** section.
 
 `None` if the cluster is not linked (for example, in the first seconds after requesting cluster creation)
 
@@ -30,7 +30,7 @@
 
 (required)
 |`str`
-|Status of the Cloud Spark cluster. Accepted values:
+|Status of the Managed Spark cluster. Accepted values:
 
 - `CREATING` — cluster creation;
 - `CREATING_REGISTRY` — cluster preparation;
@@ -49,7 +49,7 @@
 
 (optional)
 |`str`
-|Information about the reason the Cloud Spark cluster transitioned to the current status, for example, a description of the error if `status == CREATE_FAILED`.
+|Information about the reason the Managed Spark cluster transitioned to the current status, for example, a description of the error if `status == CREATE_FAILED`.
 
 `None` if there were no errors throughout the cluster's operation
 
@@ -57,7 +57,7 @@
 
 (optional)
 |`str`
-|Name of the [bucket](/en/storage/s3/concepts/about#s3-concepts-about-bucket) linked to the Cloud Spark cluster. It can be found in the management console in the **Object Storage → Buckets** section.
+|Name of the [bucket](/en/storage/s3/concepts/about#s3-concepts-about-bucket) linked to the Managed Spark cluster. It can be found in the management console in the **Object Storage → Buckets** section.
 
 `None` if a bucket has not yet been created for the cluster
 
@@ -65,7 +65,7 @@
 
 (required)
 |`str`
-|Identifier of the DockerRegistry instance linked to the Cloud Spark cluster. It can be found in the management console in the **ML Platform → Instances** section
+|Identifier of the DockerRegistry instance linked to the Managed Spark cluster. It can be found in the management console in the **ML Platform → Instances** section
 
 |`history_server_url`
 
@@ -101,7 +101,7 @@
 
 (optional)
 |`VmDetailInfo`
-|Detailed information about the VM linked to the DockerRegistry instance of the Cloud Spark cluster.
+|Detailed information about the VM linked to the DockerRegistry instance of the Managed Spark cluster.
 
 `None` if the DockerRegistry instance has not yet been created
 |===

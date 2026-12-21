@@ -1,8 +1,8 @@
 {
-  "title": "Cloud Spark",
+  "title": "Managed Spark",
   "shortDescription": "Үлкен деректерді үлестірілген өңдеуге арналған Apache Spark негізіндегі сервис",
-  "metaDescription": "VK Data Platform платформасындағы Cloud Spark сервисімен жұмыс: сервис данасының параметрлері, дананы жасау және онымен жұмыс, тарификация",
-  "sectionTitle": "Cloud Spark",
+  "metaDescription": "VK Data Platform платформасындағы Managed Spark сервисімен жұмыс: сервис данасының параметрлері, дананы жасау және онымен жұмыс, тарификация",
+  "sectionTitle": "Managed Spark",
   "icon": "",
   "weight": 3,
   "build": {

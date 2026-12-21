@@ -1,8 +1,8 @@
 {
-  "title": "Cloud Kafka",
+  "title": "Managed Kafka",
   "shortDescription": "A distributed streaming platform for transferring data between applications",
   "metaDescription": "A service for creating and managing Apache Kafka clusters in the VK Cloud infrastructure",
-  "sectionTitle": "Cloud Kafka",
+  "sectionTitle": "Managed Kafka",
   "icon": "",
   "isBeta": true,
   "weight": 8,

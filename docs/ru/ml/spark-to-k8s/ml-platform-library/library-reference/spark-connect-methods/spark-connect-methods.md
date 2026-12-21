@@ -1,16 +1,16 @@
 # {heading(Работа со Spark Connect)[id=mlspark-library-reference-spark-connect]}
 
-Эти методы позволяют удаленно работать с кластером Cloud Spark через клиент Spark Connect.
+Эти методы позволяют удаленно работать с кластером Managed Spark через клиент Spark Connect.
 
 {note:warn}
 
-Прежде чем использовать эти методы, {linkto(../../../connect/spark-connect#mlspark-connect-spark-connect)[text=подключитесь к кластеру Cloud Spark через Spark Connect]}.
+Прежде чем использовать эти методы, {linkto(../../../connect/spark-connect#mlspark-connect-spark-connect)[text=подключитесь к кластеру Managed Spark через Spark Connect]}.
 
 {/note}
 
 ## {heading(add_spark_connect_jars)[id=mlspark-library-reference-spark-connect-add_spark_connect_jars]}
 
-Передать в кластер Cloud Spark пути к jar-файлам, пакетам Maven и альтернативным репозиториям через Spark Connect.
+Передать в кластер Managed Spark пути к jar-файлам, пакетам Maven и альтернативным репозиториям через Spark Connect.
 
 Необходимая роль токена: `Администратор`. {linkto(../../authz#mlspark-library-authz)[text=Подробнее о ролях токенов]}.
 
@@ -26,9 +26,9 @@
 
 (обязательный)
 |`str`
-|Идентификатор кластера Cloud Spark.
+|Идентификатор кластера Managed Spark.
 
-Список кластеров Cloud Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
+Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
 
 |`jars`
 
@@ -81,9 +81,9 @@ add_spark_connect_jars(cluster_id: str,
 1. {linkto(../../install#mlspark-library-install)[text=Установите библиотеку]}, если это еще не сделано.
 1. {linkto(../../authz#mlspark-library-authz)[text=Создайте токен доступа]} с ролью `Администратор`, если это еще не сделано.
 1. {linkto(../../../instructions/create#mlspark-instructions-create)[text=Создайте кластер Spark]}, если это еще не сделано.
-1. [Загрузите в бакет](/ru/storage/s3/instructions/objects/upload-object) кластера Cloud Spark jar-файлы, которые необходимо подключить через Spark Connect.
+1. [Загрузите в бакет](/ru/storage/s3/instructions/objects/upload-object) кластера Managed Spark jar-файлы, которые необходимо подключить через Spark Connect.
 1. Сохраните имя бакета. Далее в скрипте используется имя `spark-k8s-XXXX-bucket`.
-1. {linkto(../../../connect/spark-connect#mlspark-connect-spark-connect)[text=Подключитесь к кластеру Cloud Spark через Spark Connect]}, если это еще не сделано.
+1. {linkto(../../../connect/spark-connect#mlspark-connect-spark-connect)[text=Подключитесь к кластеру Managed Spark через Spark Connect]}, если это еще не сделано.
 1. Выполните скрипт Python:
 
    ```python
@@ -93,7 +93,7 @@ add_spark_connect_jars(cluster_id: str,
    REFRESH_TOKEN = '<значение токена доступа>'
    mlp = MLPlatform(refresh_token=REFRESH_TOKEN)
 
-   # Получить ID кластера Cloud Spark
+   # Получить ID кластера Managed Spark
    clusters = mlp.get_clusters()
    CLUSTER_ID = clusters[0].id
  

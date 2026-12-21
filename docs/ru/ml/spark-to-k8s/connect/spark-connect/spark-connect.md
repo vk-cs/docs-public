@@ -99,7 +99,7 @@ pip3 install grpcio-status
 
 В результате отобразятся данные набора, который был загружен ранее в бакет {var(s3)}.
 
-Другие примеры удаленной работы с кластером Cloud Spark вы можете скачать по [ссылке](assets/connect_demo.ipynb "download").
+Другие примеры удаленной работы с кластером Managed Spark вы можете скачать по [ссылке](assets/connect_demo.ipynb "download").
 
 ## {heading(3. (Опционально) Создайте датафрейм)[id=mlspark-connect-spark-connect-create-dataframe]}
 

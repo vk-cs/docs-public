@@ -1,8 +1,8 @@
 {
-  "title": "Cloud Kafka",
+  "title": "Managed Kafka",
   "shortDescription": "Распределенная потоковая платформа для передачи данных между приложениями",
   "metaDescription": "Сервис для создания и управления кластерами Apache Kafka в инфраструктуре VK Data Platform",
-  "sectionTitle": "Cloud Kafka",
+  "sectionTitle": "Managed Kafka",
   "icon": "",
   "weight": 8,
   "isBeta": true,

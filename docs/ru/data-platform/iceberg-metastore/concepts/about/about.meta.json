@@ -1,7 +1,7 @@
 {
   "title": "О сервисе",
-  "shortDescription": "Обзор сервиса Cloud Iceberg Metastore",
-  "metaDescription": "Cloud Iceberg Metastore в VK Cloud: обзор сервиса",
+  "shortDescription": "Обзор сервиса Managed Iceberg Metastore",
+  "metaDescription": "Managed Iceberg Metastore в VK Cloud: обзор сервиса",
   "sectionTitle": "О сервисе",
   "icon": "",
   "weight": 1,

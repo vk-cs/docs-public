@@ -1,4 +1,4 @@
-# {heading(Cloud Airflow)[id=airflow_metrics]}
+# {heading(Managed Airflow)[id=airflow_metrics]}
 
 {include(/kz/_includes/_translated_by_ai_kz.md)}
 
@@ -6,13 +6,13 @@
 {include(/kz/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-Cloud Airflow қызметінде метрикалар Prometheus форматында жиналады. Әр метрика үшін дашбордта көрсетуге болатын панель автоматты түрде жасалады.
+Managed Airflow қызметінде метрикалар Prometheus форматында жиналады. Әр метрика үшін дашбордта көрсетуге болатын панель автоматты түрде жасалады.
 
 ## {heading(Worker-түйіндердің метрикалары)[id=airflow_metrics_worker]}
 
-Cloud Airflow worker-түйіндерінің метрикалар тізімі {linkto(#tab_airflow_metrics_worker)[text=%number кестеде]} келтірілген.
+Managed Airflow worker-түйіндерінің метрикалар тізімі {linkto(#tab_airflow_metrics_worker)[text=%number кестеде]} келтірілген.
 
-{caption({counter(table)[id=numb_tab_airflow_metrics_worker]} — Cloud Airflow worker-түйіндерінің метрикалары кестесі)[align=right;position=above;id=tab_airflow_metrics_worker;number={const(numb_tab_airflow_metrics_worker)}]}
+{caption({counter(table)[id=numb_tab_airflow_metrics_worker]} — Managed Airflow worker-түйіндерінің метрикалары кестесі)[align=right;position=above;id=tab_airflow_metrics_worker;number={const(numb_tab_airflow_metrics_worker)}]}
 [cols="1,1", options="header"]
 |===
 |Метриканың атауы
@@ -36,9 +36,9 @@ Cloud Airflow worker-түйіндерінің метрикалар тізімі 
 
 ## {heading(Airflow өнімділік метрикалары)[id=airflow_metrics_performance]}
 
-Cloud Airflow өнімділік метрикаларының тізімі {linkto(#tab_airflow_metrics_performance)[text=%number кестеде]} келтірілген.
+Managed Airflow өнімділік метрикаларының тізімі {linkto(#tab_airflow_metrics_performance)[text=%number кестеде]} келтірілген.
 
-{caption({counter(table)[id=numb_tab_airflow_metrics_performance]} — Cloud Airflow өнімділік метрикалары кестесі)[align=right;position=above;id=tab_airflow_metrics_performance;number={const(numb_tab_airflow_metrics_performance)}]}
+{caption({counter(table)[id=numb_tab_airflow_metrics_performance]} — Managed Airflow өнімділік метрикалары кестесі)[align=right;position=above;id=tab_airflow_metrics_performance;number={const(numb_tab_airflow_metrics_performance)}]}
 [cols="1,1", options="header"]
 |===
 |Метриканың атауы

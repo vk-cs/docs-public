@@ -1,7 +1,7 @@
 {
   "title": "Тарификация",
   "shortDescription": "Особенности тарификации сервиса и расчет стоимости",
-  "metaDescription": "Узнайте об особенностях тарификации сервиса Cloud ClickHouse в VK Data Platform: принципы расчета стоимости и тарифные планы",
+  "metaDescription": "Узнайте об особенностях тарификации сервиса Managed ClickHouse в VK Data Platform: принципы расчета стоимости и тарифные планы",
   "sectionTitle": "Тарификация",
   "icon": "",
   "weight": 5,

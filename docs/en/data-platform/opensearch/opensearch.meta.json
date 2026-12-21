@@ -1,8 +1,8 @@
 {
-  "title": "OpenSearch",
+  "title": "Managed OpenSearch",
   "shortDescription": "A software suite for building search engines and analytical solutions",
-  "metaDescription": "OpenSearch service for building search engines and analytical solutions in the VK Data Platform infrastructure",
-  "sectionTitle": "OpenSearch",
+  "metaDescription": "Managed OpenSearch service for building search engines and analytical solutions in the VK Data Platform infrastructure",
+  "sectionTitle": "Managed OpenSearch",
   "build": {
     "for": [
       "data-p",

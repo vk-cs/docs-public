@@ -1,8 +1,8 @@
 {
-  "title": "Spark кластерін жасау",
-  "shortDescription": "Terraform көмегімен Spark кластерін қалай жасауға болады",
-  "metaDescription": "Data Platform ішінде Cloud Spark кластерін Terraform және VK Cloud ресурстары арқылы қалай жасау керектігін біліңіз. Конфигурация мысалдары бар қадамдық нұсқаулық",
-  "sectionTitle": "Spark кластерін жасау",
+  "title": "Managed Spark кластерін жасау",
+  "shortDescription": "Terraform көмегімен Managed Spark кластерін қалай жасауға болады",
+  "metaDescription": "Data Platform ішінде Managed Spark кластерін Terraform және VK Cloud ресурстары арқылы қалай жасау керектігін біліңіз. Конфигурация мысалдары бар қадамдық нұсқаулық",
+  "sectionTitle": "Managed Spark кластерін жасау",
   "weight": 2,
   "build": {
     "for": [

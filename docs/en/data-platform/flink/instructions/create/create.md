@@ -2,7 +2,7 @@
 {include(/en/_includes/_dp-unavailable.md)}
 {/ifdef}
 
-You can create a Cloud Flink instance in one of two configurations:
+You can create a Managed Flink instance in one of two configurations:
 
 - [Single](#single): the configuration runs the Job Manager and Task Manager components on a single node. The solution is suitable for development and testing, reduces the cost of deploying a test infrastructure. Does not provide fault tolerance: a node failure stops all the work.
 - [Cluster](#cluster): a fault-tolerant configuration of several nodes. The solution is suitable for processing large amounts of data and provides high performance and fault tolerance (a failure of one node does not stop all the work).
@@ -21,7 +21,7 @@ You can create a Cloud Flink instance in one of two configurations:
 1. Click the **Add instance** or **Create an instance** button.
 1. On the **Configuration** step:
 
-   1. Select the **Flink** service type.
+   1. Select the **Managed Flink** service type.
    1. Select the service version you need.
    1. Select the **Single** configuration.
    1. Click the **Next Step** button.
@@ -29,7 +29,7 @@ You can create a Cloud Flink instance in one of two configurations:
 1. On the **Parameters** step:
 
    1. Enter a name and description of the instance.
-   1. Select a Kubernetes cluster. A [worker node](/en/kubernetes/mk8s/concepts/architecture#cluster_topologies) will be added to this cluster in the [Managed Containers](/en/kubernetes/mk8s) service to host the Cloud Flink instance.
+   1. Select a Kubernetes cluster. A [worker node](/en/kubernetes/mk8s/concepts/architecture#cluster_topologies) will be added to this cluster in the [Managed Containers](/en/kubernetes/mk8s) service to host the Managed Flink instance.
       
          If there is no acceptable cluster:
 
@@ -43,7 +43,7 @@ You can create a Cloud Flink instance in one of two configurations:
             1. Specify the subnet address, for example, `10.0.1.0/24`.
 
          1. Select the [availability zone](/en/intro/start/concepts/architecture#architecture-az) where the cluster node will be placed.
-   1. Select the [VM type](/en/computing/iaas/concepts/about#flavors) where Cloud Flink will be deployed.
+   1. Select the [VM type](/en/computing/iaas/concepts/about#flavors) where Managed Flink will be deployed.
    1. Click the **Next step** button.
 
 1. On the **Credentials** step:
@@ -65,7 +65,7 @@ You can create a Cloud Flink instance in one of two configurations:
 
    1. Click the **Create** button.
 
-      Wait for the operation to complete. Creating a Cloud Flink instance can take up to 40 minutes.
+      Wait for the operation to complete. Creating a Managed Flink instance can take up to 40 minutes.
 
 {/tab}
 
@@ -83,7 +83,7 @@ You can create a Cloud Flink instance in one of two configurations:
 1. Click the **Add instance** or **Create an instance** button.
 1. On the **Configuration** step:
 
-   1. Select the **Flink** service type.
+   1. Select the **Managed Flink** service type.
    1. Select the service version you need.
    1. Select the **Cluster** configuration.
    1. Click the **Next Step** button.
@@ -91,7 +91,7 @@ You can create a Cloud Flink instance in one of two configurations:
 1. On the **Parameters** step:
 
    1. Enter a name and description of the instance.
-   1. Select a Kubernetes cluster. A [worker node](/en/kubernetes/mk8s/concepts/architecture#cluster_topologies) will be added to this cluster in the [Managed Containers](/en/kubernetes/mk8s) service to host the Cloud Flink instance.
+   1. Select a Kubernetes cluster. A [worker node](/en/kubernetes/mk8s/concepts/architecture#cluster_topologies) will be added to this cluster in the [Managed Containers](/en/kubernetes/mk8s) service to host the Managed Flink instance.
 
       If there is no acceptable cluster:
 
@@ -105,7 +105,7 @@ You can create a Cloud Flink instance in one of two configurations:
          1. Specify the subnet address, for example, `10.0.1.0/24`.
 
       1. Select the [availability zone](/en/intro/start/concepts/architecture#architecture-az) where the cluster node will be placed.
-   1. Select the [VM type](/en/computing/iaas/concepts/about#flavors) where Cloud Flink will be deployed.
+   1. Select the [VM type](/en/computing/iaas/concepts/about#flavors) where Managed Flink will be deployed.
    1. Configure the cluster node settings by selecting one of the options:
 
       {tabs}
@@ -114,7 +114,7 @@ You can create a Cloud Flink instance in one of two configurations:
             
       Select one of the pre-built cluster templates. The [configuration template](/en/computing/iaas/concepts/about#flavors) and [disk type](/en/computing/iaas/concepts/about#disks) for the cluster nodes are already selected.
 
-      When you select any template, the Cloud Flink instance will consist of one Job Manager node and multiple Task Manager nodes.
+      When you select any template, the Managed Flink instance will consist of one Job Manager node and multiple Task Manager nodes.
 
       {/tab}
       
@@ -153,7 +153,7 @@ You can create a Cloud Flink instance in one of two configurations:
 
    1. Click the **Create** button.
 
-      Wait for the operation to complete. Creating a Cloud Flink instance can take up to 40 minutes.
+      Wait for the operation to complete. Creating a Managed Flink instance can take up to 40 minutes.
 
 {/tab}
 
