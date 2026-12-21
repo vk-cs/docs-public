@@ -1,7 +1,7 @@
 {
   "title": "О сервисе",
   "shortDescription": "Описание сервиса Cloud Backup и его возможностей",
-  "metaDescription": "Описание сервиса Cloud Backup и его возможностей",
+  "metaDescription": "Возможности Cloud Backup в VK Cloud: ручное и автоматическое резервное копирование виртуальных машин и баз данных, стратегии хранения и восстановление.",
   "sectionTitle": "О сервисе",
   "icon": "",
   "weight": 1,

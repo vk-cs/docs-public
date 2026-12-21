@@ -1,7 +1,7 @@
 {
   "title": "Практические руководства",
   "shortDescription": "Примеры использования сервиса Cloud Backup",
-  "metaDescription": "Примеры использования сервиса Cloud Backup на платформе VK Cloud.",
+  "metaDescription": "Практические руководства по Cloud Backup в VK Cloud: настройка стратегии GFS, блокировка резервных копий в режиме Compliance и примеры Karboii API.",
   "sectionTitle": "Практические руководства",
   "icon": "",
   "weight": 2,
