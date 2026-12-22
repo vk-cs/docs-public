@@ -12,11 +12,10 @@ The {var(cloud)} data storage system uses disks of various types:
 
 For more information, see the section on {linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types)[text=block storage disks]} in {var(cloud)}.
 
-Each disk type is guaranteed certain performance characteristics. Quotas and limits on the number and size of disks are provided in the article {linkto(../../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Quotas and limits]}.
+The table shows the expected performance characteristics for each disk type. Quotas and limits on the number and size of disks are provided in the article {linkto(../../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Quotas and limits]}.
 
 {note:info}
-The latency value is guaranteed only for Low Latency NVMe disks.<br/>
-For other disk types, the latency value is approximate and provided for reference only.
+Latency values for all disk types are expected and provided for reference.
 {/note}
 
 [cols="2,1,1,1,1,1", options="header"]
@@ -29,7 +28,7 @@ For other disk types, the latency value is approximate and provided for referenc
 |Latency, ms<br/>max.
 
 |Network HDD disk<br/>(ceph-hdd)
-|300–2400
+|300–2000
 |1
 |150–800
 |1
@@ -70,7 +69,7 @@ Disk performance depends on its volume. In some cases, to increase the data proc
 
 ## {heading(Network HDD disk)[id=iaas-volume-sla-hdd]}
 
-Below are detailed performance characteristics for network HDD disks of different volumes.
+Below are the expected performance characteristics for network HDD disks of different volumes.
 
 [cols="1,1,1,1,1", options="header"]
 |===
@@ -92,37 +91,37 @@ Below are detailed performance characteristics for network HDD disks of differen
 |150
 |19
 
-|100
+|128
 |300
 |38
 |150
 |19
 
-|250
+|256
 |300
 |38
 |250
 |31
 
-|500
+|512
 |500
 |63
 |500
 |63
 
-|1000
+|1024
 |1000
 |125
 |800
 |100
 
-|1500
+|1540
 |1500
 |188
 |800
 |100
 
-|2000
+|2048
 |2000
 |250
 |800
@@ -133,7 +132,7 @@ Here `bs` and `iodepth` are the {linkto(#iaas-volume-sla-volume-test)[text=perfo
 
 ## {heading(Network SSD disk)[id=iaas-volume-sla-ssd]}
 
-Below are detailed performance characteristics for network SDD disks of different volumes.
+Below are the expected performance characteristics for network SDD disks of different volumes.
 
 [cols="1,1,1,1,1", options="header"]
 |===
@@ -155,37 +154,37 @@ Below are detailed performance characteristics for network SDD disks of differen
 |750
 |94
 
-|100
+|128
 |3000
 |375
 |1500
 |188
 
-|250
+|256
 |7500
 |400
 |3750
 |400
 
-|500
+|512
 |15000
 |400
 |7500
 |400
 
-|1000
+|1024
 |16000
 |400
 |8000
 |400
 
-|1500
+|1540
 |16000
 |400
 |8000
 |400
 
-|2000
+|2048
 |16000
 |400
 |8000
@@ -196,7 +195,7 @@ Here `bs` and `iodepth` are the {linkto(#iaas-volume-sla-volume-test)[text=perfo
 
 ## {heading(High-IOPS SSD)[id=iaas-volume-sla-high-iops-ssd]}
 
-Below are detailed performance characteristics for network High-IOPS SSD disks of different volumes.
+Below are the expected performance characteristics for network High-IOPS SSD disks of different volumes.
 
 [cols="1,1,1,1,1", options="header"]
 |===
@@ -218,37 +217,37 @@ Below are detailed performance characteristics for network High-IOPS SSD disks o
 |5000
 |500
 
-|100
+|128
 |10000
 |500
 |5000
 |500
 
-|250
+|256
 |10000
 |500
 |6250
 |500
 
-|500
+|512
 |15000
 |500
 |12500
 |500
 
-|1000
+|1024
 |30000
 |500
 |25000
 |500
 
-|1500
+|1540
 |45000
 |500
 |30000
 |500
 
-|2000
+|2048
 |45000
 |500
 |30000
@@ -259,7 +258,7 @@ Here `bs` and `iodepth` are the {linkto(#iaas-volume-sla-volume-test)[text=perfo
 
 ## {heading(High-IOPS HA SSD)[id=iaas-volume-sla-high-iops-ha-ssd]}
 
-Below are detailed performance characteristics for network High-IOPS HA SSD disks of different volumes.
+Below are the expected performance characteristics for network High-IOPS HA SSD disks of different volumes.
 
 [cols="1,1,1,1,1", options="header"]
 |===
@@ -281,37 +280,37 @@ Below are detailed performance characteristics for network High-IOPS HA SSD disk
 |2000
 |250
 
-|100
+|128
 |7500
 |375
 |2000
 |250
 
-|250
+|256
 |7500
 |375
 |3750
 |300
 
-|500
+|512
 |12500
 |375
 |7500
 |300
 
-|1000
+|1024
 |25000
 |375
 |12000
 |300
 
-|1500
+|1540
 |35000
 |375
 |12000
 |300
 
-|2000
+|2048
 |35000
 |375
 |12000
@@ -322,7 +321,7 @@ Here `bs` and `iodepth` are the {linkto(#iaas-volume-sla-volume-test)[text=perfo
 
 ## {heading(Low Latency NVMe)[id=iaas-volume-sla-llnvme]}
 
-Below are detailed performance characteristics for local Low Latency NVMe disks of different volumes.
+Below are the detailed expected performance characteristics for local Low Latency NVMe disks of different volumes.
 
 [cols="1,1,1,1,1", options="header"]
 |===
@@ -344,37 +343,37 @@ Below are detailed performance characteristics for local Low Latency NVMe disks 
 |5000
 |500
 
-|100
+|128
 |10000
 |500
 |5000
 |500
 
-|250
+|256
 |18750
 |586
 |8750
 |500
 
-|500
+|512
 |37500
 |1172
 |17500
 |547
 
-|1000
+|1024
 |75000
 |1200
 |35000
 |900
 
-|1500
+|1540
 |75000
 |1200
 |50000
 |900
 
-|2000
+|2048
 |75000
 |1200
 |50000
@@ -390,7 +389,7 @@ Here `bs` and `iodepth` are the {linkto(#iaas-volume-sla-volume-test)[text=perfo
    - the disk is {linkto(../../../../../computing/iaas/instructions/vm/vm-root-replace#iaas-vm-root-replace)[text=non-bootable]};
    - there is no load on the disk from the operating system.
 
-   If these conditions are met, the IOPS measurement results should match the following values:
+   If these conditions are met, the expected IOPS measurement results are:
 
    [cols="3,2", options="header"]
    |===
@@ -398,13 +397,13 @@ Here `bs` and `iodepth` are the {linkto(#iaas-volume-sla-volume-test)[text=perfo
    |Result, IOPS
 
    |Read and write with 4 KB blocks in 32 threads
-   |Matches the SLA
+   |Matches the target performance
 
    |Read and write with 8 KB blocks in 32 threads
-   |At least 75% of the SLA
+   |At least 75% of the target performance
 
    |Read and write with 16 KB blocks in 32 threads
-   |At least 50% of the SLA
+   |At least 50% of the target performance
    |===
 
 1. Test the disk.
