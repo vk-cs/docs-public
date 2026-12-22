@@ -1,6 +1,6 @@
 # {heading(Kafka Bridge)[id=kafka_connect-bridge]}
 
-Kafka Bridge — компонент Managed Kafka, который предоставляет REST API для отправки и чтения сообщений в топиках по HTTP.
+Kafka Bridge — компонент Managed Kafka, который предоставляет REST API для отправки и чтения сообщений в топиках по HTTP. Транзакции через него не поддерживаются, поэтому доступны только обычные сообщения.
 
 ## {heading(Подготовка к подключению)[id=kafka_connect-bridge-preparation]}
 

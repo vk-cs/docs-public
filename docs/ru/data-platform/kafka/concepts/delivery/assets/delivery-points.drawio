@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="Electron" version="27.0.5">
+  <diagram name="Позиция и результат после сбоя" id="delivery-points">
+    <mxGraphModel grid="1" gridSize="8" page="1" pageWidth="477.6" pageHeight="480" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="background" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=none;">
+          <mxGeometry as="geometry" x="0" y="0" width="477.6" height="480" />
+        </mxCell>
+        <mxCell id="b1" value="at most once" style="text;whiteSpace=wrap;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=VK Sans Display;fontColor=#252629;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="18" y="18" width="441.6" height="21.6" />
+        </mxCell>
+        <mxCell id="b2" value="К моменту сбоя" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;verticalAlign=top;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=10;fontStyle=1;fontSize=12;strokeColor=none;fillColor=#E4E8FF;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="18" y="58.4" width="191.2" height="172.2" />
+        </mxCell>
+        <mxCell id="b3" value="После перезапуска" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;verticalAlign=top;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=10;fontStyle=1;fontSize=12;strokeColor=none;fillColor=#E4E8FF;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="268.4" y="58.4" width="191.2" height="172.2" />
+        </mxCell>
+        <mxCell id="b4" value="Лог партиции" style="text;whiteSpace=wrap;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=VK Sans Display;fontColor=#252629;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="28" y="98.1" width="171.2" height="18" />
+        </mxCell>
+        <mxCell id="b5" value="7" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=8;spacingBottom=8;spacingLeft=6;spacingRight=6;fontSize=12;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="28" y="126" width="50.4" height="36" />
+        </mxCell>
+        <mxCell id="b6" value="8" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=8;spacingBottom=8;spacingLeft=6;spacingRight=6;fontSize=12;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="88.4" y="126" width="50.4" height="36" />
+        </mxCell>
+        <mxCell id="b7" value="9" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=8;spacingBottom=8;spacingLeft=6;spacingRight=6;fontSize=12;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="148.8" y="126" width="50.4" height="36" />
+        </mxCell>
+        <mxCell id="b8" value="Лог партиции" style="text;whiteSpace=wrap;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=VK Sans Display;fontColor=#252629;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="278.4" y="98.1" width="171.2" height="18" />
+        </mxCell>
+        <mxCell id="b9" value="7" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=8;spacingBottom=8;spacingLeft=6;spacingRight=6;fontSize=12;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="278.4" y="126" width="50.4" height="36" />
+        </mxCell>
+        <mxCell id="b10" value="8" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=8;spacingBottom=8;spacingLeft=6;spacingRight=6;fontSize=12;strokeColor=#7876FF;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="338.8" y="126" width="50.4" height="36" />
+        </mxCell>
+        <mxCell id="b11" value="9" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=8;spacingBottom=8;spacingLeft=6;spacingRight=6;fontSize=12;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="399.2" y="126" width="50.4" height="36" />
+        </mxCell>
+        <mxCell id="b12" value="Позиция группы: 8&#10;Результат: —" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=8;spacingBottom=8;spacingLeft=6;spacingRight=6;fontSize=12;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="28" y="172" width="171.2" height="48.6" />
+        </mxCell>
+        <mxCell id="b13" value="Позиция группы: 8&#10;Результат: —&#10;Чтение: 8" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=8;spacingBottom=8;spacingLeft=6;spacingRight=6;fontSize=12;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="278.4" y="172" width="171.2" height="48.6" />
+        </mxCell>
+        <mxCell id="b15" value="at least once" style="text;whiteSpace=wrap;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=VK Sans Display;fontColor=#252629;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="18" y="249.4" width="441.6" height="21.6" />
+        </mxCell>
+        <mxCell id="b16" value="К моменту сбоя" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;verticalAlign=top;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=10;fontStyle=1;fontSize=12;strokeColor=none;fillColor=#E4E8FF;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="18" y="289.8" width="191.2" height="172.2" />
+        </mxCell>
+        <mxCell id="b17" value="После перезапуска" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;verticalAlign=top;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=10;fontStyle=1;fontSize=12;strokeColor=none;fillColor=#E4E8FF;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="268.4" y="289.8" width="191.2" height="172.2" />
+        </mxCell>
+        <mxCell id="b18" value="Лог партиции" style="text;whiteSpace=wrap;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=VK Sans Display;fontColor=#252629;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="28" y="329.5" width="171.2" height="18" />
+        </mxCell>
+        <mxCell id="b19" value="7" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=8;spacingBottom=8;spacingLeft=6;spacingRight=6;fontSize=12;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="28" y="357.4" width="50.4" height="36" />
+        </mxCell>
+        <mxCell id="b20" value="8" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=8;spacingBottom=8;spacingLeft=6;spacingRight=6;fontSize=12;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="88.4" y="357.4" width="50.4" height="36" />
+        </mxCell>
+        <mxCell id="b21" value="9" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=8;spacingBottom=8;spacingLeft=6;spacingRight=6;fontSize=12;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="148.8" y="357.4" width="50.4" height="36" />
+        </mxCell>
+        <mxCell id="b22" value="Лог партиции" style="text;whiteSpace=wrap;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=VK Sans Display;fontColor=#252629;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="278.4" y="329.5" width="171.2" height="18" />
+        </mxCell>
+        <mxCell id="b23" value="7" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=8;spacingBottom=8;spacingLeft=6;spacingRight=6;fontSize=12;strokeColor=#7876FF;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="278.4" y="357.4" width="50.4" height="36" />
+        </mxCell>
+        <mxCell id="b24" value="8" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=8;spacingBottom=8;spacingLeft=6;spacingRight=6;fontSize=12;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="338.8" y="357.4" width="50.4" height="36" />
+        </mxCell>
+        <mxCell id="b25" value="9" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=8;spacingBottom=8;spacingLeft=6;spacingRight=6;fontSize=12;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="399.2" y="357.4" width="50.4" height="36" />
+        </mxCell>
+        <mxCell id="b26" value="Позиция группы: 7&#10;Результат: R7" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=8;spacingBottom=8;spacingLeft=6;spacingRight=6;fontSize=12;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="28" y="403.4" width="171.2" height="48.6" />
+        </mxCell>
+        <mxCell id="b27" value="Позиция группы: 7&#10;Результат: R7&#10;Чтение: 7" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=8;spacingBottom=8;spacingLeft=6;spacingRight=6;fontSize=12;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="278.4" y="403.4" width="171.2" height="48.6" />
+        </mxCell>
+        <mxCell id="e1" style="endArrow=open;startArrow=none;endSize=4;startSize=4;html=1;rounded=1;strokeColor=#252629;endFill=0;strokeWidth=2;arcSize=8;fontSize=12;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="216.4" y="144.5" />
+            <mxPoint as="targetPoint" x="261.2" y="144.5" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" style="endArrow=open;startArrow=none;endSize=4;startSize=4;html=1;rounded=1;strokeColor=#252629;endFill=0;strokeWidth=2;arcSize=8;fontSize=12;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="216.4" y="375.5" />
+            <mxPoint as="targetPoint" x="261.2" y="375.5" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

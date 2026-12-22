@@ -15,13 +15,28 @@
 Для работы Kafka CLI требуется установленная Java.
 {/note}
 
-Установите [Kafka CLI](https://kafka.apache.org/quickstart/) или [kcat](https://github.com/edenhill/kcat#install).
+1. Установите [Kafka CLI](https://kafka.apache.org/quickstart/) или [kcat](https://github.com/edenhill/kcat#install).
 
-{note:info}
-Имена скриптов зависят от способа установки. Homebrew ставит их без расширения (`kafka-topics`), официальный архив Apache Kafka — с `.sh` (`kafka-topics.sh`). В примерах ниже команды указаны без расширения. Если у вас скрипты с `.sh`, добавляйте расширение, иначе оболочка не найдет файл.
-{/note}
+   {note:info}
+   Имена скриптов зависят от способа установки. Homebrew ставит их без расширения (`kafka-topics`), официальный архив Apache Kafka — с `.sh` (`kafka-topics.sh`). В примерах ниже команды указаны без расширения. Если у вас скрипты с `.sh`, добавляйте расширение, иначе оболочка не найдет файл.
+   {/note}
 
-{include(../../../../_includes/_kafka.md)[tags=connection-preparation]}
+{ifdef(public)}
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+
+{/ifdef}
+
+1. Перейдите в раздел **Data Platform** → **Экземпляры сервисов**.
+1. Нажмите на название экземпляра Managed Kafka.
+1. Скопируйте на вкладке **Общая информация** строку подключения для нужного варианта:
+
+   - **Строка подключения Bootstrap с TLS** — для подключения по TLS;
+   - **Строка подключения Bootstrap** — для подключения без TLS.
+
+1. Загрузите цепочку сертификатов для подключения по TLS: на вкладке **Общая информация** в карточке сертификата нажмите ![значок](../../../../assets/more-icon.svg "inline") → **Скачать цепочку сертификатов**.
+
+1. Подготовьте логин и пароль учетной записи Managed Kafka. Учетную запись можно {linkto(../../management#kafka_user-add)[text=добавить]} на странице экземпляра сервиса.
 
 ## {heading(Kafka CLI)[id=kafka_connect-kafka-cli]}
 
