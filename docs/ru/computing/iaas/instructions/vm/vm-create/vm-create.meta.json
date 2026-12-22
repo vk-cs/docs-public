@@ -4,8 +4,5 @@
     "shortDescription": "Как создать и настроить ВМ",
     "metaDescription": "Создание виртуальной машины на базе ОС Linux или Windows",
     "icon": "",
-    "weight": 0,
-    "additionalUuids": [
-        "0fd2ecb3-1aab-44c8-9fbc-6b57b937f80d"
-    ]
+    "weight": 0
 }

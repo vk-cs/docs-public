@@ -3,9 +3,5 @@
     "shortDescription": "",
     "metaDescription": "Description of PostgreSQL — an object-relational database management system (ORDBMS) based on POSTGRES. PostgreSQL is a DBMS with open sou",
     "sectionTitle": "Postgres",
-    "icon": "",
-    "additionalUuids": [
-        "4310d344-c386-4c77-9acd-f38ea2af691e",
-        "06d2c38c-da96-41fb-b471-61ccb2c98ed0"
-    ]
+    "icon": ""
 }

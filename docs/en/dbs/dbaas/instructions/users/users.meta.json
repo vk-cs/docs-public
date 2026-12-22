@@ -4,9 +4,5 @@
     "metaDescription": "",
     "sectionTitle": "Users management",
     "icon": "",
-    "weight": 1,
-    "additionalUuids": [
-        "c6b88de7-4d48-4fff-9ab3-ded191130fc9",
-        "2ce4c8c6-ac3c-4c55-a594-777796756ce4"
-    ]
+    "weight": 1
 }

@@ -4,8 +4,5 @@
     "metaDescription": "This article will show you how to auto-deploy an application to a Kubernetes cluster. Before that: Install and configure Docker. Install and configure",
     "sectionTitle": "Configuring application auto-deployment to Kubernetes cluster",
     "icon": "",
-    "additionalUuids": [
-        "549f68fc-be39-44cf-a2f1-7cf7729bde23"
-    ],
     "weight": 0
 }

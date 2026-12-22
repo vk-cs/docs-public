@@ -4,10 +4,5 @@
     "metaDescription": "Docker CE (Community Edition) — қолданбаларды жылдам құрастыруға, жөндеуге және өрістетуге арналған платформа. Docker CE қолданбаларды жылдам өрістетуге мүмкіндік береді",
     "sectionTitle": "Ubuntu операциялық жүйесіне Docker CE орнату",
     "icon": "",
-    "weight": 1,
-    "additionalUuids": [
-        "ef3e7351-c7a8-4527-a831-d9bfb1eadfb3",
-        "1c69ec40-e32e-47bc-a321-90596688946c",
-        "bda405fb-d8ed-4362-aa8e-ad1cfca31ce5"
-    ]
+    "weight": 1
 }

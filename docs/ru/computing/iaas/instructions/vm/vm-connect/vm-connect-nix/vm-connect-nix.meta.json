@@ -4,9 +4,5 @@
     "shortDescription": "Как подключиться к виртуальной машине по SSH",
     "metaDescription": "Подключение к ВМ Linux",
     "icon": "",
-    "weight": 0,
-    "additionalUuids": [
-        "2d64702a-dc9c-4f40-b468-05117e982d7f",
-        "7dc2a229-0591-462c-91f2-e8a70a1cfb16"
-    ]
+    "weight": 0
 }

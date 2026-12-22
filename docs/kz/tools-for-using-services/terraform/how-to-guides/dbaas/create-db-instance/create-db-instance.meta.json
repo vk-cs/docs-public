@@ -4,8 +4,5 @@
     "metaDescription": "Cloud Databases: VK Cloud жүйесінде Terraform көмегімен ДБ инстансін қалай жасау",
     "sectionTitle": "ДБ инстансін жасау",
     "icon": "",
-    "weight": 1,
-    "additionalUuids": [
-        "c6332d21-771e-4916-a8b5-2496ac480960"
-    ]
+    "weight": 1
 }

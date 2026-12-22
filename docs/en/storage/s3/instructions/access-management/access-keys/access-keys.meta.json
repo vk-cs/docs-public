@@ -4,8 +4,5 @@
     "metaDescription": "Creating and deleting a VK Object Storage account. Managing keys associated with the account for accessing VK Object Storage via AWS CLI, API, and file managers.",
     "sectionTitle": "VK Object Storage account and its access keys",
     "icon": "",
-    "weight": 1,
-    "additionalUuids": [
-        "d62ab1ee-fcdf-49d3-99a4-8c1fb83fa610"
-    ]
+    "weight": 1
 }

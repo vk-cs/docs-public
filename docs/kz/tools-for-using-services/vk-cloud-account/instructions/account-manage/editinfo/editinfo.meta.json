@@ -4,9 +4,5 @@
     "metaDescription": "VK Cloud аккаунтының пайдаланушы профиліндегі құпиясөз бен деректерді қалай өзгерту керек.",
     "sectionTitle": "Профильді өзгерту",
     "icon": "",
-    "weight": 1,
-    "additionalUuids": [
-        "c00f9226-b2f8-4032-9058-ccfffaa8a27e",
-        "92adb37f-3c96-4ef2-80f3-9ae77b0c8cbe"
-    ]
+    "weight": 1
 }

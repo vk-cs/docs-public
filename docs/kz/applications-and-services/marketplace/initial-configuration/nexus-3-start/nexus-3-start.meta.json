@@ -4,8 +4,5 @@
     "metaDescription": "VK Cloud Marketplace: Sonatype Nexus 3 қызметін мақсатты жобада орнату қадамдары",
     "sectionTitle": "Nexus 3 орнату",
     "icon": "",
-    "weight": 13,
-    "additionalUuids": [
-        "7bc44fb4-b3d9-4f39-b56c-ba3387a6ef2c"
-    ]
+    "weight": 13
 }

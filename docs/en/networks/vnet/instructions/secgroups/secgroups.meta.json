@@ -4,8 +4,5 @@
     "metaDescription": "How to create, edit and delete security groups and assign security group rules to ports and instances in VK Cloud",
     "sectionTitle": "Security groups",
     "icon": "",
-    "weight": 3,
-    "additionalUuids": [
-        "267a104a-7b16-4295-b009-7aca075dcf17"
-    ]
+    "weight": 3
 }

@@ -4,8 +4,5 @@
     "metaDescription": "Cloud Monitoring service: service components, metric namespaces, labels and their use in queries, PromQL query language, aggregation, and units of measurement.",
     "sectionTitle": "About the service",
     "icon": "",
-    "weight": 0,
-    "additionalUuids": [
-        "ee308a06-5eea-4d67-b01a-a1e1790e913e"
-    ]
+    "weight": 0
 }

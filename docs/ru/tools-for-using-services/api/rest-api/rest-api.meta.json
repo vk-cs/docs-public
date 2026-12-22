@@ -4,8 +4,5 @@
     "metaDescription": "Взаимодействие с VK Cloud API выполняется через эндпоинты. В некоторых случаях для аутентификации потребуется токен.",
     "sectionTitle": "Подключение через API",
     "icon": "",
-    "weight": 1,
-    "additionalUuids": [
-        "1db3249e-e258-4eb3-affb-72c7d732a872"
-    ]
+    "weight": 1
 }

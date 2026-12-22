@@ -4,8 +4,5 @@
     "metaDescription": "Договор об уровне предоставляемого сервиса между VK Cloud и организацией-клиентом",
     "sectionTitle": "SLA",
     "icon": "",
-    "weight": 2,
-    "additionalUuids": [
-        "294ebc83-b5fa-41d0-9c53-2b24ffe9fa21"
-    ]
+    "weight": 2
 }

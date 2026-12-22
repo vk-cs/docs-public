@@ -4,8 +4,5 @@
     "metaDescription": "Как устранять неполадки в сервисе Cloud Networks в VK Cloud. Способы диагностики и устранения проблем с виртуальными сетями",
     "sectionTitle": "Устранение неполадок",
     "icon": "",
-    "weight": 6,
-    "additionalUuids": [
-        "17d482b3-1f48-4477-be1b-110f1c0ef917"
-    ]
+    "weight": 6
 }

@@ -4,8 +4,5 @@
     "metaDescription": "Сценарии использования сервиса VK Object Storage на платформе VK Cloud.",
     "sectionTitle": "Практические руководства",
     "icon": "",
-    "weight": 5,
-    "additionalUuids": [
-        "763b5a3c-d793-4459-a965-cac83a627e4c"
-    ]
+    "weight": 5
 }

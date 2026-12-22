@@ -4,8 +4,5 @@
     "metaDescription": "List of VK Cloud API endpoints for the current region",
     "sectionTitle": "API endpoints",
     "icon": "",
-    "weight": 3,
-    "additionalUuids": [
-        "bd6955a8-8c76-45b7-a140-0503d8288a13"
-    ]
+    "weight": 3
 }

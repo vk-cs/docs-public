@@ -4,10 +4,5 @@
     "metaDescription": "VK Cloud: how to install and configure 1C-Bitrix: Site Management on Ubuntu 22.04",
     "sectionTitle": "Installing 1C-Bitrix",
     "icon": "",
-    "weight": 15,
-    "additionalUuids": [
-        "51c2d6cf-ad3a-414d-9263-18b7a0a284c2",
-        "890a4148-d056-43df-8a1a-036ee9977de5",
-        "bc0aeac1-e431-44b8-86f9-1e039e005e63"
-    ]
+    "weight": 15
 }

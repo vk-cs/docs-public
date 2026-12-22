@@ -4,8 +4,5 @@
     "metaDescription": "ВМ, БД немесе аналитикалық БД резервтік көшірмесін қолмен қалай жасау",
     "sectionTitle": "Қолмен резервтік көшірме жасау",
     "icon": "",
-    "weight": 2,
-    "additionalUuids": [
-        "93b68cce-b5d1-431b-8b26-030b5effd7ac"
-    ]
+    "weight": 2
 }

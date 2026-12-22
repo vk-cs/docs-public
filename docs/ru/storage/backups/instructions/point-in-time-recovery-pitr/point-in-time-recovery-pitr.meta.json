@@ -4,8 +4,5 @@
     "metaDescription": "Механизм Point-in-time recovery (PITR) обеспечивает непрерывное резервное копирование данных таблицы PostgreSQL.",
     "sectionTitle": "Point-in-time recovery (PITR)",
     "icon": "",
-    "weight": 5,
-    "additionalUuids": [
-        "14165165-68a1-41ee-a430-675b4593cdb3"
-    ]
+    "weight": 5
 }

@@ -4,8 +4,5 @@
     "metaDescription": "Как настроить доступ к CDN-ресурсу и его взаимодействие с источниками",
     "sectionTitle": "Настройка CDN-ресурса",
     "icon": "",
-    "weight": 2,
-    "additionalUuids": [
-        "b3494b49-4c2c-486f-9f4b-3cf1e3daec75"
-    ]
+    "weight": 2
 }

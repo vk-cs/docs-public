@@ -4,8 +4,5 @@
     "metaDescription": "Как использовать Terraform-провайдер VK Cloud для управления платформой. Начало работы с Terraform: установка, инициализация, обновление Terraform",
     "sectionTitle": "Быстрый старт",
     "icon": "",
-    "weight": 0,
-    "additionalUuids": [
-        "9e9a50c6-5e61-4071-a20d-617f5fefb33b"
-    ]
+    "weight": 0
 }

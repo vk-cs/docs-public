@@ -4,8 +4,5 @@
     "metaDescription": "Which network option is better?",
     "sectionTitle": "Working with the network",
     "icon": "",
-    "weight": 5,
-    "additionalUuids": [
-        "2b74947a-8e4a-4106-b12b-1de0121aa584"
-    ]
+    "weight": 5
 }

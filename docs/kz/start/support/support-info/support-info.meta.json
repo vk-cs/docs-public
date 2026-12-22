@@ -3,8 +3,5 @@
     "shortDescription": "Қолдау қызметінің жұмыс ережелері, байланысу тәсілдері және VIP-клиенттерге арналған ақпарат",
     "metaDescription": "VK Cloud командасы VK Cloud қызметтерін пайдаланатын клиенттерге техникалық қолдау көрсетеді",
     "sectionTitle": "Қолдау көрсету шарттары",
-    "weight": 1,
-    "additionalUuids": [
-        "40b9cfd6-bbcb-4aa1-b69b-a0af91f885cd"
-    ]
+    "weight": 1
 }

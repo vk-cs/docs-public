@@ -4,8 +4,5 @@
     "metaDescription": "VK Tech техникалық қолдау көрсетуіне өтінімдермен жұмыс істеу үшін MAX және Telegram боттарын қалай қосу және пайдалану керек",
     "sectionTitle": "VK Tech қолдау көрсетуі",
     "icon": "",
-    "weight": 3,
-    "additionalUuids": [
-        "601ddd8f-bfd7-47a1-a546-2eadb18d0b5d"
-    ]
+    "weight": 3
 }

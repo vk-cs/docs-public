@@ -4,8 +4,5 @@
     "metaDescription": "Marketplace: типы сервисов, детали по отдельным сервисам.",
     "sectionTitle": "Концепции",
     "icon": "",
-    "weight": 1,
-    "additionalUuids": [
-        "7ea69c91-9758-4489-95dd-241e9b805841"
-    ]
+    "weight": 1
 }

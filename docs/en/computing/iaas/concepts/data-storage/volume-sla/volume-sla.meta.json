@@ -4,8 +4,5 @@
     "metaDescription": "SLA for VK Cloud disks. Disk performance characteristics",
     "sectionTitle": "Block Storage Disk Performance",
     "icon": "",
-    "weight": 2,
-    "additionalUuids": [
-        "9c45b518-ff23-4f0b-98ff-83301c7071e9"
-    ]
+    "weight": 2
 }

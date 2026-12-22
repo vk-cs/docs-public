@@ -4,8 +4,5 @@
     "metaDescription": "Steps for migrating the client infrastructure to the target VK Cloud project using Hystax Acura",
     "sectionTitle": "Migration using Hystax Acura",
     "icon": "",
-    "weight": 27,
-    "additionalUuids": [
-        "db7f6c29-c80c-4955-a4ce-b7f31d80f25c"
-    ]
+    "weight": 27
 }

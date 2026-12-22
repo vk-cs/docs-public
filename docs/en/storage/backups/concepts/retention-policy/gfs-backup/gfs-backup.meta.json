@@ -4,8 +4,5 @@
     "metaDescription": "The article describes the GFS strategy of long-term storage of backups.",
     "sectionTitle": "Backup by GFS strategy",
     "icon": "",
-    "weight": 1,
-    "additionalUuids": [
-        "829593e2-da2b-4fe9-89fb-1d11d8006038"
-    ]
+    "weight": 1
 }

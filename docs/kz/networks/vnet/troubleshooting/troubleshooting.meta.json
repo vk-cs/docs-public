@@ -4,8 +4,5 @@
     "metaDescription": "VK Cloud жүйесіндегі Cloud Networks қызметіндегі ақауларды қалай жоюға болады. Виртуалды желілердегі мәселелерді диагностикалау және жою тәсілдері",
     "sectionTitle": "Ақауларды жою",
     "icon": "",
-    "weight": 6,
-    "additionalUuids": [
-        "17d482b3-1f48-4477-be1b-110f1c0ef917"
-    ]
+    "weight": 6
 }

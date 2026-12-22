@@ -4,8 +4,5 @@
     "metaDescription": "Information about technical support for VK Cloud services",
     "sectionTitle": "Technical Support",
     "icon": "",
-    "weight": 3,
-    "additionalUuids": [
-        "55eb9967-05ce-4436-87ff-574691574580"
-    ]
+    "weight": 3
 }

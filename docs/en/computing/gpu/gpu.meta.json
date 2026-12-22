@@ -4,9 +4,5 @@
     "metaDescription": "Cloud computing powered by NVIDIA GPUs can accelerate petabytes of data up to ten times. Cloud GPU is suitable for deep learning, graphical visualization and high performance computing tasks.",
     "sectionTitle": "Cloud GPU",
     "icon": "",
-    "weight": 2,
-    "additionalUuids": [
-        "5cb55a73-7892-4414-bc9c-4a9c260150b9",
-        "b6907a4d-22a9-4de1-b6a8-b29fe8d91880"
-    ]
+    "weight": 2
 }

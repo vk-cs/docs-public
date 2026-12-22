@@ -4,8 +4,5 @@
     "metaDescription": "Платформаны басқару үшін VK Cloud Terraform-провайдерін қалай пайдалану. Terraform-мен жұмысты бастау: орнату, инициализациялау, Terraform-ты жаңарту",
     "sectionTitle": "Жылдам бастау",
     "icon": "",
-    "weight": 0,
-    "additionalUuids": [
-        "9e9a50c6-5e61-4071-a20d-617f5fefb33b"
-    ]
+    "weight": 0
 }

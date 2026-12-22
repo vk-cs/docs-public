@@ -4,8 +4,5 @@
     "shortDescription": "Бұлтты ДБ сервисін пайдалану сценарийлері",
     "metaDescription": "Бұлтты ДБ сервисін пайдалану сценарийлері",
     "icon": "",
-    "weight": 5,
-    "additionalUuids": [
-        "f748abb3-84d7-4792-aa45-e917d946b9d2"
-    ]
+    "weight": 5
 }

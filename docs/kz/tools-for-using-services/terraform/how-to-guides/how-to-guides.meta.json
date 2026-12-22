@@ -4,8 +4,5 @@
     "metaDescription": "VK Cloud платформасында Terraform пайдалану.",
     "sectionTitle": "Практикалық нұсқаулықтар",
     "icon": "",
-    "weight": 2,
-    "additionalUuids": [
-        "7eed1411-ffad-4888-90e6-1675ce7fd134"
-    ]
+    "weight": 2
 }

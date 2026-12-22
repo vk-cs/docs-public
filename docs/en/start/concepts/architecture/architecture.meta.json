@@ -4,8 +4,5 @@
     "metaDescription": "Description of VK Cloud architecture, platform security and fault tolerance, migration to VK Cloud.",
     "sectionTitle": "VK Cloud Architecture",
     "icon": "",
-    "weight": 2,
-    "additionalUuids": [
-        "668da823-819b-4ae9-8842-8459dc790be9"
-    ]
+    "weight": 2
 }

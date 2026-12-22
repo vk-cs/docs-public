@@ -4,9 +4,5 @@
     "metaDescription": "Description of the capabilities of the Marketplace service in VK Cloud.",
     "sectionTitle": "About the service",
     "icon": "",
-    "weight": 1,
-    "additionalUuids": [
-        "f055d9e3-447f-4146-864e-c2be11b8e443",
-        "9ef16d37-06c3-45d3-aed7-599ddd6e1505"
-    ]
+    "weight": 1
 }

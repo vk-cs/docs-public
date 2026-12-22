@@ -4,8 +4,5 @@
     "metaDescription": "Terraform көмегімен СУБД сервисінің нысандарын басқару",
     "sectionTitle": "Cloud Databases",
     "icon": "",
-    "weight": 50,
-    "additionalUuids": [
-        "3b96e92e-b2ab-484d-8da7-35e874ec6a98"
-    ]
+    "weight": 50
 }

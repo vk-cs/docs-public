@@ -4,8 +4,5 @@
     "shortDescription": "How to import a VMware virtual machine image to VK Cloud",
     "metaDescription": "Migration of a VMware virtual machine to VK Cloud",
     "icon": "",
-    "weight": 3,
-    "additionalUuids": [
-        "0feb81b2-9fd4-43ec-b982-5c1414a809bf"
-    ]
+    "weight": 3
 }

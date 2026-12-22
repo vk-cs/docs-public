@@ -3,8 +3,5 @@
     "shortDescription": "Назначение сервиса",
     "metaDescription": "Cloud Servers — виртуальные машины, диски, зона доступности, операционная система, образ, файловое хранилище, резервная копия, лицензии",
     "sectionTitle": "О сервисе",
-    "weight": 0,
-    "additionalUuids": [
-        "bd2e96b3-5691-42ce-ae50-b24df740d6d7"
-    ]
+    "weight": 0
 }

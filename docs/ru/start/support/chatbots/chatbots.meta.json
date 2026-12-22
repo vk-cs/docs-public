@@ -4,8 +4,5 @@
     "metaDescription": "Информация о чат-ботах технической поддержки",
     "sectionTitle": "Чат-боты",
     "icon": "",
-    "weight": 3,
-    "additionalUuids": [
-        "f8836195-ea04-43ae-874c-73e57b74b609"
-    ]
+    "weight": 3
 }

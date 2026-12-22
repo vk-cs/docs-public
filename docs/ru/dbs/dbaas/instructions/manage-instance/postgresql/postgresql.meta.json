@@ -4,8 +4,5 @@
     "metaDescription": "Базы данных VK Cloud: управление инстансами PostgreSQL.",
     "sectionTitle": "PostgreSQL",
     "icon": "",
-    "weight": 4,
-    "additionalUuids": [
-        "64fab3ed-9e18-488f-9ef4-ee09eb5c4417"
-    ]
+    "weight": 4
 }

@@ -4,8 +4,5 @@
     "metaDescription": "Сервис балансировщиков нагрузки Load Balancing VK Cloud. Принципы работы, типы и основные возможности сервиса Load Balancing",
     "sectionTitle": "О сервисе",
     "icon": "",
-    "weight": 1,
-    "additionalUuids": [
-        "9885dcd7-a968-4ae7-86d7-4291b8c7138d"
-    ]
+    "weight": 1
 }

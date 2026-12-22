@@ -4,8 +4,5 @@
     "shortDescription": "Как импортировать образ виртуальной машины VMware в VK Cloud",
     "metaDescription": "Миграция виртуальной машины VMware в VK Cloud",
     "icon": "",
-    "weight": 3,
-    "additionalUuids": [
-        "2170d564-d287-465f-a6db-f3047594534d"
-    ]
+    "weight": 3
 }

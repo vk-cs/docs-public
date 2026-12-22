@@ -4,8 +4,5 @@
     "metaDescription": "Managing JupyterHub instance",
     "sectionTitle": "Managing JupyterHub instance",
     "icon": "",
-    "weight": 4,
-    "additionalUuids": [
-        "a5311849-6bbd-4e88-8022-4f85638a5c01"
-    ]
+    "weight": 4
 }

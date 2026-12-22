@@ -4,8 +4,5 @@
     "metaDescription": "Жеке кабинетте VK Cloud пайдаланушы инфрақұрылымын басқару құралдары бар.",
     "sectionTitle": "Жеке кабинет",
     "icon": "",
-    "weight": 2,
-    "additionalUuids": [
-        "ab1486af-0c0a-4aa3-b328-383da74395fc"
-    ]
+    "weight": 2
 }

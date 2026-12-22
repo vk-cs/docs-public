@@ -4,8 +4,5 @@
     "metaDescription": "The article will tell you how to install monitoring in an existing Linux virtual machine. Go to the VK Cloud panel\nFind the target virtual",
     "sectionTitle": "Installation in existing VMs",
     "icon": "",
-    "weight": 1,
-    "additionalUuids": [
-        "f2bfe4d3-3c27-4408-96ac-5390fd3eae4c"
-    ]
+    "weight": 1
 }

@@ -4,8 +4,5 @@
     "metaDescription": "Connecting to databases using the SDK.",
     "sectionTitle": "Connecting to a database",
     "icon": "",
-    "weight": 3,
-    "additionalUuids": [
-        "d2ca299d-f20e-4618-9fbc-3fb3bb7ad386"
-    ]
+    "weight": 3
 }

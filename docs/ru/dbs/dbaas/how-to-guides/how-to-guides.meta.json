@@ -4,8 +4,5 @@
     "shortDescription": "Сценарии использования сервиса облачных СУБД",
     "metaDescription": "Сценарии использования сервиса облачных СУБД",
     "icon": "",
-    "weight": 5,
-    "additionalUuids": [
-        "0bf25d80-a329-42b6-9699-429d74bc4d8b"
-    ]
+    "weight": 5
 }

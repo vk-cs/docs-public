@@ -4,8 +4,5 @@
     "metaDescription": "Kubernetes,K8S,версия,политика,поддержка",
     "sectionTitle": "Политика поддержки версий Kubernetes",
     "icon": "",
-    "weight": 1,
-    "additionalUuids": [
-        "f720464c-349b-4ca7-a04e-9d7ee5149215"
-    ]
+    "weight": 1
 }

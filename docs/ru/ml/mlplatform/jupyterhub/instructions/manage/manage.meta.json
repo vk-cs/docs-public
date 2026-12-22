@@ -4,8 +4,5 @@
     "metaDescription": "Управление инстансом JupyterHub",
     "sectionTitle": "Управление инстансом JupyterHub",
     "icon": "",
-    "weight": 4,
-    "additionalUuids": [
-        "2dc26d1d-bbc2-4187-ada7-59372986a69c"
-    ]
+    "weight": 4
 }

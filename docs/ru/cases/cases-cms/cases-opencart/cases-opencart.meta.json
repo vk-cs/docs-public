@@ -4,8 +4,5 @@
     "metaDescription": "VK Cloud: как установить OpenCart 4.0.2.3 на операционную систему Ubuntu 22.04",
     "sectionTitle": "Установка OpenCart на Linux",
     "icon": "",
-    "weight": 14,
-    "additionalUuids": [
-        "b2969304-7ff1-4fc5-a755-d7ec6fec0ccd"
-    ]
+    "weight": 14
 }

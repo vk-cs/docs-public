@@ -4,8 +4,5 @@
     "metaDescription": "Cloud Backup сервисінің сипаттамасы және оның мүмкіндіктері",
     "sectionTitle": "Сервис туралы",
     "icon": "",
-    "weight": 1,
-    "additionalUuids": [
-        "79e62e19-4e0f-4703-8170-57e06d783f43"
-    ]
+    "weight": 1
 }

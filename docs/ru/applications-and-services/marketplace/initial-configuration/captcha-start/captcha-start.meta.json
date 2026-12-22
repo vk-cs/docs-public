@@ -4,8 +4,5 @@
     "metaDescription": "Узнайте, как развернуть сервис VK Капча в VK Cloud через Marketplace: подключение сервиса, настройка параметров и получение сервисного токена на почту.",
     "sectionTitle": "Развертывание VK Капча",
     "icon": "",
-    "weight": 28,
-    "additionalUuids": [
-        "9442dea0-65cf-4689-bdaf-9a86de3debf9"
-    ]
+    "weight": 28
 }

@@ -4,8 +4,5 @@
     "metaDescription": "Описание архитектуры VK Cloud, безопасность и отказоустойчивость платформы, миграция в VK Cloud.",
     "sectionTitle": "Архитектура VK Cloud",
     "icon": "",
-    "weight": 2,
-    "additionalUuids": [
-        "668da823-819b-4ae9-8842-8459dc790be9"
-    ]
+    "weight": 2
 }

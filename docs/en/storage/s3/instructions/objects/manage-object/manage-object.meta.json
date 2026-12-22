@@ -4,8 +4,5 @@
     "metaDescription": "View, download, edit access, copy and delete objects from the bucket",
     "sectionTitle": "Managing objects in a bucket",
     "icon": "",
-    "weight": 1,
-    "additionalUuids": [
-        "cded53af-f91b-40e8-aac7-cedd59705946"
-    ]
+    "weight": 1
 }

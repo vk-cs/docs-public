@@ -4,8 +4,5 @@
     "metaDescription": "Calculation of the cost of using VK Cloud services: manually using a price list or using an online calculator.",
     "sectionTitle": "Tariffication",
     "icon": "",
-    "weight": 4,
-    "additionalUuids": [
-        "5f3d9a45-20c9-430f-82a4-26796052fb44"
-    ]
+    "weight": 4
 }
