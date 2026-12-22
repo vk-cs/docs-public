@@ -17,11 +17,11 @@
 |Описание
 
 |`domain` (обязательный)
-|`string`
+|`String`
 |Домен для получения токена после прохождения капчи. Должен соответствовать домену, указанному в `redirectUri`
 
 |`redirectUri` (обязательный)
-|`string`
+|`String`
 |Ссылка для запуска виджета капчи во фронтенде вашего приложения, полученная в параметре `link` в ответе метода {linkto(../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]}. Содержит сессионный токен и метаданные:
 
 - `domain` — домен, на котором будет использована капча;
@@ -30,59 +30,134 @@
 
 |`listener` (обязательный)
 |`VKCaptchaResultListener`
-|Функция обратного вызова (callback), вызывается после завершения прохождения капчи
-
+|Обработчик, которому VK Капча SDK передает результат проверки. Подробнее — в разделе {linkto(#reference-sdk-android-result)[text=%text]}
 |===
 
 Пример вызова метода:
 
 ```kotlin
 VKCaptcha.openCaptcha(
-domain = domain,
-redirectUri = captchaUrl,
-listener = listener
+    domain = domain,
+    redirectUri = captchaUrl,
+    listener = listener,
 )
 ```
 
-## {heading(Получить результат прохождения капчи)[id=reference-sdk-android-result]}
+## {heading(Запустить невидимую проверку)[id=reference-sdk-android-invisible]}
 
-Интерфейс `VKCaptchaResultListener` возвращает результат прохождения капчи.
+{note:info}
+Метод доступен в VK Капча SDK начиная с версии 1.0.0.
+{/note}
 
-Пример:
+Метод `VKCaptcha.openInvisibleCaptcha()` запускает проверку в фоне ({linkto(../../about#captcha-about-types)[text=невидимая капча]}). Если сервис оценит пользователя как подозрительного, VK Капча SDK автоматически покажет видимую капчу.
+
+Параметры метода:
+
+[cols="3,2,5", options="header", width=100%]
+|===
+|Параметр
+|Тип
+|Описание
+
+|`domain` (обязательный)
+|`String`
+|Домен для получения токена после прохождения капчи. Должен соответствовать домену, указанному в `redirectUri`
+
+|`redirectUri` (обязательный)
+|`String`
+|Ссылка для запуска невидимой капчи, полученная от бэкенда. Должна использовать протокол HTTPS
+
+|`listener` (обязательный)
+|`VKCaptchaResultListener`
+|Обработчик, которому VK Капча SDK передает результат проверки. Подробнее — в разделе {linkto(#reference-sdk-android-result)[text=%text]}
+|===
+
+VK Капча SDK отводит 10 секунд на загрузку страницы и ожидание результата скрытой проверки. Отсчет времени останавливается, когда VK Капча SDK показывает видимую капчу или экран с сообщением об ошибке. Пользователь решает задание без ограничения по времени.
+
+Вызовите метод из обработчика целевого действия, например отправки формы, и передайте ссылку для текущей проверки. Для новой проверки получите свежую ссылку от бэкенда.
+
+Пример вызова метода:
 
 ```kotlin
-interface VKCaptchaResultListener {
-    fun onResult(result: VKCaptchaResult) {
+fun startCaptcha(
+    domain: String,
+    captchaUrl: String,
+    listener: VKCaptchaResultListener,
+) {
+    VKCaptcha.openInvisibleCaptcha(
+        domain = domain,
+        redirectUri = captchaUrl,
+        listener = listener,
+    )
+}
+```
+
+Типы ошибок приведены в разделе {linkto(#reference-sdk-android-result)[text=%text]}.
+
+## {heading(Обработать результат проверки)[id=reference-sdk-android-result]}
+
+VK Капча SDK передает в `VKCaptchaResultListener.onResult()` значение типа `VKCaptchaResult` для видимой и невидимой капчи. При `VKCaptchaResult.Success` передайте токен бэкенду вашего приложения, чтобы он валидировал его методом {linkto(../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.validate]}.
+
+VK Капча SDK может вызвать `onResult()` в фоновом потоке. Если обработчик обновляет интерфейс, выполняйте обновление в главном потоке.
+
+Пример обработки результата:
+
+```kotlin
+val listener = object : VKCaptchaResultListener {
+    override fun onResult(result: VKCaptchaResult) {
         when (result) {
-            is VKCaptchaResult.Success -> {
-                val token = result.token
-                repeatRequest(token)
-            }
+            is VKCaptchaResult.Success -> sendRequestWithToken(result.token)
             is VKCaptchaResult.Error -> {
-                // Обработка ошибки или закрытия капчи
+                if (result.error !is VKCaptchaError.Cancelled) {
+                    handleCaptchaError(result.error)
+                }
             }
         }
     }
 }
 ```
 
-Здесь:
+Здесь `sendRequestWithToken()` и `handleCaptchaError()` — методы вашего приложения.
 
-- `VKCaptchaResult` — sealed-класс с результатом прохождения капчи:
+`VKCaptchaResult.Success` содержит токен (`token: String`), а `VKCaptchaResult.Error` — ошибку (`error: VKCaptchaError`). Оба результата содержат поле `domain: String?`. При отмене проверки значение этого поля — `null`.
 
-  - `VKCaptchaResult.Success` возвращает токен успешного прохождения капчи (`token: String`) и домен, где выполнялась капча (`domain: String?`);
-  - `VKCaptchaResult.Error` возвращает ошибку, возникшую при прохождении капчи (`error: VKCaptchaError`) и домен, где выполнялась капча (`domain: String?`).
+Типы ошибок:
 
-- `VKCaptchaError` — sealed-класс с ошибками, возникающими при прохождении капчи:
+[cols="3,7", options="header", width=100%]
+|===
+|Тип `VKCaptchaError`
+|Описание
 
-  - `NetworkError(message, error)` — ошибка сети;
-  - `IllegalArgumentError(message)` — ошибка в переданных параметрах;
-  - `Cancelled()` — капча была закрыта пользователем;
-  - `WebviewIsUpdatingError(message, error)` — ошибка при обновлении System WebView.
+|`NetworkError`
+|Не удалось загрузить страницу капчи, например из-за ошибки сети или ошибки HTTP
+
+|`IllegalArgumentError`
+|Ошибка в переданных параметрах, например если ссылка для невидимой капчи использует протокол HTTP
+
+|`Cancelled`
+|Пользователь закрыл капчу или приложение отменило проверку
+
+|`WebviewIsUpdatingError`
+|Не удалось инициализировать Android System WebView, например во время его обновления
+
+|`Failed`
+|Сервис отклонил проверку или ее не удалось завершить, например из-за некорректного ответа страницы
+
+|`TokenExpired`
+|Сессия невидимой проверки истекла. Получите новую ссылку от бэкенда и запустите проверку снова
+
+|`Timeout`
+|Истекло время ожидания загрузки страницы, результата скрытой проверки или показа видимой капчи
+
+|`AlreadyInProgress`
+|VK Капча SDK отклонил вызов: невидимая проверка запущена во время активной капчи или другая капча запущена во время невидимой проверки
+|===
 
 ## {heading(Закрыть капчу)[id=reference-sdk-android-close]}
 
-Метод `VKCaptcha.closeCaptcha()` закрывает виджет капчи. Он вызывает `onResult` с ошибкой `VKCaptchaError.Cancelled`.
+Метод `VKCaptcha.closeCaptcha()` отменяет активную проверку. Если видимая капча уже открыта, метод закрывает ее.
+
+При отмене VK Капча SDK передает в {linkto(#reference-sdk-android-result)[text=VKCaptchaResultListener.onResult()]} ошибку `VKCaptchaError.Cancelled`. Если пользователь или приложение закрывает экран с сообщением об ошибке невидимой проверки, VK Капча SDK возвращает `VKCaptchaError.Failed`.
 
 Пример вызова метода:
 

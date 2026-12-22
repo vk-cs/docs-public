@@ -23,7 +23,7 @@
           implementation("com.vk.id.captcha:vkid-captcha:<ВЕРСИЯ>")
       }
       ```
-      Здесь `<ВЕРСИЯ>` — версия VK Капча SDK для Android (`0.0.13`).
+      Здесь `<ВЕРСИЯ>` — версия VK Капча SDK для Android (`1.0.0`).
 
    1. В `Android Manifest` вашего приложения переопределите `authority` провайдера, который инициализирует SDK:
 
@@ -45,9 +45,12 @@
 
 1. (Опционально) Настройте язык локализации капчи. Воспользуйтесь методом SDK {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-lang)[text=VKCaptcha.setLocale()]}.
 
-1. Отобразите капчу пользователю. Воспользуйтесь методом SDK {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-show)[text=VKCaptcha.openCaptcha()]}.
+1. Запустите проверку пользователя одним из методов SDK:
 
-1. Обработайте результат прохождения капчи, используя интерфейс {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-result)[text=VKCaptchaResultListener]}:
+   - Для видимой капчи вызовите {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-show)[text=VKCaptcha.openCaptcha()]}.
+   - Для невидимой капчи вызовите {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-invisible)[text=VKCaptcha.openInvisibleCaptcha()]}. VK Капча SDK запускает проверку в фоновом режиме. Если сервис оценит пользователя как подозрительного, VK Капча SDK автоматически покажет видимую капчу.
+
+1. {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-result)[text=Обработайте результат]} прохождения капчи:
 
    - Если вернулся токен успешного прохождения капчи, отправьте его бэкенду для валидации.
 
@@ -55,45 +58,60 @@
      Если нужно получить токен успешного прохождения капчи повторно, используйте метод SDK {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-token)[text=VKCaptcha.getToken()]}.
      {/note}
 
-   - Если пользователь закрыл капчу, бэкенду ничего не отправляется. Определите, что будет происходить во фронтенде в этом случае.
+   - Если пользователь закрыл капчу, токен бэкенду не отправляется. Для остальных ошибок определите обработку в приложении.
 
 Пример кода на Kotlin:
 
 ```kotlin
-import com.vk.id.captcha.api.VKCaptcha
-import com.vk.id.captcha.api.listener.VKCaptchaResultListener
-import com.vk.id.captcha.api.data.VKCaptchaResult
 import android.net.Uri
+import com.vk.id.captcha.api.VKCaptcha
+import com.vk.id.captcha.api.data.VKCaptchaError
+import com.vk.id.captcha.api.data.VKCaptchaResult
+import com.vk.id.captcha.api.listener.VKCaptchaResultListener
 
-class CaptchaHandler {
-
-    fun handleCaptcha(captchaUrl: String) {
-        val listener = object : VKCaptchaResultListener {
-            override fun onResult(result: VKCaptchaResult) {
-                when (result) {
-                    is VKCaptchaResult.Success -> {
-                        val token = result.token
-                        repeatRequest(token)
-                    }
-                    is VKCaptchaResult.Error -> {
-                        // Обработка ошибки или закрытия капчи
+class CaptchaHandler(
+    private val sendRequestWithToken: (String) -> Unit,
+    private val handleCaptchaError: (VKCaptchaError) -> Unit,
+) {
+    private val listener = object : VKCaptchaResultListener {
+        override fun onResult(result: VKCaptchaResult) {
+            when (result) {
+                is VKCaptchaResult.Success -> sendRequestWithToken(result.token)
+                is VKCaptchaResult.Error -> {
+                    if (result.error !is VKCaptchaError.Cancelled) {
+                        handleCaptchaError(result.error)
                     }
                 }
             }
         }
+    }
 
-        val uri = Uri.parse(captchaUrl)
-        val domain = "${uri.scheme}://${uri.host}"
-
+    fun showCaptcha(captchaUrl: String) {
         VKCaptcha.openCaptcha(
-            domain = domain,
+            domain = captchaUrl.toDomain(),
             redirectUri = captchaUrl,
-            listener = listener
+            listener = listener,
         )
     }
 
-    private fun repeatRequest(token: String) {
-        // Повторный запрос с токеном
+    fun openInvisibleCaptcha(captchaUrl: String) {
+        VKCaptcha.openInvisibleCaptcha(
+            domain = captchaUrl.toDomain(),
+            redirectUri = captchaUrl,
+            listener = listener,
+        )
+    }
+
+    private fun String.toDomain(): String {
+        val uri = Uri.parse(this)
+        return "${uri.scheme}://${uri.host}"
     }
 }
 ```
+
+Здесь:
+
+- Один обработчик результата используется как для видимой, так и для невидимой капчи.
+- `toDomain()` вычисляет `domain` из ссылки на капчу: берет из нее протокол и хост. Этот домен VK Капча SDK вернет вместе с токеном после прохождения капчи.
+- `sendRequestWithToken()` — функция вашего приложения, которая отправляет запрос с токеном. Если бэкенд потребовал капчу в ответ на исходный запрос, повторите этот запрос с токеном.
+- `handleCaptchaError()` — обработчик ошибок вашего приложения.
