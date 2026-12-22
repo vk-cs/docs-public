@@ -6,7 +6,7 @@
 
 ![Техникалық қолдау құрылымы](../assets/support_line.png){params[noBorder=true; width=60%; printWidth=60%]}
 
-Өтініштерге жауап берудің кепілдікті уақыты {linkto(../sla#support-sla)[text=қызмет көрсету деңгейі туралы келісіммен (SLA)]} анықталады.
+Өтініштерге реакция жасау уақыты мен оларды шешу мерзімдері {linkto(../sla#support-sla)[text=%text]} бөлімінде келтірілген.
 
 ## {heading(Бірінші қолдау желісі (L1))[id=support-principles-l1]}
 

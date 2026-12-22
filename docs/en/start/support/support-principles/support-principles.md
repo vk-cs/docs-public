@@ -6,7 +6,7 @@ A multi-tier technical support model is used to handle requests on the {var(clou
 
 ![Technical support structure](../assets/support_line.png){params[noBorder=true; width=60%; printWidth=60%]}
 
-The guaranteed response time for requests is defined by the {linkto(../sla#support-sla)[text=Service Level Agreement (SLA)]}.
+The response time and resolution times for requests are provided in the {linkto(../sla#support-sla)[text=%text]} section.
 
 ## {heading(First support line (L1))[id=support-principles-l1]}
 
