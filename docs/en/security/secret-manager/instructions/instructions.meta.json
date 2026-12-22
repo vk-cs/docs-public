@@ -1,0 +1,8 @@
+{
+    "title": "Step-by-step instructions",
+    "shortDescription": "Managing secrets and their versions",
+    "metaDescription": "Detailed step-by-step instructions for working with the VK Cloud secret manager: creating and deleting a secret, viewing and editing metadata, managing versions.",
+    "sectionTitle": "Step-by-step instructions",
+    "icon": "",
+    "weight": 2
+}

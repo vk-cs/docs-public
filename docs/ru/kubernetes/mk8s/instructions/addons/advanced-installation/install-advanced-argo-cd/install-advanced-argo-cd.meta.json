@@ -1,0 +1,8 @@
+{
+    "title": "Argo CD",
+    "shortDescription": "",
+    "metaDescription": "Установка аддона Argo CD в Managed Containers: пошаговая инструкция для VK Cloud, выделенных worker-узлов и быстрой установки",
+    "sectionTitle": "Argo CD",
+    "icon": "",
+    "weight": 10
+}

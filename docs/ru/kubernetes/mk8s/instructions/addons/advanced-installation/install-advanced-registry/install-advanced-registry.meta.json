@@ -1,0 +1,8 @@
+{
+    "title": "Docker Registry",
+    "shortDescription": "",
+    "metaDescription": "Настройка и установка аддона реестра Docker.",
+    "sectionTitle": "Docker Registry",
+    "icon": "",
+    "weight": 50
+}

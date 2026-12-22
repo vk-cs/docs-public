@@ -1,0 +1,8 @@
+{
+    "title": "Шифрование диска при помощи cryptsetup",
+    "sectionTitle": "Шифрование диска при помощи cryptsetup",
+    "shortDescription": "Как настроить шифрование диска виртуальной машины с помощью cryptsetup для Linux",
+    "metaDescription": "Шифрование диска при помощи cryptsetup",
+    "icon": "",
+    "weight": 0
+}

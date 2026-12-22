@@ -1,0 +1,7 @@
+{
+    "title": "Секция schemas",
+    "shortDescription": "Параметры опций тарифного плана в мастере подключения SaaS-приложения",
+    "metaDescription": "Секция schemas в JSON-файле конфигурации SaaS-приложения: параметры опций тарифного плана в мастере подключения SaaS-приложения в Marketplace.",
+    "sectionTitle": "Секция schemas",
+    "weight": 5
+}

@@ -1,0 +1,8 @@
+{
+    "title": "Managed Containers для кластеров первого поколения",
+    "shortDescription": "Автоматическое масштабирование сервисов и приложений на при нагрузках на базе Kubernetes в кластерах первого поколения",
+    "metaDescription": "Сервис Managed Containers позволяет использовать кластеры Kubernetes. Узнайте, как создавать, управлять и поддерживать кластеры Kubernetes первого поколения в VK Cloud",
+    "sectionTitle": "Managed Containers для кластеров первого поколения",
+    "icon": "",
+    "weight": 2
+}

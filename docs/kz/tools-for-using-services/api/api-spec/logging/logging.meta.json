@@ -1,0 +1,9 @@
+{
+    "title": "Cloud Logging",
+    "shortDescription": "Cloud Logging қызметінің API көмегімен логтарды қарау",
+    "metaDescription": "Бұлттық қызметтерді басқаруды автоматтандыру және VK Cloudпен жұмыс істеуге арналған өз құралдарыңызды әзірлеуге арналған публичті API спецификациялары. Cloud Logging қызметінің API",
+    "sectionTitle": "Cloud Logging",
+    "icon": "",
+    "weight": 4,
+    "isBeta": true
+}

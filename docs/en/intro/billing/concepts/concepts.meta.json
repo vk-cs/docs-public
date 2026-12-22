@@ -1,0 +1,12 @@
+{
+    "title": "Concepts",
+    "shortDescription": "Billing system: balance, payment methods, features for individuals and legal entities",
+    "metaDescription": "VK Cloud: the concept of balance in the platform, what payment methods are available to individuals and legal entities, how accounting documents are generated, the difference between working with individuals and legal entities in the platform",
+    "sectionTitle": "Concepts",
+    "icon": "",
+    "weight": 2,
+    "additionalUuids": [
+        "0ce2c721-85db-414a-a3b7-9318f1e4acbb",
+        "5190d39e-455a-4a62-ac06-affc4583c1f2"
+    ]
+}

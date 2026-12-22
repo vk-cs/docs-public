@@ -1,0 +1,8 @@
+{
+    "title": "Foundation Models және MCP бар файлдық сервисді жасау",
+    "shortDescription": "VK Object Storage негізгі сақтау жүйесі ретінде әрекет ететін, ал Foundation Models және MCP әзірлеу және деплой процестерін айтарлықтай жылдамдататын файлдық сервисді қалай жасау",
+    "metaDescription": "VK Object Storage негізгі сақтау орны ретінде пайдаланып, Foundation Models және MCP интеграциясы арқылы әзірлеу мен деплоиді жылдамдататын файлдық сервисді жасау.",
+    "sectionTitle": "Foundation Models және MCP бар файлдық сервисді жасау",
+    "icon": "",
+    "weight": 11
+}

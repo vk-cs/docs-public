@@ -1,0 +1,8 @@
+{
+    "title": "Prefix access keys",
+    "shortDescription": "Создание пользователей с доступом по префиксным ключам (prefix access keys)",
+    "metaDescription": "Изучите доступные методы для работы с префиксными ключами доступа к VK Object Storage: создание пользователя с префиксными ключами, получение списка и удаление префиксных ключей.",
+    "sectionTitle": "Prefix access keys",
+    "icon": "",
+    "weight": 9
+}

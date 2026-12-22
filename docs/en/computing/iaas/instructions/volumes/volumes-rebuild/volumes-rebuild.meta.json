@@ -1,0 +1,8 @@
+{
+    "title": "Volume restore",
+    "sectionTitle": "Volume restore",
+    "shortDescription": "How to restore a volume from a backup",
+    "metaDescription": "Cloud Servers: restoring a virtual machine volume from a backup in VK Cloud.",
+    "icon": "",
+    "weight": 10
+}

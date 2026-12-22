@@ -1,0 +1,8 @@
+{
+    "title": "Deployment of GitLab CE",
+    "shortDescription": "Deploying the GitLab CE service in a project",
+    "metaDescription": "Marketplace VK Cloud: steps for deploying the GitLab CE service in a target project",
+    "sectionTitle": "Deployment of GitLab CE",
+    "icon": "",
+    "weight": 5
+}

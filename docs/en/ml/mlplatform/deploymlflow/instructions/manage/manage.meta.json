@@ -1,0 +1,8 @@
+{
+    "title": "Managing an MLflow Deploy instance",
+    "shortDescription": "How to change instance settings, stop and restart an instance, delete an instance",
+    "metaDescription": "How to change instance settings, stop and restart an instance, delete an instance",
+    "sectionTitle": "Managing an MLflow Deploy instance",
+    "icon": "",
+    "weight": 3
+}

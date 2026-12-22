@@ -1,0 +1,8 @@
+{
+    "title": "Troubleshooting",
+    "shortDescription": "Methods for diagnosing and resolving DNS issues",
+    "metaDescription": "DNS errors in VK Cloud: how to diagnose the service, identify typical causes of failures, and restore stable DNS operation",
+    "sectionTitle": "Troubleshooting",
+    "icon": "",
+    "weight": 6
+}

@@ -1,0 +1,8 @@
+{
+    "title": "VM RDP connection issue",
+    "shortDescription": "How to connect to a virtual machine via RDP when all available sessions are occupied",
+    "metaDescription": "How to connect to a virtual machine via RDP when all available sessions are occupied",
+    "sectionTitle": "VM RDP connection issue",
+    "icon": "",
+    "weight": 8
+}

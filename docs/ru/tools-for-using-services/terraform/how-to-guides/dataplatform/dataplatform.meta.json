@@ -1,0 +1,8 @@
+{
+    "title": "VK Data Platform",
+    "shortDescription": "Как использовать Terraform для управления объектами сервиса VK Data Platform",
+    "metaDescription": "Узнайте, как использовать Terraform для управления экземплярами сервисов VK Data Platform. Ознакомьтесь с примером создания кластера Spark.",
+    "sectionTitle": "VK Data Platform",
+    "icon": "",
+    "weight": 80
+}

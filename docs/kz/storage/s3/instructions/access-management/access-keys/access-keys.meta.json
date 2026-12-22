@@ -1,0 +1,11 @@
+{
+    "title": "VK Object Storage аккаунты және оның қол жеткізу кілттері",
+    "shortDescription": "AWS CLI, API және файл менеджерлері арқылы VK Object Storage-қа қол жеткізу",
+    "metaDescription": "VK Object Storage аккаунтын жасау және жою. AWS CLI, API және файл менеджерлері арқылы VK Object Storage-қа қол жеткізу үшін аккаунтқа байланыстырылған кілттерді басқару.",
+    "sectionTitle": "VK Object Storage аккаунты және оның қол жеткізу кілттері",
+    "icon": "",
+    "weight": 1,
+    "additionalUuids": [
+        "d62ab1ee-fcdf-49d3-99a4-8c1fb83fa610"
+    ]
+}

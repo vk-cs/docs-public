@@ -1,0 +1,8 @@
+{
+    "title": "Data backup to object storage using rclone",
+    "shortDescription": "How to configure data backup to object storage using rclone",
+    "metaDescription": "How to configure data backup to VK Cloud object storage using rclone. Tools, settings, automation, and security. A solution for information protection and cloud backup.",
+    "sectionTitle": "Data backup to object storage using rclone",
+    "icon": "",
+    "weight": 9
+}

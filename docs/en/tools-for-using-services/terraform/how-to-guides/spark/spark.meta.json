@@ -1,0 +1,8 @@
+{
+    "title": "Managed Spark",
+    "shortDescription": "How to use Terraform for managing Managed Spark service",
+    "metaDescription": "Working with Managed Spark using Terraform",
+    "sectionTitle": "Managed Spark",
+    "icon": "",
+    "weight": 80
+}

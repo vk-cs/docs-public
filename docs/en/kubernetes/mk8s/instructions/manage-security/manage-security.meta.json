@@ -1,0 +1,8 @@
+{
+    "title": "Managing security policies",
+    "shortDescription": "How to manage security policies in a cluster via the management console",
+    "metaDescription": "VK Cloud Containers: Managing security policies in a Kubernetes cluster via the management console.",
+    "sectionTitle": "Managing security policies",
+    "icon": "",
+    "weight": 5
+}

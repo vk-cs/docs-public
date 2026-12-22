@@ -1,0 +1,8 @@
+{
+    "title": "Switch port monitoring",
+    "shortDescription": "How to check and monitor the status of physical switch ports connected to Direct Connect",
+    "metaDescription": "How to check and monitor the status of physical switch ports in the Cloud Direct Connect service and get detailed information about them via the VK Cloud management console or API.",
+    "sectionTitle": "Switch port monitoring",
+    "icon": "",
+    "weight": 0
+}

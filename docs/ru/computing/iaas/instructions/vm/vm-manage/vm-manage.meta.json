@@ -1,0 +1,14 @@
+{
+    "title": "Управление ВМ",
+    "shortDescription": "Как управлять ВМ, ее состоянием и ресурсами",
+    "metaDescription": "Как управлять ВМ, ее состоянием и ресурсами.",
+    "sectionTitle": "Управление ВМ",
+    "icon": "",
+    "weight": 2,
+    "additionalUuids": [
+        "b0fa1019-ed47-4c5f-9cf9-dac3c1f75241",
+        "37bb7623-5726-4f2c-9f31-4f52d3461dfb",
+        "7507d0b6-d1d5-47a9-b439-0fe25e77cfe7",
+        "dbe042d0-e314-4691-8d17-a5cb637b876a"
+    ]
+}

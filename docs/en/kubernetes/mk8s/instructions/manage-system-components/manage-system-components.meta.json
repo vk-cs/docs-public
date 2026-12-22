@@ -1,0 +1,8 @@
+{
+    "title": "Managing cluster system components",
+    "shortDescription": "How to configure cluster system components in the management console",
+    "metaDescription": "Instructions for managing system components of a Kubernetes cluster in the Managed Containers service on the VK Cloud platform: how to view, configure, and reset the settings of components to default",
+    "sectionTitle": "Managing cluster system components",
+    "icon": "",
+    "weight": 7
+}

@@ -1,0 +1,7 @@
+{
+    "title": "Using scripts in a manifest",
+    "shortDescription": "Using scripts when executing a Terraform manifest and deploying an application instance",
+    "metaDescription": "How scripts can be used during the execution of a Terraform manifest and the deployment of a provider's image-based application on the VK Cloud cloud platform. Two methods: via cloud-init or via the Marketplace agent.",
+    "sectionTitle": "Using scripts in a manifest",
+    "weight": 10
+}

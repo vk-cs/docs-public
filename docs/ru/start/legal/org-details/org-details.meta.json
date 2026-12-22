@@ -1,0 +1,10 @@
+{
+    "title": "Реквизиты",
+    "shortDescription": "Данные организации для заключения договоров и выставления счетов",
+    "metaDescription": "Данные организации для заключения договоров и выставления счетов",
+    "sectionTitle": "Реквизиты",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 3
+}

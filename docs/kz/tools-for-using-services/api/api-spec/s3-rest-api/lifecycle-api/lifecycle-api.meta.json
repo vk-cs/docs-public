@@ -1,0 +1,8 @@
+{
+    "title": "Lifecycle",
+    "shortDescription": "Бакетте объекттердің және олардың нұсқаларының ескіргенін автоматты түрде жою ережелерін тегтер мен префикстер бойынша баптау",
+    "metaDescription": "VK Object Storage-та объекттердің өмірлік циклімен жұмыс істеудің барлық қолжетімді әдістері: өмірлік цикл конфигурациясын көру (GetBucketLifecycleConfiguration), өмірлік цикл ережелері бар конфигурацияны орнату (PutBucketLifecycle), өмірлік цикл конфигурациясын жою (DeleteBucketLifecycle)",
+    "sectionTitle": "Lifecycle",
+    "icon": "",
+    "weight": 5
+}

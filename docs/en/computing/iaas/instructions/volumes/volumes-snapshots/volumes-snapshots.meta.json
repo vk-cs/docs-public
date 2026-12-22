@@ -1,0 +1,8 @@
+{
+    "title": "Working with snapshots",
+    "shortDescription": "How to create and use disk snapshots",
+    "metaDescription": "Creating and using disk snapshots in VK Cloud. Creating a disk snapshot, restoring a disk or virtual machine from a snapshot, and deleting snapshots.",
+    "sectionTitle": "Working with snapshots",
+    "icon": "",
+    "weight": 9
+}

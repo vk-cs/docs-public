@@ -1,0 +1,8 @@
+{
+    "title": "Migrating Workload Before Resource Migration",
+    "shortDescription": "",
+    "metaDescription": "How to migrate a workload in Managed Containers Kubernetes clusters to another availability zone before resource migration",
+    "sectionTitle": "Migrating Workload Before Resource Migration",
+    "icon": "",
+    "weight": 1
+}

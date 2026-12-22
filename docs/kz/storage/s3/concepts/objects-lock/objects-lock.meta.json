@@ -1,0 +1,8 @@
+{
+    "title": "Объекттерді блоктау (object lock)",
+    "shortDescription": "Объекттерді жою және қайта жазудан блоктау",
+    "metaDescription": "VK Object Storage қызметінде объекттерді жою және қайта жазудан блоктау. Уақытша блоктау (retention period): басқарылатын (GOVERNANCE) және қатаң (COMPLIANCE) режимдері. Мәңгілік блоктау (legal hold). Нұсқаларды басқару мен объекттерді блоктау арасындағы байланыс.",
+    "sectionTitle": "Объекттерді блоктау (object lock)",
+    "icon": "",
+    "weight": 4
+}

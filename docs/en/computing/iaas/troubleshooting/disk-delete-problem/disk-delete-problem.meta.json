@@ -1,0 +1,8 @@
+{
+    "title": "Unable to delete a disk",
+    "shortDescription": "Why a disk cannot be deleted in the management console or using OpenStack CLI",
+    "metaDescription": "Why a disk cannot be deleted in the management console or using OpenStack CLI",
+    "sectionTitle": "Unable to delete a disk",
+    "icon": "",
+    "weight": 5
+}

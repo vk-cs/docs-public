@@ -1,0 +1,7 @@
+{
+    "title": "Секция display",
+    "shortDescription": "Параметры отображения страниц в мастере подключения SaaS-приложения",
+    "metaDescription": "Секция display в JSON-файле конфигурации SaaS-приложения: параметры отображения страниц в мастере подключения SaaS-приложения в Marketplace.",
+    "sectionTitle": "Секция display",
+    "weight": 3
+}

@@ -1,0 +1,8 @@
+{
+    "title": "Secret Version Management",
+    "shortDescription": "Viewing existing versions and creating new ones",
+    "metaDescription": "Detailed step-by-step instructions for the main operations when working with the VK Cloud secret manager: creating and viewing secret versions.",
+    "sectionTitle": "Secret Version Management",
+    "icon": "",
+    "weight": 1
+}

@@ -1,0 +1,8 @@
+{
+    "title": "Access via signed URL",
+    "shortDescription": "Providing access to a bucket or object using a signed URL",
+    "metaDescription": "Presigned URL (signed links) in VK Object Storage: what they are for (temporary access to objects without issuing keys), how link-based access works and its features, as well as the parameters specified during generation: bucket and key names, HTTP headers, expiration time, etc.",
+    "sectionTitle": "Access via signed URL",
+    "icon": "",
+    "weight": 1
+}

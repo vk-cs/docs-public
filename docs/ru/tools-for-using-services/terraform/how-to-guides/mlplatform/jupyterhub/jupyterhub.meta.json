@@ -1,0 +1,8 @@
+{
+    "title": "Создание инстанса JupyterHub",
+    "shortDescription": "",
+    "metaDescription": "Пример создания инстанса JupyterHub с использованием Terraform",
+    "sectionTitle": "Создание инстанса JupyterHub",
+    "icon": "",
+    "weight": 1
+}

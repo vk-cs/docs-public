@@ -1,0 +1,8 @@
+{
+    "title": "References for working with applications",
+    "shortDescription": "Methods for creating a service image, rules for describing the application configuration and infrastructure for its deployment",
+    "metaDescription": "Reference information on adding applications to Marketplace and updating them",
+    "sectionTitle": "References for working with applications",
+    "weight": 6,
+    "isBeta": true
+}

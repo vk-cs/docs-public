@@ -1,0 +1,8 @@
+{
+    "title": "SignatureDoesNotMatch error when accessing object storage",
+    "metaDescription": "How to fix the SignatureDoesNotMatch error in VK Object Storage? Check the correctness of the service domain, access keys, and synchronize system time with NTP to resolve the issue.",
+    "shortDescription": "What to do if a SignatureDoesNotMatch error is returned when accessing object storage via API or using AWS CLI",
+    "sectionTitle": "SignatureDoesNotMatch error when accessing object storage",
+    "icon": "",
+    "weight": 6
+}

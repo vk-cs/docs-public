@@ -1,0 +1,8 @@
+{
+    "title": "NFS file storage fails to connect to a VM",
+    "shortDescription": "How to fix the «mount.nfs: No route to host» error that occurs when connecting file storage to a virtual machine",
+    "metaDescription": "How to fix the «mount.nfs: No route to host» error that occurs when connecting file storage to a virtual machine",
+    "sectionTitle": "NFS file storage fails to connect to a VM",
+    "icon": "",
+    "weight": 10
+}

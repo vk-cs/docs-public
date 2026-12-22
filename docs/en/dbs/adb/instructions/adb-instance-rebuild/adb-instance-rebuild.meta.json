@@ -1,0 +1,8 @@
+{
+    "title": "ADB Instance Rebuild",
+    "shortDescription": "Rebuilding an analytical DB instance from a backup",
+    "metaDescription": "Arenadata DB as a Service: rebuilding an analytical database instance from a backup in VK Cloud",
+    "sectionTitle": "ADB Instance Rebuild",
+    "icon": "",
+    "weight": 9
+}

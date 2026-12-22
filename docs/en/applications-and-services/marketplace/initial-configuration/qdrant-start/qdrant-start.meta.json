@@ -1,0 +1,8 @@
+{
+    "title": "Deployment of Qdrant",
+    "shortDescription": "Deploying Qdrant for working with high-dimensional vectors",
+    "metaDescription": "VK Cloud Marketplace: steps to deploy the Qdrant service for working with high-dimensional vectors.",
+    "sectionTitle": "Deployment of Qdrant",
+    "icon": "",
+    "weight": 16
+}

@@ -1,0 +1,8 @@
+{
+    "title": "VPN байланысын құру",
+    "shortDescription": "",
+    "metaDescription": "Платформаны басқару үшін VK Cloud Terraform-провайдерін пайдалану. Cloud Networks сервісінің нысандарын басқару үшін Terraform-ды қалай пайдалану керек. VPN-байланысын құру",
+    "sectionTitle": "VPN байланысын құру",
+    "icon": "",
+    "weight": 2
+}

@@ -1,0 +1,13 @@
+{
+    "title": "Сервистермен жұмыс істеу құралдары",
+    "shortDescription": "VK Cloud ресурстарын OpenStack CLI, AWS CLI, REST API, Terraform көмегімен басқару",
+    "metaDescription": "Платформа ресурстарын негізгі басқару VK Cloud жеке кабинеті арқылы жүзеге асырылады. Веб-интерфейстен бөлек, басқаруды мына құралдар арқылы жүргізуге болады: OpenStack CLI, REST API, Terraform.",
+    "sectionTitle": "Сервистермен жұмыс істеу құралдары",
+    "icon": "",
+    "weight": 12,
+    "relativeSections": [
+        {
+            "partialPath": "/ru/tools-for-using-services/account/concepts/projects"
+        }
+    ]
+}

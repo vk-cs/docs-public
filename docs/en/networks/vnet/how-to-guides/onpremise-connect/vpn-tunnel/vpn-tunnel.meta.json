@@ -1,0 +1,8 @@
+{
+    "title": "Setting up a VPN tunnel using SDN Neutron",
+    "shortDescription": "How to configure a VPN tunnel connecting the VK Cloud cloud network to a client network",
+    "metaDescription": "How to establish network connectivity between on-premises infrastructure and the VK Cloud virtual network in SDN Neutron using a VPN tunnel",
+    "sectionTitle": "Setting up a VPN tunnel using SDN Neutron",
+    "icon": "",
+    "weight": 1
+}

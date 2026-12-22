@@ -1,0 +1,8 @@
+{
+    "title": "Managed Containers (первое поколение)",
+    "shortDescription": "OpenAPI-спецификация сервиса Managed Containers для управления кластерами Kubernetes первого поколения",
+    "metaDescription": "Спецификации публичных API для автоматизации управления облачными сервисами и разработки собственных инструментов для работы с VK Cloud. API сервиса Managed Containers для кластеров Kubernetes первого поколения",
+    "sectionTitle": "Managed Containers (первое поколение)",
+    "icon": "",
+    "weight": 9
+}

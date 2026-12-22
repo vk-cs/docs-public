@@ -1,0 +1,8 @@
+{
+    "title": "Управление ресурсами GPU в сервисе Managed Containers",
+    "shortDescription": "Как создать кластер Kubernetes с GPU и разделить GPU на несколько подов по технологиям MPS и MIG",
+    "metaDescription": "Как создать кластер Kubernetes с GPU и разделить GPU на несколько подов по технологиям MPS и MIG.",
+    "sectionTitle": "Управление ресурсами GPU в сервисе Managed Containers",
+    "icon": "",
+    "weight": 1
+}

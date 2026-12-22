@@ -1,0 +1,8 @@
+{
+    "title": "Managed Containers (бірінші буын)",
+    "shortDescription": "Бірінші буынның Kubernetes кластерлерін басқаруға арналған Managed Containers қызметінің OpenAPI-спецификациясы",
+    "metaDescription": "Бұлттық қызметтерді басқаруды автоматтандыру және VK Cloudпен жұмыс істеуге арналған өз құралдарыңызды әзірлеу үшін жариялы API спецификациялары. Бірінші буынның Kubernetes кластерлеріне арналған Managed Containers қызметінің API",
+    "sectionTitle": "Managed Containers (бірінші буын)",
+    "icon": "",
+    "weight": 9
+}

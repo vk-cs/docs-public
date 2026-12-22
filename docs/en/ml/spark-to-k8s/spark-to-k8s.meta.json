@@ -1,0 +1,8 @@
+{
+    "title": "Managed Spark in k8s",
+    "shortDescription": "Spark clusters in Kubernetes for big data processing",
+    "metaDescription": "Managed Spark service in VK Cloud: Spark solution for big data processing",
+    "sectionTitle": "Managed Spark in k8s",
+    "icon": "",
+    "weight": 2
+}

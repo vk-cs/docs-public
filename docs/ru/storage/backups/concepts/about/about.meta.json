@@ -1,0 +1,11 @@
+{
+    "title": "О сервисе",
+    "shortDescription": "Описание сервиса Cloud Backup и его возможностей",
+    "metaDescription": "Описание сервиса Cloud Backup и его возможностей",
+    "sectionTitle": "О сервисе",
+    "icon": "",
+    "weight": 1,
+    "additionalUuids": [
+        "79e62e19-4e0f-4703-8170-57e06d783f43"
+    ]
+}

@@ -1,0 +1,8 @@
+{
+    "title": "Working with snapshots",
+    "shortDescription": "How to create and use a file storage snapshot",
+    "metaDescription": "Creating file storage snapshots in VK Cloud, viewing the snapshot list, restoring file storage from a snapshot, and deleting snapshots.",
+    "sectionTitle": "Working with snapshots",
+    "icon": "",
+    "weight": 4
+}

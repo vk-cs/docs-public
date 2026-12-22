@@ -1,0 +1,8 @@
+{
+    "title": "Migrating workloads between availability zones",
+    "shortDescription": "How to migrate a workload in Kubernetes clusters to a different availability zone",
+    "metaDescription": "How to migrate a workload in Kubernetes clusters to a different availability zone in Managed Containers, before and after resource migration",
+    "sectionTitle": "Migrating workloads between availability zones",
+    "icon": "",
+    "weight": 0
+}

@@ -1,0 +1,19 @@
+Billing is carried out according to the “pay as you go” principle: the fee is charged only for the resources consumed with an accuracy of up to a second.
+
+The configuration and cost of the services are given in the [price list](https://cloud.vk.com/pricelist). To calculate the total cost of the service, you can use the [calculator](https://cloud.vk.com/pricing). For information on how the tools related to the payment of platform services work, see the section [Billing](/en/intro/billing).
+
+## Charged
+
+- CPU (vCPU) — for each core. 1 vCPU corresponds to 1 physical core of the virtualization server.
+- RAM — for each 1 GB of RAM.
+- Disks — for each 1 GB of disk space, the price depends on the [disk type](../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types).
+- Disk snapshot (backup) — for every 1 GB of snapshot size.
+- IP addresses and load balancers, for more information, see [Virtual networks](/en/networks/vnet/tariffication).
+- System disks.
+- Depending on the DBMS type: disk for the transaction log.
+
+## Not charged
+
+- Automatic creation of backups.
+- Incoming and outgoing traffic.
+- Monitoring.

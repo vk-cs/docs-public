@@ -1,0 +1,1 @@
+# VK Cloud жүйесінде тіркеліңіз {params[number=1;position=prefix;anchor=onboarding-account]}

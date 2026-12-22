@@ -1,0 +1,8 @@
+{
+    "title": "Webhooks",
+    "shortDescription": "Setting up notifications by sending HTTP/HTTPS requests upon events in buckets",
+    "metaDescription": "All available methods for working with webhooks in VK Object Storage buckets: enable event notification (PutBucketNotificationConfiguration), check the current notification rule configuration for a bucket (GetBucketNotificationConfiguration)",
+    "sectionTitle": "Webhooks",
+    "icon": "",
+    "weight": 12
+}

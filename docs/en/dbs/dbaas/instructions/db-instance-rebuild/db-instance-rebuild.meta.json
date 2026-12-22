@@ -1,0 +1,8 @@
+{
+    "title": "DB Instance Rebuild",
+    "shortDescription": "Rebuilding a DB instance from a backup",
+    "metaDescription": "Cloud Databases: rebuilding a database instance from a backup in VK Cloud",
+    "sectionTitle": "DB Instance Rebuild",
+    "icon": "",
+    "weight": 9
+}

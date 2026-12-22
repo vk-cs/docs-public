@@ -1,0 +1,8 @@
+{
+    "title": "Cloud Monitoring",
+    "shortDescription": "OpenAPI-спецификация сервиса Cloud Monitoring",
+    "metaDescription": "Спецификации публичных API для автоматизации управления облачными сервисами и разработки собственных инструментов для работы с VK Cloud. API сервиса Cloud Monitoring",
+    "sectionTitle": "Cloud Monitoring",
+    "icon": "",
+    "weight": 5
+}

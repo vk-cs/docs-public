@@ -1,0 +1,8 @@
+{
+    "title": "Disk autoscaling",
+    "shortDescription": "How automatic disk scaling works for DB instances",
+    "metaDescription": "Cloud Databases: how automatic disk scaling works in the service",
+    "sectionTitle": "Disk autoscaling",
+    "icon": "",
+    "weight": 5
+}

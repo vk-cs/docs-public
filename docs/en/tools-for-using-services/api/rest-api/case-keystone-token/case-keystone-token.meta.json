@@ -1,0 +1,7 @@
+{
+    "title": "Getting a Keystone access token",
+    "shortDescription": "How to generate an X-Subject-Token for access to services via the REST API",
+    "metaDescription": "Generating an X-Subject-Token for access to services via the REST API.",
+    "sectionTitle": "Getting a Keystone access token",
+    "weight": 2
+}

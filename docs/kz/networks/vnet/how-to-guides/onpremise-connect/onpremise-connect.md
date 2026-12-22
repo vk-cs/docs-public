@@ -1,0 +1,1 @@
+# Қашықтағы инфрақұрылымға қосылу {params[number=1;position=prefix;anchor=vnet-onpremise-connect]}

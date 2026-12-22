@@ -1,0 +1,8 @@
+{
+    "title": "Deployment of Check Point CloudGuard Network",
+    "shortDescription": "Deployment of Check Point CloudGuard Network service in the project",
+    "metaDescription": "Deployment of the Check Point CloudGuard: gateways configuration and adding network interfaces",
+    "sectionTitle": "Deployment of Check Point CloudGuard Network",
+    "icon": "",
+    "weight": 4
+}

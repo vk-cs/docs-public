@@ -1,0 +1,8 @@
+{
+    "title": "Creating a Spark cluster",
+    "shortDescription": "",
+    "metaDescription": "How to deploy Spark on the VK Cloud platform using Terraform with an image from Docker Registry. Step-by-step instructions with a configuration example.",
+    "sectionTitle": "Creating a Spark cluster",
+    "icon": "",
+    "weight": 4
+}

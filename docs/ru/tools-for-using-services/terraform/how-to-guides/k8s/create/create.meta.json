@@ -1,0 +1,8 @@
+{
+    "title": "Создание кластера Kubernetes",
+    "shortDescription": "",
+    "metaDescription": "Пример создания кластера Kubernetes с использованием Terraform",
+    "sectionTitle": "Создание кластера Kubernetes",
+    "icon": "",
+    "weight": 1
+}

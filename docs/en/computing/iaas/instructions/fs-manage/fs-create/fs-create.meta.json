@@ -1,0 +1,8 @@
+{
+    "title": "Creating a file storage",
+    "shortDescription": "How to create and configure a file storage",
+    "metaDescription": "Creating a file storage in VK Cloud: choosing the NFS or CIFS protocol, specifying size and network, configuring access rules during creation.",
+    "sectionTitle": "Creating a file storage",
+    "icon": "",
+    "weight": 1
+}

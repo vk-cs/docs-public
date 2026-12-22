@@ -1,0 +1,8 @@
+{
+    "title": "Cloud ML Platform",
+    "shortDescription": "Cloud ML Platform сервисінің нысандарын басқару үшін Terraform-ды қалай пайдалану",
+    "metaDescription": "Terraform-ды қолдана отырып, Cloud ML Platform сервисімен жұмыс істеу",
+    "sectionTitle": "Cloud ML Platform",
+    "icon": "",
+    "weight": 70
+}

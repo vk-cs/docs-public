@@ -1,0 +1,8 @@
+{
+    "title": "Creating a disk",
+    "shortDescription": "How to create and configure a disk",
+    "metaDescription": "Creating a disk in VK Cloud via the personal dashboard and OpenStack CLI. Selecting the disk type, size, and availability zone.",
+    "sectionTitle": "Creating a disk",
+    "icon": "",
+    "weight": 1
+}

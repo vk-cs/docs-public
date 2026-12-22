@@ -1,0 +1,8 @@
+{
+    "title": "Cluster migration between availability zones",
+    "shortDescription": "How the process of migrating a cluster to a new availability zone works",
+    "metaDescription": "Migration of Kubernetes clusters between availability zones in Managed Containers. Instructions on how to check the impact of migration on workloads and perform the migration",
+    "sectionTitle": "Cluster migration between availability zones",
+    "icon": "",
+    "weight": 16
+}

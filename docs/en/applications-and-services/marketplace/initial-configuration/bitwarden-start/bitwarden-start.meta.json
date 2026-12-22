@@ -1,0 +1,8 @@
+{
+    "title": "Deployment of Bitwarden",
+    "shortDescription": "Deploying Bitwarden for secure storage of credentials and secrets with the ability to jointly manage them",
+    "metaDescription": "Deploying Bitwarden for secure storage and joint management of credentials and secrets",
+    "sectionTitle": "Deployment of Bitwarden",
+    "icon": "",
+    "weight": 3
+}

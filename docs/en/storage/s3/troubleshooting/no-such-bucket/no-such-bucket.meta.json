@@ -1,0 +1,8 @@
+{
+    "title": "The NoSuchBucket error occurs when working with a bucket via AWS CLI",
+    "shortDescription": "What to do if the NoSuchBucket error is returned when running a command for an existing bucket",
+    "metaDescription": "What to do if the NoSuchBucket error is returned when running a command for an existing bucket",
+    "sectionTitle": "The NoSuchBucket error occurs when working with a bucket via AWS CLI",
+    "icon": "",
+    "weight": 7
+}

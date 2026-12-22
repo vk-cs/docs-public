@@ -1,0 +1,7 @@
+{
+    "title": "display.yaml file",
+    "shortDescription": "Parameters for configuring the display of the tariff plan in the application tariff plan matrix",
+    "metaDescription": "display.yaml configuration file. Parameters for displaying configuration wizard pages for the tariff plan. Parameters of VK Cloud infrastructure billed under the tariff plan.",
+    "sectionTitle": "display.yaml file",
+    "weight": 4
+}

@@ -1,0 +1,8 @@
+{
+    "title": "VK AI Space",
+    "shortDescription": "A service for accessing generative models from different providers through a single API with token-based payment and spending control",
+    "metaDescription": "Learn how to work with VK AI Space in VK Cloud: access to models through the API, keys, spending limits, and payment from the organization's billing account.",
+    "sectionTitle": "VK AI Space",
+    "icon": "",
+    "weight": 1
+}

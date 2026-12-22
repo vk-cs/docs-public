@@ -1,0 +1,8 @@
+{
+    "title": "ClickHouse",
+    "shortDescription": "",
+    "metaDescription": "Базы данных VK Cloud: управление инстансами ClickHouse.",
+    "sectionTitle": "ClickHouse",
+    "icon": "",
+    "weight": 1
+}

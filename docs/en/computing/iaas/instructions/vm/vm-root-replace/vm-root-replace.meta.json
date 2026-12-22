@@ -1,0 +1,8 @@
+{
+    "title": "Replacing a VM root disk",
+    "shortDescription": "How to replace a virtual machine's root disk",
+    "metaDescription": "Replacing a virtual machine's root disk in VK Cloud. Preparing the VM, attaching a new disk, and switching the boot to it.",
+    "sectionTitle": "Replacing a VM root disk",
+    "icon": "",
+    "weight": 7
+}

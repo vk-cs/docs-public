@@ -1,0 +1,8 @@
+{
+    "title": "Deployment of Meilisearch",
+    "shortDescription": "Deploying Meilisearch for data search and filtering tasks",
+    "metaDescription": "VK Cloud Marketplace: steps to deploy the Meilisearch service for data search and filtering tasks in the target project",
+    "sectionTitle": "Deployment of Meilisearch",
+    "icon": "",
+    "weight": 10
+}

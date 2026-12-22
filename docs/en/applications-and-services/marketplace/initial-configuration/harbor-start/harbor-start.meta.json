@@ -1,0 +1,8 @@
+{
+    "title": "Deployment of Harbor",
+    "shortDescription": "Deploying Harbor to store container images, manage access to them, and scan them for vulnerabilities",
+    "metaDescription": "Harbor in VK Cloud: steps for deploying the Harbor service to store container images, manage access to them, and scan them for vulnerabilities",
+    "sectionTitle": "Deployment of Harbor",
+    "icon": "",
+    "weight": 8
+}

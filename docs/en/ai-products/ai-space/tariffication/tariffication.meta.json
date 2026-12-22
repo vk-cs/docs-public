@@ -1,0 +1,8 @@
+{
+    "title": "Tariffication",
+    "shortDescription": "How the cost of requests to VK AI Space models is calculated",
+    "metaDescription": "Learn how VK AI Space is billed in VK Cloud: input and output token prices in the model catalog and pay-as-you-go payments from the billing account.",
+    "sectionTitle": "Tariffication",
+    "icon": "",
+    "weight": 4
+}

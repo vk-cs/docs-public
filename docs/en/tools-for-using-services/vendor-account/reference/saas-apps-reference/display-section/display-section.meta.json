@@ -1,0 +1,7 @@
+{
+    "title": "display section",
+    "shortDescription": "Display parameters of pages in the SaaS application connection wizard",
+    "metaDescription": "The display section in the JSON configuration file of a SaaS application: display parameters of pages in the SaaS application connection wizard in Marketplace.",
+    "sectionTitle": "display section",
+    "weight": 3
+}

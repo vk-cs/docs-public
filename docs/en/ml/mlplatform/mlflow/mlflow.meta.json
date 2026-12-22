@@ -1,0 +1,13 @@
+{
+    "title": "MLflow",
+    "shortDescription": "MLflow is one of the main open source tools for solving MLOps problems",
+    "metaDescription": "MLflow is a service for creating and managing MLflow instances",
+    "sectionTitle": "MLflow",
+    "icon": "",
+    "weight": 3,
+    "relativeSections": [
+        {
+            "partialPath": "/en/tools-for-using-services/terraform/how-to-guides/mlplatform/mlflow"
+        }
+    ]
+}

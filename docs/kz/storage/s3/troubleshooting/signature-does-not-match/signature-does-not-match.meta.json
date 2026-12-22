@@ -1,0 +1,8 @@
+{
+    "title": "Объекттік қоймадағы қоңырау кезіндегі SignatureDoesNotMatch қатесі",
+    "metaDescription": "VK Object Storage жүйесінде SignatureDoesNotMatch қатесін қалай түзетуге болады? Мәселені шешу үшін сервистің домен атауының дұрыстығын, қолжетім кілттерін тексеріңіз және жүйелік уақытты NTP арқылы синхрондаңыз.",
+    "shortDescription": "Объекттік қоймаға API арқылы немесе AWS CLI көмегімен қоңырау шалғанда SignatureDoesNotMatch қатесі қайтарылса, не істеу керек",
+    "sectionTitle": "Объекттік қоймадағы қоңырау кезіндегі SignatureDoesNotMatch қатесі",
+    "icon": "",
+    "weight": 6
+}

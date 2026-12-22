@@ -1,0 +1,8 @@
+{
+    "title": "Monitoring load balancers with Prometheus",
+    "shortDescription": "How to set up metric collection from a load balancer using the Prometheus plugin and visualization using Grafana",
+    "metaDescription": "Monitoring VK Cloud load balancers with Prometheus: how to set up metric collection from a load balancer using the Prometheus plugin and visualization using Grafana",
+    "sectionTitle": "Monitoring load balancers with Prometheus",
+    "icon": "",
+    "weight": 1
+}

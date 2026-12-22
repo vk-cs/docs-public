@@ -1,0 +1,8 @@
+{
+    "title": "Setting up notifications about PostgreSQL database metric changes",
+    "shortDescription": "How to set up monitoring of PostgreSQL database metrics and notifications about their changes to maintain stable operation of cloud applications",
+    "metaDescription": "How to set up monitoring of PostgreSQL database metrics and notifications about their changes to maintain stable operation of cloud applications",
+    "sectionTitle": "Setting up notifications about PostgreSQL database metric changes",
+    "icon": "",
+    "weight": 1
+}

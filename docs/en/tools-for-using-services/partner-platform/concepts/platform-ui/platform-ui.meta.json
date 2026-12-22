@@ -1,0 +1,11 @@
+{
+    "title": "Partner management console",
+    "shortDescription": "User interface of the VK Cloud partner platform",
+    "metaDescription": "User interface of the VK Cloud partner platform: what is the VK Cloud partner management console.",
+    "sectionTitle": "Partner management console",
+    "icon": "",
+    "disableGithub": false,
+    "isBeta": false,
+    "hidden": false,
+    "weight": 0
+}

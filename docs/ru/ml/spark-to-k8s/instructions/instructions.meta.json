@@ -1,0 +1,14 @@
+{
+    "title": "Пошаговые инструкции",
+    "shortDescription": "Настройка и управление кластерами Spark",
+    "metaDescription": "Spark VK Cloud: стандартные операции по настройке и управлению кластерами.",
+    "sectionTitle": "Пошаговые инструкции",
+    "icon": "",
+    "relativeSections": [
+        {
+            "partialPath": "/ru/tools-for-using-services/terraform/how-to-guides/mlplatform/spark-k8s",
+            "title": "Создание кластера Spark с помощью Terraform"
+        }
+    ],
+    "weight": 4
+}

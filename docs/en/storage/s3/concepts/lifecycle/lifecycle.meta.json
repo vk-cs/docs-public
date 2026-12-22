@@ -1,0 +1,8 @@
+{
+    "title": "Object lifecycle",
+    "metaDescription": "Learn what an object lifecycle in a VK Object Storage bucket is. Configure rules for automatic object deletion using JSON or XML configurations with filtering by tags or key prefixes.",
+    "shortDescription": "Description of object lifecycle rules in a bucket",
+    "sectionTitle": "Object lifecycle",
+    "icon": "",
+    "weight": 5
+}

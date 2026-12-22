@@ -1,0 +1,8 @@
+{
+    "title": "Cloud Databases: создайте первую управляемую базу данных",
+    "shortDescription": "Создайте инстанс базы данных PostgreSQL, установите расширение TimescaleDB и подключитесь к созданному инстансу БД",
+    "metaDescription": "Познакомьтесь с возможностями сервиса Cloud Databases. Создайте инстанс базы данных PostgreSQL, установите расширение TimescaleDB и подключитесь к созданному инстансу БД.",
+    "sectionTitle": "Cloud Databases: создайте первую управляемую базу данных",
+    "icon": "",
+    "weight": 3
+}

@@ -1,0 +1,8 @@
+{
+    "title": "Connecting to JupyterHub using Visual Studio Code",
+    "shortDescription": "Connecting to a JupyterHub server in the cloud using a local VS Code",
+    "metaDescription": "JupyterHub and Visual Studio Code.",
+    "sectionTitle": "JupyterHub and Visual Studio Code",
+    "icon": "",
+    "weight": 1
+}

@@ -1,0 +1,8 @@
+{
+    "title": "Creating a Spark cluster",
+    "shortDescription": "",
+    "metaDescription": "How to create a Spark cluster using Terraform",
+    "sectionTitle": "Creating a Spark cluster",
+    "icon": "",
+    "weight": 1
+}

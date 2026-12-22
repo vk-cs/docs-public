@@ -1,0 +1,8 @@
+{
+    "title": "Encryption",
+    "shortDescription": "Configuring a bucket for encrypting uploaded objects",
+    "metaDescription": "All available methods for working with encryption in VK Object Storage buckets: set bucket encryption (PutBucketEncryption), check bucket encryption configuration (GetBucketEncryption), disable bucket encryption (DeleteBucketEncryption)",
+    "sectionTitle": "Encryption",
+    "icon": "",
+    "weight": 4
+}

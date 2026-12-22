@@ -1,0 +1,8 @@
+{
+    "title": "Object Lock",
+    "shortDescription": "Нысандарды өшіруге мерзімсіз (legal hold) және уақытша (retention) блок қою, сондай-ақ әдепкі уақытша блоктауды баптау",
+    "metaDescription": "VK Object Storage-те нысандарды блоктаумен жұмыс істеуге арналған барлық қолжетімді әдістер: мерзімсіз блок қою немесе алып тастау (PutObjectLegalHold), мерзімсіз блоктың күйін алу (GetObjectLegalHold), уақытша блок қою, баптау немесе алып тастау (PutObjectRetention), уақытша блоктың күйін алу (GetObjectRetention), әдепкі уақытша блок қою, баптау немесе алып тастау (PutObjectLockConfiguration) немесе әдепкі уақытша блоктың күйін алу (GetObjectLockConfiguration)",
+    "sectionTitle": "Object Lock",
+    "icon": "",
+    "weight": 8
+}

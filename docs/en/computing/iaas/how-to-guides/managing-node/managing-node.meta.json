@@ -1,0 +1,7 @@
+{
+    "title": "Server group binding policy",
+    "shortDescription": "How to adapt the server placement policy to the tasks being solved",
+    "metaDescription": "Placing servers in different groups for high availability or in the same group to speed up interaction between servers.",
+    "sectionTitle": "Server group binding policy",
+    "weight": 3
+}

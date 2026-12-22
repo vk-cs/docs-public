@@ -1,0 +1,11 @@
+{
+    "title": "Partner's client account",
+    "shortDescription": "Features of managing user infrastructure in VK Cloud for partner's clients",
+    "metaDescription": "Managing VK Cloud user infrastructure for partner's clients: what is a VK Cloud partner's client account",
+    "sectionTitle": "Partner's client account",
+    "icon": "",
+    "disableGithub": false,
+    "isBeta": false,
+    "hidden": false,
+    "weight": 1
+}

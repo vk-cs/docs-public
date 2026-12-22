@@ -1,0 +1,7 @@
+{
+    "title": "Updating a SaaS application",
+    "shortDescription": "Updating a vendor's SaaS application in the Marketplace service",
+    "metaDescription": "Instructions for updating a SaaS application in the Marketplace service: updating configuration files in the SaaS broker directory, testing and publishing a new service revision.",
+    "sectionTitle": "Updating a SaaS application",
+    "weight": 1
+}

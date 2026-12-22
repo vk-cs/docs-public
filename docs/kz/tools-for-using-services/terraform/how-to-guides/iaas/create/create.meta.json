@@ -1,0 +1,8 @@
+{
+    "title": "ВМ құру",
+    "shortDescription": "",
+    "metaDescription": "Платформаны басқару үшін VK Cloud Terraform-провайдерін пайдалану. Cloud Servers сервисінің нысандарын басқару үшін Terraform-ды қалай пайдалану керек. ВМ құру",
+    "sectionTitle": "ВМ құру",
+    "icon": "",
+    "weight": 1
+}

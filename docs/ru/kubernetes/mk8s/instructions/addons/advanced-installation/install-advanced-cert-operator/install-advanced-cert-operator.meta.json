@@ -1,0 +1,8 @@
+{
+    "title": "Cert-operator",
+    "shortDescription": "",
+    "metaDescription": "Установка и использование аддона cert-operator в Managed Containers: перенос CA-сертификатов реестров на worker-узлы",
+    "sectionTitle": "Cert-operator",
+    "icon": "",
+    "weight": 30
+}

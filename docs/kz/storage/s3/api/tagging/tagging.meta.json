@@ -1,0 +1,8 @@
+{
+    "title": "Tagging",
+    "shortDescription": "Нысан тегтерін орнату, көру және жою",
+    "metaDescription": "VK Object Storage-та нысандарды тегтермен белгілеумен жұмыс істеудің барлық қолжетімді әдістері: нысан тегін қосу немесе өзгерту (PutObjectTagging), нысан тегін алу (GetObjectTagging), нысанның барлық тегтерін жою (DeleteObjectTagging)",
+    "sectionTitle": "Tagging",
+    "icon": "",
+    "weight": 10
+}

@@ -1,0 +1,13 @@
+{
+    "title": "DNS",
+    "shortDescription": "Публичный и приватный DNS, обеспечивающий разрешение имен для сервисов платформы VK Cloud",
+    "metaDescription": "Публичный и приватный DNS, обеспечивающий разрешение имен для сервисов платформы VK Cloud. Как настроить и использовать DNS",
+    "sectionTitle": "DNS",
+    "icon": "",
+    "relativeSections": [
+        {
+            "partialPath": "/ru/tools-for-using-services/api/api-spec/network-api/api-dns"
+        }
+    ],
+    "weight": 4
+}

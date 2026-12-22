@@ -1,0 +1,8 @@
+{
+    "title": "Bare Metal серверін жасау",
+    "shortDescription": "",
+    "metaDescription": "Платформаны басқару үшін VK Cloud Terraform-провайдерін пайдалану. Bare Metal сервисінің нысандарын басқару үшін Terraform-ты қалай пайдалану керек. Сервер жасау.",
+    "sectionTitle": "Bare Metal серверін жасау",
+    "icon": "",
+    "weight": 1
+}

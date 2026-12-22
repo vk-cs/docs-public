@@ -1,0 +1,11 @@
+{
+    "title": "Эндпоинты API",
+    "shortDescription": "Список эндпоинтов VK Cloud API для текущего региона",
+    "metaDescription": "Список эндпоинтов VK Cloud API для текущего региона",
+    "sectionTitle": "Эндпоинты API",
+    "icon": "",
+    "weight": 3,
+    "additionalUuids": [
+        "ac5e4ffc-e19b-43c9-8654-105e1205aae7"
+    ]
+}

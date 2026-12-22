@@ -1,0 +1,8 @@
+{
+    "title": "Deployment of Nexus 3",
+    "shortDescription": "Deployment of Sonatype Nexus 3 service in the project",
+    "metaDescription": "Marketplace VK Cloud: steps to deploy the Sonatype Nexus 3 to the target project",
+    "sectionTitle": "Deployment of Nexus 3",
+    "icon": "",
+    "weight": 13
+}

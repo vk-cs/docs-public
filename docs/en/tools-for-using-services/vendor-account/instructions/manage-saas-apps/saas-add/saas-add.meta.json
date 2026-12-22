@@ -1,0 +1,7 @@
+{
+    "title": "Adding a SaaS application",
+    "shortDescription": "Adding a vendor's SaaS application to the Marketplace service",
+    "metaDescription": "Instructions for adding a SaaS application to Marketplace: developing and testing the SaaS broker, uploading the configuration to the broker and deploying the service, testing and publishing the service.",
+    "sectionTitle": "Adding a SaaS application",
+    "weight": 0
+}

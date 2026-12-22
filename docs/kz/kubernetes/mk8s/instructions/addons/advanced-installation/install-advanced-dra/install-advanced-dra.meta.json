@@ -1,0 +1,8 @@
+{
+    "title": "NVIDIA GPU-ларына арналған DRA Driver",
+    "shortDescription": "",
+    "metaDescription": "Kubernetes-те NVIDIA GPU-ларына арналған DRA Driver аддонын орнатыңыз: VK Cloud және GPU бар арнайы worker-түйіндері үшін қадамдық нұсқаулық",
+    "sectionTitle": "NVIDIA GPU-ларына арналған DRA Driver",
+    "icon": "",
+    "weight": 60
+}

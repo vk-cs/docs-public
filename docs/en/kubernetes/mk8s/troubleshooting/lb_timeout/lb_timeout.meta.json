@@ -1,0 +1,8 @@
+{
+    "title": "Connection termination in the load balancer",
+    "shortDescription": "What to do if the connection is terminated in a LoadBalancer type Kubernetes service",
+    "metaDescription": "What to do if the connection is terminated in a LoadBalancer type Kubernetes service",
+    "sectionTitle": "Connection termination in the load balancer",
+    "icon": "",
+    "weight": 5
+}

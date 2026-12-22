@@ -1,0 +1,11 @@
+{
+    "title": "Virtual machines",
+    "shortDescription": "Creating Linux and Windows virtual machines. Connecting to VMs, managing their resources and status. VM diagnostics",
+    "metaDescription": "Creating Linux and Windows virtual machines. Connecting to a VM via SSH and RDP, managing resources and state of a virtual machine. VM diagnostics. VNC console.",
+    "sectionTitle": "Virtual machines",
+    "icon": "",
+    "weight": 1,
+    "additionalUuids": [
+        "979bea50-9f58-4fcf-b1ec-72b24c9a7150"
+    ]
+}

@@ -1,0 +1,8 @@
+{
+    "title": "Creating a Spark cluster",
+    "shortDescription": "",
+    "metaDescription": "Creating a Spark service instance on the VK Data Platform using Terraform. Description of the Spark cluster parameters, network infrastructure, and data sources.",
+    "sectionTitle": "Creating a Spark cluster",
+    "icon": "",
+    "weight": 1
+}

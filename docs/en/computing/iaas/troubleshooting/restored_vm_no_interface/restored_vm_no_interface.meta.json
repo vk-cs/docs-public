@@ -1,0 +1,8 @@
+{
+    "title": "VM interface is not configured",
+    "shortDescription": "The interface of a VM restored from a backup is not configured",
+    "metaDescription": "The interface of a VM restored from a backup is not configured",
+    "sectionTitle": "VM interface is not configured",
+    "icon": "",
+    "weight": 20
+}

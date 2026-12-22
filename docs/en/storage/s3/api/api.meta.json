@@ -1,0 +1,8 @@
+{
+    "title": "API",
+    "shortDescription": "API operations, request and response structures, and error codes when using API methods for VK Object Storage",
+    "metaDescription": "VK Object Storage API: working with buckets and objects, managing ACL, CORS, lifecycle, object lock configurations, multipart upload, PAK (prefix access keys), tagging, and webhook notifications.",
+    "sectionTitle": "API",
+    "icon": "",
+    "weight": 10
+}

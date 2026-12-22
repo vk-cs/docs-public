@@ -1,0 +1,8 @@
+{
+    "title": "Cluster system components",
+    "shortDescription": "Which system components of a Kubernetes cluster can be configured in the Managed Containers service",
+    "metaDescription": "System components of Kubernetes clusters in VK Cloud Managed Containers: which components are available and what the Cluster Autoscaler parameters define",
+    "sectionTitle": "Cluster system components",
+    "icon": "",
+    "weight": 5
+}

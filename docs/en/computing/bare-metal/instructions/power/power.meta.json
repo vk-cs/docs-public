@@ -1,0 +1,8 @@
+{
+    "title": "Power Management",
+    "shortDescription": "How to power on, power off, and reboot a server",
+    "metaDescription": "Guide to Bare Metal server power management: how to power on, power off, and reboot a server via the VK Cloud platform dashboard.",
+    "sectionTitle": "Power Management",
+    "icon": "",
+    "weight": 3
+}

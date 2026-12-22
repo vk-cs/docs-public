@@ -1,0 +1,8 @@
+{
+    "title": "Object",
+    "shortDescription": "Объектті жүктеу, көшіру, жою, болуын тексеру және оның мазмұнын жүктеу",
+    "metaDescription": "VK Object Storage-те объекттермен жұмыс істеуге арналған барлық қолжетімді әдістер: бакеттен объектті жүктеп алу (GetObject), бакетке объектті жүктеу (PutObject), объектті көшіру (CopyObject), объект туралы ақпарат алу (HeadObject), объектті немесе объекттер тобын жою (DeleteObject, DeleteMultipleObjects)",
+    "sectionTitle": "Object",
+    "icon": "",
+    "weight": 7
+}

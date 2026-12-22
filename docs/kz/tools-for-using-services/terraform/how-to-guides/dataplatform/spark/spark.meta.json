@@ -1,0 +1,8 @@
+{
+    "title": "Spark кластерін жасау",
+    "shortDescription": "",
+    "metaDescription": "Terraform көмегімен VK Data Platform платформасында Spark сервисінің данасын жасау. Spark кластерінің параметрлері, желілік инфрақұрылымы және деректер көздерінің сипаттамасы.",
+    "sectionTitle": "Spark кластерін жасау",
+    "icon": "",
+    "weight": 1
+}

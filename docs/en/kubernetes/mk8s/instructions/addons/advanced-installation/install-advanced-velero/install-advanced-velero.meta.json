@@ -1,0 +1,8 @@
+{
+    "title": "Velero",
+    "shortDescription": "",
+    "metaDescription": "Installing the Velero add-on in Kubernetes: step-by-step instructions for VK Cloud, dedicated worker nodes, and quick installation",
+    "sectionTitle": "Velero",
+    "icon": "",
+    "weight": 170
+}

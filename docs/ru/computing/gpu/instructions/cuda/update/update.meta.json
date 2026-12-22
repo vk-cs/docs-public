@@ -1,0 +1,8 @@
+{
+    "title": "Обновление компонентов CUDA",
+    "sectionTitle": "Обновление компонентов CUDA",
+    "shortDescription": "Как правильно обновить компоненты CUDA в ОС Linux",
+    "metaDescription": "Пошаговая инструкция по обновлению компонентов CUDA на виртуальных машинах с GPU от VK Cloud на ОС Linux.",
+    "icon": "",
+    "weight": 1
+}

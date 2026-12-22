@@ -1,0 +1,8 @@
+{
+    "title": "Managing bucket encryption",
+    "shortDescription": "How to enable, view, and disable default encryption for a bucket",
+    "metaDescription": "Managing VK Object Storage bucket encryption with the AWS CLI: how to enable default SSE-S3 encryption with the `aws s3api put-bucket-encryption` command, view the current settings, and disable bucket encryption, with examples of commands and responses.",
+    "sectionTitle": "Managing bucket encryption",
+    "icon": "",
+    "weight": 4
+}

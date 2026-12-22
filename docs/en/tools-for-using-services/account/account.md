@@ -1,0 +1,1 @@
+The management console contains VK Cloud user infrastructure management tools.

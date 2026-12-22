@@ -1,0 +1,8 @@
+{
+    "title": "Cloud Databases: create your first managed database",
+    "shortDescription": "Create a PostgreSQL database instance, install the TimescaleDB extension, and connect to the created DB instance",
+    "metaDescription": "Explore the capabilities of the Cloud Databases service. Create a PostgreSQL database instance, install the TimescaleDB extension, and connect to the created DB instance.",
+    "sectionTitle": "Cloud Databases: create your first managed database",
+    "icon": "",
+    "weight": 3
+}

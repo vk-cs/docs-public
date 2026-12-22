@@ -1,0 +1,381 @@
+# Lifecycle {params[number=1;position=prefix;anchor=s3-api-lifecycle]}
+
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+
+
+Объектілердің өмірлік циклімен жұмыс істеуге арналған барлық қолжетімді әдістер:
+
+- [GetBucketLifecycleConfiguration](#api-spec-s3-get-bucket-lifecycle-configuration) — өмірлік цикл конфигурациясын қарау.
+- [PutBucketLifecycle](#api-spec-s3-put-bucket-lifecycle) — өмірлік цикл ережелері бар конфигурацияны орнату.
+- [DeleteBucketLifecycle](#api-spec-s3-delete-bucket-lifecycle) — өмірлік цикл конфигурациясын жою.
+
+Өмірлік цикл ережелері бар конфигурация XML форматында беріледі. Ережеге түсетін объектілерді сүзгілеу үшін [тегтер](/kz/storage/s3/concepts/features#s3-concepts-features-tagging) және [объект кілті](/kz/storage/s3/concepts/about#s3-concepts-about-object-key) қолданылады.
+
+## Өмірлік цикл конфигурациясының XML-құрылымы {params[number=1.1;position=prefix;anchor=api-spec-s3-lifecycle-request-body]}
+
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+<details>
+<summary>Префикс пен тегтері бар конфигурацияның жалпы көрінісі</summary>
+
+
+```XML
+<LifecycleConfiguration>
+  <Rule>
+    <Expiration>
+      <Days>30</Days>
+    </Expiration>
+    <ID>string</ID>
+    <Status>Enabled</Status>
+    <Filter>
+      <And>
+        <Prefix>string</Prefix>
+        <Tag>
+          <Key>tagKey1</Key>
+          <Value>tagValue1</Value>
+        </Tag>
+        <Tag>
+          <Key>tagKey2</Key>
+          <Value>tagValue2</Value>
+        </Tag>
+        <Tag>
+          <Key>tagKey3</Key>
+          <Value>tagValue3</Value>
+        </Tag>
+      </And>
+    </Filter>
+  </Rule>
+</LifecycleConfiguration>
+```
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Түрі</th>
+<th class="tableblock halign-left valign-top">Сипаттама</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">repeating complex element</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Өмірлік цикл ережесі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Rule.Expiration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">complex element</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектінің өмір сүру мерзімі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Rule.Expiration.Days`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">xs\:integer (integer)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объект жойылатын күндер саны</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Rule.ID`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">xs\:string (string)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ереженің бірегей идентификаторы</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Rule.Status`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">xs\:string (enum)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ереже статусы. Мүмкін мәндер:
+
+- `Enabled` — ереже қолданылады;
+- `Disabled` — ереже қолданылмайды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Rule.Filter`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">complex element</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ереже қолданылуы тиіс объектілер бойынша сүзгі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Rule.Filter.And`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">complex element</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">«ЖӘНЕ» логикалық операторы. Бір ережеде префикс және бірнеше тег бойынша сүзгілеуді біріктіру үшін қолданылады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Rule.Filter.And.Prefix`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">xs\:string (string)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[объект кілтінің](/kz/storage/s3/concepts/about#s3-concepts-about-object-key) префиксі.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Rule.Filter.And.Tag`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">repeating complex element</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектінің [тегі](/kz/storage/s3/concepts/features#s3-concepts-features-tagging).</p></td>
+</tr>
+</tbody>
+</table>
+</details>
+
+<details>
+<summary>Тек префикстері бар конфигурацияның жалпы көрінісі</summary>
+
+
+```XML
+<LifecycleConfiguration>
+  <Rule>
+    <Expiration>
+      <Days>30</Days>
+    </Expiration>
+    <ID>string</ID>
+    <Status>Enabled</Status>
+    <Filter>
+      <Prefix>string</Prefix>
+    </Filter>
+  </Rule>
+</LifecycleConfiguration>
+```
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Түрі</th>
+<th class="tableblock halign-left valign-top">Сипаттама</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">repeating complex element</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Өмірлік цикл ережесі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Rule.Expiration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">complex element</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектінің өмір сүру мерзімі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Rule.Expiration.Days`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">xs\:integer (integer)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объект жойылатын күндер саны</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Rule.ID`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">xs\:string (string)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ереженің бірегей идентификаторы</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Rule.Status`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">xs\:string (enum)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ереже статусы. Мүмкін мәндер:
+
+- `Enabled` — ереже қолданылады;
+- `Disabled` — ереже қолданылмайды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Rule.Filter`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">complex element</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ереже қолданылуы тиіс объектілер бойынша сүзгі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Rule.Filter.Prefix`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">xs\:string (string)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[объект кілтінің](/kz/storage/s3/concepts/about#s3-concepts-about-object-key) префиксі.</p></td>
+</tr>
+</tbody>
+</table>
+</details>
+
+<details>
+<summary>Тек бір тег бойынша конфигурацияның жалпы көрінісі</summary>
+
+
+```XML
+<LifecycleConfiguration>
+  <Rule>
+    <Expiration>
+      <Days>30</Days>
+    </Expiration>
+    <ID>string</ID>
+    <Status>Enabled</Status>
+    <Filter>
+      <Tag>
+        <Key>tagKey</Key>
+        <Value>tagValue</Value>
+      </Tag>
+    </Filter>
+  </Rule>
+</LifecycleConfiguration>
+```
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Түрі</th>
+<th class="tableblock halign-left valign-top">Сипаттама</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">repeating complex element</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Өмірлік цикл ережесі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Rule.Expiration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">complex element</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектінің өмір сүру мерзімі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Rule.Expiration.Days`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">xs\:integer (integer)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объект жойылатын күндер саны</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Rule.ID`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">xs\:string (string)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ереженің бірегей идентификаторы</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Rule.Status`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">xs\:string (enum)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ереже статусы. Мүмкін мәндер:
+
+- `Enabled` — ереже қолданылады;
+- `Disabled` — ереже қолданылмайды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Rule.Filter`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">complex element</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ереже қолданылуы тиіс объектілер бойынша сүзгі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Rule.Filter.Tag`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">complex element</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектінің [тегі](/kz/storage/s3/concepts/features#s3-concepts-features-tagging)  .</p></td>
+</tr>
+</tbody>
+</table>
+</details>
+
+## GetBucketLifecycleConfiguration {params[number=1.2;position=prefix;anchor=api-spec-s3-get-bucket-lifecycle-configuration]}
+
+`GET` операциясы бакет үшін орнатылған өмірлік цикл конфигурациясы туралы ақпаратты қайтарады.
+
+Бакет үшін өмірлік цикл конфигурациясында өмірлік цикл ережесін объект кілті атауының префиксі, объектінің бір немесе бірнеше тегі немесе осы екі параметрдің комбинациясы арқылы көрсетуге болады. Жауапта сүзгі элементі болады, оны сүзгі параметрлерін өзгерту және ереже қолданылуы тиіс объектілердің ішкі жиынын таңдау үшін пайдалануға болады.
+
+Сұрау мысалы:
+
+```curl
+GET /?lifecycle HTTP/1.1
+Host: my-test-bucket1.hb.ru-msk.vkcloud-storage.ru
+x-amz-content-sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+x-amz-date: 20200831T001757Z
+Authorization: AWS4-HMAC-SHA256 Credential=II5JDQBAN3JYM4DNEB6C/20200831/ru-msk/s3/aws4_request,SignedHeaders=host;x-amz-content-sha256;x-amz-date,Signature=e92e48fb16dad3d9d332460adde86493b8930262d9385e002b0408e17a2781f4
+```
+
+Жауап мысалы:
+
+```curl
+HTTP/1.1 200 OK
+Date: Mon, 31 Aug 2020 17:44:35 GMT
+x-amz-request-id: tx000000000000000023935-005a613936-fcf92-ru-mska
+Content-Type: application/xml
+Content-Length: 488
+Connection: close
+
+<LifecycleConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+    <Rule>
+        <ID>Expire old logs</ID>
+        <Prefix>logs/</Prefix>
+        <Status>Enabled</Status>
+        <Expiration>
+            <Days>90</Days>
+        </Expiration>
+    </Rule>
+</LifecycleConfiguration>
+```
+
+## PutBucketLifecycle {params[number=1.3;position=prefix;anchor=api-spec-s3-put-bucket-lifecycle]}
+
+Бакет үшін өмірлік цикл конфигурациясында өмірлік цикл ережесін объект кілті атауының префиксі арқылы көрсетуге болады.
+
+`PUT` операциясы бакет үшін жаңа өмірлік цикл конфигурациясын жасайды немесе барын ауыстырады.
+
+Сұрау мысалы:
+
+```curl
+PUT /?lifecycle HTTP/1.1
+Host: my-test-bucket1.hb.ru-msk.vkcloud-storage.ru
+Content-Length: 488
+Content-Type: application/xml
+x-amz-content-sha256: 34850007f92ec3331486b48fd7db15f48315fe73c4a9b135e6d9fd629276c1e7
+x-amz-date: 20200831T000345Z
+Authorization: AWS4-HMAC-SHA256 Credential=II5JDQBAN3JYM4DNEB6C/20200831/ru-msk/s3/aws4_request,SignedHeaders=content-md5;content-type;host;x-amz-content-sha256;x-amz-date,Signature=fc07a541c2acdbf7527eba358afa0a6d460c9bfec539dd29dfa6b5b854aae109
+
+<LifecycleConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+    <Rule>
+        <ID>Expire old logs</ID>
+        <Prefix>logs/</Prefix>
+        <Status>Enabled</Status>
+        <Expiration>
+            <Days>90</Days>
+        </Expiration>
+    </Rule>
+</LifecycleConfiguration>
+```
+
+Жауап мысалы:
+
+```curl
+HTTP/1.1 200 OK
+Date: Mon, 31 Aug 2020 17:31:43 GMT
+x-amz-request-id: tx00000000000000010ad2b-005a6135e2-f647d-ru-mska
+Content-Length: 0
+Content-Type: application/xml
+Connection: close
+```
+
+## DeleteBucketLifecycle {params[number=1.4;position=prefix;anchor=api-spec-s3-delete-bucket-lifecycle]}
+
+`DELETE` операциясы көрсетілген бакеттен өмірлік цикл конфигурациясын жояды. Бакетпен байланысты өмірлік цикл ішкіресурсынан өмірлік цикл конфигурациясының барлық ережелері жойылады, бұл объектілерден жарамдылық мерзімін алып тастауға мүмкіндік береді. Нәтижесінде сервис жойылған өмірлік цикл конфигурациясындағы ережелерге сәйкес объектілерді енді автоматты түрде жоймайды.
+
+Сұрау мысалы:
+
+```curl
+DELETE /?lifecycle HTTP/1.1
+Host: my-test-bucket1.hb.ru-msk.vkcloud-storage.ru
+x-amz-content-sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+x-amz-date: 20200831T204101Z
+Authorization: AWS4-HMAC-SHA256 Credential=II5JDQBAN3JYM4DNEB6C/20200831/ru-msk/s3/aws4_request,SignedHeaders=host;x-amz-content-sha256;x-amz-date,Signature=376fe41764fe6493a33160b36055d8f617b92f9337bce0cf91bc9c5b1e7482b2
+```
+
+Жауап мысалы:
+
+```curl
+HTTP/1.1 204 No Content
+Date: Mon, 31 Aug 2020 18:13:21 GMT
+Connection: close
+```

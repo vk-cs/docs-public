@@ -1,0 +1,11 @@
+{
+    "title": "SLA",
+    "shortDescription": "Service Level Agreement between VK Cloud and users",
+    "metaDescription": "Service level agreement between VK Cloud and the customer organization",
+    "sectionTitle": "SLA",
+    "icon": "",
+    "weight": 2,
+    "additionalUuids": [
+        "294ebc83-b5fa-41d0-9c53-2b24ffe9fa21"
+    ]
+}

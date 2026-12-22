@@ -1,0 +1,8 @@
+{
+    "title": "ACL",
+    "shortDescription": "Бакеттер мен объектілерге арналған рұқсаттар тізімдерінің (ACL) ережелер конфигурациясын басқару",
+    "metaDescription": "VK Object Storage қызметіндегі бакеттер мен объектілерге арналған рұқсаттар тізімдерімен (ACL) жұмыс істеуге арналған барлық қолжетімді әдістер: бакеттің ACL-ін орнату (PutBucketACL) немесе объектінің ACL-ін орнату (PutObjectACL); бакеттің ACL-ін алу (GetBucketACL) немесе объектінің ACL-ін алу (GetObjectACL)",
+    "sectionTitle": "ACL",
+    "icon": "",
+    "weight": 1
+}

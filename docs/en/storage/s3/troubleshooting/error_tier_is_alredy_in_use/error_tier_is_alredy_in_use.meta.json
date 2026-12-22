@@ -1,0 +1,8 @@
+{
+    "title": "Error when integrating with VK Object Storage",
+    "shortDescription": "When integrating MinIO with VK Object Storage, the message Tier is already in use appears",
+    "metaDescription": "When integrating MinIO with VK Object Storage, the message Tier is already in use appears",
+    "sectionTitle": "Error when integrating with VK Object Storage",
+    "icon": "",
+    "weight": 4
+}

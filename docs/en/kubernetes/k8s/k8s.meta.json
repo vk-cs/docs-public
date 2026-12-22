@@ -1,0 +1,13 @@
+{
+    "title": "Managed Containers for first-generation clusters",
+    "shortDescription": "Auto-scaling services and applications under Kubernetes-based workloads on first-generation clusters",
+    "metaDescription": "",
+    "sectionTitle": "Managed Containers for first-generation clusters",
+    "icon": "",
+    "weight": 2,
+    "relativeSections": [
+        {
+            "partialPath": "/en/tools-for-using-services/terraform/how-to-guides/k8s/create"
+        }
+    ]
+}

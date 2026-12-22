@@ -1,0 +1,8 @@
+{
+    "title": "VK Data Platform",
+    "shortDescription": "How to use Terraform to manage VK Data Platform service objects",
+    "metaDescription": "Learn how to use Terraform to manage VK Data Platform service instances. See an example of creating a Spark cluster.",
+    "sectionTitle": "VK Data Platform",
+    "icon": "",
+    "weight": 80
+}

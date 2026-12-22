@@ -1,0 +1,8 @@
+{
+    "title": "Anycast IP-адреса",
+    "shortDescription": "Добавление, удаление, привязка Anycast IP-адресов и другие операции",
+    "metaDescription": "Как настроить Anycast IP-адреса в сервисе Cloud Networks. Добавление, удаление, привязка Anycast IP-адресов и другие операции",
+    "sectionTitle": "Anycast IP-адреса",
+    "icon": "",
+    "weight": 2
+}

@@ -1,0 +1,8 @@
+{
+    "title": "Managed Containers",
+    "shortDescription": "Как использовать Terraform для управления объектами сервиса Managed Containers",
+    "metaDescription": "Работа с сервисом Managed Containers с использованием Terraform",
+    "sectionTitle": "Managed Containers",
+    "icon": "",
+    "weight": 60
+}

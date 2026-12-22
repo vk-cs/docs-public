@@ -1,0 +1,8 @@
+{
+    "title": "Ingress NGINX",
+    "shortDescription": "",
+    "metaDescription": "Настройка и установка аддона Ingress-контроллера.",
+    "sectionTitle": "Ingress NGINX",
+    "icon": "",
+    "weight": 120
+}

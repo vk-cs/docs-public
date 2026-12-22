@@ -1,0 +1,8 @@
+{
+    "title": "Configuring storage for regulatory compliance",
+    "shortDescription": "Using the Object Lock feature to configure storage for regulatory compliance",
+    "metaDescription": "Using the Object Lock feature to configure storage for regulatory compliance: how to lock VK Object Storage data from modification and set lock and retention periods",
+    "sectionTitle": "Configuring storage for regulatory compliance",
+    "icon": "",
+    "weight": 4
+}

@@ -1,0 +1,13 @@
+{
+    "title": "VK Object Storage",
+    "shortDescription": "Объектілік сақтау орны, бір уақыттағы қолжетімдердің санына қарамастан кез келген объектілерді сақтауды және тұрақты тарату жылдамдығын қамтамасыз етеді",
+    "metaDescription": "VK Object Storage — S3 API қолдауы бар объектілік сақтау орны, ол сенімді, масштабталатын сақтауды және кез келген объектілерді таратудың тұрақты жылдамдығын қамтамасыз етеді",
+    "sectionTitle": "VK Object Storage",
+    "icon": "",
+    "weight": 1,
+    "relativeSections": [
+        {
+            "partialPath": "/kz/tools-for-using-services/api/api-spec/s3-rest-api/intro"
+        }
+    ]
+}

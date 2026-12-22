@@ -1,0 +1,1 @@
+Working with [Managed Spark](/en/ml/spark-to-k8s) using Terraform.

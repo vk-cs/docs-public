@@ -1,0 +1,450 @@
+# Версии компонентов Kubernetes {params[number=1;position=prefix;anchor=mk8s-components]}
+
+Поддерживаемые версии компонентов и [аддонов](../../addons-and-settings/addons#mk8s-addons) зависят от версии кластера Kubernetes в Managed Containers.
+
+При [обновлении](../../update#mk8s-update) кластера также обновляется часть компонентов. Если обновляемый вместе с кластером компонент был удален, он восстановится при обновлении кластера.
+
+Аддоны не обновляются вместе с кластером. Если для аддона доступна новая версия, вы можете [обновить их самостоятельно](../../../instructions/addons/manage-addons#mk8s-manage-addons-update).
+
+## Компоненты {params[number=1.1;position=prefix;anchor=mk8s-components-supported-versions]}
+
+В таблице приведены поддерживаемые версии компонентов для различных версий кластеров Kubernetes.
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-middle">Компонент</th>
+<th class="tableblock halign-left valign-middle">1.35.x</th>
+<th class="tableblock halign-left valign-middle">1.34.x, 1.33.x</th>
+<th class="tableblock halign-left valign-middle">1.32.x</th>
+<th class="tableblock halign-left valign-middle">1.31.x</th>
+<th class="tableblock halign-left valign-middle">1.30.x, 1.29.x</th>
+<th class="tableblock halign-left valign-middle">1.28.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Calico](https://github.com/projectcalico/calico)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.29.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.30.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.29.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.28.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.28.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.28.0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[CoreDNS](https://github.com/coredns/coredns)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.14.6-mcs.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.12.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.11.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.11.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.11.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.11.1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Gatekeeper](https://github.com/open-policy-agent/gatekeeper)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.18.2-mcs.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.18.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.18.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.18.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.16.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.14.0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Helm](https://github.com/helm/helm)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.21.3-mcs.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.18.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.14.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.14.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.14.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.14.2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Metrics Server](https://github.com/kubernetes-sigs/metrics-server)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.9.0-mcs.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.7.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.7.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.7.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.7.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.7.1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Shell-operator](https://github.com/flant/shell-operator)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.0.9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.0.9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.0.9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.0.9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.0.9</p></td>
+</tr>
+</tbody>
+</table>
+
+<details>
+<summary>Предыдущие версии</summary>
+
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6669%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-middle">Компонент</th>
+<th class="tableblock halign-left valign-middle">1.27.x</th>
+<th class="tableblock halign-left valign-middle">1.26.x</th>
+<th class="tableblock halign-left valign-middle">1.25.x, 1.24.x</th>
+<th class="tableblock halign-left valign-middle">1.22.x–1.21.4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Calico](https://github.com/projectcalico/calico)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.26.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.26.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.25.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.20.2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[CoreDNS](https://github.com/coredns/coredns)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.10.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.10.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.10.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.2.4</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Gatekeeper](https://github.com/open-policy-agent/gatekeeper)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.14.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.12.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.11.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.7.0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Helm](https://github.com/helm/helm)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.12.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.12.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.11.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.11.3</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Metrics Server](https://github.com/kubernetes-sigs/metrics-server)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.6.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.6.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.6.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.5.0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Shell-operator](https://github.com/flant/shell-operator)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.0.9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.0.9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.0.9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.0.9</p></td>
+</tr>
+</tbody>
+</table>
+</details>
+
+## Аддоны {params[number=1.2;position=prefix;anchor=mk8s-components-addons]}
+
+Необходимые аддоны могут быть [установлены](../../../instructions/addons/manage-addons#mk8s-manage-addons-install) в кластер отдельно. В таблице приведены поддерживаемые версии аддонов для различных версий кластеров Kubernetes.
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 22.2222%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1112%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-middle">Аддон</th>
+<th class="tableblock halign-left valign-middle">1.35.x</th>
+<th class="tableblock halign-left valign-middle">1.34.x</th>
+<th class="tableblock halign-left valign-middle">1.33.x</th>
+<th class="tableblock halign-left valign-middle">1.32.x</th>
+<th class="tableblock halign-left valign-middle">1.31.x</th>
+<th class="tableblock halign-left valign-middle">1.30.x, 1.29.x</th>
+<th class="tableblock halign-left valign-middle">1.28.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Argo CD](https://github.com/argoproj/argo-cd)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9.5.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9.5.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9.5.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9.5.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9.5.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[cert-manager](https://github.com/cert-manager/cert-manager)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.16.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.16.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.16.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.16.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.16.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.12.2/1.14.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.12.2/1.14.2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">cert-operator</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.0.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.0.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.0.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.0.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.0.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Docker Registry](https://github.com/twuni/docker-registry.helm)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.2.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.2.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.2.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.2.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.2.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.2.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.2.2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[DRA Driver for NVIDIA GPUs](https://github.com/kubernetes-sigs/dra-driver-nvidia-gpu)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.5.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.5.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[External Secrets Operator](https://github.com/external-secrets/external-secrets)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.5.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.5.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.5.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.5.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.5.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Fluent Bit](https://github.com/fluent/fluent-bit)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.48.5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.48.5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.48.5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.48.5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.48.5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.43.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.43.0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Fluent Bit для Cloud Logging (logaas-integration)](../../../instructions/addons/advanced-installation/install-advanced-logaas-integration-mk8s#mk8s-install-gen-2-advanced-logaas-integration)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.34.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.34.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.34.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.34.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.34.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.34.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.34.2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[GPU Operator](https://github.com/NVIDIA/gpu-operator)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">24.9.0/25.10.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">24.9.0/25.10.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">24.9.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">24.9.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">24.9.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">24.9.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">24.9.0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[HAMi](https://github.com/Project-HAMi/HAMi)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.10.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.10.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.10.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Ingress NGINX](https://github.com/kubernetes/ingress-nginx)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.12.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.12.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.12.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.12.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.12.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.12.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.12.1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Istio](https://github.com/istio/istio)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.29.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.29.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.29.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.29.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.29.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.22.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.19.3</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Jaeger](https://github.com/jaegertracing/jaeger)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.4.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.4.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.4.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.4.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.4.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.71.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.71.4</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Kgateway](https://github.com/kgateway-dev/kgateway)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.2.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.2.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.2.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.2.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.2.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Kube Prometheus Stack](https://github.com/prometheus-operator/kube-prometheus)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">68.3.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">68.3.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">68.3.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">68.3.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">68.3.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">54.2.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">54.2.2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[S3-CSI](https://github.com/yandex-cloud/k8s-csi-s3)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.43.6</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.43.6</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.43.6</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.43.6</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.43.6</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Velero](https://github.com/vmware-tanzu/velero)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.18.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.18.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.18.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.18.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.18.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
+
+<details>
+<summary>Предыдущие версии</summary>
+
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6669%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-middle">Аддон</th>
+<th class="tableblock halign-left valign-middle">1.27.x</th>
+<th class="tableblock halign-left valign-middle">1.26.x, 1.25.x</th>
+<th class="tableblock halign-left valign-middle">1.24.x, 1.23.x</th>
+<th class="tableblock halign-left valign-middle">1.23.x–1.21.4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[cert-manager](https://github.com/cert-manager/cert-manager)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.12.2/1.14.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.12.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.12.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Docker Registry](https://github.com/twuni/docker-registry.helm)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.2.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.2.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.2.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.2.2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Fluent Bit](https://github.com/fluent/fluent-bit)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.43.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Fluent Bit для Cloud Logging (logaas-integration)](../../../instructions/addons/advanced-installation/install-advanced-logaas-integration-mk8s#mk8s-install-gen-2-advanced-logaas-integration)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.34.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.34.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.34.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[GPU Operator](https://github.com/NVIDIA/gpu-operator)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">24.9.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Ingress NGINX](https://github.com/kubernetes/ingress-nginx)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.7.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.1.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.1.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.1.4</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Istio](https://github.com/istio/istio)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.19.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.16.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.16.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Jaeger](https://github.com/jaegertracing/jaeger)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.71.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.71.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.71.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Kube Prometheus Stack](https://github.com/prometheus-operator/kube-prometheus)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">54.2.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">36.2.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">36.2.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">36.2.0</p></td>
+</tr>
+</tbody>
+</table>
+</details>
+
+В аддон Kube Prometheus Stack версии `68.3.3` встроено [прогнозирование потребления ресурсов кластера Kubernetes](../../../monitoring#mk8s-monitoring-forecast-consumption).

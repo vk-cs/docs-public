@@ -1,0 +1,8 @@
+{
+    "title": "Group not found",
+    "shortDescription": "When attempting to log in via identity federation, a message about an empty group list appears",
+    "metaDescription": "Solutions to known issues with identity federation configuration: when attempting to log in via identity federation, a message about an empty group list appears",
+    "sectionTitle": "Group not found",
+    "icon": "",
+    "weight": 4
+}

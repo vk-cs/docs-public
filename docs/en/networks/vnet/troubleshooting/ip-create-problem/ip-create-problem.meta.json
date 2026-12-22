@@ -1,0 +1,8 @@
+{
+    "title": "Floating IP address allocation is limited in a specific subnet",
+    "shortDescription": "What to do if a Floating IP address from a specific subnet cannot be added",
+    "metaDescription": "What to do if a Floating IP address from a specific subnet cannot be added",
+    "sectionTitle": "Floating IP address allocation is limited in a specific subnet",
+    "icon": "",
+    "weight": 9
+}

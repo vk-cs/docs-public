@@ -1,0 +1,8 @@
+{
+    "title": "Connection drop in load balancer",
+    "shortDescription": "What to do if a connection drop occurs in a LoadBalancer-type Kubernetes service",
+    "metaDescription": "What to do if a connection drop occurs in a LoadBalancer-type Kubernetes service",
+    "sectionTitle": "Connection drop in load balancer",
+    "icon": "",
+    "weight": 5
+}

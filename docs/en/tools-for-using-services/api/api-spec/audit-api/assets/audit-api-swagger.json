@@ -1,0 +1,957 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Cloud Audit Reader API",
+    "description": "API reference for Cloud Audit Logs reader API",
+    "version": "2.0.0"
+  },
+  "securityDefinitions": {
+    "key": {
+      "type": "apiKey",
+      "in": "header",
+      "name": "X-Auth-Token"
+    }
+  },
+  "security": [
+    {
+      "key": []
+    }
+  ],
+  "host": "mcs.mail.ru",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/v2",
+  "tags": [
+    {
+      "name": "event"
+    },
+    {
+      "name": "source"
+    }
+  ],
+  "definitions": {
+    "layer": {
+      "type": "string",
+      "enum": [
+        "cp",
+        "dp"
+      ],
+      "description": "Event occurrence layer: * cp - Control Plane * dp - Data Plane\n"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "DEFAULT",
+        "DEBUG",
+        "INFO",
+        "NOTICE",
+        "WARNING",
+        "ERROR",
+        "CRITICAL",
+        "ALERT",
+        "EMERGENCY"
+      ]
+    },
+    "eventsVolumeRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "timestamp",
+        "DEFAULT",
+        "DEBUG",
+        "INFO",
+        "NOTICE",
+        "WARNING",
+        "ERROR",
+        "CRITICAL",
+        "ALERT",
+        "EMERGENCY"
+      ],
+      "properties": {
+        "timestamp": {
+          "type": "string",
+          "example": "2006-01-02T15:04:05.999999Z"
+        },
+        "DEFAULT": {
+          "type": "integer",
+          "minimum": 0,
+          "example": 1
+        },
+        "DEBUG": {
+          "type": "integer",
+          "minimum": 0,
+          "example": 10
+        },
+        "INFO": {
+          "type": "integer",
+          "minimum": 0,
+          "example": 54
+        },
+        "NOTICE": {
+          "type": "integer",
+          "minimum": 0,
+          "example": 499
+        },
+        "WARNING": {
+          "type": "integer",
+          "minimum": 0,
+          "example": 10
+        },
+        "ERROR": {
+          "type": "integer",
+          "minimum": 0,
+          "example": 4
+        },
+        "CRITICAL": {
+          "type": "integer",
+          "minimum": 0,
+          "example": 2
+        },
+        "ALERT": {
+          "type": "integer",
+          "minimum": 0,
+          "example": 5
+        },
+        "EMERGENCY": {
+          "type": "integer",
+          "minimum": 0,
+          "example": 1
+        }
+      }
+    },
+    "UserType": {
+      "type": "string",
+      "enum": [
+        "VKCLOUD_USER",
+        "VKCLOUD_SUPER_USER",
+        "VKCLOUD_SERVICE_USER",
+        "VKCLOUD_FEDERATED_USER"
+      ],
+      "description": "Type of the user. Declares specific domain which should identify the Subject/Delegate: * VKCLOUD_USER - VK Cloud user identified by OpenStack and IAM * VKCLOUD_SUPER_USER - VK Cloud Super-Admin user identified by OpenStack and IAM * VKCLOUD_SERVICE_USER - VK Cloud service user identified by OpenStack * VKCLOUD_FEDERATED_USER - VK Cloud federated user identified by OpenStack and IAM\n"
+    },
+    "source": {
+      "type": "object",
+      "description": "Source of the audit event - service performing operation",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Identifier of the source service defined by the service itself",
+          "example": "vkcloud.paas.cloudlogging.writer-api"
+        },
+        "address": {
+          "type": "string",
+          "minLength": 1,
+          "description": "IP address of the service",
+          "example": "127.0.0.1"
+        }
+      }
+    },
+    "resource": {
+      "type": "object",
+      "description": "Target resource affected by the event",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Identifier of the resource",
+          "example": "15d53226-74b1-4216-8d22-60e90b8558d8"
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type of the resource defined by the source of the event",
+          "example": "vkcloud.s3.bucket"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name of the resource",
+          "example": "bucket"
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Additional metadata specifying the resource"
+        }
+      }
+    },
+    "status": {
+      "type": "object",
+      "description": "Successfulness of the event",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "integer",
+          "description": "Status code - HTTP, gRPC, etc.",
+          "example": 16
+        },
+        "message": {
+          "type": "string",
+          "description": "Additional message with information about operation status",
+          "example": "16 - UNAUTHENTICATED"
+        }
+      }
+    },
+    "subject": {
+      "type": "object",
+      "description": "Initiator of the operation",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "$ref": "#/definitions/UserType",
+          "example": "VKCLOUD_USER",
+          "description": "Type of the user. Declares specific domain which should identify the Subject."
+        },
+        "user_id": {
+          "type": "string",
+          "example": "22785844468447f0bc70ef7f1fece720",
+          "description": "OpenStack user_id, could be empty in case of unauthorized access"
+        },
+        "project_id": {
+          "type": "string",
+          "example": "216aaf7ca17c4006a837d40b1c1d51ec",
+          "description": "OpenStack project_id, could be empty in case of unauthorized access"
+        },
+        "address": {
+          "type": "string",
+          "minLength": 1,
+          "description": "IP address of the initiator",
+          "example": "127.0.0.1"
+        },
+        "federation_id": {
+          "type": "string",
+          "example": "606aaf7ca17c4006a837d40b1c1d51ae",
+          "description": "Federation ID, if applicable. OpenStack domain_id for VKCLOUD_FEDERATED_USER."
+        },
+        "user_agent": {
+          "type": "string",
+          "example": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36",
+          "description": "User-Agent"
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Additional metadata specifying the subject"
+        },
+        "third_party": {
+          "type": "object",
+          "description": "Third party identity information. Free form of identity that does not managed by Cloud. Could be used to describe users at Data Plane layer.",
+          "properties": {
+            "type": {
+              "type": "string",
+              "example": "postgres",
+              "description": "Type of the Identity."
+            },
+            "user_id": {
+              "type": "string",
+              "example": "1000",
+              "description": "User identifier, if applicable."
+            },
+            "username": {
+              "type": "string",
+              "example": "user",
+              "description": "User name, if applicable."
+            },
+            "metadata": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "Additional metadata specifying the identity",
+              "example": {
+                "database": "orders_db"
+              }
+            }
+          }
+        }
+      }
+    },
+    "auditEvent": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Unique identifier of the event",
+          "example": "10ae3415-3320-492c-aeb5-965d42361cf1"
+        },
+        "layer": {
+          "$ref": "#/definitions/layer",
+          "description": "Event occurrence layer",
+          "example": "cp"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp by RFC3339/RFC3339Micro",
+          "example": "2006-01-02T15:04:05.000000Z"
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Event type defined by the source service",
+          "example": "assign_role"
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Request-ID for correlating audit event with the corresponding logs",
+          "example": "f9ed4675f1c53513c61a3b3b4e25b4c0"
+        },
+        "severity": {
+          "$ref": "#/definitions/severity",
+          "description": "Human-readable event severity",
+          "example": "DEBUG"
+        },
+        "message": {
+          "type": "string",
+          "description": "Human readable and understandable description of the event",
+          "example": "Assign role"
+        },
+        "source": {
+          "$ref": "#/definitions/source"
+        },
+        "subject": {
+          "$ref": "#/definitions/subject"
+        },
+        "resource": {
+          "$ref": "#/definitions/resource"
+        },
+        "status": {
+          "$ref": "#/definitions/status"
+        },
+        "request": {
+          "type": "string",
+          "description": "Body of API request"
+        },
+        "response": {
+          "type": "string",
+          "description": "Body of API response"
+        },
+        "labels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Additional user-defined fields"
+        }
+      }
+    },
+    "sourceDescription": {
+      "type": "object",
+      "description": "Event source info returned by backend",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "ID stored in event",
+          "example": "laas"
+        },
+        "layer": {
+          "$ref": "#/definitions/layer",
+          "description": "Event occurrence layer",
+          "example": "cp"
+        },
+        "title": {
+          "type": "string",
+          "description": "Source name to display in UI",
+          "example": "Cloud Logging"
+        },
+        "description": {
+          "type": "string",
+          "description": "Source description to display in UI",
+          "example": "Internal events sent from VK Cloud Solutions logging service"
+        }
+      }
+    },
+    "Error": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "example": "invalid parameter: from"
+        }
+      }
+    }
+  },
+  "parameters": {
+    "paramProjectID": {
+      "in": "query",
+      "name": "project_id",
+      "type": "string",
+      "pattern": "([a-zA-Z0-9-]+)",
+      "minLength": 1,
+      "maxLength": 36,
+      "description": "Filter events by project ID (216aaf7ca17c4006a837d40b1c1d51ec)"
+    },
+    "paramUserID": {
+      "in": "query",
+      "name": "user_id",
+      "type": "string",
+      "pattern": "([a-zA-Z0-9-]+)",
+      "minLength": 1,
+      "maxLength": 36,
+      "description": "Filter events by user ID (22785844468447f0bc70ef7f1fece720)"
+    },
+    "paramUsername": {
+      "in": "query",
+      "name": "username",
+      "type": "string",
+      "minLength": 1,
+      "description": "Filter events by username (example@mail.ru)"
+    },
+    "paramFrom": {
+      "in": "query",
+      "name": "from",
+      "description": "Timestamp is greater than or equals to. RFC3339Micro (2006-01-02T15:04:05.000000Z)",
+      "required": true,
+      "type": "string",
+      "format": "date-time"
+    },
+    "paramTo": {
+      "in": "query",
+      "name": "to",
+      "description": "Timestamp is less than or equals to. RFC3339Micro, (2006-01-02T15:04:05.000000Z). Max time range is 45 days",
+      "required": true,
+      "type": "string",
+      "format": "date-time"
+    },
+    "paramSourceID": {
+      "in": "query",
+      "name": "source_id",
+      "description": "Filter events by source IDs (source_id=databases&source_id=iam)",
+      "required": false,
+      "collectionFormat": "multi",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "paramResourceID": {
+      "in": "query",
+      "name": "resource_id",
+      "description": "Filter events by resource ID",
+      "required": false,
+      "type": "string"
+    },
+    "paramResourceType": {
+      "in": "query",
+      "name": "resource_type",
+      "description": "Filter events by resource type",
+      "required": false,
+      "type": "string"
+    },
+    "paramAction": {
+      "in": "query",
+      "name": "action",
+      "description": "Filter events by action (assign_role)",
+      "required": false,
+      "type": "string"
+    },
+    "paramMessage": {
+      "in": "query",
+      "name": "message",
+      "description": "Filter events by message",
+      "required": false,
+      "type": "string"
+    },
+    "paramQuery": {
+      "in": "query",
+      "name": "query",
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 1000,
+      "description": "Extended query filter"
+    },
+    "paramSeverity": {
+      "in": "query",
+      "name": "severity",
+      "description": "Filter events by severity (severity=DEBUG&severity=INFO)",
+      "required": false,
+      "collectionFormat": "multi",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "DEFAULT",
+          "DEBUG",
+          "INFO",
+          "NOTICE",
+          "WARNING",
+          "ERROR",
+          "CRITICAL",
+          "ALERT",
+          "EMERGENCY"
+        ]
+      }
+    },
+    "paramMarker": {
+      "in": "query",
+      "name": "marker",
+      "description": "Set marker representing the page of returned items",
+      "required": false,
+      "type": "string"
+    },
+    "paramStatusCode": {
+      "in": "query",
+      "name": "status_code",
+      "type": "integer",
+      "description": "Filter events by operation Status code"
+    },
+    "paramLimit": {
+      "in": "query",
+      "name": "limit",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 100,
+      "description": "The numbers of items to return",
+      "required": false,
+      "type": "integer"
+    },
+    "paramOrder": {
+      "in": "query",
+      "name": "order",
+      "type": "string",
+      "enum": [
+        "asc",
+        "desc"
+      ],
+      "default": "desc",
+      "description": "Iteration order"
+    },
+    "paramDateFrom": {
+      "in": "query",
+      "name": "from",
+      "description": "Date is greater than or equals to. RFC3339 (2006-01-02). Required for 'data-plane' layer",
+      "required": false,
+      "type": "string",
+      "format": "date"
+    },
+    "paramDateTo": {
+      "in": "query",
+      "name": "to",
+      "description": "Date is less than or equals to. RFC3339, (2006-01-02). Max date range is 46 days",
+      "required": false,
+      "type": "string",
+      "format": "date"
+    },
+    "paramLayer": {
+      "in": "query",
+      "name": "layer",
+      "description": "Filter metadata by layer (layer=cp&layer=dp)",
+      "required": false,
+      "default": [
+        "cp"
+      ],
+      "collectionFormat": "multi",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "cp",
+          "dp"
+        ]
+      }
+    },
+    "paramStep": {
+      "name": "step",
+      "in": "query",
+      "type": "integer",
+      "minimum": 10,
+      "default": 10,
+      "description": "Histogram bucket size"
+    }
+  },
+  "responses": {
+    "400": {
+      "description": "Bad Request",
+      "schema": {
+        "$ref": "#/definitions/Error"
+      }
+    },
+    "401": {
+      "description": "Authentication error",
+      "schema": {
+        "$ref": "#/definitions/Error"
+      }
+    },
+    "403": {
+      "description": "Authorization error",
+      "schema": {
+        "$ref": "#/definitions/Error"
+      }
+    },
+    "422": {
+      "description": "Validation error",
+      "schema": {
+        "$ref": "#/definitions/Error"
+      }
+    },
+    "429": {
+      "description": "Too Many Requests",
+      "schema": {
+        "$ref": "#/definitions/Error"
+      }
+    },
+    "500": {
+      "description": "Internal Server Error",
+      "schema": {
+        "$ref": "#/definitions/Error"
+      }
+    }
+  },
+  "paths": {
+    "/events": {
+      "get": {
+        "summary": "Get audit events",
+        "description": "Get audit events by time range and optional filters. Use marker to specify page of items to return.\n",
+        "operationId": "ListEvents",
+        "tags": [
+          "event"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/parameters/paramProjectID"
+          },
+          {
+            "$ref": "#/parameters/paramUserID"
+          },
+          {
+            "$ref": "#/parameters/paramUsername"
+          },
+          {
+            "$ref": "#/parameters/paramFrom"
+          },
+          {
+            "$ref": "#/parameters/paramTo"
+          },
+          {
+            "$ref": "#/parameters/paramLayer"
+          },
+          {
+            "$ref": "#/parameters/paramSourceID"
+          },
+          {
+            "$ref": "#/parameters/paramResourceID"
+          },
+          {
+            "$ref": "#/parameters/paramResourceType"
+          },
+          {
+            "$ref": "#/parameters/paramAction"
+          },
+          {
+            "$ref": "#/parameters/paramMessage"
+          },
+          {
+            "$ref": "#/parameters/paramQuery"
+          },
+          {
+            "$ref": "#/parameters/paramSeverity"
+          },
+          {
+            "$ref": "#/parameters/paramMarker"
+          },
+          {
+            "$ref": "#/parameters/paramStatusCode"
+          },
+          {
+            "$ref": "#/parameters/paramLimit"
+          },
+          {
+            "$ref": "#/parameters/paramOrder"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "object",
+              "required": [
+                "items"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/auditEvent"
+                  }
+                },
+                "marker": {
+                  "type": "object",
+                  "properties": {
+                    "prev": {
+                      "type": "string"
+                    },
+                    "next": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "422": {
+            "$ref": "#/responses/422"
+          },
+          "429": {
+            "$ref": "#/responses/429"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          }
+        }
+      }
+    },
+    "/events/volume": {
+      "get": {
+        "produces": [
+          "application/json"
+        ],
+        "tags": [
+          "event"
+        ],
+        "summary": "Returns events volume histogram",
+        "operationId": "getEventsVolume",
+        "parameters": [
+          {
+            "$ref": "#/parameters/paramProjectID"
+          },
+          {
+            "$ref": "#/parameters/paramUserID"
+          },
+          {
+            "$ref": "#/parameters/paramUsername"
+          },
+          {
+            "$ref": "#/parameters/paramFrom"
+          },
+          {
+            "$ref": "#/parameters/paramTo"
+          },
+          {
+            "$ref": "#/parameters/paramLayer"
+          },
+          {
+            "$ref": "#/parameters/paramSourceID"
+          },
+          {
+            "$ref": "#/parameters/paramResourceID"
+          },
+          {
+            "$ref": "#/parameters/paramResourceType"
+          },
+          {
+            "$ref": "#/parameters/paramAction"
+          },
+          {
+            "$ref": "#/parameters/paramMessage"
+          },
+          {
+            "$ref": "#/parameters/paramQuery"
+          },
+          {
+            "$ref": "#/parameters/paramSeverity"
+          },
+          {
+            "$ref": "#/parameters/paramStatusCode"
+          },
+          {
+            "$ref": "#/parameters/paramStep"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/eventsVolumeRecord"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "422": {
+            "$ref": "#/responses/422"
+          },
+          "429": {
+            "$ref": "#/responses/429"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          }
+        }
+      }
+    },
+    "/sources": {
+      "get": {
+        "summary": "List allowed sources for UI",
+        "operationId": "listSources",
+        "tags": [
+          "source"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/parameters/paramLayer"
+          },
+          {
+            "$ref": "#/parameters/paramDateFrom"
+          },
+          {
+            "$ref": "#/parameters/paramDateTo"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/sourceDescription"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "429": {
+            "$ref": "#/responses/429"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          }
+        }
+      }
+    },
+    "/tsv": {
+      "get": {
+        "produces": [
+          "text/tab-separated-values"
+        ],
+        "tags": [
+          "event"
+        ],
+        "summary": "Export events as TSV",
+        "operationId": "exportEvents",
+        "parameters": [
+          {
+            "$ref": "#/parameters/paramProjectID"
+          },
+          {
+            "$ref": "#/parameters/paramUserID"
+          },
+          {
+            "$ref": "#/parameters/paramUsername"
+          },
+          {
+            "$ref": "#/parameters/paramFrom"
+          },
+          {
+            "$ref": "#/parameters/paramTo"
+          },
+          {
+            "$ref": "#/parameters/paramLayer"
+          },
+          {
+            "$ref": "#/parameters/paramSourceID"
+          },
+          {
+            "$ref": "#/parameters/paramResourceID"
+          },
+          {
+            "$ref": "#/parameters/paramResourceType"
+          },
+          {
+            "$ref": "#/parameters/paramAction"
+          },
+          {
+            "$ref": "#/parameters/paramMessage"
+          },
+          {
+            "$ref": "#/parameters/paramQuery"
+          },
+          {
+            "$ref": "#/parameters/paramSeverity"
+          },
+          {
+            "$ref": "#/parameters/paramMarker"
+          },
+          {
+            "$ref": "#/parameters/paramStatusCode"
+          },
+          {
+            "$ref": "#/parameters/paramLimit"
+          },
+          {
+            "$ref": "#/parameters/paramOrder"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "string",
+              "format": "binary"
+            },
+            "headers": {
+              "Content-Disposition": {
+                "type": "string",
+                "description": "Content description and filename"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "429": {
+            "$ref": "#/responses/429"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          }
+        }
+      }
+    }
+  }
+}

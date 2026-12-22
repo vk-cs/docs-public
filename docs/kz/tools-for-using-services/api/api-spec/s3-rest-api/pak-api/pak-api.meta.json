@@ -1,0 +1,8 @@
+{
+    "title": "Prefix access keys",
+    "shortDescription": "Префикстік кілттер бойынша (prefix access keys) икемді рұқсат баптаулары бар пайдаланушыларды жасау",
+    "metaDescription": "VK Object Storage-ке рұқсат алуға арналған префикстік кілттермен жұмыс істеудің барлық қолжетімді әдістері: префикстік кілттері бар пайдаланушыны жасау (CreatePrefixKey), префикстік пайдаланушылар тізімін алу (ListPrefixKeys), пайдаланушыдан префикстік кілтті жою (DeletePrefixKey)",
+    "sectionTitle": "Prefix access keys",
+    "icon": "",
+    "weight": 9
+}

@@ -1,0 +1,8 @@
+{
+    "title": "DB instance sharding",
+    "shortDescription": "Managing shards in ClickHouse and MongoDB DBMS",
+    "metaDescription": "Cloud Databases: managing DBMS shards in VK Cloud",
+    "sectionTitle": "DB instance sharding",
+    "icon": "",
+    "weight": 7
+}

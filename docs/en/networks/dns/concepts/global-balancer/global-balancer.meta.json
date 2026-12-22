@@ -1,0 +1,8 @@
+{
+    "title": "DNS balancing",
+    "shortDescription": "Traffic distribution between different availability zones using DNS",
+    "metaDescription": "DNS balancing: how to distribute traffic in VK Cloud between different availability zones using DNS",
+    "sectionTitle": "DNS balancing",
+    "icon": "",
+    "weight": 2
+}

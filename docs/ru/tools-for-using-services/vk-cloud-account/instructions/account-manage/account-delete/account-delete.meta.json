@@ -1,0 +1,11 @@
+{
+    "title": "Удаление учетной записи",
+    "shortDescription": "Удаление учетной записи пользователя",
+    "metaDescription": "Удаление учетной записи пользователя VK Cloud.",
+    "sectionTitle": "Удаление учетной записи",
+    "icon": "",
+    "weight": 6,
+    "additionalUuids": [
+        "b2af87a5-29a6-4a35-bb27-3ceb22d11532"
+    ]
+}

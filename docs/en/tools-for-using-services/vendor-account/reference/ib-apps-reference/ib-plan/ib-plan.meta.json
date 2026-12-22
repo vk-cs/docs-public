@@ -1,0 +1,7 @@
+{
+    "title": "plan.yaml file",
+    "shortDescription": "Tariff plan parameters",
+    "metaDescription": "The plan.yaml configuration file. General tariff plan parameters. Tariff plan cost excluding paid options. Selective overriding of tariff options for the plan.",
+    "sectionTitle": "plan.yaml file",
+    "weight": 3
+}

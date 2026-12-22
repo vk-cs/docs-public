@@ -1,0 +1,8 @@
+{
+    "title": "Access policy",
+    "shortDescription": "How to configure access to buckets and objects using an access policy (bucket policy)",
+    "metaDescription": "How to configure an access policy (bucket policy) in VK Object Storage: viewing, setting, editing and deleting the access policy configuration",
+    "sectionTitle": "Access policy",
+    "icon": "",
+    "weight": 5
+}

@@ -1,0 +1,957 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Cloud Audit Reader API",
+    "description": "Cloud Audit журналдарын оқу API-інің анықтамалығы",
+    "version": "2.0.0"
+  },
+  "securityDefinitions": {
+    "key": {
+      "type": "apiKey",
+      "in": "header",
+      "name": "X-Auth-Token"
+    }
+  },
+  "security": [
+    {
+      "key": []
+    }
+  ],
+  "host": "mcs.mail.ru",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/v2",
+  "tags": [
+    {
+      "name": "event"
+    },
+    {
+      "name": "source"
+    }
+  ],
+  "definitions": {
+    "layer": {
+      "type": "string",
+      "enum": [
+        "cp",
+        "dp"
+      ],
+      "description": "Оқиға болған қабат: * cp - басқару қабаты (Control Plane) * dp - деректер қабаты (Data Plane)\n"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "DEFAULT",
+        "DEBUG",
+        "INFO",
+        "NOTICE",
+        "WARNING",
+        "ERROR",
+        "CRITICAL",
+        "ALERT",
+        "EMERGENCY"
+      ]
+    },
+    "eventsVolumeRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "timestamp",
+        "DEFAULT",
+        "DEBUG",
+        "INFO",
+        "NOTICE",
+        "WARNING",
+        "ERROR",
+        "CRITICAL",
+        "ALERT",
+        "EMERGENCY"
+      ],
+      "properties": {
+        "timestamp": {
+          "type": "string",
+          "example": "2006-01-02T15:04:05.999999Z"
+        },
+        "DEFAULT": {
+          "type": "integer",
+          "minimum": 0,
+          "example": 1
+        },
+        "DEBUG": {
+          "type": "integer",
+          "minimum": 0,
+          "example": 10
+        },
+        "INFO": {
+          "type": "integer",
+          "minimum": 0,
+          "example": 54
+        },
+        "NOTICE": {
+          "type": "integer",
+          "minimum": 0,
+          "example": 499
+        },
+        "WARNING": {
+          "type": "integer",
+          "minimum": 0,
+          "example": 10
+        },
+        "ERROR": {
+          "type": "integer",
+          "minimum": 0,
+          "example": 4
+        },
+        "CRITICAL": {
+          "type": "integer",
+          "minimum": 0,
+          "example": 2
+        },
+        "ALERT": {
+          "type": "integer",
+          "minimum": 0,
+          "example": 5
+        },
+        "EMERGENCY": {
+          "type": "integer",
+          "minimum": 0,
+          "example": 1
+        }
+      }
+    },
+    "UserType": {
+      "type": "string",
+      "enum": [
+        "VKCLOUD_USER",
+        "VKCLOUD_SUPER_USER",
+        "VKCLOUD_SERVICE_USER",
+        "VKCLOUD_FEDERATED_USER"
+      ],
+      "description": "Пайдаланушы түрі. Субъект/Делегатты анықтауға тиіс нақты доменді белгілейді: * VKCLOUD_USER - OpenStack және IAM арқылы анықталатын VK Cloud пайдаланушысы * VKCLOUD_SUPER_USER - OpenStack және IAM арқылы анықталатын VK Cloud супер-әкімшісі * VKCLOUD_SERVICE_USER - OpenStack арқылы анықталатын VK Cloud сервистік пайдаланушысы * VKCLOUD_FEDERATED_USER - OpenStack және IAM арқылы анықталатын VK Cloud федеративті пайдаланушысы\n"
+    },
+    "source": {
+      "type": "object",
+      "description": "Аудит оқиғасының көзі - операцияны орындаушы сервис",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Сервистің өзі анықтаған көз сервистің идентификаторы",
+          "example": "vkcloud.paas.cloudlogging.writer-api"
+        },
+        "address": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Сервистің IP-мекенжайы",
+          "example": "127.0.0.1"
+        }
+      }
+    },
+    "resource": {
+      "type": "object",
+      "description": "Оқиға әсер еткен мақсатты ресурс",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Ресурстың идентификаторы",
+          "example": "15d53226-74b1-4216-8d22-60e90b8558d8"
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Оқиға көзі анықтаған ресурс түрі",
+          "example": "vkcloud.s3.bucket"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Ресурстың атауы",
+          "example": "bucket"
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Ресурсты сипаттайтын қосымша метадеректер"
+        }
+      }
+    },
+    "status": {
+      "type": "object",
+      "description": "Оқиғаның орындалу нәтижесі",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "integer",
+          "description": "Статус коды - HTTP, gRPC және т.б.",
+          "example": 16
+        },
+        "message": {
+          "type": "string",
+          "description": "Операция статусы туралы қосымша ақпараты бар хабарлама",
+          "example": "16 - UNAUTHENTICATED"
+        }
+      }
+    },
+    "subject": {
+      "type": "object",
+      "description": "Операцияның бастамашысы",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "$ref": "#/definitions/UserType",
+          "example": "VKCLOUD_USER",
+          "description": "Пайдаланушы түрі. Субъектіні анықтауға тиіс доменді белгілейді."
+        },
+        "user_id": {
+          "type": "string",
+          "example": "22785844468447f0bc70ef7f1fece720",
+          "description": "OpenStack-тегі user_id, авторизацияланбаған қолжетімділік жағдайында бос болуы мүмкін"
+        },
+        "project_id": {
+          "type": "string",
+          "example": "216aaf7ca17c4006a837d40b1c1d51ec",
+          "description": "OpenStack-тегі project_id, авторизацияланбаған қолжетімділік жағдайында бос болуы мүмкін"
+        },
+        "address": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Бастамашының IP-мекенжайы",
+          "example": "127.0.0.1"
+        },
+        "federation_id": {
+          "type": "string",
+          "example": "606aaf7ca17c4006a837d40b1c1d51ae",
+          "description": "Федерация идентификаторы, қолданылса. VKCLOUD_FEDERATED_USER үшін OpenStack-тегі domain_id."
+        },
+        "user_agent": {
+          "type": "string",
+          "example": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36",
+          "description": "User-Agent"
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Субъектіні сипаттайтын қосымша метадеректер"
+        },
+        "third_party": {
+          "type": "object",
+          "description": "Үшінші тарап идентификациясы туралы ақпарат. Cloud басқармайтын еркін пішіндегі идентификация. Деректер қабатындағы пайдаланушыларды сипаттау үшін қолданылуы мүмкін.",
+          "properties": {
+            "type": {
+              "type": "string",
+              "example": "postgres",
+              "description": "Идентификация түрі."
+            },
+            "user_id": {
+              "type": "string",
+              "example": "1000",
+              "description": "Пайдаланушы идентификаторы, қолданылса."
+            },
+            "username": {
+              "type": "string",
+              "example": "user",
+              "description": "Пайдаланушы аты, қолданылса."
+            },
+            "metadata": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "Идентификацияны сипаттайтын қосымша метадеректер",
+              "example": {
+                "database": "orders_db"
+              }
+            }
+          }
+        }
+      }
+    },
+    "auditEvent": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Оқиғаның бірегей идентификаторы",
+          "example": "10ae3415-3320-492c-aeb5-965d42361cf1"
+        },
+        "layer": {
+          "$ref": "#/definitions/layer",
+          "description": "Оқиға болған қабат",
+          "example": "cp"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "RFC3339/RFC3339Micro бойынша уақыт белгісі",
+          "example": "2006-01-02T15:04:05.000000Z"
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Көз сервис анықтаған оқиға түрі",
+          "example": "assign_role"
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Аудит оқиғасын тиісті логтармен сәйкестендіруге арналған Request-ID",
+          "example": "f9ed4675f1c53513c61a3b3b4e25b4c0"
+        },
+        "severity": {
+          "$ref": "#/definitions/severity",
+          "description": "Оқиғаның адам оқи алатын түрдегі маңыздылық деңгейі",
+          "example": "DEBUG"
+        },
+        "message": {
+          "type": "string",
+          "description": "Оқиғаның адамға түсінікті сипаттамасы",
+          "example": "Assign role"
+        },
+        "source": {
+          "$ref": "#/definitions/source"
+        },
+        "subject": {
+          "$ref": "#/definitions/subject"
+        },
+        "resource": {
+          "$ref": "#/definitions/resource"
+        },
+        "status": {
+          "$ref": "#/definitions/status"
+        },
+        "request": {
+          "type": "string",
+          "description": "API сұрауының денесі"
+        },
+        "response": {
+          "type": "string",
+          "description": "API жауабының денесі"
+        },
+        "labels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Пайдаланушы белгілеген қосымша өрістер"
+        }
+      }
+    },
+    "sourceDescription": {
+      "type": "object",
+      "description": "Бэкенд қайтаратын оқиға көзі туралы ақпарат",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Оқиғада сақталған ID",
+          "example": "laas"
+        },
+        "layer": {
+          "$ref": "#/definitions/layer",
+          "description": "Оқиға болған қабат",
+          "example": "cp"
+        },
+        "title": {
+          "type": "string",
+          "description": "Интерфейсте көрсетілетін көз атауы",
+          "example": "Cloud Logging"
+        },
+        "description": {
+          "type": "string",
+          "description": "Интерфейсте көрсетілетін көз сипаттамасы",
+          "example": "Internal events sent from VK Cloud Solutions logging service"
+        }
+      }
+    },
+    "Error": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "example": "invalid parameter: from"
+        }
+      }
+    }
+  },
+  "parameters": {
+    "paramProjectID": {
+      "in": "query",
+      "name": "project_id",
+      "type": "string",
+      "pattern": "([a-zA-Z0-9-]+)",
+      "minLength": 1,
+      "maxLength": 36,
+      "description": "Оқиғаларды жоба ID бойынша сүзу (216aaf7ca17c4006a837d40b1c1d51ec)"
+    },
+    "paramUserID": {
+      "in": "query",
+      "name": "user_id",
+      "type": "string",
+      "pattern": "([a-zA-Z0-9-]+)",
+      "minLength": 1,
+      "maxLength": 36,
+      "description": "Оқиғаларды пайдаланушы ID бойынша сүзу (22785844468447f0bc70ef7f1fece720)"
+    },
+    "paramUsername": {
+      "in": "query",
+      "name": "username",
+      "type": "string",
+      "minLength": 1,
+      "description": "Оқиғаларды пайдаланушы аты бойынша сүзу (example@mail.ru)"
+    },
+    "paramFrom": {
+      "in": "query",
+      "name": "from",
+      "description": "Уақыт көрсетілгеннен үлкен немесе тең. RFC3339Micro (2006-01-02T15:04:05.000000Z)",
+      "required": true,
+      "type": "string",
+      "format": "date-time"
+    },
+    "paramTo": {
+      "in": "query",
+      "name": "to",
+      "description": "Уақыт көрсетілгеннен кіші немесе тең. RFC3339Micro (2006-01-02T15:04:05.000000Z). Максималды аралық - 45 күн",
+      "required": true,
+      "type": "string",
+      "format": "date-time"
+    },
+    "paramSourceID": {
+      "in": "query",
+      "name": "source_id",
+      "description": "Оқиғаларды көз ID бойынша сүзу (source_id=databases&source_id=iam)",
+      "required": false,
+      "collectionFormat": "multi",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "paramResourceID": {
+      "in": "query",
+      "name": "resource_id",
+      "description": "Оқиғаларды ресурс ID бойынша сүзу",
+      "required": false,
+      "type": "string"
+    },
+    "paramResourceType": {
+      "in": "query",
+      "name": "resource_type",
+      "description": "Оқиғаларды ресурс түрі бойынша сүзу",
+      "required": false,
+      "type": "string"
+    },
+    "paramAction": {
+      "in": "query",
+      "name": "action",
+      "description": "Оқиғаларды әрекет бойынша сүзу (assign_role)",
+      "required": false,
+      "type": "string"
+    },
+    "paramMessage": {
+      "in": "query",
+      "name": "message",
+      "description": "Оқиғаларды хабарлама бойынша сүзу",
+      "required": false,
+      "type": "string"
+    },
+    "paramQuery": {
+      "in": "query",
+      "name": "query",
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 1000,
+      "description": "Кеңейтілген іздеу сұрауы"
+    },
+    "paramSeverity": {
+      "in": "query",
+      "name": "severity",
+      "description": "Оқиғаларды маңыздылық деңгейі бойынша сүзу (severity=DEBUG&severity=INFO)",
+      "required": false,
+      "collectionFormat": "multi",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "DEFAULT",
+          "DEBUG",
+          "INFO",
+          "NOTICE",
+          "WARNING",
+          "ERROR",
+          "CRITICAL",
+          "ALERT",
+          "EMERGENCY"
+        ]
+      }
+    },
+    "paramMarker": {
+      "in": "query",
+      "name": "marker",
+      "description": "Қайтарылатын элементтер бетін білдіретін маркерді орнату",
+      "required": false,
+      "type": "string"
+    },
+    "paramStatusCode": {
+      "in": "query",
+      "name": "status_code",
+      "type": "integer",
+      "description": "Оқиғаларды операция статус коды бойынша сүзу"
+    },
+    "paramLimit": {
+      "in": "query",
+      "name": "limit",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 100,
+      "description": "Қайтарылатын элементтер саны",
+      "required": false,
+      "type": "integer"
+    },
+    "paramOrder": {
+      "in": "query",
+      "name": "order",
+      "type": "string",
+      "enum": [
+        "asc",
+        "desc"
+      ],
+      "default": "desc",
+      "description": "Сұрыптау реті"
+    },
+    "paramDateFrom": {
+      "in": "query",
+      "name": "from",
+      "description": "Күн көрсетілгеннен үлкен немесе тең. RFC3339 (2006-01-02). 'data-plane' қабаты үшін міндетті",
+      "required": false,
+      "type": "string",
+      "format": "date"
+    },
+    "paramDateTo": {
+      "in": "query",
+      "name": "to",
+      "description": "Күн көрсетілгеннен кіші немесе тең. RFC3339 (2006-01-02). Максималды күн аралығы - 46 күн",
+      "required": false,
+      "type": "string",
+      "format": "date"
+    },
+    "paramLayer": {
+      "in": "query",
+      "name": "layer",
+      "description": "Метадеректерді қабат бойынша сүзу (layer=cp&layer=dp)",
+      "required": false,
+      "default": [
+        "cp"
+      ],
+      "collectionFormat": "multi",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "cp",
+          "dp"
+        ]
+      }
+    },
+    "paramStep": {
+      "name": "step",
+      "in": "query",
+      "type": "integer",
+      "minimum": 10,
+      "default": 10,
+      "description": "Гистограмма интервалының өлшемі"
+    }
+  },
+  "responses": {
+    "400": {
+      "description": "Дұрыс емес сұрау",
+      "schema": {
+        "$ref": "#/definitions/Error"
+      }
+    },
+    "401": {
+      "description": "Аутентификация қатесі",
+      "schema": {
+        "$ref": "#/definitions/Error"
+      }
+    },
+    "403": {
+      "description": "Авторизация қатесі",
+      "schema": {
+        "$ref": "#/definitions/Error"
+      }
+    },
+    "422": {
+      "description": "Валидация қатесі",
+      "schema": {
+        "$ref": "#/definitions/Error"
+      }
+    },
+    "429": {
+      "description": "Сұрау тым көп",
+      "schema": {
+        "$ref": "#/definitions/Error"
+      }
+    },
+    "500": {
+      "description": "Сервердің ішкі қатесі",
+      "schema": {
+        "$ref": "#/definitions/Error"
+      }
+    }
+  },
+  "paths": {
+    "/events": {
+      "get": {
+        "summary": "Аудит оқиғаларын алу",
+        "description": "Уақыт аралығы және қосымша сүзгілер бойынша аудит оқиғаларын алу. Қайтарылатын элементтер бетін көрсету үшін marker пайдаланыңыз.\n",
+        "operationId": "ListEvents",
+        "tags": [
+          "event"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/parameters/paramProjectID"
+          },
+          {
+            "$ref": "#/parameters/paramUserID"
+          },
+          {
+            "$ref": "#/parameters/paramUsername"
+          },
+          {
+            "$ref": "#/parameters/paramFrom"
+          },
+          {
+            "$ref": "#/parameters/paramTo"
+          },
+          {
+            "$ref": "#/parameters/paramLayer"
+          },
+          {
+            "$ref": "#/parameters/paramSourceID"
+          },
+          {
+            "$ref": "#/parameters/paramResourceID"
+          },
+          {
+            "$ref": "#/parameters/paramResourceType"
+          },
+          {
+            "$ref": "#/parameters/paramAction"
+          },
+          {
+            "$ref": "#/parameters/paramMessage"
+          },
+          {
+            "$ref": "#/parameters/paramQuery"
+          },
+          {
+            "$ref": "#/parameters/paramSeverity"
+          },
+          {
+            "$ref": "#/parameters/paramMarker"
+          },
+          {
+            "$ref": "#/parameters/paramStatusCode"
+          },
+          {
+            "$ref": "#/parameters/paramLimit"
+          },
+          {
+            "$ref": "#/parameters/paramOrder"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "object",
+              "required": [
+                "items"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/auditEvent"
+                  }
+                },
+                "marker": {
+                  "type": "object",
+                  "properties": {
+                    "prev": {
+                      "type": "string"
+                    },
+                    "next": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "422": {
+            "$ref": "#/responses/422"
+          },
+          "429": {
+            "$ref": "#/responses/429"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          }
+        }
+      }
+    },
+    "/events/volume": {
+      "get": {
+        "produces": [
+          "application/json"
+        ],
+        "tags": [
+          "event"
+        ],
+        "summary": "Оқиғалар көлемінің гистограммасын қайтару",
+        "operationId": "getEventsVolume",
+        "parameters": [
+          {
+            "$ref": "#/parameters/paramProjectID"
+          },
+          {
+            "$ref": "#/parameters/paramUserID"
+          },
+          {
+            "$ref": "#/parameters/paramUsername"
+          },
+          {
+            "$ref": "#/parameters/paramFrom"
+          },
+          {
+            "$ref": "#/parameters/paramTo"
+          },
+          {
+            "$ref": "#/parameters/paramLayer"
+          },
+          {
+            "$ref": "#/parameters/paramSourceID"
+          },
+          {
+            "$ref": "#/parameters/paramResourceID"
+          },
+          {
+            "$ref": "#/parameters/paramResourceType"
+          },
+          {
+            "$ref": "#/parameters/paramAction"
+          },
+          {
+            "$ref": "#/parameters/paramMessage"
+          },
+          {
+            "$ref": "#/parameters/paramQuery"
+          },
+          {
+            "$ref": "#/parameters/paramSeverity"
+          },
+          {
+            "$ref": "#/parameters/paramStatusCode"
+          },
+          {
+            "$ref": "#/parameters/paramStep"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/eventsVolumeRecord"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "422": {
+            "$ref": "#/responses/422"
+          },
+          "429": {
+            "$ref": "#/responses/429"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          }
+        }
+      }
+    },
+    "/sources": {
+      "get": {
+        "summary": "Интерфейс үшін рұқсат етілген көздер тізімін алу",
+        "operationId": "listSources",
+        "tags": [
+          "source"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/parameters/paramLayer"
+          },
+          {
+            "$ref": "#/parameters/paramDateFrom"
+          },
+          {
+            "$ref": "#/parameters/paramDateTo"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/sourceDescription"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "429": {
+            "$ref": "#/responses/429"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          }
+        }
+      }
+    },
+    "/tsv": {
+      "get": {
+        "produces": [
+          "text/tab-separated-values"
+        ],
+        "tags": [
+          "event"
+        ],
+        "summary": "Оқиғаларды TSV форматында экспорттау",
+        "operationId": "exportEvents",
+        "parameters": [
+          {
+            "$ref": "#/parameters/paramProjectID"
+          },
+          {
+            "$ref": "#/parameters/paramUserID"
+          },
+          {
+            "$ref": "#/parameters/paramUsername"
+          },
+          {
+            "$ref": "#/parameters/paramFrom"
+          },
+          {
+            "$ref": "#/parameters/paramTo"
+          },
+          {
+            "$ref": "#/parameters/paramLayer"
+          },
+          {
+            "$ref": "#/parameters/paramSourceID"
+          },
+          {
+            "$ref": "#/parameters/paramResourceID"
+          },
+          {
+            "$ref": "#/parameters/paramResourceType"
+          },
+          {
+            "$ref": "#/parameters/paramAction"
+          },
+          {
+            "$ref": "#/parameters/paramMessage"
+          },
+          {
+            "$ref": "#/parameters/paramQuery"
+          },
+          {
+            "$ref": "#/parameters/paramSeverity"
+          },
+          {
+            "$ref": "#/parameters/paramMarker"
+          },
+          {
+            "$ref": "#/parameters/paramStatusCode"
+          },
+          {
+            "$ref": "#/parameters/paramLimit"
+          },
+          {
+            "$ref": "#/parameters/paramOrder"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "string",
+              "format": "binary"
+            },
+            "headers": {
+              "Content-Disposition": {
+                "type": "string",
+                "description": "Мазмұнның сипаттамасы және файл атауы"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "429": {
+            "$ref": "#/responses/429"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          }
+        }
+      }
+    }
+  }
+}

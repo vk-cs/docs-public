@@ -1,0 +1,8 @@
+{
+    "title": "Bucket access keys",
+    "shortDescription": "How to grant access to a bucket or to some objects in a bucket",
+    "metaDescription": "Instructions for working with VK Object Storage bucket access keys or a subset of objects in it. Creating and deleting keys for secure access to buckets and objects",
+    "sectionTitle": "Bucket access keys",
+    "icon": "",
+    "weight": 2
+}

@@ -1,0 +1,8 @@
+{
+    "title": "Concepts",
+    "shortDescription": "How the secret manager works and what its features are",
+    "metaDescription": "Learn how the secret manager helps you centrally store and manage secrets: passwords, keys, and tokens. Security, encryption, and version control for your infrastructure.",
+    "sectionTitle": "Concepts",
+    "icon": "",
+    "weight": 1
+}

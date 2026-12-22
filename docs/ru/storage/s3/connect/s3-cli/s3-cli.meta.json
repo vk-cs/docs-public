@@ -1,0 +1,8 @@
+{
+    "title": "CLI",
+    "shortDescription": "Подключение к VK Object Storage c помощью AWS CLI, s3cmd CLI",
+    "metaDescription": "Пошаговая настройка и подключение AWS CLI к VK Object Storage: установка AWS CLI, создание и подключение ключей доступа, конфигурация профиля (region, output), использование S3 endpoint URL, проверка подключения и базовые команды.",
+    "sectionTitle": "CLI",
+    "icon": "",
+    "weight": 1
+}

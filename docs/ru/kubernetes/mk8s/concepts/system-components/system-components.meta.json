@@ -1,0 +1,8 @@
+{
+    "title": "Системные компоненты кластеров",
+    "shortDescription": "Какие системные компоненты кластера Kubernetes доступны для настройки в сервисе Managed Containers",
+    "metaDescription": "Системные компоненты кластеров Kubernetes в Managed Containers VK Cloud: какие компоненты доступны и за что отвечают параметры Cluster Autoscaler",
+    "sectionTitle": "Системные компоненты кластеров",
+    "icon": "",
+    "weight": 6
+}

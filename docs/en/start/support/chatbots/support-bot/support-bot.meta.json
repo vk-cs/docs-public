@@ -1,0 +1,11 @@
+{
+    "title": "VK Tech Support",
+    "shortDescription": "How to connect and use the bot in MAX and Telegram to work with VK Tech technical support tickets",
+    "metaDescription": "How to connect and use the bot in MAX and Telegram to work with VK Tech technical support tickets",
+    "sectionTitle": "VK Tech Support",
+    "icon": "",
+    "weight": 3,
+    "additionalUuids": [
+        "601ddd8f-bfd7-47a1-a546-2eadb18d0b5d"
+    ]
+}

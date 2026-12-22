@@ -1,0 +1,7 @@
+{
+    "title": "Keystone рұқсат токенін алу",
+    "shortDescription": "REST API арқылы сервистерге қол жеткізу үшін X-Subject-Token токенін қалай жасау",
+    "metaDescription": "REST API арқылы сервистерге қол жеткізу үшін X-Subject-Token токенін жасау.",
+    "sectionTitle": "Keystone рұқсат токенін алу",
+    "weight": 2
+}

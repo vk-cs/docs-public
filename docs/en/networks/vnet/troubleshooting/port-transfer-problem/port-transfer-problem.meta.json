@@ -1,0 +1,8 @@
+{
+    "title": "Network interface does not appear after port transfer",
+    "shortDescription": "What to do if a new network interface does not appear after transferring a port to another VM",
+    "metaDescription": "What to do if a new network interface does not appear after transferring a port to another VM",
+    "sectionTitle": "Network interface does not appear after port transfer",
+    "icon": "",
+    "weight": 5
+}

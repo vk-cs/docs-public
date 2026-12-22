@@ -1,0 +1,11 @@
+{
+    "title": "Point-in-time recovery (PITR)",
+    "shortDescription": "PostgreSQL-дегі резервтік көшіру кестесімен (PITR) жұмыс істеу",
+    "metaDescription": "Point-in-time recovery (PITR) механизмі PostgreSQL кестесінің деректерін үздіксіз резервтік көшіруді қамтамасыз етеді.",
+    "sectionTitle": "Point-in-time recovery (PITR)",
+    "icon": "",
+    "weight": 5,
+    "additionalUuids": [
+        "14165165-68a1-41ee-a430-675b4593cdb3"
+    ]
+}

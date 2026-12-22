@@ -1,0 +1,8 @@
+{
+    "title": "VK Data Platform",
+    "shortDescription": "VK Data Platform сервисінің нысандарын басқару үшін Terraform қалай қолданылады",
+    "metaDescription": "VK Data Platform сервистерінің даналарын басқару үшін Terraform қалай қолданылатынын біліңіз. Spark кластерін құру мысалымен танысыңыз.",
+    "sectionTitle": "VK Data Platform",
+    "icon": "",
+    "weight": 80
+}

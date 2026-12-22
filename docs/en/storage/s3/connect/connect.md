@@ -1,0 +1,1 @@
+Connecting to VK Object Storage using CLI, File managers, SDK.

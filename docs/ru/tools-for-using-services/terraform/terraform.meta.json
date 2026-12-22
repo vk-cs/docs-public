@@ -1,0 +1,8 @@
+{
+    "title": "Terraform",
+    "shortDescription": "Использование Terraform-провайдера для управления VK Cloud",
+    "metaDescription": "Использование Terraform-провайдера VK Cloud для управления платформой, быстрый старт и примеры манифестов.",
+    "sectionTitle": "Terraform",
+    "icon": "",
+    "weight": 8
+}

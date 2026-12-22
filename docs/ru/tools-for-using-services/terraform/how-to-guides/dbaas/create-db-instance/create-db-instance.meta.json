@@ -1,0 +1,11 @@
+{
+    "title": "Создание инстанса БД",
+    "shortDescription": "Как развернуть инстанс БД и добавить в нее пользователей",
+    "metaDescription": "Cloud Databases: как создать инстанс БД с помощью Terraform в VK Cloud",
+    "sectionTitle": "Создание инстанса БД",
+    "icon": "",
+    "weight": 1,
+    "additionalUuids": [
+        "c6332d21-771e-4916-a8b5-2496ac480960"
+    ]
+}

@@ -1,0 +1,8 @@
+{
+    "title": "О версиях и компонентах Kubernetes",
+    "shortDescription": "Политика поддержки доступных версий Kubernetes в кластерах VK Cloud, доступные версии компонентов, история изменений версий",
+    "metaDescription": "Kubernetes,K8S,версия,компоненты,история,политика,поддержка",
+    "sectionTitle": "О версиях и компонентах Kubernetes",
+    "icon": "",
+    "weight": 12
+}

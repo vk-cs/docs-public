@@ -1,0 +1,8 @@
+{
+    "title": "User and License Management",
+    "shortDescription": "Adding users to the application, editing the number of licenses",
+    "metaDescription": "How to add users of the 1C application via the 1C:GRM service. How to change the number of application licenses via the VK Cloud management console",
+    "sectionTitle": "User and License Management",
+    "icon": "",
+    "weight": 2
+}

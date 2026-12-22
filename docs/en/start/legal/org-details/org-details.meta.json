@@ -1,0 +1,10 @@
+{
+    "title": "Organization Details",
+    "shortDescription": "Organization details for concluding contracts and issuing invoices",
+    "metaDescription": "Organization details for concluding contracts and issuing invoices",
+    "sectionTitle": "Organization Details",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 3
+}

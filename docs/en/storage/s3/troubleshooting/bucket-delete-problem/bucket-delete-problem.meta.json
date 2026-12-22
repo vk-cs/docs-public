@@ -1,0 +1,8 @@
+{
+    "title": "Cannot delete a bucket",
+    "shortDescription": "Why a bucket cannot be deleted in your management console or via AWS CLI",
+    "metaDescription": "Why a bucket cannot be deleted in your management console or via AWS CLI",
+    "sectionTitle": "Cannot delete a bucket",
+    "icon": "",
+    "weight": 1
+}

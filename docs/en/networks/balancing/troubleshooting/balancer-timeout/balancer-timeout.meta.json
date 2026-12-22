@@ -1,0 +1,8 @@
+{
+    "title": "Load balancer returns 504 Gateway Timeout error",
+    "shortDescription": "What to do if timeouts occur on the load balancer and it returns a «504 Gateway Timeout» error",
+    "metaDescription": "What to do if timeouts occur on the load balancer and it returns a «504 Gateway Timeout» error. Increase the load balancer timeouts",
+    "sectionTitle": "Load balancer returns 504 Gateway Timeout error",
+    "icon": "",
+    "weight": 1
+}

@@ -1,0 +1,1 @@
+Working with the [Managed Containers](/en/kubernetes/k8s) service using Terraform.

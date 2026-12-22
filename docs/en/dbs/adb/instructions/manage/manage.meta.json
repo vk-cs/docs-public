@@ -1,0 +1,11 @@
+{
+    "title": "Managing cluster",
+    "shortDescription": "Scaling cluster resources and deleting an ADB cluster",
+    "metaDescription": "Arenadata DB as a Service VK Cloud: instructions for managing a deployed cluster",
+    "sectionTitle": "Managing cluster",
+    "icon": "",
+    "weight": 2,
+    "additionalUuids": [
+        "3eefe365-4d48-4ba4-ba5e-14a26bddfc85"
+    ]
+}

@@ -1,0 +1,8 @@
+{
+    "title": "Көшірмені OpenStack CLI және API арқылы жүктеп алу",
+    "shortDescription": "Көшірмелерді OpenStack CLI немесе API арқылы анықтау, олардың файлдарын AWS CLI арқылы қоймадан жүктеп алу және тұтастығын тексеру",
+    "metaDescription": "Жеке кабинет қолжетімсіз болғанда ВМ дискінің резервтік көшірме файлдарын Cloud Backup-тан OpenStack CLI, API және AWS CLI арқылы қалай жүктеп алу және оларды қалай тексеру керек.",
+    "sectionTitle": "Көшірмені OpenStack CLI және API арқылы жүктеп алу",
+    "icon": "",
+    "weight": 1
+}

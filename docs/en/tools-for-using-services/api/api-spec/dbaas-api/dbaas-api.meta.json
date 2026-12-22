@@ -1,0 +1,9 @@
+{
+    "title": "Cloud Databases",
+    "shortDescription": "OpenAPI specification of the Cloud Databases service",
+    "metaDescription": "VK Cloud: managing Cloud Databases using the DBaaS API.",
+    "sectionTitle": "Cloud Databases",
+    "hidden": false,
+    "icon": "",
+    "weight": 2
+}

@@ -1,0 +1,8 @@
+{
+    "title": "Prefix access keys",
+    "shortDescription": "Creating users with access via prefix access keys",
+    "metaDescription": "Explore the available methods for working with VK Object Storage prefix access keys: creating a user with prefix access keys, listing and deleting prefix access keys",
+    "sectionTitle": "Prefix access keys",
+    "icon": "",
+    "weight": 9
+}

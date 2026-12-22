@@ -1,0 +1,8 @@
+{
+    "title": "Создание кластера Spark",
+    "shortDescription": "",
+    "metaDescription": "Как с помощью Terraform развернуть Spark на платформе VK Cloud, используя образ из Docker Registry. Пошаговая инструкция с примером конфигурации.",
+    "sectionTitle": "Создание кластера Spark",
+    "icon": "",
+    "weight": 4
+}

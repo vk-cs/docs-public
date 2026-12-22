@@ -1,0 +1,7 @@
+{
+    "title": "Получение токена доступа Keystone",
+    "shortDescription": "Как сгенерировать токен X-Subject-Token для доступа к сервисам по REST API",
+    "metaDescription": "Генерация токена X-Subject-Token для доступа к сервисам по REST API.",
+    "sectionTitle": "Получение токена доступа Keystone",
+    "weight": 2
+}

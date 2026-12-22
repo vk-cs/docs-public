@@ -1,0 +1,8 @@
+{
+    "title": "Bucket",
+    "shortDescription": "Бакетті жасау, жою, бар екенін тексеру және оның мазмұнын тізімдеу",
+    "metaDescription": "VK Object Storage бакеттерімен жұмыс істеудің барлық қолжетімді әдістері: жаңа бакет жасау (CreateBucket), бакеттерді тізімдеу (ListBuckets), бакеттің бар екенін тексеру (HeadBucket), бакет объектілерін тізімдеу (ListObjects), бакетті жою (DeleteBucket)",
+    "sectionTitle": "Bucket",
+    "icon": "",
+    "weight": 2
+}

@@ -1,0 +1,8 @@
+{
+    "title": "Configuring identity federation via MS Entra",
+    "shortDescription": "How to configure authentication in VK Cloud via MS Entra",
+    "metaDescription": "How to configure federated access in VK Cloud using MS Entra as an identity provider",
+    "sectionTitle": "Configuring identity federation via MS Entra",
+    "icon": "",
+    "weight": 2
+}

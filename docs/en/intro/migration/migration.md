@@ -1,0 +1,1 @@
+VK Cloud supports migration of individual VMs with recommended to use external tools (VM Ware, Hyper-V).

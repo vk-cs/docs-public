@@ -1,0 +1,8 @@
+{
+    "title": "Connecting ELK Monitoring in the Cloud and Configuring Remote Nodes",
+    "shortDescription": "",
+    "metaDescription": "Author: Mikhail Volynov This article will help you install an ELK monitoring server and connect filebeat agents to it for Nginx application logs, as well as lear",
+    "sectionTitle": "Connecting ELK Monitoring in the Cloud and Configuring Remote Nodes",
+    "icon": "",
+    "weight": 1
+}

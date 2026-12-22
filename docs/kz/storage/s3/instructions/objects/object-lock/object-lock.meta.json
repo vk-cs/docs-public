@@ -1,0 +1,8 @@
+{
+    "title": "Нысандарды блоктау",
+    "shortDescription": "Object Lock көмегімен нысандарды жоюдан қорғау",
+    "metaDescription": "AWS CLI арқылы VK Object Storage Object Lock басқарудың қадамдық нұсқаулығы: бакетте әдепкі уақытша блоктауды орнату (default retention), нысанға мерзімсіз блоктауды қосу/алу (legal hold), нақты бір нысан үшін уақытша блоктауды орнату/өзгерту (retention period / retain-until-date), сондай-ақ құқықтар болған жағдайда `bypass-governance-retention` арқылы уақытша блоктауды айналып өту шарттары мен тәртібі және блоктаулардың ағымдағы күйін тексеру.",
+    "sectionTitle": "Нысандарды блоктау",
+    "icon": "",
+    "weight": 4
+}

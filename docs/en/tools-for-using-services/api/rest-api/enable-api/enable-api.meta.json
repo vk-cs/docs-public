@@ -1,0 +1,7 @@
+{
+    "title": "API access control",
+    "shortDescription": "How to enable or disable access to VK Cloud API",
+    "metaDescription": "How to use a service account to get access to the VK Cloud API and how to disable access.",
+    "sectionTitle": "API access control",
+    "weight": 1
+}

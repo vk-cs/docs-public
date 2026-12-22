@@ -1,0 +1,8 @@
+{
+    "title": "Managing balancing pools and backends",
+    "shortDescription": "How to manage balancing pools, backends, and health monitors using the OpenStack CLI",
+    "metaDescription": "Learn how to manage balancing pools, backends, and health monitors in VK Cloud: create, edit, and delete pools, add backends, change weights, take backends out of service (DRAINING), and configure health monitors.",
+    "sectionTitle": "Managing balancing pools and backends",
+    "icon": "",
+    "weight": 7
+}

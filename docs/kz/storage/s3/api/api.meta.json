@@ -1,0 +1,8 @@
+{
+    "title": "API",
+    "shortDescription": "API операциялары, сұрау және жауап құрылымдары, VK Object Storage үшін API әдістерін пайдаланғандағы қате кодтары",
+    "metaDescription": "VK Object Storage API: бакеттермен және объектілермен жұмыс, ACL, CORS, өмірлік цикл (lifecycle) конфигурациясын басқару, объектілерді блоктау (object lock), құрамдас (multipart) жүктеу, PAK (префикстер бойынша қатынасу кілттері), тегтеу (tagging) және webhook-хабарламалар.",
+    "sectionTitle": "API",
+    "icon": "",
+    "weight": 10
+}

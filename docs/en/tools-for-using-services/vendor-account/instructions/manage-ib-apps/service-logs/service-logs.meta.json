@@ -1,0 +1,8 @@
+{
+    "title": "Viewing service logs",
+    "sectionTitle": "Viewing service logs",
+    "shortDescription": "Instructions for viewing the logs of an image-based application instance",
+    "metaDescription": "How to view the logs of an image-based application instance. Logs allow identifying errors that users encounter when connecting to your service.",
+    "icon": "",
+    "weight": 4
+}

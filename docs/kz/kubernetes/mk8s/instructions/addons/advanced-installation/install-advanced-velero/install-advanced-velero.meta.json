@@ -1,0 +1,8 @@
+{
+    "title": "Velero",
+    "shortDescription": "",
+    "metaDescription": "Velero аддонын Kubernetes-ке орнату: VK Cloud үшін қадамдық нұсқаулық, арнайы worker-түйіндер және жылдам орнату",
+    "sectionTitle": "Velero",
+    "icon": "",
+    "weight": 170
+}

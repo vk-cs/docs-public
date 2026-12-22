@@ -1,0 +1,8 @@
+{
+    "title": "Deployment of OpenClaw",
+    "shortDescription": "How to deploy OpenClaw to create AI agents and LLM-based applications",
+    "metaDescription": "How to deployment and configure the OpenClaw AI platform for creating LLM-based agents with integration of external services and monitoring",
+    "sectionTitle": "Deployment of OpenClaw",
+    "icon": "",
+    "weight": 14
+}

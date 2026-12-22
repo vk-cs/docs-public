@@ -1,0 +1,8 @@
+{
+    "title": "Managing access rules",
+    "shortDescription": "How to configure access rules for a file storage",
+    "metaDescription": "Managing access rules for VK Cloud file storages: adding, modifying, and deleting access rules by IP address or subnet for reading and writing data.",
+    "sectionTitle": "Managing access rules",
+    "icon": "",
+    "weight": 5
+}

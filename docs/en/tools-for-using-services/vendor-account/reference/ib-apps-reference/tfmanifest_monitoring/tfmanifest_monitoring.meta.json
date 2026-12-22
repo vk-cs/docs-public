@@ -1,0 +1,7 @@
+{
+    "title": "Enabling monitoring in a manifest",
+    "shortDescription": "Enabling service status monitoring using a Terraform manifest",
+    "metaDescription": "How to enable monitoring of the state of an instance of your image-based application deployed on a virtual machine on the VK Cloud platform using a Terraform manifest.",
+    "sectionTitle": "Enabling monitoring in a manifest",
+    "weight": 11
+}

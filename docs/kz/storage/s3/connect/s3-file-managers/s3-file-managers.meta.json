@@ -1,0 +1,8 @@
+{
+    "title": "Файлдық менеджерлер",
+    "shortDescription": "Cyberduck, WinSCP, Диск-О:, S3FS көмегімен VK Object Storage-қа қосу",
+    "metaDescription": "Файлдық менеджерлерде VK Object Storage-қа қадамдық қосу: рұқсат ету (Access/Secret Key) конфигурациясы, endpoint және регионды көрсету, байланысты тексеру және Cyberduck, WinSCP, Диск‑О: және S3FS үшін жеке нұсқаулықтардағы типтік операциялар",
+    "sectionTitle": "Файлдық менеджерлер",
+    "icon": "",
+    "weight": 3
+}

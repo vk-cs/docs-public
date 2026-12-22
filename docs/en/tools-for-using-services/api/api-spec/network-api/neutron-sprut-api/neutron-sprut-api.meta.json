@@ -1,0 +1,12 @@
+{
+    "title": "Managing network infrastructure objects",
+    "metaDescription": "Explore the OpenAPI specification of VK Cloud Networking API: description of methods, parameters, examples of requests and responses. Get detailed documentation for automating the management of network infrastructure objects.",
+    "shortDescription": "OpenAPI specification for managing network infrastructure objects, except for public DNS zones and load balancers",
+    "sectionTitle": "Managing network infrastructure objects",
+    "icon": "",
+    "weight": 1,
+    "additionalUuids": [
+        "d045b98e-a59b-4c9e-b8d8-09a06601f725",
+        "d49bcfdd-f2be-47a9-97b9-202401a1c2b8"
+    ]
+}

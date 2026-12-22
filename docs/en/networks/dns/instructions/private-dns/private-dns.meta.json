@@ -1,0 +1,8 @@
+{
+    "title": "Private DNS",
+    "shortDescription": "Management of DNS zones deployed in private networks",
+    "metaDescription": "Private DNS in VK Cloud — DNS server functionality running in the platform's project networks",
+    "sectionTitle": "Private DNS",
+    "icon": "",
+    "weight": 1
+}

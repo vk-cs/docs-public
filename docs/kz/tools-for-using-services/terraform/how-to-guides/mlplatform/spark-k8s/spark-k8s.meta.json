@@ -1,0 +1,8 @@
+{
+    "title": "Spark кластерін құру",
+    "shortDescription": "",
+    "metaDescription": "Terraform көмегімен Docker Registry-ден алынған бейнені пайдаланып, VK Cloud платформасында Spark қалай орнатуға болады. Конфигурация мысалымен толықтай нұсқаулық.",
+    "sectionTitle": "Spark кластерін құру",
+    "icon": "",
+    "weight": 4
+}

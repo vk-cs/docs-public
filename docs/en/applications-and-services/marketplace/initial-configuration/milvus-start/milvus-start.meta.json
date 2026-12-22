@@ -1,0 +1,8 @@
+{
+    "title": "Deployment of Milvus",
+    "shortDescription": "Deploy Milvus for fast search and analysis of unstructured data",
+    "metaDescription": "VK Cloud Marketplace: steps to deploy the Milvus service for fast search and analysis of unstructured data",
+    "sectionTitle": "Deployment of Milvus",
+    "icon": "",
+    "weight": 11
+}

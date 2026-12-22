@@ -1,0 +1,8 @@
+{
+    "title": "Deployment of Cyber Backup Cloud",
+    "shortDescription": "Connecting the Cyber Backup Cloud service, creating a VM backup and restoring a VM from a copy",
+    "metaDescription": "Cyber Backup Cloud in the application marketplace: connecting the service, creating a VM backup and restoring a VM from a copy",
+    "sectionTitle": "Deployment of Cyber Backup Cloud",
+    "icon": "",
+    "weight": 24
+}

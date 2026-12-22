@@ -1,0 +1,11 @@
+{
+    "title": "Point-in-time recovery (PITR)",
+    "shortDescription": "Working with a point-in-time recovery (PITR) in PostgreSQL",
+    "metaDescription": "Point-in-time-recovery (PITR) provides continuous backup of PostgreSQL table data.",
+    "sectionTitle": "Point-in-time recovery (PITR)",
+    "icon": "",
+    "weight": 5,
+    "additionalUuids": [
+        "3cb0781c-03d6-48ab-b5b5-d09985d3b8c9"
+    ]
+}

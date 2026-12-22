@@ -1,0 +1,8 @@
+{
+    "title": "Webhooks",
+    "shortDescription": "Бакеттердегі оқиғалар бойынша HTTP/HTTPS сұрауларын жіберу арқылы хабарландыруларды баптау",
+    "metaDescription": "VK Object Storage бакеттерінде вебхуктермен (webhook) жұмыс істеудің барлық қолжетімді әдістері: оқиға туралы хабарландыруды қосу (PutBucketNotificationConfiguration), бакет үшін хабарландыру ережелерінің ағымдағы конфигурациясын тексеру (GetBucketNotificationConfiguration)",
+    "sectionTitle": "Webhooks",
+    "icon": "",
+    "weight": 12
+}

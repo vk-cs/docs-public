@@ -1,0 +1,18 @@
+{
+    "title": "JupyterHub",
+    "shortDescription": "Платформа для полного цикла ML-разработки и совместной работы Data-команд",
+    "metaDescription": "Узнайте, как работать с сервисом JupyterHub — платформой для полного цикла ML-разработки и совместной работы Data-команд",
+    "sectionTitle": "JupyterHub",
+    "icon": "",
+    "weight": 3,
+    "relativeSections": [
+        {
+            "partialPath": "/ru/tools-for-using-services/terraform/how-to-guides/mlplatform/jupyterhub",
+            "title": "Создание инстанса JupiterHub с помощью Terraform"
+        },
+        {
+            "partialPath": "/ru/ml/mlplatform/mlplatform-lib",
+            "title": "Работа с библиотекой Cloud ML Platform"
+        }
+    ]
+}

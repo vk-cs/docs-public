@@ -1,0 +1,8 @@
+{
+    "title": "VK Object Storage",
+    "shortDescription": "VK Object Storage қызметінің бакеттері мен объектілерін басқару үшін Terraform-ды қалай пайдалану",
+    "metaDescription": "Платформаны басқару үшін VK Cloud Terraform-провайдерін пайдалану. VK Object Storage қызметінің бакеттері мен объектілерін басқару үшін Terraform-ды қалай пайдалану",
+    "sectionTitle": "VK Object Storage",
+    "icon": "",
+    "weight": 40
+}

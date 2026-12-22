@@ -1,0 +1,8 @@
+{
+    "title": "Бакеты",
+    "shortDescription": "Операции с бакетами в объектном хранилище VK Cloud",
+    "metaDescription": "Инструкции по созданию, управлению и удалению бакетов в VK Object Storage на платформе VK Cloud. Примеры, описание параметров",
+    "sectionTitle": "Бакеты",
+    "icon": "",
+    "weight": 2
+}

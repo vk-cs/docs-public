@@ -1,0 +1,8 @@
+{
+    "title": "Updating cluster",
+    "shortDescription": "How to update a Kubernetes cluster using a management console or using Terraform",
+    "metaDescription": "",
+    "sectionTitle": "Updating cluster",
+    "icon": "",
+    "weight": 8
+}

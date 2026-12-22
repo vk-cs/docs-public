@@ -1,0 +1,12 @@
+{
+    "title": "Миграция в VK Cloud",
+    "shortDescription": "Как перенести образ виртуальной машины в облако VK Cloud",
+    "metaDescription": "Как перенести образ виртуальной машины или целой инфраструктуры в облако VK Cloud",
+    "sectionTitle": "Миграция",
+    "icon": "",
+    "weight": 2,
+    "additionalUuids": [
+        "3bdcf670-1dfd-430c-96c4-916aec85ac3c",
+        "08eb411e-bd11-4307-9597-35a3f71113a1"
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "title": "Практические руководства",
+    "shortDescription": "Примеры использования Terraform в VK Cloud",
+    "metaDescription": "Использование Terraform в VK Cloud.",
+    "sectionTitle": "Практические руководства",
+    "icon": "",
+    "weight": 2,
+    "additionalUuids": [
+        "7eed1411-ffad-4888-90e6-1675ce7fd134"
+    ]
+}

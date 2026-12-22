@@ -1,0 +1,8 @@
+{
+    "title": "IP-адреса",
+    "shortDescription": "Управление IP-адресами в сервисе виртуальных сетей",
+    "metaDescription": "Как настроить IP-адреса в сервисе Cloud Networks. Управление Floating и Anycast IP-адресами в сервисе виртуальных сетей в VK Cloud",
+    "sectionTitle": "IP-адреса",
+    "icon": "",
+    "weight": 4
+}

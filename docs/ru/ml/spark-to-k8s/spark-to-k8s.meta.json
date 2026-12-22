@@ -1,0 +1,8 @@
+{
+    "title": "Spark на платформе VK Cloud",
+    "shortDescription": "Кластеры Spark в Kubernetes для обработки больших данных",
+    "metaDescription": "Сервис Spark на платформе VK Cloud: решение на базе Apache Spark Operator и PaaS Kubernetes для обработки больших данных",
+    "sectionTitle": "Spark на платформе VK Cloud",
+    "icon": "",
+    "weight": 2
+}

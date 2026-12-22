@@ -1,0 +1,8 @@
+{
+    "title": "Deployment of Monitoring for Arenadata DB",
+    "shortDescription": "Connecting and configuring the Arenadata database monitoring system in VK Cloud",
+    "metaDescription": "A ready-to-use Arenadata DB monitoring stack based on Prometheus and Grafana: metric collection, dashboards, and alerts in Telegram and MAX.",
+    "sectionTitle": "Deployment of Monitoring for Arenadata DB",
+    "icon": "",
+    "weight": 25
+}

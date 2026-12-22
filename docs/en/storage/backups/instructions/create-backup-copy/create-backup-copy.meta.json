@@ -1,0 +1,11 @@
+{
+    "title": "Creating backups manually",
+    "shortDescription": "How to manually create a backup copy of a VM, DB or analytical DB",
+    "metaDescription": "How to manually create a backup copy of a VM, DB or analytical DB",
+    "sectionTitle": "Creating backups manually",
+    "icon": "",
+    "weight": 2,
+    "additionalUuids": [
+        "7c4ec246-f5b2-4fc6-be26-91280dbb4621"
+    ]
+}

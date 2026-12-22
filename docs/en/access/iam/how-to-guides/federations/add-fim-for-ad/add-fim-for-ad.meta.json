@@ -1,0 +1,11 @@
+{
+    "title": "Configuring Identity Federation via AD",
+    "shortDescription": "How to configure authentication in VK Cloud via Active Directory",
+    "metaDescription": "Configuring federated access to VK Cloud via Active Directory",
+    "sectionTitle": "Configuring Identity Federation via AD",
+    "icon": "",
+    "weight": 1,
+    "additionalUuids": [
+        "d1c12c61-f441-4d38-b888-e4d615d88963"
+    ]
+}

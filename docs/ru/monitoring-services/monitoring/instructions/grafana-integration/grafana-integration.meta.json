@@ -1,0 +1,9 @@
+{
+    "title": "Подключение Grafana",
+    "shortDescription": "Как подключить сервис Grafana для визуализации собранных метрик мониторинга",
+    "metaDescription": "Как подключить сервис Grafana для визуализации собранных метрик мониторинга",
+    "sectionTitle": "Подключение Grafana",
+    "icon": "",
+    "weight": 4,
+    "isBeta": true
+}

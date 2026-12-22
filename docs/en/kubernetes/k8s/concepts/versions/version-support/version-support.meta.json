@@ -1,0 +1,11 @@
+{
+    "title": "Kubernetes version support policy",
+    "shortDescription": "Which versions of Kubernetes are supported in VK Cloud clusters and under what policies.",
+    "metaDescription": "Kubernetes,K8S,version,policy,support",
+    "sectionTitle": "Kubernetes version support policy",
+    "icon": "",
+    "weight": 1,
+    "additionalUuids": [
+        "006ac7ba-9931-46bf-8b98-6951357dbf5f"
+    ]
+}

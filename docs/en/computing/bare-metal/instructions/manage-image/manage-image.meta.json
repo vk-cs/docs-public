@@ -1,0 +1,8 @@
+{
+    "title": "Working with ISO images",
+    "shortDescription": "How to upload your own ISO image",
+    "metaDescription": "How to work with custom images: preparing, uploading, and using your own OS images in VK Cloud storage for subsequent deployment on Bare Metal servers.",
+    "sectionTitle": "Working with ISO images",
+    "icon": "",
+    "weight": 4
+}

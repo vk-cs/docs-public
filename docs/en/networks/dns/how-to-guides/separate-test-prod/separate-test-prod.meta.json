@@ -1,0 +1,8 @@
+{
+    "title": "Separating test and production environments",
+    "shortDescription": "Creating a DNS subzone to host an isolated test environment",
+    "metaDescription": "Configuring DNS to isolate test and production environments: creating a subzone, delegating management, and setting up resource records in VK Cloud. A step-by-step guide to environment separation via DNS.",
+    "sectionTitle": "Separating test and production environments",
+    "icon": "",
+    "weight": 3
+}

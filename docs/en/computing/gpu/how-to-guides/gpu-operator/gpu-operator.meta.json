@@ -1,0 +1,8 @@
+{
+    "title": "GPU resource management in Managed Containers",
+    "shortDescription": "How to create a Kubernetes cluster with a GPU and split the GPU into several pods using MPS and MIG technologies",
+    "metaDescription": "How to create a Kubernetes cluster with a GPU and split the GPU into several pods using MPS and MIG technologies.",
+    "sectionTitle": "GPU resource management in Managed Containers",
+    "icon": "",
+    "weight": 1
+}

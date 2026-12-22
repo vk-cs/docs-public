@@ -1,0 +1,8 @@
+{
+    "title": "Tagging",
+    "shortDescription": "Setting, viewing and deleting object tags",
+    "metaDescription": "All available methods for working with object tagging in VK Object Storage: add or change an object tag (PutObjectTagging), get an object tag (GetObjectTagging), delete all object tags (DeleteObjectTagging)",
+    "sectionTitle": "Tagging",
+    "icon": "",
+    "weight": 10
+}

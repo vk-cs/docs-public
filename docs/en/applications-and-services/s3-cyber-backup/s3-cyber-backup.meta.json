@@ -1,0 +1,8 @@
+{
+    "title": "S3 Gateway for Cyber Backup Cloud",
+    "shortDescription": "How to use VK Object Storage buckets to store backups of the Cyber Backup Cloud service",
+    "metaDescription": "How to use VK Object Storage buckets to store backups of the Cyber Backup Cloud service",
+    "sectionTitle": "S3 Gateway for Cyber Backup Cloud",
+    "icon": "",
+    "weight": 3
+}

@@ -1,0 +1,8 @@
+{
+    "title": "Configuring identity federation via Keycloak",
+    "shortDescription": "How to configure authentication in VK Cloud via Keycloak",
+    "metaDescription": "Configure VK Cloud login via Keycloak. This guide will help you create a federation, set up mappers (email, groups), and map groups to roles in VK Cloud.",
+    "sectionTitle": "Configuring identity federation via Keycloak",
+    "icon": "",
+    "weight": 2
+}
