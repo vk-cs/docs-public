@@ -2,6 +2,7 @@
 
 The following versions of Kubernetes aaS from VK Cloud are currently available:
 
+- 1.36.5
 - 1.35.6
 - 1.34.2
 - 1.33.3
@@ -26,6 +27,11 @@ Thirty days before Kubernetes version support is discontinued, users will receiv
 |Official release date
 |VK Kubernetes aaS release date
 |VK Kubernetes aaS end of support date
+
+|1.36.5
+|April 22, 2026
+|December 22, 2026
+|February 22, 2028
 
 |1.35.6
 |December 17, 2025
@@ -146,7 +152,7 @@ New features are added to all Kubernetes versions, unless a feature and version 
 [cols="2,1,1,1,1", options="header"]
 |===
 |Feature
-|1.35.х–1.27.x
+|1.36.х–1.27.x
 |1.26.x–1.24.x
 |1.23.x–1.21.4
 |1.20.x–1.17.x
@@ -221,6 +227,10 @@ New features are added to all Kubernetes versions, unless a feature and version 
 |Kubernetes version
 |Changes in Kubernetes
 |Changes in Kubernetes aaS service
+
+|1.36.5
+|[Kubernetes v1.36: ハル (Haru)](https://kubernetes.io/blog/2026/04/22/kubernetes-v1-36-release/)
+|![](/en/assets/no.svg "inline")
 
 |1.35.6
 |[Kubernetes v1.35: Timbernetes](https://kubernetes.io/blog/2025/12/17/kubernetes-v1-35-release/)

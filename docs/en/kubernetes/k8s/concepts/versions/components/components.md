@@ -8,9 +8,10 @@ Add-ons are not updated with the cluster updates. If a new add-on version is ava
 
 The table shows the supported component versions for different Kubernetes cluster versions.
 
-[cols="2,1,1,1,1,1,1", options="header"]
+[cols="2,1,1,1,1,1,1,1", options="header"]
 |===
 .^|Component
+.^|1.36.x
 .^|1.35.x
 .^|1.34.x, 1.33.x
 .^|1.32.x
@@ -20,6 +21,7 @@ The table shows the supported component versions for different Kubernetes cluste
 
 |[CoreDNS](https://github.com/coredns/coredns)
 |1.14.6-mcs.2
+|1.14.6-mcs.2
 |1.12.3
 |1.11.3
 |1.11.3
@@ -27,6 +29,7 @@ The table shows the supported component versions for different Kubernetes cluste
 |1.11.1
 
 |[Calico](https://github.com/projectcalico/calico)
+|3.29.1
 |3.29.1
 |3.30.2
 |3.29.1
@@ -36,6 +39,7 @@ The table shows the supported component versions for different Kubernetes cluste
 
 |[Gatekeeper](https://github.com/open-policy-agent/gatekeeper)
 |3.18.2-mcs.1
+|3.18.2-mcs.1
 |3.18.2
 |3.18.2
 |3.18.2
@@ -43,6 +47,7 @@ The table shows the supported component versions for different Kubernetes cluste
 |3.14.0
 
 |[Helm](https://github.com/helm/helm)
+|3.21.3-mcs.2
 |3.21.3-mcs.2
 |3.18.4
 |3.14.2
@@ -52,6 +57,7 @@ The table shows the supported component versions for different Kubernetes cluste
 
 |[Kubernetes Dashboard](https://github.com/kubernetes/dashboard)
 |![](/en/assets/no.svg "inline")
+|![](/en/assets/no.svg "inline")
 |2.7.0
 |2.7.0
 |2.7.0
@@ -60,6 +66,7 @@ The table shows the supported component versions for different Kubernetes cluste
 
 |[Metrics Server](https://github.com/kubernetes-sigs/metrics-server)
 |0.9.0-mcs.2
+|0.9.0-mcs.2
 |0.7.1
 |0.7.1
 |0.7.1
@@ -67,6 +74,7 @@ The table shows the supported component versions for different Kubernetes cluste
 |0.7.1
 
 |[Shell-operator](https://github.com/flant/shell-operator)
+|![](/en/assets/no.svg "inline")
 |![](/en/assets/no.svg "inline")
 |1.0.9
 |1.0.9
@@ -134,9 +142,10 @@ The table shows the supported component versions for different Kubernetes cluste
 
 You can separately [install](/en/kubernetes/k8s/instructions/addons/manage-addons#installing_addon) the add-ons you need in your cluster. The table shows the supported add-on versions for different Kubernetes cluster versions.
 
-[cols="2,1,1,1,1,1,1", options="header"]
+[cols="2,1,1,1,1,1,1,1", options="header"]
 |===
 .^|Add-on
+.^|1.36.x
 .^|1.35.x
 .^|1.34.x, 1.33.x
 .^|1.32.x
@@ -146,6 +155,7 @@ You can separately [install](/en/kubernetes/k8s/instructions/addons/manage-addon
 
 |[Capsule](https://github.com/projectcapsule/capsule)
 |![](/en/assets/no.svg "inline")
+|![](/en/assets/no.svg "inline")
 |0.7.2
 |0.7.2
 |0.7.2
@@ -153,6 +163,7 @@ You can separately [install](/en/kubernetes/k8s/instructions/addons/manage-addon
 |0.4.6
 
 |[cert-manager](https://github.com/cert-manager/cert-manager)
+|1.16.3
 |1.16.3
 |1.16.3
 |1.16.3
@@ -167,8 +178,10 @@ You can separately [install](/en/kubernetes/k8s/instructions/addons/manage-addon
 |2.2.2
 |2.2.2
 |2.2.2
+|2.2.2
 
 |[Fluent Bit](https://github.com/fluent/fluent-bit)
+|0.48.5
 |0.48.5
 |0.48.5
 |0.48.5
@@ -178,6 +191,7 @@ You can separately [install](/en/kubernetes/k8s/instructions/addons/manage-addon
 
 |[Fluent Bit for Cloud Logging<br>(logaas-integration)](/en/kubernetes/k8s/instructions/addons/advanced-installation/install-advanced-logaas-integration-magnum)
 |0.48.5
+|0.48.5
 |0.34.2
 |0.34.2
 |0.34.2
@@ -185,6 +199,7 @@ You can separately [install](/en/kubernetes/k8s/instructions/addons/manage-addon
 |0.34.2
 
 |[GPU Operator](https://github.com/NVIDIA/gpu-operator)
+|25.10.1
 |25.10.1
 |24.9.0
 |24.9.0
@@ -196,11 +211,13 @@ You can separately [install](/en/kubernetes/k8s/instructions/addons/manage-addon
 |4.12.1
 |4.12.1
 |4.12.1
+|4.12.1
 |4.12.0/4.12.1
 |4.10.1/4.12.1
 |4.10.1/4.12.1
 
 |[Istio](https://github.com/istio/istio)
+|1.29.2
 |1.29.2
 |1.24.2
 |1.24.2
@@ -209,6 +226,7 @@ You can separately [install](/en/kubernetes/k8s/instructions/addons/manage-addon
 |1.19.3
 
 |[Istio Gateway](https://github.com/istio/gateway-api)
+|1.29.2
 |1.29.2
 |1.24.2
 |1.24.2
@@ -221,10 +239,12 @@ You can separately [install](/en/kubernetes/k8s/instructions/addons/manage-addon
 |3.4.0
 |3.4.0
 |3.4.0
+|3.4.0
 |0.71.4
 |0.71.4
 
 |[Kiali](https://github.com/kiali/kiali)
+|![](/en/assets/no.svg "inline")
 |![](/en/assets/no.svg "inline")
 |2.4.0
 |2.4.0
@@ -234,6 +254,7 @@ You can separately [install](/en/kubernetes/k8s/instructions/addons/manage-addon
 
 |[Kube Prometheus Stack](https://github.com/prometheus-operator/kube-prometheus)
 |68.3.3
+|68.3.3
 |68.3.4-vk.1
 |68.3.3
 |68.3.3
@@ -241,6 +262,7 @@ You can separately [install](/en/kubernetes/k8s/instructions/addons/manage-addon
 |54.2.2
 
 |[Vertical Pod Autoscaler](https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler)
+|4.8.0
 |4.8.0
 |4.8.0
 |4.8.0

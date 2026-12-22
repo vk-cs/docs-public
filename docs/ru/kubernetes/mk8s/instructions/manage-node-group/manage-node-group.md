@@ -57,7 +57,7 @@
 ## {heading(Добавить группу узлов с развертыванием на сервере Bare Metal)[id=mk8s-manage-node-group-add-group-bm]}
 
 {note:warn}
-Добавить группу узлов с типом развертывания `Bare Metal` можно только в уже существующий кластер с {linkto(../../concepts/versions/version-support#mk8s-version-support)[text=версией]} не ниже 1.34. Если на существующем кластере этой версии не удается создать группу worker-узлов с этим типом развертывания, {linkto(../update#mk8s-update)[text=обновите]} его до версии 1.35.
+Добавить группу узлов с типом развертывания `Bare Metal` можно только в уже существующий кластер с {linkto(../../concepts/versions/version-support#mk8s-version-support)[text=версией]} не ниже 1.34. Если на существующем кластере этой версии не удается создать группу worker-узлов с этим типом развертывания, {linkto(../update#mk8s-update)[text=обновите]} его до версии 1.35 или выше.
 {/note}
 
 {tabs}
