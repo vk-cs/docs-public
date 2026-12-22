@@ -5,7 +5,7 @@
   "sectionTitle": "Проверка транзакционной обработки",
   "icon": "",
   "weight": 5,
-  "uuid": "",
+  "uuid": "999b3d79-74c0-4378-85c3-d0fcb11e40de",
   "build": {
     "for": [
       "data-p",

@@ -16825,7 +16825,7 @@
   },
   {
     "source": "/ru/additionals/start/support/sla",
-    "destination": "/ru/start/support/sla",
+    "destination": "/ru/start/support",
     "permanent": false,
     "locale": false
   },
@@ -16957,7 +16957,7 @@
   },
   {
     "source": "/ru/additionals/start/legal/policy-vdi",
-    "destination": "/ru/start/legal/offer/private-special-conditions/policy-vdi",
+    "destination": "/ru/start/legal/offer/private-special-conditions",
     "permanent": false,
     "locale": false
   },
@@ -27505,13 +27505,13 @@
   },
   {
     "source": "/ru/intro/start/legal/policy-vdi",
-    "destination": "/ru/start/legal/offer/private-special-conditions/policy-vdi",
+    "destination": "/ru/start/legal/offer/private-special-conditions",
     "permanent": false,
     "locale": false
   },
   {
     "source": "/ru/intro/start/legal/policy-cloud-desktop",
-    "destination": "/ru/start/legal/offer/private-special-conditions/policy-cloud-desktop",
+    "destination": "/ru/start/legal/offer/private-special-conditions",
     "permanent": false,
     "locale": false
   },
@@ -30001,7 +30001,7 @@
   },
   {
     "source": "/ru/intro/start/support/sla",
-    "destination": "/ru/start/support/sla",
+    "destination": "/ru/start/support",
     "permanent": false,
     "locale": false
   },
@@ -30151,13 +30151,13 @@
   },
   {
     "source": "/ru/intro/start/legal/digital-cloud/policy-vdi",
-    "destination": "/ru/start/legal/offer/private-special-conditions/policy-vdi",
+    "destination": "/ru/start/legal/offer/private-special-conditions",
     "permanent": false,
     "locale": false
   },
   {
     "source": "/ru/intro/start/legal/digital-cloud/policy-cloud-desktop",
-    "destination": "/ru/start/legal/offer/private-special-conditions/policy-cloud-desktop",
+    "destination": "/ru/start/legal/offer/private-special-conditions",
     "permanent": false,
     "locale": false
   },
@@ -30277,13 +30277,13 @@
   },
   {
     "source": "/ru/intro/start/legal/vk/policy-vdi",
-    "destination": "/ru/start/legal/offer/private-special-conditions/policy-vdi",
+    "destination": "/ru/start/legal/offer/private-special-conditions",
     "permanent": false,
     "locale": false
   },
   {
     "source": "/ru/intro/start/legal/vk/policy-cloud-desktop",
-    "destination": "/ru/start/legal/offer/private-special-conditions/policy-cloud-desktop",
+    "destination": "/ru/start/legal/offer/private-special-conditions",
     "permanent": false,
     "locale": false
   },
@@ -33955,13 +33955,13 @@
   },
   {
     "source": "/ru/start/legal/digital-cloud/policy-vdi",
-    "destination": "/ru/start/legal/offer/private-special-conditions/policy-vdi",
+    "destination": "/ru/start/legal/offer/private-special-conditions",
     "permanent": false,
     "locale": false
   },
   {
     "source": "/ru/start/legal/digital-cloud/policy-cloud-desktop",
-    "destination": "/ru/start/legal/offer/private-special-conditions/policy-cloud-desktop",
+    "destination": "/ru/start/legal/offer/private-special-conditions",
     "permanent": false,
     "locale": false
   },
@@ -34081,13 +34081,13 @@
   },
   {
     "source": "/ru/start/legal/vk/policy-vdi",
-    "destination": "/ru/start/legal/offer/private-special-conditions/policy-vdi",
+    "destination": "/ru/start/legal/offer/private-special-conditions",
     "permanent": false,
     "locale": false
   },
   {
     "source": "/ru/start/legal/vk/policy-cloud-desktop",
-    "destination": "/ru/start/legal/offer/private-special-conditions/policy-cloud-desktop",
+    "destination": "/ru/start/legal/offer/private-special-conditions",
     "permanent": false,
     "locale": false
   },
@@ -34880,6 +34880,48 @@
   {
     "source": "/en/security/captcha/instructions/get-token",
     "destination": "/en/applications-and-services/marketplace/initial-configuration/captcha-start",
+    "permanent": false,
+    "locale": false
+  },
+  {
+    "source": "/ru/start/support/sla",
+    "destination": "/ru/start/support",
+    "permanent": false,
+    "locale": false
+  },
+  {
+    "source": "/ru/start/support/sla",
+    "destination": "/ru/start/support",
+    "permanent": false,
+    "locale": false
+  },
+  {
+    "source": "/ru/start/support/support-principles",
+    "destination": "/ru/start/support",
+    "permanent": false,
+    "locale": false
+  },
+  {
+    "source": "/ru/start/legal/offer/private-special-conditions/policy-cloud-desktop",
+    "destination": "/ru/start/legal/offer/private-special-conditions",
+    "permanent": false,
+    "locale": false
+  },
+  {
+    "source": "/ru/start/legal/offer/private-special-conditions/policy-vdi",
+    "destination": "/ru/start/legal/offer/private-special-conditions",
+    "permanent": false,
+    "locale": false
+  },
+  {
+    "source": "/en/computing/iaas/concepts/volume-sla",
+    "destination": "/en/computing/iaas/concepts/data-storage/volume-sla",
+    "permanent": false,
+    "locale": false
+  },
+  {
+    "source": "/en/computing/iaas/concepts/volume-sla",
+    "destination": "/en/computing/iaas/concepts/data-storage/volume-sla",
     "permanent": false,
     "locale": false
   }
