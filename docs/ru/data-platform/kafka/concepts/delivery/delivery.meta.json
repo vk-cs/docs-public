@@ -1,0 +1,15 @@
+{
+  "title": "Гарантии доставки сообщений",
+  "shortDescription": "Что произойдет с сообщением при сбое: семантики доставки, подтверждение записи и транзакции",
+  "metaDescription": "Разберитесь, как выбрать семантику доставки в Managed Kafka VK Data Platform: at most once, at least once, exactly once, подтверждения записи и транзакции",
+  "sectionTitle": "Гарантии доставки сообщений",
+  "icon": "",
+  "weight": 6,
+  "uuid": "",
+  "build": {
+    "for": [
+      "data-p",
+      "data-p-pdf"
+    ]
+  }
+}

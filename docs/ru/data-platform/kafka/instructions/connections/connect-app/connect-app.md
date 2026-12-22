@@ -4,7 +4,22 @@
 
 ## {heading(Подготовка к подключению)[id=kafka_connect-preparation]}
 
-{include(../../../../_includes/_kafka.md)[tags=connection-preparation]}
+{ifdef(public)}
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+
+{/ifdef}
+
+1. Перейдите в раздел **Data Platform** → **Экземпляры сервисов**.
+1. Нажмите на название экземпляра Managed Kafka.
+1. Скопируйте на вкладке **Общая информация** строку подключения для нужного варианта:
+
+   - **Строка подключения Bootstrap с TLS** — для подключения по TLS;
+   - **Строка подключения Bootstrap** — для подключения без TLS.
+
+1. Загрузите цепочку сертификатов для подключения по TLS: на вкладке **Общая информация** в карточке сертификата нажмите ![значок](../../../../assets/more-icon.svg "inline") → **Скачать цепочку сертификатов**.
+
+1. Подготовьте логин и пароль учетной записи Managed Kafka. Учетную запись можно {linkto(../../management#kafka_user-add)[text=добавить]} на странице экземпляра сервиса.
 
 Дальнейшие действия зависят от языка программирования:
 
@@ -30,7 +45,7 @@
    <dependency>
        <groupId>org.apache.kafka</groupId>
        <artifactId>kafka-clients</artifactId>
-       <version>4.1.0</version>
+       <version>4.3.2</version>
    </dependency>
    ```
 
@@ -39,7 +54,7 @@
    {tab(Gradle)}
 
    ```groovy
-   implementation 'org.apache.kafka:kafka-clients:4.1.0'
+   implementation 'org.apache.kafka:kafka-clients:4.3.2'
    ```
 
    {/tab}
@@ -124,7 +139,7 @@
 1. Добавьте зависимость в файл `build.sbt`:
 
    ```scala
-   libraryDependencies += "org.apache.kafka" % "kafka-clients" % "4.1.0"
+   libraryDependencies += "org.apache.kafka" % "kafka-clients" % "4.3.2"
    ```
 
 1. Создайте файл `CheckKafka.scala` с кодом подключения в директории `src/main/scala` проекта SBT. Используйте вариант с TLS (трафик шифруется) или без TLS (трафик не шифруется):

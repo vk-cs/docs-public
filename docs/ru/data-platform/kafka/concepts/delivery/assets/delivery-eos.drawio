@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="Electron">
+  <diagram name="Подтверждение и отмена транзакции" id="delivery-eos">
+    <mxGraphModel dx="1018" dy="614" grid="1" gridSize="8" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="483.6" pageHeight="328.8" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="background" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=VK Sans Display;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=none;">
+          <mxGeometry as="geometry" x="0" y="0" width="483.6" height="328.8" />
+        </mxCell>
+        <mxCell id="b1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;verticalAlign=top;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=4;fontStyle=1;fontSize=12;spacing=3;strokeColor=none;fillColor=#E4E8FF;" value="Одна транзакция" vertex="1">
+          <mxGeometry height="91.2" width="447.6" x="18" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=8;spacingBottom=8;spacingLeft=6;spacingRight=6;fontSize=12;strokeColor=#7876FF;fillColor=#FFFFFF;" value="Выходной топик&#10;Результат: R7" vertex="1">
+          <mxGeometry height="46.8" width="208.8" x="28" y="52.4" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=8;spacingBottom=8;spacingLeft=6;spacingRight=6;fontSize=12;strokeColor=#7876FF;fillColor=#FFFFFF;" value="Группа потребителей&#10;Смещение в транзакции: 8" vertex="1">
+          <mxGeometry height="46.8" width="208.8" x="246.8" y="52.4" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;verticalAlign=top;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=4;fontStyle=1;fontSize=12;strokeColor=none;fillColor=#E4E8FF;" value="Подтверждение" vertex="1">
+          <mxGeometry height="161.6" width="212.6" x="18" y="149.2" as="geometry" />
+        </mxCell>
+        <mxCell id="b5" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=8;spacingBottom=8;spacingLeft=6;spacingRight=6;fontSize=12;fillColor=#FFFFFF;strokeColor=none;" value="read_committed&#10;R7" vertex="1">
+          <mxGeometry height="46.8" width="192.6" x="28" y="183.6" as="geometry" />
+        </mxCell>
+        <mxCell id="b6" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=8;spacingBottom=8;spacingLeft=6;spacingRight=6;fontSize=12;fillColor=#FFFFFF;strokeColor=none;" value="Сохраненная позиция: 8" vertex="1">
+          <mxGeometry height="32.4" width="192.6" x="28" y="240.4" as="geometry" />
+        </mxCell>
+        <mxCell id="b7" parent="1" style="text;whiteSpace=wrap;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=VK Sans Display;fontColor=#252629;fontSize=12;" value="Чтение после перезапуска: 8" vertex="1">
+          <mxGeometry height="18" width="192.6" x="28" y="282.8" as="geometry" />
+        </mxCell>
+        <mxCell id="b8" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;verticalAlign=top;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=4;fontStyle=1;fontSize=12;strokeColor=none;fillColor=#E4E8FF;" value="Отмена" vertex="1">
+          <mxGeometry height="161.6" width="212.6" x="253.0" y="149.2" as="geometry" />
+        </mxCell>
+        <mxCell id="b9" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=8;spacingBottom=8;spacingLeft=6;spacingRight=6;fontSize=12;fillColor=#FFFFFF;strokeColor=none;" value="read_committed&#10;—" vertex="1">
+          <mxGeometry height="46.8" width="192.6" x="263.0" y="183.6" as="geometry" />
+        </mxCell>
+        <mxCell id="b10" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;strokeWidth=2;fontFamily=VK Sans Display;fontColor=#252629;spacingTop=8;spacingBottom=8;spacingLeft=6;spacingRight=6;fontSize=12;fillColor=#FFFFFF;strokeColor=none;" value="Сохраненная позиция: 7" vertex="1">
+          <mxGeometry height="32.4" width="192.6" x="263.0" y="240.4" as="geometry" />
+        </mxCell>
+        <mxCell id="b11" parent="1" style="text;whiteSpace=wrap;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=VK Sans Display;fontColor=#252629;fontSize=12;" value="Чтение после перезапуска: 7" vertex="1">
+          <mxGeometry height="18" width="192.6" x="263.0" y="282.8" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" style="endArrow=open;startArrow=none;endSize=4;startSize=4;html=1;rounded=1;strokeColor=#252629;endFill=0;strokeWidth=2;arcSize=8;fontSize=12;sourcePerimeterSpacing=4;targetPerimeterSpacing=4;exitX=0.238;exitY=0.992;entryX=0.5;entryY=0;exitDx=0;exitDy=0;exitPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="124.3" y="114.2" as="sourcePoint" />
+            <mxPoint x="124.3" y="146.2" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9IVglNQDlaQh5hFcFLCA-2" edge="1" parent="1" style="endArrow=open;startArrow=none;endSize=4;startSize=4;html=1;rounded=1;strokeColor=#252629;endFill=0;strokeWidth=2;arcSize=8;fontSize=12;sourcePerimeterSpacing=4;targetPerimeterSpacing=4;exitX=0.238;exitY=0.992;entryX=0.5;entryY=0;exitDx=0;exitDy=0;exitPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="359.3" y="114.2" as="sourcePoint" />
+            <mxPoint x="359.3" y="146.2" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
