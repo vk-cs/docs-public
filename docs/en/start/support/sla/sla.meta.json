@@ -1,8 +1,8 @@
 {
-  "title": "SLA",
-  "shortDescription": "Service Level Agreement between VK Cloud and users",
-  "metaDescription": "Service level agreement between VK Cloud and the customer organization",
-  "sectionTitle": "SLA",
+  "title": "Technical Support SLA",
+  "shortDescription": "Target values of VK Cloud technical support parameters: operating mode, response time, and request resolution times",
+  "metaDescription": "VK Cloud technical support SLA: service mode, target request response time, number of requests and contact persons, statistical request resolution times by priority.",
+  "sectionTitle": "Technical Support SLA",
   "icon": "",
   "weight": 2,
   "additionalUuids": [

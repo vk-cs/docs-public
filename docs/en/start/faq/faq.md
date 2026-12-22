@@ -16,7 +16,7 @@ If possible, attach any available diagnostic information: screenshots, logs, and
 
 {cut(How fast does support respond?)}
 
-Information about response and resolution times can be found in the {linkto(../support/sla#support-sla)[text=SLA]} section.
+Information about response and resolution times can be found in the {linkto(../support/sla#support-sla)[text=%text]} section.
 
 {/cut}
 
@@ -46,7 +46,7 @@ The {linkto(../concepts/architecture#architecture-az)[text=list]} of data center
 
 {cut(Where can I view the current SLA metrics of {var(cloud)}?)}
 
-The {linkto(../support/sla#support-sla)[text=Service Level Agreement (SLA)]}. Actual availability metrics and incident reports are published on the platform status page.
+The {linkto(../legal/offer/service-level-agreement#start-legal-service-level-agreement)[text=%text]}. Actual availability metrics and incident reports are published on the platform status page.
 
 {/cut}
 
