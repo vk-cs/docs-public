@@ -1,7 +1,7 @@
 {
   "title": "Point-in-time recovery (PITR)",
   "shortDescription": "Работа с расписанием резервного копирования (PITR) в PostgreSQL",
-  "metaDescription": "Механизм Point-in-time recovery (PITR) обеспечивает непрерывное резервное копирование данных таблицы PostgreSQL.",
+  "metaDescription": "Point-in-time recovery (PITR) для PostgreSQL в Cloud Backup: создание и редактирование расписания, просмотр копий и создание инстанса БД из копии.",
   "sectionTitle": "Point-in-time recovery (PITR)",
   "icon": "",
   "weight": 5,
