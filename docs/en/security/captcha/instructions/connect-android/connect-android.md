@@ -25,7 +25,7 @@
           implementation("com.vk.id.captcha:vkid-captcha:<VERSION>")
       }
       ```
-      Here `<VERSION>` is the version of the VK Капча SDK for Android (`0.0.13`).
+      Here `<VERSION>` is the version of the VK Капча SDK for Android (`1.0.0`).
 
    1. In your app's `Android Manifest`, override the `authority` of the provider that initializes the SDK:
 
@@ -47,9 +47,12 @@
 
 1. (Optional) Configure the captcha localization language. Use the SDK method {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-lang)[text=VKCaptcha.setLocale()]}.
 
-1. Display the captcha to the user. Use the SDK method {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-show)[text=VKCaptcha.openCaptcha()]}.
+1. Run the user verification with one of the SDK methods:
 
-1. Handle the captcha completion result using the {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-result)[text=VKCaptchaResultListener]} interface:
+   - For the visible captcha, call {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-show)[text=VKCaptcha.openCaptcha()]}.
+   - For the invisible captcha, call {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-invisible)[text=VKCaptcha.openInvisibleCaptcha()]}. VK Капча SDK runs the verification in the background. If the service considers the user suspicious, VK Капча SDK automatically displays a visible captcha.
+
+1. {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-result)[text=Handle the result]} of the captcha completion:
 
    - If a successful captcha completion token is returned, send it to the backend for validation.
 
@@ -57,45 +60,60 @@
      If you need to get the successful captcha completion token again, use the SDK method {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-token)[text=VKCaptcha.getToken()]}.
      {/note}
 
-   - If the user closed the captcha, nothing is sent to the backend. Determine what will happen in the frontend in this case.
+   - If the user closed the captcha, the token is not sent to the backend. For the other errors, determine the handling in the application.
 
 Example Kotlin code:
 
 ```kotlin
-import com.vk.id.captcha.api.VKCaptcha
-import com.vk.id.captcha.api.listener.VKCaptchaResultListener
-import com.vk.id.captcha.api.data.VKCaptchaResult
 import android.net.Uri
+import com.vk.id.captcha.api.VKCaptcha
+import com.vk.id.captcha.api.data.VKCaptchaError
+import com.vk.id.captcha.api.data.VKCaptchaResult
+import com.vk.id.captcha.api.listener.VKCaptchaResultListener
 
-class CaptchaHandler {
-
-    fun handleCaptcha(captchaUrl: String) {
-        val listener = object : VKCaptchaResultListener {
-            override fun onResult(result: VKCaptchaResult) {
-                when (result) {
-                    is VKCaptchaResult.Success -> {
-                        val token = result.token
-                        repeatRequest(token)
-                    }
-                    is VKCaptchaResult.Error -> {
-                        // Handling an error or captcha closure
+class CaptchaHandler(
+    private val sendRequestWithToken: (String) -> Unit,
+    private val handleCaptchaError: (VKCaptchaError) -> Unit,
+) {
+    private val listener = object : VKCaptchaResultListener {
+        override fun onResult(result: VKCaptchaResult) {
+            when (result) {
+                is VKCaptchaResult.Success -> sendRequestWithToken(result.token)
+                is VKCaptchaResult.Error -> {
+                    if (result.error !is VKCaptchaError.Cancelled) {
+                        handleCaptchaError(result.error)
                     }
                 }
             }
         }
+    }
 
-        val uri = Uri.parse(captchaUrl)
-        val domain = "${uri.scheme}://${uri.host}"
-
+    fun showCaptcha(captchaUrl: String) {
         VKCaptcha.openCaptcha(
-            domain = domain,
+            domain = captchaUrl.toDomain(),
             redirectUri = captchaUrl,
-            listener = listener
+            listener = listener,
         )
     }
 
-    private fun repeatRequest(token: String) {
-        // Repeat request with token
+    fun openInvisibleCaptcha(captchaUrl: String) {
+        VKCaptcha.openInvisibleCaptcha(
+            domain = captchaUrl.toDomain(),
+            redirectUri = captchaUrl,
+            listener = listener,
+        )
+    }
+
+    private fun String.toDomain(): String {
+        val uri = Uri.parse(this)
+        return "${uri.scheme}://${uri.host}"
     }
 }
 ```
+
+Here:
+
+- One result handler is used for both the visible and the invisible captcha.
+- `toDomain()` computes `domain` from the captcha link: it takes the protocol and host from the link. VK Капча SDK will return this domain together with the token after the captcha is completed.
+- `sendRequestWithToken()` is a function of your application that sends the request with the token. If the backend required the captcha in response to the original request, repeat this request with the token.
+- `handleCaptchaError()` is the error handler of your application.
