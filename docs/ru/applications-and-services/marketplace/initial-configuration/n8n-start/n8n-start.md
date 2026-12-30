@@ -15,7 +15,7 @@ n8n — это платформа автоматизации процессов 
 
 ## 1. Разверните n8n в проекте VK Cloud {params[number=1.1;position=prefix;anchor=marketplace-n8n-start-install]}
 
-1. [Зарегистрируйтесь](../../../../intro/onboarding/account/create-account#onboarding-create-account) и [перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+1. [Зарегистрируйтесь](../../../../intro/onboarding/account/create-account#onboarding-create-account) и [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Магазин приложений**, на странице раздела нажмите кнопку **Все решения**.
 1. Нажмите на карточку сервиса **n8n**.
 1. На странице с описанием сервиса нажмите кнопку **Подключить**.
@@ -102,7 +102,7 @@ n8n — это платформа автоматизации процессов 
 
 Если вы хотите изменить настройки доступа к сервису с определенных IP-адресов, отредактируйте правила групп безопасности:
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Виртуальные сети** → **Настройки firewall**.
 1. Нажмите на название группы безопасности инстанса вашего сервиса. Название будет иметь вид `8f9b4adf-n8n`, где `8f9b4adf` — первая часть [идентификатор инстанса](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-view).
 1. [Добавьте новые правила](../../../../networks/vnet/instructions/secgroups#vnet-secgroups-add-rule) в группу безопасности или [удалите неактуальные](../../../../networks/vnet/instructions/secgroups#vnet-secgroups-delete-rule). Если вы планируете использовать вебхуки, разрешите доступ для IP-адресов или диапазонов адресов внешних сервисов, которые будут отсылать запрос в n8n.

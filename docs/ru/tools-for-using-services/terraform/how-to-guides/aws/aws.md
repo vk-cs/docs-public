@@ -54,12 +54,14 @@
 
         - `ru-msk` — регион Москва;
         - `kz-ast` — регион Казахстан.
+        
 
       - `<ПУБЛИЧНЫЙ_КЛЮЧ_ДОСТУПА>`, `<СЕКРЕТНЫЙ_КЛЮЧ>` — [идентификатор ключа и секретный ключ](../../../../storage/s3/instructions/access-management/access-keys#s3-instructions-access-keys) доступа к объектному хранилищу.
       - `<ДОМЕН>` — URL для доступа к хранилищу, который зависит от региона аккаунта. Возможные значения:
 
         - `https://hb.ru-msk.vkcloud-storage.ru` — домен региона Москва;
         - `https://hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
+        
 
 1. Выполните команду для инициализации Terraform:
 
@@ -304,6 +306,7 @@ resource "aws_s3_bucket_cors_configuration" "example-bucket-cors" {
 
      - `https://hb.ru-msk.vkcloud-storage.ru` — домен региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
+     
 
    В ответе вернется созданный бакет и список добавленных в него объектов.
 
@@ -314,22 +317,26 @@ resource "aws_s3_bucket_cors_configuration" "example-bucket-cors" {
     --endpoint-url https://hb.ru-msk.vkcloud-storage.ru \
     --bucket example-bucket
    ```
+   
 
 1. Проверьте, что настроены права доступа к бакету для других пользователей:
 
+   
    ```console
    aws s3api get-bucket-acl \
     --endpoint-url https://hb.ru-msk.vkcloud-storage.ru \
     --bucket example-bucket
    ```
+   
 
 1. Проверьте, что для бакета настроены правила CORS:
-
+   
    ```console
    aws s3api get-bucket-cors \
     --endpoint-url https://hb.ru-msk.vkcloud-storage.ru \
     --bucket example-bucket
    ```
+   
 
 ## Удалите неиспользуемые ресурсы {params[number=1.8;position=prefix;anchor=terraform-aws-delete]}
 

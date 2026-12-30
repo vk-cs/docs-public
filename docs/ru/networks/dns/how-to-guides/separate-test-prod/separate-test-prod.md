@@ -8,7 +8,7 @@
 
 ## Подготовительные шаги {params[number=1.1;position=prefix;anchor=dns-separate-test-prod-prep]}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Создайте](../../../../networks/dns/instructions/publicdns/dns-zone#dns-dns-zone-add) DNS-зону для production-среды, если она еще не создана.
 1. Установите утилиту `dig` на ваш компьютер для проверки настройки DNS:
 

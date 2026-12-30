@@ -100,6 +100,7 @@
             project_id: "<ID_ПРОЕКТА>"     
       ```
       
+      
       </details>
 
    1. Добавьте в директорию файл с параметрами источника. Например, `input-kubernetes.yaml` для Kubernetes:

@@ -1,6 +1,7 @@
 # Использование External Secrets Operator {params[number=1;position=prefix;anchor=mk8s-external-secrets-operator]}
 
-Используйте аддон [External Secrets Operator](../../concepts/addons-and-settings/addons#mk8s-addons-eso), чтобы настроить синхронизацию с секретами Kubernetes, которые хранятся в [менеджере секретов VK Cloud](../../../../security/secret-manager/concepts/about#sm-about). 
+Используйте аддон [External Secrets Operator](../../concepts/addons-and-settings/addons#mk8s-addons-eso), чтобы настроить синхронизацию с секретами Kubernetes, которые хранятся в [менеджере секретов VK Cloud](../../../../security/secret-manager/concepts/about#sm-about).
+
 
 ## Подготовительные шаги {params[number=1.1;position=prefix;anchor=mk8s-eso-prepare]}
 
@@ -47,7 +48,7 @@
 
 ## 3. Создайте SecretStore {params[number=1.4;position=prefix;anchor=mk8s-eso-store]}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Нажмите на имя пользователя в шапке страницы и выберите **Настройки проекта**.
 1. Перейдите на вкладку **Доступ по API** и скопируйте следующие значения:
 

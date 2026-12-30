@@ -226,7 +226,7 @@
    </tabpanel>
    </tabs>
 
-1. (Опционально) [Познакомьтесь с официальной документацией External Secrets Operator](https://external-secrets.io/v2.5.0/guides/introduction/).
+1. (Опционально) [Познакомьтесь с официальной документацией External Secrets Operator](https://external-secrets.io/v2.5.0/guides/introduction/). 
 1. (Опционально) [Познакомьтесь с практическим руководством по работе с External Secrets Operator](../../../../how-to-guides/external-secrets-operator#mk8s-external-secrets-operator)
 
 </tabpanel>

@@ -11,10 +11,7 @@ VK Object Storage позволяет настраивать доступ к [б�
 
 ## Включение и отключение политики доступа {params[number=1.1;position=prefix;anchor=s3-instructions-bucket-policy-enable-and-disable]}
 
-
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
-
-
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужный бакет.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. Нажмите ![more-icon](../../../assets/more-icon.svg "inline") для нужного бакета и выберите пункт **Настройки**.
@@ -24,10 +21,7 @@ VK Object Storage позволяет настраивать доступ к [б�
 
 ## Включение и отключение ACL {params[number=1.2;position=prefix;anchor=s3-instructions-bucket-acl-enable-and-disable]}
 
-
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
-
-
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужный бакет.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. Нажмите ![more-icon](../../../assets/more-icon.svg "inline") для нужного бакета и выберите пункт **Настройки**.

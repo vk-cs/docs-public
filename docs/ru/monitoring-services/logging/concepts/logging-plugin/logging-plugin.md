@@ -30,7 +30,7 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"> `project_id`</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"> Идентификатор проекта VK Cloud, в который будут записываться логи</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"> Параметр Project ID в [личном кабинете VK Cloud](https://msk.cloud.vk.ru/app/any/project/keys).
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Параметр Project ID в [личном кабинете VK Cloud](https://msk.cloud.vk.ru/app/any/project/keys)
 
 Пример: `a1b2c3d4e5f6g7h8i9a1b2c3d4e5f6g7`
 
@@ -52,7 +52,7 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"> `password`</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"> Пароль пользователя, от имени которого будут записываться логи</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"> Для `user_id` пароль создается в личном кабинете VK Cloud на вкладке [Генерация учетных данных](https://msk.cloud.vk.ru/app/services/monitoring/logging/settings).
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Для `user_id` пароль создается в личном кабинете VK Cloud на вкладке [Генерация учетных данных](https://msk.cloud.vk.ru/app/services/monitoring/logging/settings)
 
 Для `user_name` используется пароль для входа в личный кабинет VK Cloud</p></td>
 </tr>

@@ -71,7 +71,8 @@
 <warn>
 
 
-Если кнопка скачивания недоступна или скачивание прервалось и повторная попытка не помогает, попробуйте [скачать копию через OpenStack CLI и API](../download-backup-cli-api#backup-download-cli-api) или обратитесь в [техническую поддержку](/ru/contacts).
+Если кнопка скачивания недоступна или скачивание прервалось и повторная попытка не помогает, попробуйте [скачать копию через OpenStack CLI и API](../download-backup-cli-api#backup-download-cli-api) или обратитесь в {ifndef(v1-cloud)}[техническую поддержку](/ru/contacts).
+{/ifndef}
 
 </warn>
 

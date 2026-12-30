@@ -13,7 +13,7 @@ API сервиса [Cloud Databases](../../../../dbs/dbaas#dbaas-dbaas) подд
 <summary>Получение эндпоинта, авторизация и аутентификация</summary>
 
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Включите](../../rest-api/enable-api#rest-api-enable-activate) доступ по API, если это еще не сделано.
 1. Нажмите на имя пользователя в шапке страницы и выберите **Настройки проекта**.
 1. Перейдите на вкладку **API Endpoints**.

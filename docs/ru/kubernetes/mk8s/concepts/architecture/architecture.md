@@ -82,6 +82,7 @@ Managed Containers следит за корректной работой кла�
 
   Группу узлов с типом развертывания `Bare Metal` можно добавить только в уже существующий кластер с [версией](../../concepts/versions/version-support#mk8s-version-support) не ниже 1.34.
 
+
 ## Окружение кластера {params[number=1.3;position=prefix;anchor=mk8s-architecture-cluster-environment]}
 
 На master- и worker-узлах используется операционная система AlmaLinux (начиная с версии Kubernetes 1.31).

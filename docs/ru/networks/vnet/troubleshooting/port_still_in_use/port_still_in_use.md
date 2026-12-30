@@ -8,3 +8,4 @@
 1. Если порт не удаляется, возможно, он используется Floating IP-адресом. [Отвяжите](../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-disassociate) его перед удалением порта.
 
 Если проблема сохраняется, обратитесь в [техническую поддержку](/ru/contacts).
+

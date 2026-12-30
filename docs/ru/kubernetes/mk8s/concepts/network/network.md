@@ -22,6 +22,7 @@
 
 Обе CNI взаимодействует с платформой VK Cloud с помощью программно-определяемой сети собственной разработки [SDN Sprut](../../../../networks/vnet/concepts/sdn#vnet-sdn-sprut). Чтобы подключить SDN Sprut к вашему проекту, обратитесь в [техническую поддержку](/ru/contacts).
 
+
 ## Интеграция с балансировщиками нагрузки {params[number=1.3;position=prefix;anchor=mk8s-network-loadbalancer-integration]}
 
 Кластер Kubernetes интегрируется с балансировщиками нагрузки платформы VK Cloud. Это касается и обычных балансировщиков нагрузки Kubernetes (`LoadBalancer`), и Ingress-контроллеров (`IngressController`): и к одним, и другим при создании будет привязан выделенный TCP-балансировщик VK Cloud. Это касается в том числе и Ingress-контроллера, который устанавливается в виде [аддона](../addons-and-settings/addons#mk8s-addons).

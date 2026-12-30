@@ -6,7 +6,7 @@ API [Cloud Audit](../../../../monitoring-services/event-log#event-log) позв�
 <summary>Получение эндпоинта, авторизация и аутентификация</summary>
 
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Включите](../../../../access/iam/instructions/manage-2fa#iam-manage-2fa-on) двухфакторную аутентификацию, если это еще не сделано.
 1. [Включите](../../rest-api/enable-api#rest-api-enable-activate) доступ по API, если это еще не сделано.
 1. Найдите нужный эндпоинт в списке API Endpoints личного кабинета. Если его нет, используйте `https://msk.cloud.vk.com/audit/reader/v2/`.

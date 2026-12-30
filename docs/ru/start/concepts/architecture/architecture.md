@@ -13,8 +13,7 @@ VK Cloud предлагает следующие модели развертыв
    Преимущества: масштабируемость, оплата по факту использования, доступ к новым технологиям.
 
 - **Частное облако (Private Cloud)** — модель развертывания, при которой ресурсы выделяются отдельно для каждого клиента (как правило, это организации). Сотрудники одной организации могут совместно использовать ее инфраструктуру, но совместное использование физических и виртуальных ресурсов разными организациями исключается. В частном облаке именно клиент (организация) контролирует и обслуживает базовую инфраструктуру.
-
-   Преимущества: полная изоляция и контроль данных, повышенная безопасность. Подробнее о Private Cloud от VK смотрите на портале [Частные инсталяции](/ru/on-premises).
+Преимущества: полная изоляция и контроль данных, повышенная безопасность. Подробнее о Private Cloud от VK смотрите на портале [Частные инсталяции](/ru/on-premises).
 
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -62,7 +61,7 @@ VK Cloud предлагает следующие модели развертыв
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"> Безопасность</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"> [Обеспечивается](https://cloud.vk.ru/cloud-platform/certificates/) VK Cloud</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> [Обеспечивается](https://cloud.vk.ru/cloud-platform/certificates/)  VK Cloud</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"> Вы сами настраиваете необходимый уровень безопасности на базе сертифицированных продуктов VK Cloud</p></td>
 </tr>
 </tbody>
@@ -87,6 +86,7 @@ VK Cloud предлагает следующие модели развертыв
     - [Load Balancer](../../../networks/balancing/concepts/about#balancing-load-balancer) — распределяет нагрузку на инфраструктуру, обеспечивая отказоустойчивость и гибкое масштабирование приложений.
     - [AntiDDoS](../../../security/firewall-and-protection-ddos#firewall-and-protection-ddos-antiddos) — фильтрует трафик, приходящий к развернутым в проекте ресурсам VK Cloud для блокирования DDoS-атак.
     - [WAF](../../../security/firewall-and-protection-ddos#firewall-and-protection-ddos-waf) (Web Application Firewall) — настраивает правила фильтрации входящего и исходящего трафика для обнаружения и блокирования сетевых атак.
+    
 
   
    </details>
@@ -108,6 +108,7 @@ VK Cloud предлагает следующие модели развертыв
   - [Managed Kafka](../../../data-platform/kafka#kafka) — обеспечивает обмен данными между разными модулями ИТ-систем в режиме реального времени.
   - [Managed Flink](../../../data-platform/flink#flink) — потоковая обработка и передача данных из источников в целевые системы.
   - [Managed Trino](../../../data-platform/trino#trino) — SQL-движок для обработки больших данных из удаленных источников.
+  
   - [Marketplace](../../../applications-and-services/marketplace) — позволяет быстро разворачивать среды веб-разработки и администрирования на базе виртуальных машин. Включает такие приложения, как: OpenVPN, VK Testers, Redash, Grafana, Milvus, Nexus, Joomla, WordPress и другие.
 
   
@@ -177,6 +178,7 @@ Beta-версии сервисов не тарифицируются, их ис�
 
 VK Cloud предоставляет [техническую поддержку](../../support#start-support) для своих сервисов. Партнерские решения (например, AntiDDoS, WAF) поддерживаются совместно с партнером.
 
+
 ## Отказоустойчивость {params[number=1.5;position=prefix;anchor=architecture-fault-tolerance]}
 
 Физическая отказоустойчивость реализована размещением VK Cloud в трех дата-центрах уровня надежности Tier III в РФ. Условия доступности описаны в [Соглашении об уровне обслуживания](../../legal/offer/service-level-agreement#start-legal-service-level-agreement).
@@ -238,7 +240,7 @@ VK Cloud предоставляет [техническую поддержку](
 
 ## Безопасность {params[number=1.6;position=prefix;anchor=architecture-security]}
 
-Безопасность VK Cloud обеспечивается постоянным мониторингом сервисов VK Cloud, проведением внешних аудитов. Информационная система VK Cloud [аттестована](https://cloud.vk.ru/cloud-platform/certificates) по требованиям 21 Приказа ФСТЭК России для работы с персональными данными.
+Безопасность VK Cloud обеспечивается постоянным мониторингом сервисов VK Cloud, проведением внешних аудитов. Информационная система VK Cloud [аттестована](https://cloud.vk.ru/cloud-platform/certificates)  по требованиям 21 Приказа ФСТЭК России для работы с персональными данными.
 
 Инфраструктура зон доступности всех регионов VK Cloud [защищена](../../../intro/it-security/compliance-152fz#it-security-compliance-152fz) в соответствии с ФЗ РФ «О персональных данных» №152-ФЗ.
 

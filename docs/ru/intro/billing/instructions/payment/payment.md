@@ -10,7 +10,7 @@
 ## Просмотр баланса {params[number=1.1;position=prefix;anchor=billing-payment-balance-view]}
 
 
-В шапке страницы личного кабинета отображается [баланс лицевого счета](../../concepts/balance#billing-balance) проекта.
+В шапке страницы личного кабинета отображается [баланс лицевого счета](/ru/intro/billing/concepts/balance#billing-balance) проекта.
 
 Чтобы посмотреть детализацию и расходы на сервисы:
 
@@ -42,8 +42,7 @@
    - Перейдите в раздел **Баланс**, нажав на значок ![balance](/ru/intro/billing/assets/balance.svg "inline") в шапке страницы, и нажмите кнопку **Пополнить баланс**.
 
 1. Укажите сумму пополнения.
-
-   Минимальная сумма пополнения счета — 10 рублей для проектов в [регионе](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) Москва и 100 тенге для проектов в регионе Казахстан.
+Минимальная сумма пополнения счета — 10 рублей для проектов в [регионе](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) Москва и 100 тенге для проектов в регионе Казахстан.
 
 1. Выберите один из [способов оплаты](../../concepts/payment-methods#billing-payment-methods).
 
@@ -58,6 +57,7 @@
       
          <info>
 
+         
          
          Чтобы отвязать оплату по СБП от своего проекта, обратитесь в [техническую поддержку](/ru/contacts).
          

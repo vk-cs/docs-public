@@ -219,7 +219,7 @@ VK Object Storage отличает:
 
 Для работы с объектным хранилищем VK Object Storage доступны следующие инструменты:
 
-- [Личный кабинет](https://msk.cloud.vk.ru/app/) VK Cloud.
+- Личный кабинет VK Cloud.
 - [Интерфейсы командной строки](../../connect/s3-cli#s3-connect-cli): AWS CLI, s3cmd CLI.
 - [Файловые менеджеры](../../connect/s3-file-managers#s3-connect-file-managers): CyberDuck, WinSCP, Диск-О:, s3fs.
 - [Наборы инструментов разработчика](../../connect/s3-sdk#s3-connect-sdk): SDK для Java, .NET, JavaScript, Ruby, Python (Boto), PHP, Go, AWS-инструменты для PowerShell, Mobile SDK для iOS и Android.

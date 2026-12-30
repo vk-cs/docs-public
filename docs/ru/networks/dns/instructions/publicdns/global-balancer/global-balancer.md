@@ -3,6 +3,7 @@
 <info>
 
 
+
 Для получения доступа к [DNS-балансировке](../../../../../networks/dns/concepts/global-balancer#dns-global-balancer) обратитесь в [техническую поддержку](/ru/contacts).
 
 </info>

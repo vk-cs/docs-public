@@ -25,7 +25,7 @@ Zabbix — это ПО для мониторинга приложений, се�
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">`server`</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">IP-адрес или имя сервера мониторинга Zabbix. Обязательный параметр</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IP-адрес или имя сервера мониторинга Zabbix. Обязательный параметр</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">`listen_port`</p></td>
@@ -40,12 +40,12 @@ Zabbix — это ПО для мониторинга приложений, се�
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">`b64_pkcs12_container`</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Файл в формате `PKS#12` без пароля, конвертированный в `base4`, содержащий сертификат удостоверяющего центра, закрытый ключ и сертификат Zabbix-агента</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Файл в формате `PKS#12` без пароля, конвертированный в `base4`, содержащий сертификат удостоверяющего центра, закрытый ключ и сертификат Zabbix-агента</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">`psk`</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Секретный ключ (Pre Shared Key)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Секретный ключ (Pre Shared Key)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">`zabbix_agent_version`</p></td>

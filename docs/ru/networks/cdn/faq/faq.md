@@ -1,5 +1,4 @@
 # Вопросы и ответы {params[number=1;position=prefix;anchor=cdn-faq]}
-
 <details>
 <summary>Где находятся точки присутствия CDN?</summary>
 
@@ -53,12 +52,6 @@
 Да, такие возможности есть. Чтобы оставить заявку на подключение, обратитесь в [техническую поддержку](/ru/contacts).
 </details>
 
-<details>
-<summary>Есть ли возможность защитить данные с помощью Secure token?</summary>
-
-
-Да, такая возможность есть. Чтобы подключить и настроить Secure token, обратитесь в [техническую поддержку](/ru/contacts).
-</details>
 
 <details>
 <summary>Используется ли протокол HTTP/2?</summary>

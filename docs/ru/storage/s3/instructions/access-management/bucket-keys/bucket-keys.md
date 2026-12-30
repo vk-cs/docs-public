@@ -13,10 +13,7 @@
 
 
 
-
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
-
-
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужный бакет.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. Нажмите на имя нужного бакета.
@@ -61,10 +58,7 @@
 
 
 
-
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
-
-
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Выберите проект, в котором находится нужный бакет.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. Нажмите на имя нужного бакета и перейдите на вкладку **Ключи**.
@@ -94,10 +88,7 @@
 
 Это групповая операция: при необходимости можно удалить сразу несколько ключей, выбрав их с помощью флажков.
 
-
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
-
-
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужный бакет.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. Нажмите на имя нужного бакета и перейдите на вкладку **Ключи**.

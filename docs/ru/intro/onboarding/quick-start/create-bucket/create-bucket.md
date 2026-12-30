@@ -29,7 +29,7 @@
 
 ### 1. Создайте аккаунт для сервиса VK Object Storage {params[number=1.1.1;position=prefix;anchor=create_account]}
 
-   1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
    1. Перейдите в раздел **Object Storage** → **Аккаунты**.
    1. Нажмите кнопку **Добавить аккаунт** или **Добавить**.
    1. Задайте имя аккаунта.
@@ -75,6 +75,7 @@
       ```https
       https://<ИМЯ_БАКЕТА>.hb.ru-msk.vkcloud-storage.ru/...
       ```
+      
 
 ### 4. Проверьте доступ к объекту {params[number=1.1.4;position=prefix;anchor=access_check]}
 Перейдите в браузере по сгенерированной прямой ссылке. Должен загрузиться объект, [добавленный ранее с публичными настройками ACL](#create_public_object).

@@ -12,7 +12,7 @@
 
 
 
-1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
 1. Перейдите в раздел **CDN → CDN-ресурсы**.
 1. Нажмите на имя нужного персонального домена в списке.
@@ -78,7 +78,7 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 
 
 
-1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
 1. Перейдите в раздел **CDN → CDN-ресурсы**.
 1. Нажмите на имя нужного персонального домена в списке.
@@ -221,7 +221,7 @@ CDN-серверы указывают в HTTP-запросах обязател�
 
 
 
-1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
 1. Перейдите в раздел **CDN → CDN-ресурсы**.
 1. Нажмите на имя нужного персонального домена в списке.
@@ -387,7 +387,7 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 
 
 
-1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
 1. Перейдите в раздел **CDN → CDN-ресурсы**.
 1. Нажмите на имя нужного персонального домена в списке.

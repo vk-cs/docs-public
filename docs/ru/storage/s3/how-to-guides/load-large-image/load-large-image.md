@@ -32,6 +32,7 @@ HttpException: 413: Client Error for url: https://infra.mail.ru:9292/v2/images/1
        multipart_chunksize = 384MB
        addressing_style = path
    ```
+   
 
 1. [Создайте](../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) ВМ Ubuntu 22.04 в облаке VK Cloud.
 1. Установите на ВМ утилиту [gzip](https://www.gnu.org/software/gzip/manual/gzip.html).
@@ -44,12 +45,14 @@ HttpException: 413: Client Error for url: https://infra.mail.ru:9292/v2/images/1
    ```console
    dd if=./image.raw bs=32M | gzip -c | aws s3 cp - s3://uc_bucket/image.raw.gz --endpoint-url http://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
 1. Убедитесь, что загрузка началась, с помощью команды:
 
    ```console
    aws s3api list-multipart-uploads --bucket uc_bucket --endpoint-url http://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
    <details>
    <summary>Пример вывода команды</summary>
@@ -84,6 +87,7 @@ HttpException: 413: Client Error for url: https://infra.mail.ru:9292/v2/images/1
    ```console
    aws s3api list-parts --bucket uc_bucket --endpoint-url http://hb.ru-msk.vkcloud-storage.ru --key image.raw.gz  --upload-id 3ceXH7brs7r8DohqQ9BsJzfjkkhMxQux67Z8MQXYGh9BvfrmffLufWMzwiLWPbU3XkWE3ibSefgQ1GU81ER66EEHfKMZM8xxqRsDkBaN63XXXX
    ```
+   
 
    <details>
    <summary>Пример вывода команды</summary>
@@ -146,6 +150,7 @@ HttpException: 413: Client Error for url: https://infra.mail.ru:9292/v2/images/1
    ```console
    wget https://uc_bucket.hb.ru-msk.vkcloud-storage.ru/image.raw.gz -O - | gunzip | dd of=/dev/vdb bs=32M
    ```
+   
 
 1. [Пометьте](../../../../computing/iaas/instructions/volumes/volumes-manage#iaas-volumes-manage-changing-bootable-attribute) диск с помещенным на него образом ОС как загрузочный.
 1. [Замените root-диск](../../../../computing/iaas/instructions/vm/vm-root-replace#iaas-vm-root-replace) ВМ на диск с помещенным на него образом ОС.

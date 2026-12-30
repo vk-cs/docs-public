@@ -478,14 +478,6 @@ GPU Operator позволяет управлять [GPU на узлах клас
 </tabpanel>
 </tabs>
 
-
-
-
-
-
-
-
-
 ### Istio {params[number=1.2.7;position=prefix;anchor=k8s-addons-istio]}
 
 

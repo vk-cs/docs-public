@@ -5,3 +5,4 @@
 ### Решение {params[anchor=vnet-ip-create-problem-resolve]}
 
 Попробуйте создать Floating IP-адрес в другой [зоне доступности](../../../../start/concepts/architecture#architecture-az) или обратитесь в [техническую поддержку](/ru/contacts) для расширения квоты или пула адресов.
+

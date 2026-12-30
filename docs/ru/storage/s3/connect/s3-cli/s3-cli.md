@@ -68,7 +68,7 @@ VK Object Storage поддерживает управление сервисом
    - `hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
    
 
-1. Добавьте шаблон имени хоста для доступа к бакету. В параметре **DNS-style bucket+hostname:port template for accessing a bucket** укажите значение:
+1. Добавьте шаблон имени хоста для доступа к бакету. В параметре **DNS-style bucket+hostname:port template for accessing a bucket** укажите значение:  
 
 
 
@@ -76,7 +76,7 @@ VK Object Storage поддерживает управление сервисом
    - `%(bucket)s.hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
 
    
-
+  
 1. Остальные настройки оставьте по умолчанию.
 1. Если настройки введены корректно, появится сообщение `Success. Your access key and secret key worked fine :-)`. Сохраните настройки.
 

@@ -23,9 +23,7 @@
 
 
 
-
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
-
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. Нажмите кнопку **Создать**.
 1. В блоке **Конфигурация**:
@@ -92,7 +90,7 @@
         - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — домен региона Москва;
         - `https://hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
     
-    - `<КОД_РЕГИОНА>` — код региона аккаунта, например `ru-msk` для региона Москва. Доступные значения приведены в [описании API сервиса VK Object Storage](../../../../../tools-for-using-services/api/api-spec/s3-rest-api/intro#api-spec-s3-intro-auth).
+    - `<КОД_РЕГИОНА>` — код региона аккаунта , например `ru-msk` для региона Москва. Доступные значения приведены в [описании API сервиса VK Object Storage](../../../../../tools-for-using-services/api/api-spec/s3-rest-api/intro#api-spec-s3-intro-auth).
 
     Пример команды создания бакета:
 
@@ -102,6 +100,7 @@
         --endpoint-url https://hb.ru-msk.vkcloud-storage.ru \
         --region ru-msk
     ```
+   
 
     Пример ответа:
 

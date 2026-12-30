@@ -18,7 +18,7 @@
 
 
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **VPN**.
 
@@ -96,7 +96,7 @@
 
 
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **VPN**.
 1. Нажмите кнопку **Добавить VPN** или **Добавить**. Откроется мастер создания нового VPN-туннеля.
@@ -611,7 +611,7 @@
 
 
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **VPN**.
 1. Нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужного VPN-туннеля и выберите пункт **Редактировать VPN**.
@@ -918,7 +918,7 @@
 
 
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **VPN**.
 1. Нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужного VPN-туннеля и выберите пункт **Перезапустить VPN**.
@@ -981,7 +981,7 @@
 
 
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **VPN**.
 1. Нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужного VPN-туннеля и выберите пункт **Удалить VPN**.

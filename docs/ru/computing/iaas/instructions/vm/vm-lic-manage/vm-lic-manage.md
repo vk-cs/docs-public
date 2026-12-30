@@ -6,6 +6,7 @@
 
 Обратитесь в [техническую поддержку](/ru/contacts) и укажите:
 
+
 - [идентификатор проекта (PID)](../../../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view);
 - идентификатор ВМ с Microsoft Windows Server;
 - нужное количество лицензий;
@@ -14,6 +15,7 @@
 ## Изменение количества лицензий клиентского доступа {params[number=1.2;position=prefix;anchor=iaas-vm-lic-manage-edit-licenses]}
 
 Обратитесь в [техническую поддержку](/ru/contacts) и укажите:
+
 
 - [идентификатор проекта (PID)](../../../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view);
 - идентификатор ВМ с Microsoft Windows Server;

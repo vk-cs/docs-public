@@ -113,6 +113,7 @@ aws s3api put-bucket-website \
       --policy file://policy.json \
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
       ```
+      
    
    
    
@@ -129,6 +130,7 @@ aws s3api put-bucket-website \
      --acl public-read \
      --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
    При загрузке объектов также указывайте флаг `--acl public-read`, чтобы каждый объект был доступен для чтения.
    
@@ -174,6 +176,7 @@ aws s3api put-bucket-website \
    aws s3 sync ./dist s3://astro-site-bucket \
      --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
    Команда загружает только новые и измененные файлы, что ускоряет повторные деплои.
 
@@ -191,6 +194,7 @@ aws s3api put-bucket-website \
    aws s3 ls s3://astro-site-bucket \
      --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
 ## 5. Подключите CDN и привяжите домен {params[number=1.6;position=prefix;anchor=cdn-ssh-step5]}
 

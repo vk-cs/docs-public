@@ -1064,6 +1064,8 @@
 
 Управление серверами [Bare Metal](/ru/computing/bare-metal).
 
+Управление серверами Bare Metal.
+
 
 
 ### bm_console_access {params[number=1.2.1;position=prefix;anchor=bm_console_access]}

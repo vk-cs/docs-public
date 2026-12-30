@@ -118,18 +118,21 @@
       ```txt
       198.18.0.1   hb.ru-msk.vkcloud-storage.ru
       ```
+      
 
 1. Проверьте, что подключение к VK Object Storage устанавливается через сервисную сеть:
 
    ```console
    curl hb.ru-msk.vkcloud-storage.ru -v
    ```
+   
 
    В ответе должна быть строка:
 
    ```console
    Connected to hb.ru-msk.vkcloud-storage.ru (198.18.0.1) port 80 (#0)
    ```
+   
 
 ## 2. (Опционально) Отключите публичную сеть {params[number=1.3;position=prefix;anchor=vnet-s3-service-net-disconnect-public-network]}
 
@@ -147,6 +150,7 @@
    ```console
    aws s3 ls --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
    Здесь `--endpoint-url` — домен сервиса VK Object Storage, должен соответствовать [региону](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта. Возможные значения:
 

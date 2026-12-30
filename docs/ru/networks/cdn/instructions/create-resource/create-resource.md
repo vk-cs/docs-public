@@ -17,7 +17,7 @@
 
 
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где нужно создать CDN-ресурс.
 1. Перейдите в раздел **CDN → CDN-ресурсы**.
 1. Нажмите кнопку **Создать ресурс**.
@@ -228,7 +228,7 @@ curl --location --request POST 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/
 
 
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужный бакет. Если у вас еще нет бакета, [создайте его](../../../../storage/s3/instructions/buckets/create-bucket#s3-instructions-create-bucket).
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. Перейдите в настройки бакета одним из способов:
@@ -289,6 +289,7 @@ curl --location --request POST 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/
    - `<ИМЯ_БАКЕТА>` — имя бакета VK Object Storage, содержащего нужный контент.
    - `<ДОМЕН_СЕРВИСА>` — домен сервиса VK Object Storage, должен соответствовать [региону](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
      - `hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
+     
      - `hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
 
 </tabpanel>
@@ -303,7 +304,7 @@ curl --location --request POST 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/
    Если вы не сохранили оригинальный домен при создании, вы можете найти его в информации об CDN-ресурсе:
 
    
-   1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
    1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
    1. Перейдите в раздел **CDN → CDN-ресурсы**.
    1. Нажмите на имя нужного персонального домена в списке.

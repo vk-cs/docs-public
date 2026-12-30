@@ -26,6 +26,7 @@ VK Object Storage позволяет защитить объекты, [забл�
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — домен региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
+   
 
 1. Включите [версионирование](../../concepts/versioning#s3-concepts-versioning):
 
@@ -43,6 +44,7 @@ VK Object Storage позволяет защитить объекты, [забл�
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — домен региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
+   
 
 1. Включите [блокировку объектов](../../concepts/objects-lock#s3-concepts-object-lock):
 
@@ -62,6 +64,7 @@ VK Object Storage позволяет защитить объекты, [забл�
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
+   
 
 ## 2. Настройте политику хранения для бакета по умолчанию {params[number=1.3;position=prefix;anchor=s3-regulatory-requirements-policy-settings]}
 
@@ -184,6 +187,7 @@ aws s3api get-object-retention \
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
+   
 
 1. Проверьте статус блокировки:
 
@@ -202,6 +206,7 @@ aws s3api get-object-retention \
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
+   
    
    <details>
    <summary>Пример вывода команды</summary>

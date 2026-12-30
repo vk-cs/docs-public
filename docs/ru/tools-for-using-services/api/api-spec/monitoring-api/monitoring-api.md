@@ -13,7 +13,7 @@ REST API сервиса [Cloud Monitoring](../../../../monitoring-services/monit
 
 
 1. Убедитесь, что на проекте включен сервис Cloud Monitoring, при необходимости подключите его через [техническую поддержку](/ru/contacts).
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Включите](../../rest-api/enable-api#rest-api-enable-activate) доступ по API, если это еще не сделано.
 1. Нажмите на имя пользователя в шапке страницы и выберите **Настройки проекта**.
 1. Перейдите на вкладку **API Endpoints**.
@@ -21,7 +21,6 @@ REST API сервиса [Cloud Monitoring](../../../../monitoring-services/monit
 
    - для региона Москва — `https://cloud.vk.ru/monitoring/query/v2`;
    - для региона Казахстан — `https://kz.cloud.vk.kz/monitoring/query/v2`.
-
 1. [Получите](../../rest-api/case-keystone-token#rest-api-keystone-token) токен доступа `X-Auth-Token`.
 </details>
 

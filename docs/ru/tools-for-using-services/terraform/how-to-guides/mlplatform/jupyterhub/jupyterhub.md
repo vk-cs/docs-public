@@ -205,7 +205,7 @@ resource "vkcs_networking_router_interface" "app" {
 
 Убедитесь, что инстанс JupyterHub был успешно создан:
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **ML Platform** → **Инстансы**. Убедитесь, что инстанс JupyterHub создан и активен.
 
 ## Удалите неиспользуемые ресурсы {params[number=1.7;position=prefix;anchor=terraform-jupyterhub-delete]}

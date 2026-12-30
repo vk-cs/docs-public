@@ -12,7 +12,7 @@
 ## Подготовительные шаги {params[number=1.1;position=prefix;anchor=fluent-bit-logs-prepare]}
 
 1. Создайте аккаунт для сервиса VK Object Storage, если это еще не сделано:
-   1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
    1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
    1. Перейдите в раздел **Object Storage** → **Аккаунты**.
    1. Нажмите кнопку **Добавить аккаунт** или **Добавить**.
@@ -112,6 +112,7 @@
        total_file_size 50M
        upload_timeout  10m
    ```
+   
 
    Здесь:
    - `Name` — используемый плагин. Вместо плагина `tail` можно использовать плагин `systemd` для сбора логов из journald. В этом случае в блок `[INPUT]` нужно добавить дополительные параметры.
@@ -136,6 +137,7 @@
    - `endpoint_url` — домен сервиса VK Object Storage, должен соответствовать региону аккаунта:
      - `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
+   
    - `access_key` и `secret_key` — значения из переменных окружения, настроенных ранее.
    - `s3_key_format` — формат имени файла (ключа объекта) в бакете.
 
@@ -196,6 +198,7 @@
        Retry_Limit     5
        storage.type    filesystem
    ```
+   
 
    Здесь:
    - `Retry_Limit` — количество попыток повторной отправки при ошибке.
@@ -287,6 +290,7 @@ logs/
    ```console
    aws s3 ls s3://fluent-bit-logs/logs/ --recursive --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
    <details>
    <summary>Пример вывода команды</summary>
@@ -304,6 +308,7 @@ logs/
    ```console
    aws s3 cp s3://fluent-bit-logs/logs/2025/01/15/14/30-00-a1b2c3d4-e5f6-7890-abcd-ef1234567890 - --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
 ## Удалите неиспользуемые ресурсы {params[number=1.7;position=prefix;anchor=fluent-bit-logs-delete]}
 

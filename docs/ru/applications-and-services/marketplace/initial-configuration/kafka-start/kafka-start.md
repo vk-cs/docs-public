@@ -33,7 +33,7 @@
 
 ## Подготовительные шаги {params[number=1.1;position=prefix;anchor=marketplace-kafka-prep]}
 
-1. [Зарегистрируйтесь](../../../../intro/onboarding/account/create-account#onboarding-create-account) в VK Cloud и [перейдите](https://msk.cloud.vk.com/app) в личный кабинет.
+1. [Зарегистрируйтесь](../../../../intro/onboarding/account/create-account#onboarding-create-account) в VK Cloud и [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет.
 1. Настройте сеть, чтобы иметь доступ к сервису из интернета:
 
    1. [Создайте](../../../../networks/vnet/instructions/net#vnet-net-add) сеть с доступом в интернет, если это еще не сделано.

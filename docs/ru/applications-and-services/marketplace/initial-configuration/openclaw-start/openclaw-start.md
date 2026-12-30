@@ -1,5 +1,4 @@
 # Развертывание OpenClaw {params[number=1;position=prefix;anchor=marketplace-openclaw-quick-start]}
-
 [OpenClaw](https://msk.cloud.vk.ru/app/services/marketplace/v2/apps/service/546d0a61-00dd-4ce9-b662-d7eeb4be3149/v0.12/info) — это инструмент с открытым исходным кодом для создания AI-агентов и приложений на базе LLM. Он также позволяет эффективно управлять такими агентами и приложениями. OpenClaw предоставляет интерфейс для настройки агентов, интеграции внешних инструментов и автоматизации задач.
 
 Возможности OpenClaw:
@@ -17,7 +16,7 @@
 
 Чтобы развернуть сервис OpenClaw на ВМ в вашем проекте VK Cloud:
 
-1. [Зарегистрируйтесь](../../../../intro/onboarding/account/create-account#onboarding-create-account) в VK Cloud и [перейдите](https://msk.cloud.vk.com/app) в личный кабинет.
+1. [Зарегистрируйтесь](../../../../intro/onboarding/account/create-account#onboarding-create-account) в VK Cloud и [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет.
 
 1. Определите, какой доступ должен быть у сервиса:
 

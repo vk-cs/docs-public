@@ -17,7 +17,7 @@
 
     1. [Подключите](/ru/networks/directconnect/how-to-guides/dc-standard-router) продвинутый маршрутизатор к транзитным сетям со стандартными маршрутизаторами в исходной SDN Neutron и новой SDN Sprut.
     1. [Настройте](/ru/networks/directconnect/how-to-guides/dc-standard-router#directconnect-dc-standard-router-advanced-static-routs) статические маршруты между сетями Neutron и Sprut.
-
+   
 1. Проверьте работоспособность нового кластера:
 
     1. [Проверьте](/ru/kubernetes/k8s/connect/kubectl#k8s-kubectl-check-connection) подключение к кластеру.

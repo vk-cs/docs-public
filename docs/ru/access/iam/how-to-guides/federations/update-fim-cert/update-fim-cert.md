@@ -35,9 +35,10 @@
 1. На компьютере откройте **ADFS** — **Relying Party Trust** и перейдите на вкладку **Monitoring**.
 1. В поле **Relying party's federation metadata URL** вставьте URL для обновления метаданных: 
 
-    ```text
+   ```text
    https://msk.cloud.vk.ru/federation-service/v1/federation/saml/<FEDERATION_ID>/metadata
    ```
+   
    
    Здесь `<FEDERATION_ID>` — значение параметра **ID федерации** раздела **Федерация удостоверений** в аккаунте VK Cloud.
 

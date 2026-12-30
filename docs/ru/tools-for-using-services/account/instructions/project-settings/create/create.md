@@ -1,7 +1,7 @@
 # Создание проекта {params[number=1;position=prefix;anchor=tools-account-project-create]}
 
 
-Вы можете создавать собственные LINK_NOT_DEFINED(/ru/tools-for-using-services/account/concepts/projects) в VK Cloud. Создав проект, вы становитесь его [владельцем](/ru/access/iam/concepts/roles-reference#mcs_owner).
+Вы можете создавать собственные [проекты](/ru/tools-for-using-services/account/concepts/projects#tools-account-concepts-projects) в VK Cloud. Создав проект, вы становитесь его [владельцем](/ru/access/iam/concepts/roles-reference#mcs_owner).
 
 <info>
 

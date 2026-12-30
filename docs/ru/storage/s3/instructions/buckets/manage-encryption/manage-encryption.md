@@ -11,10 +11,7 @@
 
 
 
-
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
-
-
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужный бакет.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. Перейдите в настройки бакета одним из способов:
@@ -74,6 +71,7 @@
       --bucket my-bucket \
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
    Пример ответа:
 
@@ -129,6 +127,7 @@
       --server-side-encryption-configuration '{"Rules": [{"ApplyServerSideEncryptionByDefault": {"SSEAlgorithm": "AES256"}}]}' \
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
    Команда не выводит ответа.
 
@@ -168,6 +167,7 @@
       --bucket my-bucket \
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
    Команда не выводит ответа.
 

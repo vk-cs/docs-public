@@ -316,7 +316,7 @@ resource "vkcs_networking_floatingip" "associated_fip" {
 
 Убедитесь, что сеть и инфраструктура были успешно созданы:
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Виртуальные сети** → **Сети**. Убедитесь, что сеть создана и содержит все добавленные в примере подсети, маршрутизаторы и порты.
 
 ## Удалите неиспользуемые ресурсы {params[number=1.5;position=prefix;anchor=terraform-network-delete]}

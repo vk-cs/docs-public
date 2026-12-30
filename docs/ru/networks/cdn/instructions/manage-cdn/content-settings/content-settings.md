@@ -16,7 +16,7 @@
 
 
 
-1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
 1. Перейдите в раздел **CDN → CDN-ресурсы**.
 1. Нажмите на имя нужного персонального домена в списке.
@@ -92,7 +92,7 @@ curl --location --request POST 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/
 
 
 
-1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
 1. Перейдите в раздел **CDN → CDN-ресурсы**.
 1. Нажмите на имя нужного персонального домена в списке.
@@ -144,7 +144,7 @@ curl --location --request POST 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/
 
 
 
-1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
 1. Перейдите в раздел **CDN → CDN-ресурсы**.
 1. Нажмите на имя нужного персонального домена в списке.
@@ -215,7 +215,7 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 
 
 
-1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
 1. Перейдите в раздел **CDN → CDN-ресурсы**.
 1. Нажмите на имя нужного персонального домена в списке.
@@ -267,6 +267,7 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 
 При использовании метода сжатия Brotli с источника запрашиваются несжатые файлы, а сжатие происходит на специальном прекеш-сервере. Прекеш-сервер встает между сервером-источником и CDN-серверами и защищает сервер-источник от высокой нагрузки. Защита сервера-источника с помощью прекеш-сервера (shielding) — платная опция, для ее подключения обратитесь в [техническую поддержку](/ru/contacts).
 
+
 Опция не работает совместно со [сжатием на источнике](#cdn-content-settings-source-compression) и [оптимизацией доставки больших файлов](#cdn-content-settings-large-files-optimizing).
 
 Чтобы подключить сжатие Brotli:
@@ -281,7 +282,7 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 
 
 
-1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
 1. Перейдите в раздел **CDN → CDN-ресурсы**.
 1. Нажмите на имя нужного персонального домена в списке.
@@ -350,7 +351,7 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 
 
 
-1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
 1. Перейдите в раздел **CDN → CDN-ресурсы**.
 1. Нажмите на имя нужного персонального домена в списке.
@@ -425,7 +426,7 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 
 
 
-1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
 1. Перейдите в раздел **CDN → CDN-ресурсы**.
 1. Нажмите на имя нужного персонального домена в списке.

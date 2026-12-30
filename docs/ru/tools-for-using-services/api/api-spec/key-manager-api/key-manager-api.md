@@ -6,7 +6,7 @@ API [менеджера ключей](../../../../security/key-manager#security-
 <summary>Получение эндпоинта, авторизация и аутентификация</summary>
 
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Включите](../../../../access/iam/instructions/manage-2fa#iam-manage-2fa-on) двухфакторную аутентификацию, если это еще не сделано.
 1. [Включите](../../rest-api/enable-api#rest-api-enable-activate) доступ по API, если это еще не сделано.
 1. Нажмите на имя пользователя в шапке страницы и выберите **Настройки проекта**.

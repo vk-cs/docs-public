@@ -271,6 +271,7 @@ VK Cloud ежеминутно фиксирует потребление ресу
 
 Обратитесь в [техническую поддержку](/ru/contacts). Подробнее об условиях возврата и о требованиях к заявке в разделе [Возврат денежных средств](../instructions/refund#billing-refund).
 
+
 Можно вернуть только те средства, которые вы сами зачислили ранее на лицевой счет. [Бонусы](../concepts/balance#billing-balance-bonuses) вернуть нельзя.
 
 Для физических лиц средства будут возвращены на счет, с которого производилась оплата.
@@ -284,6 +285,7 @@ VK Cloud ежеминутно фиксирует потребление ресу
 
 Если причина списания останется неясной, [обратитесь в техническую поддержку](/ru/contacts). Мы проанализируем списания, поможем сделать возврат платежа и отвязать банковскую карту при необходимости.
 
+
 В обращении укажите:
 
 - дату и сумму списания;
@@ -296,6 +298,7 @@ VK Cloud ежеминутно фиксирует потребление ресу
 
 
 Обратитесь в [техническую поддержку](/ru/contacts). Мы проанализируем активные услуги, поможем их отключить и сделать возврат платежа при необходимости.
+
 
 В обращении укажите:
 
@@ -390,6 +393,7 @@ VK Cloud ежеминутно фиксирует потребление ресу
 
 Чтобы узнать время нахождения ресурсов в очереди на удаление, обратитесь в [техническую поддержку](/ru/contacts) и укажите:
 
+
 - [идентификатор (PID)](../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view);
 - [регион](../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) проекта.
 
@@ -447,7 +451,7 @@ VK Cloud ежеминутно фиксирует потребление ресу
 При помощи VK Cloud вы можете работать с инфраструктурой сервисов, которая физически развернута:
 
 - На территории России — [зарегистрируйте](../../../intro/onboarding/account#onboarding-account) учетную запись в [регионе](../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) Москва по адресу https://cloud.vk.ru.
-- На территории Казахстана — [зарегистрируйте](../../../intro/onboarding/account#onboarding-account) учетную запись в [регионе](../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) Казахстан по адресу https://vkcloud.kz или https://kz.cloud.vk.kz/.
+- На территории Казахстана — [зарегистрируйте](../../../intro/onboarding/account#onboarding-account) учетную запись в [регионе](../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) Казахстан по адресу https://v1cloud.kz или https://kz.cloud.v1.kz/.
 
 В каждом регионе для нерезидентов РФ есть свои особенности работы:
 

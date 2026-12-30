@@ -30,7 +30,7 @@
 ## Подготовительные действия {params[number=1.1;position=prefix;anchor=vnet-site-to-site-vpn-prep]}
 
 1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. [Создайте](../../../../../networks/vnet/instructions/net#vnet-net-add) сеть со следующими параметрами:
 

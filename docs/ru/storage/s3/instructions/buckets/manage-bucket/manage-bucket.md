@@ -13,10 +13,7 @@
 
 
 
-
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
-
-
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Object Storage** → **Бакеты**. Откроется список бакетов в проекте.
 1. (Опционально) Отсортируйте список по имени бакета, используя стрелки в заголовке соответствующего столбца.
@@ -61,6 +58,7 @@
    ```console
    aws s3 ls --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
    Пример ответа:
 
@@ -115,7 +113,9 @@
 		   }
 	   }
    }
-   ``` 
+   ```
+   
+ 
    Значения переменных `vkCloudHotboxEndpoint` и `defaultRegion` должны соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions) аккаунта:
 
    - `vkCloudHotboxEndpoint`:
@@ -127,8 +127,8 @@
 
       - `ru-msk` — для региона Москва;
       - `kz-ast` — для региона Казахстан.
-   
-
+    
+  
 Команда `ListBuckets` подробно описана в [официальной документации к библиотеке aws-sdk-go](https://docs.aws.amazon.com/sdk-for-go/api/service/s3/#S3.ListBuckets).
 
 </tabpanel>
@@ -151,11 +151,13 @@
    for key in response['Buckets']:
      print(key['Name'])
    ```
+   
+
    Значение переменной `endpoint_url` должно соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
    - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
    - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
-   
+      
 
 Команда `list_buckets` подробно описана в [официальной документации к библиотеке boto3](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3/client/list_buckets.html).
 
@@ -182,10 +184,7 @@ VK Object Storage позволяет включить [версионирова�
 
 
 
-
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
-
-
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужный бакет.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. Перейдите в настройки бакета одним из способов:
@@ -244,6 +243,7 @@ VK Object Storage позволяет включить [версионирова�
       --versioning-configuration Status=Enabled \
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
    Команда не выводит ответа.
 
@@ -285,6 +285,7 @@ VK Object Storage позволяет включить [версионирова�
       --versioning-configuration Status=Suspended \
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
    Команда не выводит ответа.
 
@@ -311,7 +312,7 @@ VK Object Storage позволяет включить [версионирова�
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
-     
+          
 
    <details>
    <summary>Пример команды и ответа</summary>
@@ -324,7 +325,8 @@ VK Object Storage позволяет включить [версионирова�
       --bucket my-bucket \
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
-
+   
+   
    Пример ответа:
 
    ```json
@@ -360,10 +362,7 @@ VK Object Storage позволяет включить [версионирова�
 
 1. Зарегистрируйте домен у любого регистратора доменных имен, если этого не было сделано ранее. Привязать можно только домен третьего уровня и выше, например: `mysite.mycompany.ru`, `my.site.mycompany.ru`.
 
-
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
-
-
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужный бакет.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. Перейдите в настройки бакета одним из способов:
@@ -402,7 +401,7 @@ VK Object Storage позволяет включить [версионирова�
 
 
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужный бакет. Если у вас еще нет бакета, [создайте его](../../../../../storage/s3/instructions/buckets/create-bucket#s3-instructions-create-bucket).
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. Перейдите в настройки бакета одним из способов:
@@ -463,6 +462,7 @@ VK Object Storage позволяет включить [версионирова�
    - `<ИМЯ_БАКЕТА>` — имя бакета VK Object Storage, содержащего нужный контент.
    - `<ДОМЕН_СЕРВИСА>` — домен сервиса VK Object Storage, должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
      - `hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
+     
      - `hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
 
 </tabpanel>
@@ -557,6 +557,7 @@ VK Object Storage позволяет синхронизировать объек
    ```console
    aws s3 sync s3://example-bucket . --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
    Пример ответа:
 
@@ -679,6 +680,7 @@ VK Object Storage позволяет синхронизировать объек
    ```console
    aws s3 sync . s3://example-bucket --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
    Пример ответа:
 
@@ -713,10 +715,7 @@ VK Object Storage позволяет синхронизировать объек
 
 Это групповая операция: при необходимости можно удалить сразу несколько бакетов, выбрав их с помощью флажков.
 
-
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
-
-
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужный бакет.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. [Удалите объекты](../../objects/manage-object#s3-instructions-manage-object-delete) из бакета, который нужно удалить, если этого не было сделано ранее.
@@ -758,6 +757,7 @@ VK Object Storage позволяет синхронизировать объек
    ```console
    aws s3 rb s3://example-bucket --force --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
    Пример ответа:
 

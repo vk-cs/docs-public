@@ -23,10 +23,7 @@
 
 
 
-
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
-
-
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Включите](../../buckets/manage-bucket#s3-instructions-manage-bucket-versioning) версионирование, если этого не было сделано ранее.
 1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужный бакет.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
@@ -89,7 +86,7 @@
 
      - `GOVERNANCE` — [управляемый режим блокировки](../../../concepts/objects-lock#s3-concepts-object-lock-governance) с возможностью ее обхода;
      - `COMPLIANCE` — [строгий режим блокировки](../../../concepts/objects-lock#s3-concepts-object-lock-compliance) без возможности ее снятия до истечения установленного срока.
-
+   
    - `<СРОК_БЛОКИРОВКИ>` — срок блокировки в днях (`Days`) или годах (`Years`) от момента загрузки объекта. Нельзя указать `Days` и `Years` одновременно. Пример: `1825` дней (5 лет).
 
    - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
@@ -98,12 +95,12 @@
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
      
 
-   <details>
-   <summary>Пример команды</summary>
+     <details>
+     <summary>Пример команды</summary>
 
 
-    ```console
-    aws s3api put-object-lock-configuration \
+     ```console
+     aws s3api put-object-lock-configuration \
       --bucket my_bucket \
       --object-lock-configuration '{
           "ObjectLockEnabled": "Enabled",
@@ -115,14 +112,11 @@
           }
       }' \
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
-    ```
+     ```
+     
 
-   Команда не выводит ответа. Для всех новых объектов, загружаемых в `my_bucket`, будет устанавливаться строгий режим блокировки на срок в 30 дней. Для уже загруженных в `my_bucket` объектов режим блокировки не изменится.
-
-   
-   </details>
-
-   
+     Команда не выводит ответа. Для всех новых объектов, загружаемых в `my_bucket`, будет устанавливаться строгий режим блокировки на срок в 30 дней. Для уже загруженных в `my_bucket` объектов режим блокировки не изменится.
+     </details>
    
    </tabpanel>
    <tabpanel>
@@ -131,28 +125,24 @@
 
    Чтобы снять временную блокировку по умолчанию, выполните команду:
 
-    ```console
-    aws s3api put-object-lock-configuration \
+   ```console
+   aws s3api put-object-lock-configuration \
       --bucket <ИМЯ_БАКЕТА> \
       --object-lock-configuration '{
           "ObjectLockEnabled": "Enabled"
           }' \
-      --endpoint-url <ENDPOINT_URL>
-    ```
+     --endpoint-url <ENDPOINT_URL>
+   ```
 
-    Здесь:
+   Здесь:
 
-    - `<ИМЯ_БАКЕТА>` — имя бакета, для которого снимается блокировка по умолчанию.
-
+   - `<ИМЯ_БАКЕТА>` — имя бакета, для которого снимается блокировка по умолчанию.
    - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
-        - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
-        - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
+     - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
 
-    
-
-
-   
+     
    
    </tabpanel>
    <tabpanel>
@@ -161,43 +151,42 @@
     
    Чтобы получить текущую конфигурацию блокировки по умолчанию для бакета, выполните команду:
 
-    ```console
-    aws s3api get-object-lock-configuration \
-      --bucket <ИМЯ_БАКЕТА> \
-      --endpoint-url <ENDPOINT_URL>
-    ```
+   ```console
+   aws s3api get-object-lock-configuration \
+     --bucket <ИМЯ_БАКЕТА> \
+     --endpoint-url <ENDPOINT_URL>
+   ```
 
-    Здесь:
+   Здесь:
 
-    - `<ИМЯ_БАКЕТА>` — имя бакета, для которого запрашивается конфигурация блокировки по умолчанию.
-
+   - `<ИМЯ_БАКЕТА>` — имя бакета, для которого запрашивается конфигурация блокировки по умолчанию.
    - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
-      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
-      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
+     - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
+     - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
 
-    
-
+     
 
    <details>
    <summary>Пример команды</summary>
 
 
-    ```console
-    aws s3api get-object-lock-configuration \
-      --bucket my-bucket \
-      --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
-    ```
+   ```console
+   aws s3api get-object-lock-configuration \
+     --bucket my-bucket \
+     --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
+   ```
+   
 
    Пример вывода:
 
    ```json
    { "ObjectLockConfiguration": {
-     "ObjectLockEnabled": "Enabled",
-     "Rule": {
-         "DefaultRetention": {
-           "Mode": "COMPLIANCE",
-           "Days": 30 }}}}
+   "ObjectLockEnabled": "Enabled",
+   "Rule": {
+      "DefaultRetention": {
+      "Mode": "COMPLIANCE",
+      "Days": 30 }}}}
    ```
 
    
@@ -233,10 +222,7 @@
 
 
 
-
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
-
-
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Включите](../../buckets/manage-bucket#s3-instructions-manage-bucket-versioning) версионирование, если этого не было сделано ранее.
 1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужный бакет.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
@@ -286,13 +272,12 @@
     - `<ИМЯ_БАКЕТА>` — имя бакета, в который будет загружен новый объект.
     - `<КЛЮЧ_ОБЪЕКТА>` — полное имя объекта, включая путь до него.
 
-   - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
+    - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
       - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
       - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
 
-    
-
+      
 
    <details>
    <summary>Пример команды</summary>
@@ -306,6 +291,7 @@
       --object-lock-legal-hold-status ON \
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru 
     ```
+    
 
    Пример ответа:
 
@@ -356,6 +342,7 @@
       --legal-hold Status=ON \
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
+    
 
    Команда не выводит ответа.
 
@@ -383,14 +370,12 @@
 
     - `<ИМЯ_БАКЕТА>` — имя бакета, в котором находится нужный объект.
     - `<КЛЮЧ_ОБЪЕКТА>` — полное имя объекта, включая путь до него.
-
-   - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
+    - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
       - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
       - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
 
-    
-
+      
 
    <details>
    <summary>Пример команды</summary>
@@ -403,6 +388,7 @@
       --legal-hold Status=OFF \
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
+    
 
    Команда не выводит ответа.
 
@@ -445,6 +431,7 @@
       --key images/image.png \
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
+    
 
    Пример ответа:
 
@@ -490,10 +477,7 @@
 
 
 
-
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
-
-
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Включите](../../buckets/manage-bucket#s3-instructions-manage-bucket-versioning) версионирование, если этого не было сделано ранее.
 1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужный бакет.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
@@ -556,13 +540,12 @@
   
     - `<YYYY-MM-DD HH:MM:SS>` — дата и время окончания блокировки.
 
-   - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
+    - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
-        - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
-        - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
+      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
+      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
 
-    
-
+      
 
    <details>
    <summary>Пример команды</summary>
@@ -577,6 +560,7 @@
       --object-lock-retain-until-date '2025-05-15 12:00:00' \
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru 
     ```
+    
 
    Пример ответа:
 
@@ -620,13 +604,12 @@
 
     - `<YYYY-MM-DD HH:MM:SS>` — дата и время окончания блокировки.
 
-   - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
+    - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
       - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
       - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
 
-    
-
+      
 
    <details>
    <summary>Пример команды</summary>
@@ -642,6 +625,7 @@
         }' \
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
+    
 
    Команда не выводит ответа.
 
@@ -679,13 +663,12 @@
 
     - `<YYYY-MM-DD HH:MM:SS>` — новая более поздняя дата и время окончания блокировки.
 
-   - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
+    - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
       - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
       - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
 
-    
-
+      
 
    <details>
    <summary>Пример команды</summary>
@@ -701,6 +684,7 @@
         }' \
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
+    
 
    Команда не выводит ответа.
 
@@ -743,6 +727,7 @@
       --key images/image1.png \
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
+    
 
    Пример ответа:
 
@@ -843,13 +828,12 @@
 
       Если указать версию объекта, которая является [маркером удаления](../../../concepts/versioning#s3-concepts-versioning-delete-marker), текущей версией становится предыдущая версия.
 
-   - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
+    - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
       - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
       - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
 
-    
-
+      
 
    <details>
    <summary>Пример команды</summary>
@@ -863,6 +847,7 @@
       --bypass-governance-retention \
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
+    
 
    Команда не выводит ответа.
 
@@ -892,13 +877,12 @@
     - `<ИМЯ_БАКЕТА>` — имя бакета, в котором находится нужный объект.
     - `<КЛЮЧ_ОБЪЕКТА>` — полное имя объекта, включая путь до него.
 
-   - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
+    - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
-        - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
-        - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
+      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
+      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
 
-    
-
+      
 
    <details>
    <summary>Пример команды</summary>
@@ -912,6 +896,7 @@
       --bypass-governance-retention \
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru 
     ```
+    
 
    Команда не выводит ответа.
 
@@ -945,13 +930,12 @@
     - `<КЛЮЧ_ОБЪЕКТА>` — полное имя объекта, включая путь до него.
     - `<YYYY-MM-DD HH:MM:SS>` — новая более ранняя дата и время окончания блокировки.
 
-   - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
+    - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
-        - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
-        - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
+      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
+      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
 
-    
-
+      
 
    <details>
    <summary>Пример команды</summary>
@@ -968,6 +952,7 @@
       --bypass-governance-retention \
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru 
     ```
+    
 
    Команда не выводит ответа.
 
@@ -1000,14 +985,12 @@
     - `<ИМЯ_БАКЕТА>` — имя бакета, в котором находится нужный объект.
     - `<КЛЮЧ_ОБЪЕКТА>` — полное имя объекта, включая путь до него.
     - `<YYYY-MM-DD HH:MM:SS>` — дата и время окончания блокировки.
+    - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
-   - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
+      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
+      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
 
-        - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
-        - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
-
-    
-
+      
 
    <details>
    <summary>Пример команды</summary>
@@ -1024,6 +1007,7 @@
       --bypass-governance-retention \
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru 
     ```
+    
 
    Команда не выводит ответа.
 

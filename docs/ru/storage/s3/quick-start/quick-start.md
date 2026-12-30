@@ -18,7 +18,7 @@
 1. Создайте аккаунт для сервиса VK Object Storage:
 
 
-   1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
    1. [Выберите проект](../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
    1. Перейдите в раздел **Object Storage** → **Аккаунты**.
    1. Нажмите кнопку **Добавить аккаунт** или **Добавить**.
@@ -51,7 +51,7 @@
 
 ## 1. Создайте бакет {params[number=1.2;position=prefix;anchor=create_bucket]}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. Нажмите кнопку **Создать**.
 1. Введите имя бакета, соответствующее [рекомендуемым правилам](../../../storage/s3/concepts/about#s3-concepts-about-bucket-naming).
@@ -64,7 +64,7 @@
 
 1. Добавьте объект:
 
-   1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
    1. [Выберите проект](../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится созданный бакет.
    1. Перейдите в раздел **Object Storage** → **Бакеты**.
    1. Нажмите на имя созданного бакета.
@@ -79,6 +79,7 @@
       ```console
       aws s3 presign s3://<ИМЯ_БАКЕТА>/<КЛЮЧ_ОБЪЕКТА> --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
       ```
+      
 
       Здесь:
 
@@ -96,6 +97,7 @@
       ```console
       aws s3 presign s3://my-cloud-bucket/cat_image_private_acl.png --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
       ```
+      
 
       
       </details>
@@ -107,6 +109,7 @@
       ```https
       https://hb.ru-msk.vkcloud-storage.ru/<ИМЯ_БАКЕТА>/...?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=...%2F...%2Fru-msk%2Fs3%2Faws4_request&X-Amz-Date=...&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=...
       ```
+      
 
       <info>
 
@@ -120,7 +123,7 @@
 
 1. Добавьте объект:
 
-   1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
    1. [Выберите проект](../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится созданный бакет.
    1. Перейдите в раздел **Object Storage** → **Бакеты**.
    1. Нажмите на имя созданного бакета.
@@ -130,7 +133,7 @@
 
 1. Предоставьте доступ к загруженному объекту по прямой ссылке:
 
-   1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
    1. [Выберите проект](../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится созданный бакет.
    1. Перейдите в раздел **Object Storage** → **Бакеты**.
    1. Нажмите на имя созданного бакета.
@@ -142,6 +145,7 @@
       ```https
       https://<ИМЯ_БАКЕТА>.hb.ru-msk.vkcloud-storage.ru/...
       ```
+      
 
 ## 4. Проверьте доступ к объекту {params[number=1.5;position=prefix;anchor=access_check]}
 

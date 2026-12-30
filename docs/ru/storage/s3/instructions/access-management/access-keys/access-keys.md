@@ -11,10 +11,7 @@
 
 ## Создание аккаунта и ключа доступа {params[number=1.1;position=prefix;anchor=s3-instructions-access-keys-new-account-access-key]}
 
-
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
-
-
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Object Storage** → **Аккаунты**.
 1. Нажмите кнопку **Добавить**.
 1. Введите имя аккаунта:
@@ -36,10 +33,7 @@
 
 Если для аккаунта создано два ключа, добавление новых недоступно. [Удалите](#s3-instructions-access-keys-delete-access-key) один из ключей, чтобы добавить новый.
 
-
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
-
-
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Object Storage** → **Аккаунты**.
 1. Добавьте ключ одним из способов:
 
@@ -52,10 +46,7 @@
 
 ## Деактивация ключа доступа {params[number=1.3;position=prefix;anchor=s3-instructions-access-keys-deactivate-access-key]}
 
-
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
-
-
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Object Storage** → **Аккаунты**.
 1. Нажмите на имя аккаунта, к которому привязан ключ.
 1. На открывшейся странице деактивируйте нужный ключ.
@@ -64,10 +55,7 @@
 
 ## Удаление ключа доступа {params[number=1.4;position=prefix;anchor=s3-instructions-access-keys-delete-access-key]}
 
-
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
-
-
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Object Storage** → **Аккаунты**.
 1. Нажмите на имя аккаунта, для которого нужно удалить ключ доступа.
 1. На открывшейся странице выберите ключ, который нужно удалить, и нажмите кнопку ![Удалить](../../../assets/delete-icon.svg "inline") **Удалить** справа.
@@ -81,10 +69,7 @@
 
 Чтобы удалить аккаунт и его ключи:
 
-
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
-
-
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Object Storage** → **Аккаунты**.
 1. Выберите аккаунт, который нужно удалить, и нажмите на значок ![Удалить](../../../assets/delete-icon.svg "inline") справа.
 1. Подтвердите удаление.

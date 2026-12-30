@@ -9,7 +9,7 @@ VK Cloud позволяет создавать отказоустойчивые 
 ## Подготовительные шаги {params[number=1.1;position=prefix;anchor=dns-global-balancer-prep]}
 
 1. Получите доступ к [DNS-балансировке](../../../../networks/dns/concepts/global-balancer#dns-global-balancer), обратившись в [техническую поддержку](/ru/contacts), если этого не было сделано ранее.
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Выберите или [создайте](../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) три ВМ с доступом в интернет в разных [зонах доступности](../../../../start/concepts/architecture#architecture-az).
 1. Запишите внешние IP-адреса этих ВМ. В этом примере:
 

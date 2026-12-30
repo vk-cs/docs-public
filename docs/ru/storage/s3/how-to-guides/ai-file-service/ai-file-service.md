@@ -19,7 +19,7 @@
 ## Подготовительные шаги {params[number=1.1;position=prefix;anchor=ai-file-service-mcp-prepare]}
 
 1. Создайте аккаунт для сервиса VK Object Storage, если это еще не сделано:
-   1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
    1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
    1. Перейдите в раздел **Object Storage** → **Аккаунты**.
    1. Нажмите кнопку **Добавить аккаунт** или **Добавить**.
@@ -46,6 +46,7 @@
    s3 =
        addressing_style = path
    ```
+   
 
 1. Убедитесь, что у вас установлен Python 3.10+ и пакетный менеджер `pip`.
 1. Установите Boto3 — официальный SDK для Python:
@@ -186,6 +187,7 @@ export S3_BUCKET_NAME=ai-file-service-bucket
    ```console
    aws s3 ls s3://ai-file-service-bucket --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
    <details>
    <summary>Пример вывода команды</summary>
@@ -213,6 +215,7 @@ export S3_BUCKET_NAME=ai-file-service-bucket
      "url": "https://hb.ru-msk.vkcloud-storage.ru/ai-file-service-bucket/test-document.txt?X-Amz-Algorithm=..."
    }
    ```
+   
 
    
    </details>
@@ -287,6 +290,7 @@ MCP (Model Context Protocol) позволяет автоматизировать
    ```console
    aws s3 ls s3://ai-file-service-bucket --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
 1. Запросите список файлов через API приложения:
 

@@ -16,7 +16,7 @@
 1. [Убедитесь](../../../../access/iam/instructions/access-manage#iam-access-manage-view-user), что у вас есть доступ к личному кабинету VK Cloud с одной из [базовых ролей](../../../../access/iam/concepts/roles-reference#iam-roles-reference-basic): `Владелец проекта`, `Суперадминистратор`, `Администратор проекта` или `Наблюдатель`.
 
 1. Создайте аккаунт для сервиса VK Object Storage, если это еще не сделано:
-   1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
    1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
    1. Перейдите в раздел **Object Storage** → **Аккаунты**.
    1. Нажмите кнопку **Добавить аккаунт** или **Добавить**.

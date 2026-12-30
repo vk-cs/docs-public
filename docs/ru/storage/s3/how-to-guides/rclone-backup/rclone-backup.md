@@ -11,7 +11,7 @@
 ## Подготовительные шаги {params[number=1.1;position=prefix;anchor=rclone-backup-scenarios-prepare]}
 
 1. Создайте аккаунт для сервиса VK Object Storage, если это еще не сделано:
-   1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
    1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
    1. Перейдите в раздел **Object Storage** → **Аккаунты**.
    1. Нажмите кнопку **Добавить аккаунт** или **Добавить**.
@@ -58,6 +58,7 @@
     region = ru-msk
     endpoint = https://hb.ru-msk.vkcloud-storage.ru
     ```
+    
 
     Здесь:
 

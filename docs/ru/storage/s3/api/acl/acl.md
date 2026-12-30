@@ -228,27 +228,27 @@ Content-Length: 848
 Connection: close
 
 <?xml version="1.0" encoding="UTF-8"?>
-  <AccessControlPolicy xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
-    <Owner>
-      <ID>eab55955-ebdb-4f18-a94d-f3558ff150da</ID>
-      <DisplayName>VK Cloud_UserName</DisplayName>
-    </Owner>
-    <AccessControlList>
-      <Grant>
-        <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Group">
-          <URI>http://acs.amazonaws.com/groups/global/AllUsers</URI>
-        </Grantee>
-        <Permission>READ</Permission>
-      </Grant>
-      <Grant>
-        <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="CanonicalUser">
-          <ID>eab55955-ebdb-4f18-a94d-f3558ff150da</ID>
-          <DisplayName>VK Cloud_Username</DisplayName>
-        </Grantee>
-        <Permission>FULL_CONTROL</Permission>
-      </Grant>
-    </AccessControlList>
-  </AccessControlPolicy>
+  <AccessControlPolicy xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+    <Owner>
+      <ID>eab55955-ebdb-4f18-a94d-f3558ff150da</ID>
+      <DisplayName>VK Cloud_UserName</DisplayName>
+    </Owner>
+    <AccessControlList>
+      <Grant>
+        <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Group">
+          <URI>http://acs.amazonaws.com/groups/global/AllUsers</URI>
+        </Grantee>
+        <Permission>READ</Permission>
+      </Grant>
+      <Grant>
+        <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="CanonicalUser">
+          <ID>eab55955-ebdb-4f18-a94d-f3558ff150da</ID>
+          <DisplayName>VK Cloud_Username</DisplayName>
+        </Grantee>
+        <Permission>FULL_CONTROL</Permission>
+      </Grant>
+    </AccessControlList>
+  </AccessControlPolicy>
 ```
 
 ## PutBucketACL {params[number=1.6;position=prefix;anchor=api-spec-s3-put-bucket-acl]}
@@ -324,27 +324,27 @@ Content-Length: 848
 Connection: close
 
 <?xml version="1.0" encoding="UTF-8"?>
-  <AccessControlPolicy xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
-    <Owner>
-      <ID>eab55955-ebdb-4f18-a94d-f3558ff150da</ID>
-      <DisplayName>VK Cloud_UserName</DisplayName>
-    </Owner>
-    <AccessControlList>
-      <Grant>
-        <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Group">
-          <URI>http://acs.amazonaws.com/groups/global/AllUsers</URI>
-        </Grantee>
-        <Permission>READ</Permission>
-      </Grant>
-      <Grant>
-        <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="CanonicalUser">
-          <ID>eab55955-ebdb-4f18-a94d-f3558ff150da</ID>
-          <DisplayName>VK Cloud_UserName</DisplayName>
-        </Grantee>
-        <Permission>FULL_CONTROL</Permission>
-      </Grant>
-    </AccessControlList>
-  </AccessControlPolicy>
+  <AccessControlPolicy xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+    <Owner>
+      <ID>eab55955-ebdb-4f18-a94d-f3558ff150da</ID>
+      <DisplayName>VK Cloud_UserName</DisplayName>
+    </Owner>
+    <AccessControlList>
+      <Grant>
+        <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Group">
+          <URI>http://acs.amazonaws.com/groups/global/AllUsers</URI>
+        </Grantee>
+        <Permission>READ</Permission>
+      </Grant>
+      <Grant>
+        <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="CanonicalUser">
+          <ID>eab55955-ebdb-4f18-a94d-f3558ff150da</ID>
+          <DisplayName>VK Cloud_UserName</DisplayName>
+        </Grantee>
+        <Permission>FULL_CONTROL</Permission>
+      </Grant>
+    </AccessControlList>
+  </AccessControlPolicy>
 ```
 
 ## PutObjectACL {params[number=1.8;position=prefix;anchor=api-spec-s3-put-object-acl]}

@@ -69,7 +69,7 @@ curl -X POST ${OS_NET_URL}/subnets \
 
 Проверьте, что подсеть создана:
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Сети**.
 1. Убедитесь, что в списке есть подсеть с заданным `N_NAME`. В этом примере — `my_subnet`.

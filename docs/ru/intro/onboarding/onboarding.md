@@ -10,5 +10,4 @@
 1. [Настройте оплату](../../intro/onboarding/account/billing-settings#onboarding-billing-settings).
 1. [Попробуйте сервисы VK Cloud](../../intro/onboarding/quick-start#onboarding-quick-start).
 1. [Перенесите свои ресурсы в VK Cloud](../../intro/migration#migration).
-
 Столкнулись со сложностями? [Обратитесь в техническую поддержку](../../intro/onboarding/contact_support#onboarding-contact-support).

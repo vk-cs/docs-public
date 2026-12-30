@@ -14,7 +14,7 @@
 
 ## Подготовительные шаги {params[number=1.1;position=prefix;anchor=gfs-setup-prepare]}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud и убедитесь, что сервис Cloud Backup доступен в проекте.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud и убедитесь, что сервис Cloud Backup доступен в проекте.
 1. Убедитесь, что в проекте есть виртуальная машина, для которой нужно настроить резервное копирование. Для примера используется ВМ `audit-vm`.
 
 ## 1. Создайте план резервного копирования с GFS-стратегией {params[number=1.2;position=prefix;anchor=gfs-setup-step1]}

@@ -14,7 +14,7 @@
 
 
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Маршрутизаторы**.
 
@@ -37,7 +37,7 @@
 
 
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Маршрутизаторы**.
 1. Нажмите кнопку **Добавить маршрутизатор**.
@@ -72,7 +72,7 @@
 
 
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Маршрутизаторы**.
 1. Откройте окно редактирования маршрутизатора одним из способов:
@@ -110,7 +110,7 @@
 
 
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud и выберите проект.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud и выберите проект.
 1. Перейдите в раздел **Виртуальные сети** → **Маршрутизаторы**.
 1. Нажмите на название нужного маршрутизатора.
 
@@ -143,7 +143,7 @@
 
 
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud и выберите проект.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud и выберите проект.
 1. Перейдите в раздел **Виртуальные сети** → **Маршрутизаторы**.
 1. Нажмите на название нужного маршрутизатора.
 

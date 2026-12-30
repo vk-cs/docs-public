@@ -7,7 +7,7 @@
 ## Подготовительные шаги {params[number=1.1;position=prefix;anchor=s3-cyber-backup-s3-gateway-prep]}
 
 1. Обратитесь в [техническую поддержку](/ru/contacts), чтобы создать учетную запись и тенант организации для шлюза S3, а также получить возможность подключать партнерские хранилища к тенанту.
-1. [Перейдите](https://msk.cloud.vk.com/app) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. [Убедитесь](../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas), что в проекте достаточно необходимых [квот](../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits) для создания кластера хранения из трех ВМ и трех дисков по 1 ТБ каждый, а лимиты позволяют это сделать.
 1. Убедитесь, что клиент OpenStack [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
 1. [Создайте](../../../../tools-for-using-services/vk-cloud-account/instructions/account-manage/keypairs#vk-cloud-account-manage-keypairs-create) ключевую пару для подключения к ВМ по SSH. Например, с названием `vk-ssh`.
@@ -342,6 +342,7 @@
    1. Введите URL эндпоинта VK Object Storage:
       - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
       - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
+    
    1. Введите название [бакета](#s3-cyber-backup-s3-gateway-bucket) и ключи доступа к нему.
    1. Включите опцию **Разрешить использование самоподписанного сертификата до оконечной точки**.
    1. Нажмите кнопку **Далее**.

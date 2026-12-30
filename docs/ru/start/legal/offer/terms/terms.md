@@ -160,7 +160,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"> **Прайслист**</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"> Информация, размещенная по адресу https://cloud.vk.com/pricelist с указанием Тарифов на Услуги в рамках Платформы VK Cloud.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Информация, размещенная по адресу https://cloud.vk.com/pricelist  с указанием Тарифов на Услуги в рамках Платформы VK Cloud.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"> **Приоритет**</p></td>
@@ -176,7 +176,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"> **Сайт**</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"> Информационный ресурс Компании, расположенный по адресу [https://cloud.vk.com](https://cloud.vk.com/), предоставляющий Заказчику и Пользователям доступ к Платформе и Услугам. Компания размещает на Сайте информацию, обязательную для Заказчика и Пользователей.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Информационный ресурс Компании, расположенный по адресу https://cloud.vk.com/ , предоставляющий Заказчику и Пользователям доступ к Платформе и Услугам. Компания размещает на Сайте информацию, обязательную для Заказчика и Пользователей.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"> **Тарифный план/Тариф**</p></td>

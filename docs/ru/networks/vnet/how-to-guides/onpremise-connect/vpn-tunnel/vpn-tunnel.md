@@ -14,8 +14,7 @@ VPN-туннель в примере будет связывать следую�
 <warn>
 
 
-Далее приведен пример настройки VPN-туннеля для сетей с SDN [Neutron](../../../../../networks/vnet/concepts/sdn#vnet-sdn-neutron).
-В сетях с SDN [Sprut](../../../../../networks/vnet/concepts/sdn#vnet-sdn-sprut) соединение виртуальной сети VK Cloud с клиентской сетью настраивается при помощи [продвинутого маршрутизатора](../../../../../networks/directconnect/how-to-guides/dc-advanced-router#directconnect-dc-advanced-router).
+Далее приведен пример настройки VPN-туннеля для сетей с SDN [Neutron](../../../../../networks/vnet/concepts/sdn#vnet-sdn-neutron).В сетях с SDN [Sprut](../../../../../networks/vnet/concepts/sdn#vnet-sdn-sprut) соединение виртуальной сети VK Cloud с клиентской сетью настраивается при помощи [продвинутого маршрутизатора](../../../../../networks/directconnect/how-to-guides/dc-advanced-router#directconnect-dc-advanced-router).
 
 </warn>
 

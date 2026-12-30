@@ -1191,40 +1191,41 @@ get_all_instances_info(**kwargs
    В случае успеха будет выведена информация обо всех имеющихся в проекте инстансах Cloud ML Platform. Пример части вывода:
 
    ```txt
-    ---------------
-    Jupyter Hub Detail Info:
-    ---------------
-    id: 6178700a-ХХХХ
-    name: jh-test
-    status: RUNNING
-    flavor_id: 00bbf595-ХХХХ
-    created_dt: 2024-08-01T09:28:44.221252Z
-    public_ip: None
-    private_ip: 10.0.2.40
-    domain_name: jh-test-mlp-ХХХХ.ml.msk.vkcs.cloud/jh
-    status_reason: None
-    instance_type: JUPYTERHUB
-    mlflow_jh_instance_id: f8258286-ХХХХ
-    mlflow_deploy_instance_id: None
-    jh_admin_name: admin
-    availability_zone: MS1
-    volumes: [
-    ---------------
-        name: ml_platform_boot_volume
-        size: 50
-        volume_type: ceph-ssd
-        imageRef: None
-        availability_zone: MS1
-        cinder_id: ba1b3d71-ХХХХ, 
-    ---------------
-        name: ml_platform_data_volume
-        size: 50
-        volume_type: ceph-ssd
-        imageRef: None
-        availability_zone: MS1
-        cinder_id: d6ee2d16-ХХХХ],
-    # конец фрагмента
-    ```
+   ---------------
+   Jupyter Hub Detail Info:
+   ---------------
+   id: 6178700a-ХХХХ
+   name: jh-test
+   status: RUNNING
+   flavor_id: 00bbf595-ХХХХ
+   created_dt: 2024-08-01T09:28:44.221252Z
+   public_ip: None
+   private_ip: 10.0.2.40
+   domain_name: jh-test-mlp-ХХХХ.ml.msk.vkcs.cloud/jh
+   status_reason: None
+   instance_type: JUPYTERHUB
+   mlflow_jh_instance_id: f8258286-ХХХХ
+   mlflow_deploy_instance_id: None
+   jh_admin_name: admin
+   availability_zone: MS1
+   volumes: [
+   ---------------
+       name: ml_platform_boot_volume
+       size: 50
+       volume_type: ceph-ssd
+       imageRef: None
+       availability_zone: MS1
+       cinder_id: ba1b3d71-ХХХХ, 
+   ---------------
+       name: ml_platform_data_volume
+       size: 50
+       volume_type: ceph-ssd
+       imageRef: None
+       availability_zone: MS1
+       cinder_id: d6ee2d16-ХХХХ],
+   # конец фрагмента
+   ```
+   
 </details>
 
 ## get_instance_info {params[number=1.9;position=prefix;anchor=mllib-lib-reference-get_instance_info]}
@@ -1315,39 +1316,39 @@ get_instance_info(instance_id: str,
    В случае успеха будет выведена информация об инстансе с указанным идентификатором. Пример вывода:
 
    ```txt
-    ---------------
-    Jupyter Hub Detail Info:
-    ---------------
-    id: 6178700a-ХХХХ
-    name: jh-test
-    status: RUNNING
-    flavor_id: 00bbf595-ХХХХ
-    created_dt: 2024-08-01T09:28:44.221252Z
-    public_ip: None
-    private_ip: 10.0.2.40
-    domain_name: jh-test-mlp-ХХХХ.ml.msk.vkcs.cloud/jh
-    status_reason: None
-    instance_type: JUPYTERHUB
-    mlflow_jh_instance_id: f8258286-ХХХХ
-    mlflow_deploy_instance_id: None
-    jh_admin_name: admin
-    availability_zone: MS1
-    volumes: [
-    ---------------
-        name: ml_platform_boot_volume
-        size: 50
-        volume_type: ceph-ssd
-        imageRef: None
-        availability_zone: MS1
-        cinder_id: ba1b3d71-ХХХХ, 
-    ---------------
-        name: ml_platform_data_volume
-        size: 50
-        volume_type: ceph-ssd
-        imageRef: None
-        availability_zone: MS1
-        cinder_id: d6ee2d16-ХХХХ],
-    ```
+   ---------------
+   Jupyter Hub Detail Info:
+   ---------------
+   id: 6178700a-ХХХХ
+   name: jh-test
+   status: RUNNING
+   flavor_id: 00bbf595-ХХХХ
+   created_dt: 2024-08-01T09:28:44.221252Z
+   public_ip: None
+   private_ip: 10.0.2.40
+   domain_name: jh-test-mlp-ХХХХ.ml.msk.vkcs.cloud/jh
+   status_reason: None
+   instance_type: JUPYTERHUB
+   mlflow_jh_instance_id: f8258286-ХХХХ
+   mlflow_deploy_instance_id: None
+   jh_admin_name: admin
+   availability_zone: MS1
+   volumes: [
+   ---------------
+       name: ml_platform_boot_volume
+       size: 50
+       volume_type: ceph-ssd
+       imageRef: None
+       availability_zone: MS1
+       cinder_id: ba1b3d71-ХХХХ, 
+   ---------------
+       name: ml_platform_data_volume
+       size: 50
+       volume_type: ceph-ssd
+       imageRef: None
+       availability_zone: MS1
+       cinder_id: d6ee2d16-ХХХХ],
+   ```
 </details>
 
 ## delete_instance {params[number=1.10;position=prefix;anchor=mllib-lib-reference-delete_instance]}

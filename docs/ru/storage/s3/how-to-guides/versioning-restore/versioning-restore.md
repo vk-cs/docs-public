@@ -13,7 +13,7 @@
 ## Подготовительные шаги {params[number=1.1;position=prefix;anchor=versioning-restore-prepare]}
 
 1. Создайте аккаунт для сервиса VK Object Storage, если это еще не сделано:
-   1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
    1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
    1. Перейдите в раздел **Object Storage** → **Аккаунты**.
    1. Нажмите кнопку **Добавить аккаунт** или **Добавить**.
@@ -60,6 +60,7 @@ aws s3api put-bucket-versioning \
     echo "Version 1" > report.txt
     aws s3 cp report.txt s3://versioning-test-bucket/report.txt --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
+    
 
 1. Перезапишите объект, загрузив новую версию файла:
 
@@ -67,6 +68,7 @@ aws s3api put-bucket-versioning \
     echo "Version 2" > report.txt
     aws s3 cp report.txt s3://versioning-test-bucket/report.txt --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
+    
 
 1. Проверьте, что в бакете сохранены обе версии объекта:
 
@@ -76,6 +78,7 @@ aws s3api put-bucket-versioning \
     --prefix report.txt \
     --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
+    
 
     <details>
     <summary>Пример вывода команды</summary>
@@ -114,6 +117,7 @@ aws s3api put-bucket-versioning \
     ```console
     aws s3 rm s3://versioning-test-bucket/report.txt --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
+    
 
     При включенном версионировании обычное удаление объекта не удаляет его физически. Вместо этого создается [маркер удаления](../../concepts/versioning#s3-concepts-versioning-delete-marker), который помечает объект как удаленный.
 
@@ -125,6 +129,7 @@ aws s3api put-bucket-versioning \
     --prefix report.txt \
     --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
+    
 
     <details>
     <summary>Пример вывода команды</summary>
@@ -167,6 +172,7 @@ aws s3api put-bucket-versioning \
     ```console
     aws s3 ls s3://versioning-test-bucket/report.txt --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
+    
 
 ## 4. Восстановите удаленный объект {params[number=1.5;position=prefix;anchor=versioning-restore-step4]}
 
@@ -177,6 +183,7 @@ aws s3api put-bucket-versioning \
     --version-id <ID_ВЕРСИИ> \
     --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
+    
 
     Здесь `<ID_ВЕРСИИ>` — идентификатор версии объекта, полученный из вывода команды `list-object-versions`.
 
@@ -193,6 +200,7 @@ aws s3api put-bucket-versioning \
     --version-id <ID_ВЕРСИИ> \
     --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
+    
 
 ## 5. Настройте автоматическую очистку старых версий {params[number=1.6;position=prefix;anchor=versioning-restore-step5]}
 
@@ -231,6 +239,7 @@ aws s3api put-bucket-versioning \
     --lifecycle-configuration file://lifecycle.json \
     --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
+    
 
 1. Проверьте, что конфигурация применена:
 
@@ -239,6 +248,7 @@ aws s3api put-bucket-versioning \
     --bucket versioning-test-bucket \
     --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
+    
 
 ## 6. Проверьте работоспособность {params[number=1.7;position=prefix;anchor=versioning-restore-check]}
 
@@ -247,6 +257,7 @@ aws s3api put-bucket-versioning \
    ```console
    aws s3 ls s3://versioning-test-bucket/report.txt --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
 1. Скачайте объект и проверьте его содержимое:
 
@@ -254,6 +265,7 @@ aws s3api put-bucket-versioning \
    aws s3 cp s3://versioning-test-bucket/report.txt downloaded_report.txt --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    cat downloaded_report.txt
    ```
+   
 
    Содержимое файла должно соответствовать восстановленной версии.
 
@@ -264,6 +276,7 @@ aws s3api put-bucket-versioning \
      --bucket versioning-test-bucket \
      --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
 ## Удалите неиспользуемые ресурсы {params[number=1.8;position=prefix;anchor=versioning-restore-delete]}
 

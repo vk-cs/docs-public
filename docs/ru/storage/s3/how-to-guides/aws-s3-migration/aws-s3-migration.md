@@ -15,7 +15,7 @@
 ## Подготовительные шаги {params[number=1.1;position=prefix;anchor=aws-s3-migration-prepare]}
 
 1. Создайте аккаунт для сервиса VK Object Storage, если это еще не сделано:
-   1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
    1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
    1. Перейдите в раздел **Object Storage** → **Аккаунты**.
    1. Нажмите кнопку **Добавить аккаунт** или **Добавить**.
@@ -86,6 +86,7 @@
    aws s3 ls --profile aws-source
    aws s3 ls --endpoint-url https://hb.ru-msk.vkcloud-storage.ru --profile vk-dest
    ```
+   
 
    Первая команда должна вывести список бакетов AWS S3, вторая — список бакетов VK Object Storage.
 
@@ -130,6 +131,7 @@ aws s3api create-bucket \
        --endpoint-url https://hb.ru-msk.vkcloud-storage.ru \
        --profile vk-dest
    ```
+   
 
    Здесь:
 
@@ -137,6 +139,7 @@ aws s3api create-bucket \
    - `s3://my-vk-bucket` — целевой бакет VK Object Storage.
    - `--source-region us-east-1` — регион источника.
    - `--region ru-msk` — регион назначения.
+   
    - `--endpoint-url` — endpoint VK Object Storage.
    - `--profile vk-dest` — профиль с ключами доступа к VK Object Storage.
 
@@ -179,6 +182,7 @@ aws s3api create-bucket \
    endpoint = https://hb.ru-msk.vkcloud-storage.ru
    region = ru-msk
    ```
+   
 
    Здесь `<AWS_ACCESS_KEY>`, `<AWS_SECRET_KEY>` — ключи доступа к AWS S3, `<VK_ACCESS_KEY>`, `<VK_SECRET_KEY>` — ключи доступа к VK Object Storage.
 
@@ -203,6 +207,7 @@ aws s3api create-bucket \
    aws s3api list-objects-v2 --bucket my-aws-bucket --profile aws-source --query "KeyCount" --output text
    aws s3api list-objects-v2 --bucket my-vk-bucket --endpoint-url https://hb.ru-msk.vkcloud-storage.ru --profile vk-dest --query "KeyCount" --output text
    ```
+   
 
    Значения должны совпадать.
 
@@ -212,6 +217,7 @@ aws s3api create-bucket \
    aws s3api list-objects-v2 --bucket my-aws-bucket --profile aws-source --query "Contents[*].[Key,ETag,Size]" --output text > aws-objects.txt
    aws s3api list-objects-v2 --bucket my-vk-bucket --endpoint-url https://hb.ru-msk.vkcloud-storage.ru --profile vk-dest --query "Contents[*].[Key,ETag,Size]" --output text > vk-objects.txt
    ```
+   
 
 1. Сравните полученные файлы:
 
@@ -228,6 +234,7 @@ aws s3api create-bucket \
        --endpoint-url https://hb.ru-msk.vkcloud-storage.ru \
        --profile vk-dest
    ```
+   
 
    <warn>
 
@@ -241,7 +248,7 @@ aws s3api create-bucket \
 
 1. Обновите конфигурацию приложений для использования эндпоинта VK Object Storage:
 
-   - **Endpoint URL:** `https://hb.ru-msk.vkcloud-storage.ru`
+- **Endpoint URL:** `https://hb.ru-msk.vkcloud-storage.ru`
    - **Region:** `ru-msk`
    - **Access Key ID** и **Secret Key** — ключи аккаунта VK Object Storage.
    - **Bucket name:** `my-vk-bucket`
@@ -259,6 +266,7 @@ aws s3api create-bucket \
        --endpoint-url https://hb.ru-msk.vkcloud-storage.ru \
        --profile vk-dest
    ```
+   
 
 ## Удалите неиспользуемые ресурсы {params[number=1.8;position=prefix;anchor=aws-s3-migration-delete]}
 

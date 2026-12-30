@@ -31,10 +31,7 @@
 
 
 
-
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
-
-
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. Нажмите на имя нужного бакета или создайте [новый](../../buckets/create-bucket#s3-instructions-create-bucket).
 1. (Опционально) Добавьте папку для хранения объекта:
@@ -103,7 +100,7 @@
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
-     
+         
    - (Опционально) `<КЛАСС_ХРАНЕНИЯ>` — задает [класс хранения](../../../concepts/about#s3-concepts-about-storage-class) объекта. Если не указано, класс хранения наследуется из бакета. Доступные значения:
 
      - `STANDARD` — соответствует классу хранения Hotbox;
@@ -151,7 +148,7 @@
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
-     
+         
    - (Опционально) `<КЛАСС_ХРАНЕНИЯ>` — задает [класс хранения](../../../concepts/about#s3-concepts-about-storage-class) объекта. Если не указано, класс хранения наследуется из бакета. Доступные значения:
 
      - `STANDARD` — соответствует классу хранения Hotbox;
@@ -329,7 +326,9 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
 		   log.Printf("File %q uploaded to bucket %q\n", fileName, bucket)
 	   }
    }
-   ```  
+   ```
+   
+  
    Значения переменных `vkCloudHotboxEndpoint` и `defaultRegion` должны соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions) аккаунта:
 
    - `vkCloudHotboxEndpoint`:
@@ -341,7 +340,7 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
 
       - `ru-msk` — для региона Москва;
       - `kz-ast` — для региона Казахстан.
-   
+    
 
    Команда `PutObject` подробно описана в [официальной документации к библиотеке aws-sdk-go](https://docs.aws.amazon.com/sdk-for-go/api/service/s3/#S3.PutObject).
 
@@ -373,12 +372,14 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
    #Загрузка локального файла в директорию внутри бакета
    s3_client.upload_file('some_test_file_from_local.txt', test_bucket_name, 'backup_dir/copy_some_test_file.txt')
    ```
+   
+
    Значение переменной `endpoint_url` должно соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
    - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — домен региона Москва;
    - `https://hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
    
-
+   
    Команды `put_object` и `upload_file` подробно описаны в официальной документации к библиотеке boto3 по методам [PUT](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3.html?highlight=delete_objects#S3.Client.put_object) и [UPLOAD](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3.html?highlight=delete_objects#S3.Client.upload_file).
 
 </tabpanel>
@@ -456,7 +457,7 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
-     
+          
    - `--server-side-encryption AES256` — указывает режим шифрования [SSE-S3](../../../concepts/encryption#s3-concepts-encryption-process-sse-s3) объекта: объект шифруется ключами, которыми управляет VK Object Storage. Параметр не нужен, если для бакета [включено](../../buckets/manage-encryption#s3-instructions-manage-encryption) шифрование по умолчанию.
 
    
@@ -515,6 +516,7 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
       --key large.avi \
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
    Пример ответа:
 
@@ -606,6 +608,7 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
       --upload-id example3K1xj3g1KUb2pKeDAfeT2zP6K74XiyJtceMeXH \
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
    Пример ответа:
 
@@ -642,6 +645,7 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
       --upload-id example3K1xj3g1KUb2pKeDAfeT2zP6K74XiyJtceMeXH \
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
    Пример ответа:
 
@@ -743,17 +747,19 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
       --upload-id example3K1xj3g1KUb2pKeDAfeT2zP6K74XiyJtceMeXH \
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
+   
 
    Пример ответа:
 
    ```console
-   {
+    {
     "Location": "http://hb.ru-msk.vkcloud-storage.ru/mybucket/large.avi",
     "Bucket": "mybucket",
     "Key": "large.avi",
     "ETag": "\"example7e0a4a8ce5683bf54ee3dff96-4\""
    }
    ```
+      
    
    </details>
 

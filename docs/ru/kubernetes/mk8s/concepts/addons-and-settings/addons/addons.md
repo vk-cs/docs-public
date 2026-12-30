@@ -577,18 +577,6 @@ S3-CSI может создавать бакеты в любом S3-совмес�
 </tabpanel>
 </tabs>
 
-
-
-
-
-
-
-
-
-
-
-
-
 ### Fluent Bit {params[number=1.2.8;position=prefix;anchor=mk8s-addons-fluent-bit]}
 
 
@@ -833,13 +821,6 @@ GPU Operator позволяет управлять [GPU на узлах клас
 
 </tabpanel>
 </tabs>
-
-
-
-
-
-
-
 
 ### Istio {params[number=1.2.12;position=prefix;anchor=mk8s-addons-istio]}
 

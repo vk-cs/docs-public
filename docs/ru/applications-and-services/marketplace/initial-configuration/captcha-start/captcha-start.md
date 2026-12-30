@@ -14,7 +14,7 @@
 
 Чтобы развернуть сервис VK Капча в проекте VK Cloud:
 
-1. [Зарегистрируйтесь](../../../../intro/onboarding/account/create-account#onboarding-create-account) и [перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+1. [Зарегистрируйтесь](../../../../intro/onboarding/account/create-account#onboarding-create-account) и [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 
 1. Нажмите на карточку сервиса **VK Капча**.
 

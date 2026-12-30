@@ -2,7 +2,7 @@
 
 ## Выбор проекта {params[number=1.1;position=prefix;anchor=tools-account-project-select]}
 
-1.  [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. В шапке личного кабинета нажмите на имя [проекта](../../../concepts/projects#tools-account-concepts-projects).
 
    Откроется список проектов, в которых вы являетесь участником.
@@ -11,6 +11,7 @@
 
    * поиском по идентификатору или названию проекта;
    * фильтром по ролям пользователя.
+     
 
 ## Получение идентификатора проекта {params[number=1.2;position=prefix;anchor=project-pid-view]}
 
@@ -30,8 +31,8 @@
 
 
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет
-   VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+
 1. В шапке личного кабинета нажмите на имя проекта.
 
    Откроется список проектов, в которых вы являетесь участником.
@@ -65,6 +66,7 @@
 
 
 1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+ 
 1. В шапке личного кабинета нажмите на имя проекта.
 
    Откроется список проектов, в которых вы являетесь участником.
@@ -224,7 +226,6 @@
 
 
 ## Просмотр SDN проекта {params[number=1.7;position=prefix;anchor=project-sdn-view]}
-
 <tabs>
 <tablist>
 <tab>Личный кабинет</tab>

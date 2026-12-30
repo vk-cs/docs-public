@@ -33,4 +33,5 @@ VPN-сервис доступен в обеих [SDN](../../../../networks/vnet/
 
 - [Управление VPN-туннелями в SDN Sprut и SDN Neutron](../../../../networks/vnet/instructions/vpn#vnet-vpn).
 - [Пример создания VPN-туннеля в SDN Sprut](../../../../networks/vnet/how-to-guides/onpremise-connect/dc-advanced-router#vnet-dc-advanced-router).
+  
 - [Пример создания VPN-туннеля в SDN Neutron](../../../../networks/vnet/how-to-guides/onpremise-connect/vpn-tunnel#vnet-vpn-tunnel).

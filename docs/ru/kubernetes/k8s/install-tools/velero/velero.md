@@ -65,7 +65,6 @@ Velero — это клиент-серверная утилита для резе
    ```
    
 
-
    
    
    </tabpanel>
@@ -85,7 +84,6 @@ Velero — это клиент-серверная утилита для резе
      region=ru-msk,s3ForcePathStyle="true",checksumAlgorithm="",s3Url=<ДОМЕН>
    ```
    
-
 
    
    
@@ -234,6 +232,7 @@ Velero — это клиент-серверная утилита для резе
    ```console
    velero snapshot-location create default --provider openstack --config region=ru-msk
    ```
+   
 
 ## Проверка работоспособности {params[number=1.2;position=prefix;anchor=k8s-velero-check]}
 

@@ -121,6 +121,7 @@ Connection: close
   </InitiateMultipartUploadResult>
 ```
 
+
 ## UploadPart {params[number=1.2;position=prefix;anchor=api-spec-s3-upload-part]}
 
 Операция загружает часть составной загрузки. Для выполнения этой операции необходимо предоставить данные из части в запросе. Для загрузки части из существующего объекта используется операция загрузки части (копии).

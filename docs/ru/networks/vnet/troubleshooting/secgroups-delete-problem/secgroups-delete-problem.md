@@ -38,4 +38,4 @@ Security Group f4ad1825-XXXX-XXXX-XXXX in use.
    openstack security group delete <ID_ГРУППЫ_БЕЗОПАСНОСТИ>
    ```
 
-1. Если проблема сохраняется, обратитесь в [техническую поддержку](/ru/contacts). 
+1. Если проблема сохраняется, обратитесь в [техническую поддержку](/ru/contacts).

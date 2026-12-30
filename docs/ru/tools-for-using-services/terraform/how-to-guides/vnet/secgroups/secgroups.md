@@ -366,7 +366,7 @@ resource "vkcs_networking_secgroup_rule" "all-rule" {
 
 Убедитесь, что сеть и инфраструктура были успешно созданы:
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Виртуальные сети** → **Настройки firewall**. Убедитесь, что группа безопасности создана и содержит все добавленные в примере правила.
 
 ## Удалите неиспользуемые ресурсы {params[number=1.6;position=prefix;anchor=terraform-secgroups-delete]}

@@ -41,6 +41,7 @@ VK Cloud поддерживает [четыре политики распред�
    ```console
    for i in 1 2 3;do openstack volume create --size 10 --image 98af6254-XXXX-XXXX-XXXX-81858ce9302a --availability-zone MS1 --bootable root-volume-$i;done
    ```
+   
 
 1. Создайте необходимые виртуальные машины с указанием группы серверов. Пример для трех ВМ:
 

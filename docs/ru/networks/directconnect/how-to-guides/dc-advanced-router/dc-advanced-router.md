@@ -62,7 +62,7 @@ VK Cloud позволяет настроить разные [варианты п
 1. [Подключитесь](/ru/networks/directconnect/connect#directconnect-connect) к сервису Cloud Direct Connect, если этого еще не сделано.
 1. Узнайте UUID подключенной сети:
 
-   1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
    1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
    1. Перейдите в раздел **Виртуальные сети** → **Сети**.
    1. В списке сетей найдите сеть с именем `external-vni-10XXX`. Здесь `XXX` — индивидуальный порядковый номер вашего подключения.

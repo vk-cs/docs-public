@@ -1,6 +1,7 @@
 # Подключение дисков LL NVMe к worker-узлам {params[number=1;position=prefix;anchor=mk8s-llnvme-disks]}
 
 [LL NVMe](../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types) (Low Latency NVMe) — [локальные диски с быстрым откликом](../../../../computing/iaas/concepts/data-storage/volume-sla#iaas-volume-sla-llnvme), которые доступны на платформе VK Cloud в высокопроизводительных конфигурациях по запросу через [техническую поддержку](/ru/contacts). Среди всех дисков на платформе VK Cloud они отличаются наименьшей задержкой: их гарантированное время отклика составляет не более 0,5 мс. В отличие от других дисков на платформе VK Cloud, диск LL NVMe является локальным, т.е. базируется на том же гипервизоре, что и ВМ, к которой он подключен.
+
  
 ## Подготовительные шаги {params[number=1.1;position=prefix;anchor=mk8s-llnvme-disks-prepare]}
 

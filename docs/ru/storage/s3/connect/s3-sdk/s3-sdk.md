@@ -51,6 +51,7 @@
    
 
 
+
 1. Настройте параметры подключения к VK Object Storage одним из способов:
 
    - Добавьте реквизиты в конфигурационный файл `~/.aws/credentials`.
@@ -128,6 +129,7 @@
    for key in response['Buckets']:
        print(key['Name'])
    ```
+   
 
    
    </details>
@@ -167,6 +169,7 @@
    	   }
    }
    ```
+   
 
    
    </details>

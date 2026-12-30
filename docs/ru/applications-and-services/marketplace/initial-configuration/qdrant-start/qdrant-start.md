@@ -16,7 +16,7 @@ Qdrant предоставляет RESTful API и клиентские библи
 
 Чтобы развернуть сервис Qdrant в проекте:
 
-1. [Зарегистрируйтесь](../../../../intro/onboarding/account/create-account#onboarding-create-account) и [перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+1. [Зарегистрируйтесь](../../../../intro/onboarding/account/create-account#onboarding-create-account) и [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Чтобы иметь доступ к ВМ с развернутым сервисом и к веб-интерфейсу Qdrant из интернета:
 
    1. [Создайте](../../../../networks/vnet/instructions/net#vnet-net-add) сеть с доступом в интернет, если она не была создана ранее.
